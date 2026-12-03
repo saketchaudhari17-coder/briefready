@@ -1,0 +1,9 @@
+# Never upload secrets, local runs or evaluation data to Vercel.
+**/.env
+**/.env.*
+!**/.env.example
+dist
+node_modules
+**/node_modules
+server/eval
+server/test
