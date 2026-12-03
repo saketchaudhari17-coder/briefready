@@ -54,13 +54,17 @@ export const apiRouter = Router();
 const aiLimiter = rateLimit({ windowMs: 10 * 60 * 1000, max: config.rateLimitPer10Min });
 
 apiRouter.get('/health', (_req, res) => {
+  const model = config.mode === 'live' ? config.geminiModel : null;
+  const limits = { minRequestChars: config.minRequestChars, maxRequestChars: config.maxRequestChars };
   res.json({
     status: 'ok',
     mode: config.mode,
     provider: config.provider,
-    model: config.mode === 'live' ? config.geminiModel : null,
+    model,
     fallbackModels: config.mode === 'live' ? config.geminiFallbackModels : [],
-    limits: { minRequestChars: config.minRequestChars, maxRequestChars: config.maxRequestChars },
+    limits,
+    // Same facts in the shape the BriefReady website reads ({ engine: { mode, model, limits } }).
+    engine: { mode: config.mode, model, limits },
     endpoints: ['POST /analyse', 'POST /compare-scope', 'GET /health'],
   });
 });
