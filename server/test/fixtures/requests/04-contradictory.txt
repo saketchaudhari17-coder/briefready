@@ -1,0 +1,5 @@
+Hey, we need our new online store live ASAP. The website must be completed within two days because we have a trade show on Monday.
+
+We need a complete custom payment system, an admin dashboard for our staff and 20 different pages (home, about, 15 product category pages, FAQ, contact, blog). Keep it simple, nothing fancy.
+
+We don't have a budget for paid plugins or subscriptions. Products: around 300 handmade candles and soaps. We'll write all the product descriptions ourselves.
