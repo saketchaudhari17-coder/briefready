@@ -51,7 +51,7 @@ function abortOnClose(res) {
 
 export const apiRouter = Router();
 
-const aiLimiter = rateLimit({ windowMs: 10 * 60 * 1000, max: 30 });
+const aiLimiter = rateLimit({ windowMs: 10 * 60 * 1000, max: config.rateLimitPer10Min });
 
 apiRouter.get('/health', (_req, res) => {
   res.json({

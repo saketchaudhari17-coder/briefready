@@ -11,9 +11,16 @@ const EnvSchema = z.object({
   CLIENT_ORIGIN: z.string().default('http://localhost:5173'),
   AI_PROVIDER: z.enum(['gemini']).default('gemini'),
   GEMINI_API_KEY: z.string().optional(),
-  GEMINI_MODEL: z.string().default('gemini-3.5-flash'),
+  // Evaluated configuration (see eval/README.md): flash-lite primary, flash as fallback.
+  GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
   // Comma-separated models tried in order if the primary is overloaded/unavailable.
-  GEMINI_FALLBACK_MODELS: z.string().default('gemini-3.5-flash-lite'),
+  GEMINI_FALLBACK_MODELS: z.string().default('gemini-3.5-flash'),
+  // Optional shared secret. When set, every call except /health must send it in the
+  // x-api-key header. This is the bridge between your website's server and the engine.
+  ENGINE_API_KEY: z.string().optional(),
+  // Analysis calls allowed per caller IP per 10 minutes. Raise it when one website
+  // server calls the engine on behalf of all its users.
+  RATE_LIMIT_PER_10MIN: z.coerce.number().int().positive().default(30),
   // Upper bound on pasted request length (characters).
   MAX_REQUEST_CHARS: z.coerce.number().int().positive().default(20000),
   MIN_REQUEST_CHARS: z.coerce.number().int().positive().default(20),
@@ -41,6 +48,8 @@ export const config = Object.freeze({
   geminiFallbackModels: env.GEMINI_FALLBACK_MODELS.split(',').map((m) => m.trim()).filter(Boolean),
   maxRequestChars: env.MAX_REQUEST_CHARS,
   minRequestChars: env.MIN_REQUEST_CHARS,
+  engineApiKey: env.ENGINE_API_KEY?.trim() || '',
+  rateLimitPer10Min: env.RATE_LIMIT_PER_10MIN,
   // Without an API key the server runs in clearly labelled development mode
   // and only ever returns sample data marked as such.
   mode: apiKey ? 'live' : 'development',

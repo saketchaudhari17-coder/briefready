@@ -1,7 +1,7 @@
 # Evaluation: `v3-flash-lite` on `validation`
 
 Prompt v3 + contradiction guard, zero-shot, gemini-3.5-flash-lite  
-Generated 2026-12-03T17:10:41.753Z · 30/30 examples have runs.
+Generated 2026-12-03T17:19:19.241Z · 30/30 examples have runs.
 
 Matching: predicted and gold items match when their evidence spans overlap ≥ 50% of the shorter span (one-to-one, same status preferred). Missing items match by decision-field key. See `eval/README.md`.
 

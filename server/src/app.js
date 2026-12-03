@@ -1,3 +1,4 @@
+import { timingSafeEqual } from 'node:crypto';
 import express from 'express';
 import cors from 'cors';
 import { config } from './config.js';
@@ -15,6 +16,7 @@ export function createApp() {
         if (!origin || config.clientOrigins.includes(origin)) return cb(null, true);
         return cb(new Error('Origin not allowed by CORS'));
       },
+      allowedHeaders: ['Content-Type', 'x-api-key'],
     }),
   );
   // Room for a request (20k chars) or a baseline analysis plus a new message; rejects anything larger.
@@ -30,6 +32,17 @@ export function createApp() {
         console.log(`${req.method} ${req.path} ${res.statusCode} ${Date.now() - t}ms body=${size}B`);
       });
       next();
+    });
+  }
+
+  // Optional engine access key (ENGINE_API_KEY). /health stays open for uptime checks.
+  if (config.engineApiKey) {
+    const expected = Buffer.from(config.engineApiKey);
+    app.use((req, res, next) => {
+      if (req.method === 'OPTIONS' || req.path === '/health' || req.path === '/api/health') return next();
+      const given = Buffer.from(String(req.get('x-api-key') ?? ''));
+      if (given.length === expected.length && timingSafeEqual(given, expected)) return next();
+      return res.status(401).json({ error: { code: 'UNAUTHORIZED', message: 'Missing or invalid x-api-key header.' } });
     });
   }
 

@@ -31,6 +31,13 @@ if (args.split === 'test' && !args.final) {
   console.error('Refusing to run on the TEST split without --final (it must stay untouched during tuning).');
   process.exit(1);
 }
+if (args.split === 'test') {
+  const manifest = JSON.parse(await readFile(new URL('./dataset/manifest.json', import.meta.url), 'utf8'));
+  if (manifest.humanReview?.test !== 'approved') {
+    console.error('Refusing to run on the TEST split: its labels have not been human-reviewed (manifest.humanReview.test).');
+    process.exit(1);
+  }
+}
 if (!process.env.GEMINI_API_KEY) {
   console.error('GEMINI_API_KEY is required (run with --env-file=.env).');
   process.exit(1);
