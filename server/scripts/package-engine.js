@@ -34,6 +34,7 @@ await writeFile(
         dev: 'node --watch --env-file-if-exists=.env src/index.js',
         models: 'node --env-file-if-exists=.env scripts/list-models.js',
         try: 'node --env-file-if-exists=.env scripts/try-analysis.js',
+        local: 'node --env-file-if-exists=.env bridge/local.js',
       },
       dependencies: pkg.dependencies,
     },

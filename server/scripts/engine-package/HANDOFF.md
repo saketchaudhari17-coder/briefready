@@ -29,6 +29,10 @@ The engine was evaluated on a 30-request synthetic validation set: requirement e
 3. **Reuse `public/index.html`** as a starting point. Set `window.BRIEFREADY_API` to your bridge route
    before its script.
 
+## Local development with the website
+
+The website build calls `http://localhost:8790/api` (`/health` returns `{ engine: { mode, model, limits } }`, plus `/analyse` and `/compare-scope`). Run `npm run local`: it starts the engine on 8787 and that bridge on 8790, and serves the site file named by `SITE_HTML` at `http://localhost:8790/`. In production, your own server plays the bridge role (see the examples).
+
 ## Rules the integration must keep
 
 These are product requirements, not style preferences. The hackathon brief and the judging depend on them.

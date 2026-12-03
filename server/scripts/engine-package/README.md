@@ -50,6 +50,27 @@ To try a request without a website:
 npm run try -- examples/requests/01-vague.txt
 ```
 
+### Running it with the BriefReady website on your computer
+
+The BriefReady website calls `http://localhost:8790/api`. One command starts the engine and that bridge
+together:
+
+```bash
+npm run local
+```
+
+In `.env`:
+- set `SITE_HTML` to the full path of the website's built `.html` file;
+- open **http://localhost:8790/**: the site runs there, and the header shows "Engine live".
+
+If you open the `.html` file by double-clicking it instead, it still works while `npm run local` is
+running. Serving it from `localhost` is more reliable, for example for sign-in.
+
+The red "analysis engine is not reachable" banner means `npm run local` is not running.
+
+**Windows PowerShell:** if `npm` fails with "running scripts is disabled on this system", type `npm.cmd`
+instead of `npm` (for example `npm.cmd install`, `npm.cmd run local`). This needs no change to your system settings.
+
 ## 2. Put it on your website
 
 When the engine is running, open its address (for example http://localhost:8787/). You'll see a
