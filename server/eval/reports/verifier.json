@@ -1,0 +1,33 @@
+{
+  "positives": 636,
+  "positivesFound": 636,
+  "negatives": 2486,
+  "negativesRejected": 2486,
+  "skippedGenuine": 0,
+  "byKind": {
+    "dropped word": {
+      "total": 531,
+      "rejected": 531
+    },
+    "changed word": {
+      "total": 606,
+      "rejected": 606
+    },
+    "swapped words": {
+      "total": 606,
+      "rejected": 606
+    },
+    "added word": {
+      "total": 636,
+      "rejected": 636
+    },
+    "changed number": {
+      "total": 107,
+      "rejected": 107
+    }
+  },
+  "falseAccepts": [],
+  "truePositiveRate": 1,
+  "trueNegativeRate": 1,
+  "accuracy": 1
+}

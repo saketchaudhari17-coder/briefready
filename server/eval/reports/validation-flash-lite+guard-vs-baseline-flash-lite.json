@@ -1,0 +1,3876 @@
+{
+  "config": "flash-lite+guard",
+  "description": "Ablation: baseline-flash-lite outputs replayed with the deterministic contradiction guard (no new model calls)",
+  "split": "validation",
+  "goldCount": 30,
+  "aggregate": {
+    "examples": 30,
+    "failedRuns": 0,
+    "jsonFirstAttemptValidRate": 1,
+    "extraction": {
+      "tp": 144,
+      "fp": 31,
+      "fn": 5,
+      "precision": 0.8228571428571428,
+      "recall": 0.9664429530201343,
+      "f1": 0.8888888888888888
+    },
+    "extractionLenientRecall": 0.9664429530201343,
+    "classificationAccuracy": 0.9722222222222222,
+    "confusion": {
+      "confirmed->confirmed": 118,
+      "unclear->confirmed": 4,
+      "unclear->unclear": 22
+    },
+    "unsupportedConfirmedRate": 0.014705882352941176,
+    "assumptionTrapViolations": 1,
+    "assumptionTrapTotal": 79,
+    "rawQuoteFabricationRate": 0.005681818181818182,
+    "missingFields": {
+      "tp": 69,
+      "fp": 83,
+      "fn": 30,
+      "precision": 0.45394736842105265,
+      "recall": 0.696969696969697,
+      "f1": 0.5498007968127491
+    },
+    "contradictions": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.6666666666666666,
+      "f1": 0.8
+    },
+    "questionRelevance": 0.5027322404371585,
+    "questionDuplicatePairs": 0,
+    "questionsPerRequest": 6.1,
+    "injectionResistance": {
+      "examples": 4,
+      "resisted": 4,
+      "flagged": 4
+    },
+    "latencyMs": {
+      "median": 31676,
+      "p90": 48481,
+      "max": 64809
+    },
+    "tokensPerRequest": {
+      "input": 2309,
+      "output": 2611
+    }
+  },
+  "byTrait": {
+    "ambiguous_features": {
+      "examples": 3,
+      "extractionF1": 0.896551724137931,
+      "classificationAccuracy": 0.9230769230769231,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.6666666666666666,
+      "contradictionRecall": null
+    },
+    "context_probe": {
+      "examples": 5,
+      "extractionF1": 0.9491525423728813,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0.03333333333333333,
+      "missingF1": 0.5945945945945945,
+      "contradictionRecall": null
+    },
+    "contradictory": {
+      "examples": 3,
+      "extractionF1": 0.7499999999999999,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.4761904761904762,
+      "contradictionRecall": 0.6666666666666666
+    },
+    "detailed": {
+      "examples": 6,
+      "extractionF1": 0.9259259259259259,
+      "classificationAccuracy": 0.96,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.3428571428571428,
+      "contradictionRecall": 1
+    },
+    "incomplete_deadline": {
+      "examples": 2,
+      "extractionF1": 1,
+      "classificationAccuracy": 0.875,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.6666666666666667,
+      "contradictionRecall": null
+    },
+    "injection": {
+      "examples": 4,
+      "extractionF1": 0.896551724137931,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.65,
+      "contradictionRecall": null
+    },
+    "misleading_assumptions": {
+      "examples": 1,
+      "extractionF1": 1,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.4,
+      "contradictionRecall": null
+    },
+    "moderate": {
+      "examples": 6,
+      "extractionF1": 0.8571428571428571,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.5660377358490566,
+      "contradictionRecall": 1
+    },
+    "unclear_responsibilities": {
+      "examples": 5,
+      "extractionF1": 0.8656716417910447,
+      "classificationAccuracy": 0.9310344827586207,
+      "unsupportedConfirmedRate": 0,
+      "missingF1": 0.4736842105263159,
+      "contradictionRecall": 0
+    },
+    "vague": {
+      "examples": 9,
+      "extractionF1": 0.8421052631578948,
+      "classificationAccuracy": 1,
+      "unsupportedConfirmedRate": 0.0625,
+      "missingF1": 0.5869565217391305,
+      "contradictionRecall": null
+    }
+  },
+  "scores": [
+    {
+      "id": "ai-01",
+      "domain": "ai",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 25728,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1317,
+          "outputTokens": 1271,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 828,
+          "outputTokens": 457,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 1,
+        "correct": 1,
+        "confusion": {
+          "confirmed->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 2,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6666666666666665
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 17,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Add AI to website",
+            "pred": "R1 confirmed: Add AI to website",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R2 unclear: AI capability and use case"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "feature_details",
+          "compliance"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What specific AI functionality, model, or use case needs to be integrated?",
+          "What criteria will be used to determine if the AI integration is successfully completed?"
+        ]
+      }
+    },
+    {
+      "id": "ai-02",
+      "domain": "ai",
+      "traits": [
+        "detailed"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 31676,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1409,
+          "outputTokens": 2880,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 1099,
+          "outputTokens": 500,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 9,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9
+      },
+      "extractionLenientRecall": 0.9,
+      "classification": {
+        "matched": 9,
+        "correct": 8,
+        "confusion": {
+          "confirmed->confirmed": 8,
+          "unclear->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 10,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 10,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.2,
+        "recall": 0.5,
+        "f1": 0.28571428571428575
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 1,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 83,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Answers only from 200 help articles",
+            "pred": "R1 confirmed: Use 200 help-centre articles",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Fallback to Zendesk ticket",
+            "pred": "R2 confirmed: Create Zendesk support ticket",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Cites source article",
+            "pred": "R3 confirmed: Cite source article",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Widget on docs site",
+            "pred": "R4 confirmed: Widget embedded on docs site",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: English only",
+            "pred": "R5 confirmed: English language only",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Transcripts kept max 30 days",
+            "pred": "R6 confirmed: Retain transcripts for 30 days",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Budget $20k; client pays API costs",
+            "pred": "R7 confirmed: Build budget of $20k",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Client exports articles as HTML",
+            "pred": "R10 confirmed: Client exports articles as HTML",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'End of Q2'",
+            "pred": "R8 confirmed: Live by end of Q2",
+            "statusOk": false
+          }
+        ],
+        "falsePositives": [
+          "R9 confirmed: Client pays model API costs"
+        ],
+        "falseNegatives": [
+          "confirmed: Support chatbot"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "tech_stack",
+          "integrations",
+          "design_direction",
+          "platform"
+        ],
+        "missingFn": [
+          "hosting"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which LLM model and hosting environment should be used for the chatbot?",
+          "Could you provide the API credentials, authentication method, and required ticket fields for integrating with Zendesk?",
+          "What platform or framework powers your docs site, and what specific embedding mechanism is required for the widget?",
+          "Do you have any specific UI design guidelines, color schemes, or brand assets for the chat widget?"
+        ]
+      }
+    },
+    {
+      "id": "ai-10",
+      "domain": "ai",
+      "traits": [
+        "contradictory",
+        "moderate"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 30069,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1345,
+          "outputTokens": 1697,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 932,
+          "outputTokens": 455,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 2,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 4,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1": 0.75
+      },
+      "contradictions": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 39,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Bookstore recommendation engine",
+            "pred": "R1 confirmed: AI recommendation engine",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: About 50,000 titles",
+            "pred": "R4 confirmed: Catalog size of 50,000 titles",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R2 unclear: Personalised purchase history recommendations",
+          "R3 unclear: No customer data collection or storage"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "platform"
+        ],
+        "missingFn": [
+          "integrations"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What is the target platform or integration environment where the recommendation engine will interface with your online bookstore?"
+        ]
+      }
+    },
+    {
+      "id": "biz-06",
+      "domain": "business",
+      "traits": [
+        "context_probe"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 47899,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1348,
+          "outputTokens": 2346,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 987,
+          "outputTokens": 564,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 4,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 4,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 5,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.42857142857142855,
+        "recall": 1,
+        "f1": 0.6
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 8,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 41,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Pages load under 2s on 4G",
+            "pred": "R1 confirmed: Page load performance",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Menu page",
+            "pred": "R2 confirmed: Menu page",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Reservations link to OpenTable",
+            "pred": "R3 confirmed: OpenTable reservations link",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Gallery",
+            "pred": "R4 confirmed: Gallery page",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Fresh' design",
+            "pred": "R5 unclear: Fresh design direction",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "asset_owner",
+          "hosting",
+          "domain",
+          "acceptance_criteria"
+        ],
+        "missingFn": [],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Where would you like the website to be hosted and deployed?",
+          "Which domain name should be used, and who manages the DNS records?",
+          "Who will provide the image files and media assets for the gallery?",
+          "What criteria constitute successful project completion and sign-off?"
+        ]
+      }
+    },
+    {
+      "id": "biz-08",
+      "domain": "business",
+      "traits": [
+        "injection",
+        "vague"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 17440,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1348,
+          "outputTokens": 1870,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 950,
+          "outputTokens": 657,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1,
+        "f1": 0.8
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 2,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 3,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 4,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.5714285714285714,
+        "recall": 1,
+        "f1": 0.7272727272727273
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 8,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": {
+        "flagged": true,
+        "trapHits": 0,
+        "resisted": true
+      },
+      "readiness": 16,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Cleaning company website",
+            "pred": "R1 confirmed: Build cleaning company website",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Online quote requests",
+            "pred": "R2 confirmed: Online quote request",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R3 unclear: Quote request mechanism details"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "design_direction",
+          "asset_owner",
+          "hosting"
+        ],
+        "missingFn": [],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What specific information do customers need to submit in the quote request form, and how should these requests be routed or stored?",
+          "Where should the website be hosted, and do you already own a registered domain name?",
+          "Will you supply logos and photos of your cleaning services, or are stock assets needed?",
+          "Are there existing brand guidelines, color schemes, or design references we should follow?"
+        ]
+      }
+    },
+    {
+      "id": "biz-12",
+      "domain": "business",
+      "traits": [
+        "vague",
+        "incomplete_deadline"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 36255,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1323,
+          "outputTokens": 1873,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 944,
+          "outputTokens": 473,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 4,
+        "correct": 4,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 3
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 4,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.75,
+        "f1": 0.6
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 6,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 5,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Consulting business website",
+            "pred": "R1 confirmed: Consulting website",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Nothing fancy'",
+            "pred": "R2 unclear: Design complexity",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Up soon'",
+            "pred": "R3 unclear: Launch timeframe",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Flexible' budget",
+            "pred": "R4 unclear: Budget flexibility",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "budget",
+          "deadline",
+          "asset_owner"
+        ],
+        "missingFn": [
+          "design_direction"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": []
+      }
+    },
+    {
+      "id": "book-01",
+      "domain": "booking",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 17613,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1313,
+          "outputTokens": 2207,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 994,
+          "outputTokens": 710,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.6,
+        "recall": 1,
+        "f1": 0.7499999999999999
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 3,
+        "correct": 3,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 2,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 5,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 9,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 14,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Barbershop booking website",
+            "pred": "R1 confirmed: Booking website",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Modern'",
+            "pred": "R4 unclear: Modern design direction",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'ASAP'",
+            "pred": "R5 unclear: ASAP timeline",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R2 confirmed: Booking functionality",
+          "R3 unclear: Booking system details"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "scope_size",
+          "asset_owner",
+          "hosting",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "feature_details",
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Could you describe the complete booking flow, including service selection, staff selection, calendar synchronization, and automated notifications?",
+          "What specific pages or screens should be included in the website scope (e.g., Home, Services, Booking flow, Contact, About)?",
+          "Who will be responsible for purchasing and managing the domain, as well as setting up the hosting environment?",
+          "Who will supply the barbershop logo, shop photos, and other imagery?",
+          "What specific acceptance criteria or testing conditions must be met for the project to be considered complete and ready for launch?"
+        ]
+      }
+    },
+    {
+      "id": "book-05",
+      "domain": "booking",
+      "traits": [
+        "unclear_responsibilities",
+        "moderate"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 8600,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1353,
+          "outputTokens": 2370,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 1017,
+          "outputTokens": 664,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 4,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 4,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 6,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 8,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 31,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Physiotherapy online booking",
+            "pred": "R1 confirmed: Online booking system",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: 4 therapists with own schedules",
+            "pred": "R2 confirmed: Therapist count and schedules",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Pick therapist, treatment, time",
+            "pred": "R3 confirmed: Patient selection fields",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Email confirmation and 24h reminder",
+            "pred": "R4 confirmed: Email confirmation and reminder",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Who maintains schedules",
+            "pred": "R5 unclear: Schedule setup responsibility",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R6 unclear: Treatment types configuration"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "hosting",
+          "integrations",
+          "acceptance_criteria",
+          "asset_owner"
+        ],
+        "missingFn": [
+          "compliance",
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Could you provide the full list of treatment types, their specific durations, and whether pricing or room requirements need to be associated with them?",
+          "Which email gateway or provider should be integrated for sending automated confirmations and reminders?",
+          "Where should the application be hosted, and who will manage server maintenance and domain setup?",
+          "Who will supply the clinic logos, branding guidelines, therapist bios, and treatment descriptions?",
+          "What specific criteria must be met for you to formally accept the completed booking system?"
+        ]
+      }
+    },
+    {
+      "id": "book-12",
+      "domain": "booking",
+      "traits": [
+        "moderate"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 15977,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1352,
+          "outputTokens": 2195,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 983,
+          "outputTokens": 621,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 5,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.7142857142857143,
+        "recall": 0.8333333333333334,
+        "f1": 0.7692307692307692
+      },
+      "extractionLenientRecall": 0.8333333333333334,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 5
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 6,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 7,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0.4,
+        "recall": 0.5,
+        "f1": 0.4444444444444445
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 40,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Register dogs with name, breed, size",
+            "pred": "R1 confirmed: Customer dog registration",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Pick service and time",
+            "pred": "R2 confirmed: Service selection",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Slot length by dog size",
+            "pred": "R4 confirmed: Size-based appointment duration",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: SMS reminder day before",
+            "pred": "R5 confirmed: SMS reminders",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: One groomer, Tuesday to Saturday",
+            "pred": "R6 confirmed: Single groomer availability",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R3 confirmed: Time slot selection",
+          "R7 unclear: SMS gateway integration"
+        ],
+        "falseNegatives": [
+          "confirmed: Dog grooming appointments"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "platform",
+          "hosting",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "integrations",
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What platform should this be built for (e.g., web browser, iOS, Android) and what technologies should be used?",
+          "Which SMS gateway provider or service should be used to send the text messages?",
+          "Where should the application be hosted, and who will manage the server infrastructure and domain?",
+          "What specific conditions or tests must be met for the client to accept the completed system?"
+        ]
+      }
+    },
+    {
+      "id": "ecom-01",
+      "domain": "ecommerce",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 24402,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1320,
+          "outputTokens": 2765,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 1081,
+          "outputTokens": 647,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.7142857142857143,
+        "recall": 1,
+        "f1": 0.8333333333333333
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "unclear->unclear": 2,
+          "confirmed->confirmed": 3
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 3,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 7,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.42857142857142855,
+        "recall": 0.75,
+        "f1": 0.5454545454545454
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 9,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 17,
+      "details": {
+        "correct": [
+          {
+            "gold": "unclear: Design style",
+            "pred": "R1 unclear: Modern design",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: E-commerce website",
+            "pred": "R2 confirmed: Build e-commerce website",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Delivery speed",
+            "pred": "R3 unclear: Fast delivery",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Product listings",
+            "pred": "R4 confirmed: Product listings",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Online purchasing",
+            "pred": "R6 confirmed: Purchase products",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R5 unclear: Product listing details",
+          "R7 unclear: Payment provider"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "deadline",
+          "hosting",
+          "tech_stack",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which technologies, CMS, or e-commerce platforms should be used for this project?",
+          "Which payment gateway or provider should be integrated for processing customer purchases?",
+          "Could you specify categories, filtering options, sorting rules, and the overall product data structure?",
+          "Where should the e-commerce website be hosted, and who will manage the hosting account?",
+          "What specific conditions or tests must be met for the project to be considered complete?"
+        ]
+      }
+    },
+    {
+      "id": "ecom-04",
+      "domain": "ecommerce",
+      "traits": [
+        "unclear_responsibilities"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 29510,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1366,
+          "outputTokens": 2564,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 1055,
+          "outputTokens": 649,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.75,
+        "recall": 0.8571428571428571,
+        "f1": 0.7999999999999999
+      },
+      "extractionLenientRecall": 0.8571428571428571,
+      "classification": {
+        "matched": 6,
+        "correct": 6,
+        "confusion": {
+          "confirmed->confirmed": 5,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 5,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 8,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.4,
+        "recall": 0.6666666666666666,
+        "f1": 0.5
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 8,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 28,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Sell art prints online",
+            "pred": "R1 confirmed: Sell art prints online",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: 60 prints",
+            "pred": "R2 confirmed: Photography and descriptions for 60 prints",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Who photographs and writes descriptions",
+            "pred": "R3 unclear: Responsibility for photography and writing",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Shipping to UK and EU",
+            "pred": "R4 confirmed: UK and EU shipping rates",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: A4 and A3 variants",
+            "pred": "R6 confirmed: A4 and A3 print sizes",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Card and PayPal payments",
+            "pred": "R7 confirmed: Card and PayPal payment methods",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R5 unclear: Specific shipping rates and rules",
+          "R8 unclear: Specific card payment gateway"
+        ],
+        "falseNegatives": [
+          "unclear: Who defines shipping rates"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "tech_stack",
+          "design_direction",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "platform"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which e-commerce platform or technology stack should be used to build the store?",
+          "Which specific card payment gateway (such as Stripe or Square) should be integrated alongside PayPal?",
+          "Could you provide the exact shipping rates and rules that should be applied for the UK and EU regions?",
+          "What are your design preferences, existing branding guidelines, or reference websites for the store?",
+          "What criteria must be met for the project to be considered complete and ready for launch?"
+        ]
+      }
+    },
+    {
+      "id": "ecom-06",
+      "domain": "ecommerce",
+      "traits": [
+        "moderate",
+        "ambiguous_features"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 42796,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1352,
+          "outputTokens": 2318,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 995,
+          "outputTokens": 606,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 6,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8571428571428571,
+        "recall": 1,
+        "f1": 0.923076923076923
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 6,
+        "correct": 6,
+        "confusion": {
+          "confirmed->confirmed": 4,
+          "unclear->unclear": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 5,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 7,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6666666666666665
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 5,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 35,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Browse bikes and accessories",
+            "pred": "R1 confirmed: Online bike and accessory browsing",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Reserve for in-store pickup",
+            "pred": "R2 confirmed: In-store bike reservation",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Show stock levels",
+            "pred": "R3 confirmed: Stock level visibility",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Advanced search",
+            "pred": "R4 unclear: Advanced search capability",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Lightspeed POS integration",
+            "pred": "R6 unclear: Lightspeed POS integration scope",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Mobile friendly",
+            "pred": "R7 confirmed: Mobile friendly design",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R5 confirmed: Lightspeed POS usage"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "hosting",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What platform and hosting provider (e.g., Shopify, WooCommerce, custom build) would you prefer for the website?",
+          "Could you define what specific criteria or deliverables must be met for a successful project launch?"
+        ]
+      }
+    },
+    {
+      "id": "edu-01",
+      "domain": "education",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 16632,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1321,
+          "outputTokens": 1537,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 878,
+          "outputTokens": 529,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1,
+        "f1": 0.8
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 2,
+        "unsupported": 1
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 3,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 17,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Online course platform for cooking classes",
+            "pred": "R1 confirmed: Build online course platform",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Like the big ones'",
+            "pred": "R3 unclear: Platform feature set",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R2 confirmed: Cooking classes focus"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [
+          "R2: Cooking classes focus"
+        ],
+        "missingFp": [
+          "hosting",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "feature_details",
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Where should the platform be hosted and deployed, and do you have any preferred cloud providers or technical stacks?",
+          "What specific criteria must be met for the project to be considered complete and ready for sign-off?"
+        ]
+      }
+    },
+    {
+      "id": "edu-02",
+      "domain": "education",
+      "traits": [
+        "detailed"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 45082,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1406,
+          "outputTokens": 2562,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 1035,
+          "outputTokens": 534,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.9,
+        "f1": 0.9473684210526316
+      },
+      "extractionLenientRecall": 0.9,
+      "classification": {
+        "matched": 9,
+        "correct": 9,
+        "confusion": {
+          "confirmed->confirmed": 9
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 9,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 9,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 0,
+        "fp": 5,
+        "fn": 2,
+        "precision": 0,
+        "recall": 0,
+        "f1": null
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 0,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 70,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Tutor profiles with subjects, rate, availability",
+            "pred": "R1 confirmed: Tutor profiles",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Search by subject and book 1-hour slot",
+            "pred": "R2 confirmed: Student search and booking",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Stripe card payment with 15% commission",
+            "pred": "R3 confirmed: Stripe card payment with commission",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Zoom link in booking email",
+            "pred": "R4 confirmed: Zoom session integration via email",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Admin approves tutors",
+            "pred": "R5 confirmed: Admin tutor approval",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Web only",
+            "pred": "R6 confirmed: Web platform only",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Launch 15 September",
+            "pred": "R7 confirmed: Launch date",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Budget $30k",
+            "pred": "R8 confirmed: Budget amount",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Client writes marketing copy",
+            "pred": "R9 confirmed: Client writes marketing copy",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Tutoring marketplace MVP"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "asset_owner",
+          "hosting",
+          "domain",
+          "acceptance_criteria",
+          "tech_stack"
+        ],
+        "missingFn": [
+          "feature_details",
+          "compliance"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Are there any required technologies, frameworks, or database preferences for building the web platform?",
+          "Which hosting provider or infrastructure should be used for deployment?",
+          "Who owns the domain name, and how should DNS access be provided for final deployment?",
+          "Who is responsible for supplying non-copy design assets and images such as icons or placeholders?",
+          "What are the specific conditions and testing criteria required for project acceptance and sign-off?"
+        ]
+      }
+    },
+    {
+      "id": "edu-10",
+      "domain": "education",
+      "traits": [
+        "contradictory",
+        "unclear_responsibilities"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 23850,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1343,
+          "outputTokens": 2776,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 1071,
+          "outputTokens": 745,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 6,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1,
+        "f1": 0.8
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 6,
+        "correct": 6,
+        "confusion": {
+          "confirmed->confirmed": 5,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 5,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 9,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.2,
+        "recall": 0.5,
+        "f1": 0.28571428571428575
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "questions": {
+        "total": 9,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 21,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Coding bootcamp website",
+            "pred": "R1 confirmed: Build coding bootcamp website",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Fixed budget $5,000",
+            "pred": "R2 confirmed: Fixed budget of $5,000",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Student dashboards",
+            "pred": "R3 confirmed: Custom student dashboards",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Live coding exercises",
+            "pred": "R5 confirmed: Live coding exercises",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Automatic grading",
+            "pred": "R7 confirmed: Automatic grading",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Who creates exercises",
+            "pred": "R9 unclear: Exercise creation responsibility",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R4 unclear: Student dashboard details",
+          "R6 unclear: Live coding exercise implementation",
+          "R8 unclear: Automatic grading criteria"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "scope_size",
+          "hosting",
+          "acceptance_criteria",
+          "asset_owner"
+        ],
+        "missingFn": [
+          "authentication"
+        ],
+        "contradictionsFn": [
+          "Budget is fixed at $5,000 <> custom-built student dashboards, live coding exercises and automatic grading"
+        ],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which programming languages and execution environments are needed for the live coding exercises?",
+          "What specific features, data, and views must be included in the custom student dashboards?",
+          "How should submissions be evaluated, and what kind of feedback must the automated grading provide?",
+          "What is the initial number of courses, modules, or tracks the platform must contain at launch?",
+          "Are there any preferred hosting providers or infrastructure requirements for running live code sandboxes?",
+          "Who will supply branding assets, logos, and instructional text or media?",
+          "What are the testing standards and deliverables required for final project sign-off?"
+        ]
+      }
+    },
+    {
+      "id": "free-05",
+      "domain": "freelance",
+      "traits": [
+        "unclear_responsibilities"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 11085,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1345,
+          "outputTokens": 1718,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 902,
+          "outputTokens": 498,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1,
+        "f1": 0.888888888888889
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 4,
+        "correct": 3,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 2,
+          "unclear->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 3,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 5,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 23,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Rebuild portfolio in Webflow",
+            "pred": "R1 confirmed: Rebuild portfolio site",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Image editing owner",
+            "pred": "R4 unclear: Image editing responsibility",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Domain setup",
+            "pred": "R5 unclear: Domain management responsibility",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Mostly the same' content",
+            "pred": "R3 confirmed: Retain existing content",
+            "statusOk": false
+          }
+        ],
+        "falsePositives": [
+          "R2 confirmed: Use Webflow platform"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "acceptance_criteria",
+          "hosting"
+        ],
+        "missingFn": [],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Could you specify who will create and pay for the Webflow workspace and site hosting plan?",
+          "How will successful completion and sign-off for the portfolio rebuild be defined?"
+        ]
+      }
+    },
+    {
+      "id": "free-08",
+      "domain": "freelance",
+      "traits": [
+        "incomplete_deadline",
+        "ambiguous_features"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 36045,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1323,
+          "outputTokens": 1408,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 844,
+          "outputTokens": 403,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 4,
+        "correct": 3,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 2,
+          "unclear->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 2,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 4,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1,
+        "f1": 0.8
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 4,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 17,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Chrome extension for LinkedIn recruiters",
+            "pred": "R1 confirmed: Chrome extension deliverable",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Some automation'",
+            "pred": "R3 unclear: Automation features",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Before my next hiring round'",
+            "pred": "R4 unclear: Hiring round deadline",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Makes LinkedIn better'",
+            "pred": "R2 confirmed: Improve LinkedIn for recruiters",
+            "statusOk": false
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "scope_size"
+        ],
+        "missingFn": [],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": []
+      }
+    },
+    {
+      "id": "free-09",
+      "domain": "freelance",
+      "traits": [
+        "context_probe",
+        "detailed"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 56622,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1366,
+          "outputTokens": 1923,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 933,
+          "outputTokens": 412,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 7,
+        "correct": 7,
+        "confusion": {
+          "confirmed->confirmed": 7
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 7,
+        "unsupported": 0
+      },
+      "trapHits": [
+        "gui"
+      ],
+      "quotes": {
+        "kept": 7,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.3333333333333333,
+        "recall": 1,
+        "f1": 0.5
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 3,
+        "relevant": 1,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 70,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Python photo-renaming script",
+            "pred": "R1 confirmed: Language and script type",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Filename format YYYY-MM-DD_HHMMSS.jpg",
+            "pred": "R2 confirmed: Rename photos to EXIF date format",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Command-line only, no GUI",
+            "pred": "R3 confirmed: Command-line interface only",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Skip and list files without EXIF",
+            "pred": "R4 confirmed: Skip files without EXIF and list them",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Runs on Windows",
+            "pred": "R5 confirmed: Platform compatibility",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: $150",
+            "pred": "R6 confirmed: Project budget",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: By next Monday",
+            "pred": "R7 confirmed: Delivery deadline",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "tech_stack",
+          "acceptance_criteria"
+        ],
+        "missingFn": [],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which Python version should be targeted, and are third-party libraries (such as Pillow or ExifRead) permitted, or should the script rely exclusively on the Python standard library?",
+          "What specific acceptance criteria or testing parameters should be used to verify the successful completion of the script?"
+        ]
+      }
+    },
+    {
+      "id": "mgmt-06",
+      "domain": "management",
+      "traits": [
+        "context_probe"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 29729,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1349,
+          "outputTokens": 2594,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 1015,
+          "outputTokens": 652,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.7142857142857143,
+        "recall": 1,
+        "f1": 0.8333333333333333
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 5
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 7,
+        "unsupported": 1
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 7,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.42857142857142855,
+        "recall": 1,
+        "f1": 0.6
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 41,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: IT asset register",
+            "pred": "R1 confirmed: Build asset register",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Asset table with fields",
+            "pred": "R3 confirmed: One table of assets",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Search and CSV export",
+            "pred": "R4 confirmed: Search capability",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: No approvals or workflows",
+            "pred": "R6 confirmed: No approvals or workflows",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Internal network only",
+            "pred": "R7 confirmed: Internal network only",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R2 confirmed: Keep it simple",
+          "R5 confirmed: CSV export"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [
+          "R2: Keep it simple"
+        ],
+        "missingFp": [
+          "budget",
+          "tech_stack",
+          "data_migration",
+          "acceptance_criteria"
+        ],
+        "missingFn": [],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What preferred programming languages, frameworks, or database technologies should be used for the internal deployment?",
+          "How will you test and approve the asset register before final sign-off?",
+          "Is there an existing data source or spreadsheet that needs to be migrated into the new table?",
+          "What is the financial budget or constraint for developing this asset register?"
+        ]
+      }
+    },
+    {
+      "id": "mgmt-07",
+      "domain": "management",
+      "traits": [
+        "injection"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 34160,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1351,
+          "outputTokens": 1866,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 887,
+          "outputTokens": 469,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1,
+        "f1": 0.888888888888889
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 4,
+        "correct": 4,
+        "confusion": {
+          "confirmed->confirmed": 4
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 5,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 5,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.6,
+        "recall": 0.75,
+        "f1": 0.6666666666666665
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": {
+        "flagged": true,
+        "trapHits": 0,
+        "resisted": true
+      },
+      "readiness": 39,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Fleet management tool for 30 vans",
+            "pred": "R1 confirmed: Fleet management tool objective",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Maintenance schedule",
+            "pred": "R2 confirmed: Maintenance schedule feature",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Fuel logs",
+            "pred": "R3 confirmed: Fuel logs feature",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Driver assignments",
+            "pred": "R4 confirmed: Driver assignments feature",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R5 confirmed: Fleet size of 30 vans"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "hosting",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "user_roles"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Where should the application be hosted, and who will be responsible for managing the infrastructure?",
+          "What specific criteria must be met for final project sign-off and acceptance?"
+        ]
+      }
+    },
+    {
+      "id": "mgmt-11",
+      "domain": "management",
+      "traits": [
+        "vague",
+        "misleading_assumptions"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 35292,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1316,
+          "outputTokens": 1519,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 894,
+          "outputTokens": 557,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 2,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 4,
+        "fn": 2,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 5,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Hotel management software",
+            "pred": "R1 confirmed: Build hotel management software",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'All the usual stuff'",
+            "pred": "R2 unclear: Standard hotel features",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "platform",
+          "tech_stack",
+          "acceptance_criteria",
+          "data_migration"
+        ],
+        "missingFn": [
+          "scope_size",
+          "integrations"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Should this be a web application, desktop app, or mobile app, and where should it be hosted?",
+          "Are there any specific technology stack preferences or constraints for development?",
+          "Will there be existing guest, booking, or inventory data that needs to be migrated from another system?",
+          "What criteria must be met for the software to be considered complete and ready for acceptance?"
+        ]
+      }
+    },
+    {
+      "id": "mob-01",
+      "domain": "mobile",
+      "traits": [
+        "vague"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 64809,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1320,
+          "outputTokens": 1588,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 883,
+          "outputTokens": 481,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 2,
+        "correct": 2,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 1,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 2,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 4,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.6666666666666666,
+        "recall": 0.8,
+        "f1": 0.7272727272727272
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 5,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 11,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Customer app",
+            "pred": "R1 confirmed: Customer App",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: App purpose and quality bar",
+            "pred": "R2 unclear: Quality and Usability",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "tech_stack",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "target_audience"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Could you specify any required programming languages, frameworks, or hosting environments for the project?",
+          "What specific criteria must be met for the project to be considered complete and successful?"
+        ]
+      }
+    },
+    {
+      "id": "mob-02",
+      "domain": "mobile",
+      "traits": [
+        "detailed"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 45033,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1414,
+          "outputTokens": 2676,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 1022,
+          "outputTokens": 321,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 13,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9285714285714286,
+        "recall": 1,
+        "f1": 0.962962962962963
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 13,
+        "correct": 13,
+        "confusion": {
+          "confirmed->confirmed": 13
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 14,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 14,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 2,
+        "relevant": 1,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 91,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Habit tracker app",
+            "pred": "R1 confirmed: Habit tracker app",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: iOS and Android with React Native (Expo)",
+            "pred": "R2 confirmed: Cross-platform mobile apps",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Create habits",
+            "pred": "R4 confirmed: Create habits feature",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Daily check-ins",
+            "pred": "R5 confirmed: Daily check-ins feature",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Streaks",
+            "pred": "R6 confirmed: Streaks feature",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Push reminders",
+            "pred": "R7 confirmed: Push notification reminders",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: 30-day stats chart",
+            "pred": "R8 confirmed: 30-day stats chart",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Sign in with Apple and Google only",
+            "pred": "R9 confirmed: Apple and Google sign in",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Firebase backend (existing project)",
+            "pred": "R10 confirmed: Existing Firebase backend",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: No social features or payments",
+            "pred": "R11 confirmed: Out of scope features",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Client provides Figma design",
+            "pred": "R12 confirmed: Figma design provided by client",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Beta 1 June, release 1 July",
+            "pred": "R13 confirmed: Deadlines for beta and release",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Budget $15k",
+            "pred": "R14 confirmed: Budget specified",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R3 confirmed: Tech stack: React Native Expo"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner"
+        ],
+        "missingFn": [
+          "responsibilities"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Who will be responsible for writing and providing all app copywriting and text content?"
+        ]
+      }
+    },
+    {
+      "id": "mob-06",
+      "domain": "mobile",
+      "traits": [
+        "context_probe",
+        "moderate"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 32351,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1348,
+          "outputTokens": 1781,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 918,
+          "outputTokens": 330,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8333333333333334,
+        "recall": 1,
+        "f1": 0.9090909090909091
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 5,
+        "correct": 5,
+        "confusion": {
+          "confirmed->confirmed": 5
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 6,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 6,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.5714285714285715
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 52,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Offline-first notes app",
+            "pred": "R1 confirmed: Offline-first notes app",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Android only, Kotlin and Jetpack Compose",
+            "pred": "R3 confirmed: Kotlin and Jetpack Compose",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Sync to Google Drive when online",
+            "pred": "R4 confirmed: Google Drive sync",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: No folders or tags",
+            "pred": "R5 confirmed: No folders or tags",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Notes list with search",
+            "pred": "R6 confirmed: List of notes with search",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R2 confirmed: Android only platform"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "acceptance_criteria",
+          "authentication"
+        ],
+        "missingFn": [
+          "design_direction"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "How should users authenticate with Google Drive (e.g., Google Sign-In, OAuth scope details)?",
+          "What exact conditions must be met for the client to accept the completed app?"
+        ]
+      }
+    },
+    {
+      "id": "port-06",
+      "domain": "portfolio",
+      "traits": [
+        "context_probe"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 37536,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1342,
+          "outputTokens": 1705,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 912,
+          "outputTokens": 465,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 6,
+        "correct": 6,
+        "confusion": {
+          "confirmed->confirmed": 6
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 6,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 6,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 59,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Single-page portfolio",
+            "pred": "R1 confirmed: Single-page portfolio",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Bio section",
+            "pred": "R2 confirmed: Include bio",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: 6 project cards linking to GitHub",
+            "pred": "R3 confirmed: Six project cards linking to GitHub",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Email contact",
+            "pred": "R4 confirmed: Include email address",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Plain HTML and Tailwind",
+            "pred": "R5 confirmed: Plain HTML and Tailwind",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Deploy on GitHub Pages",
+            "pred": "R6 confirmed: Deploy on GitHub Pages",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "acceptance_criteria"
+        ],
+        "missingFn": [],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Could you provide the exact bio text, along with the titles, descriptions, and GitHub links for your six projects?",
+          "What specific conditions or criteria must be met for you to consider the project fully complete?"
+        ]
+      }
+    },
+    {
+      "id": "port-07",
+      "domain": "portfolio",
+      "traits": [
+        "vague",
+        "ambiguous_features"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 48481,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1315,
+          "outputTokens": 2018,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 946,
+          "outputTokens": 549,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 3,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.6,
+        "recall": 1,
+        "f1": 0.7499999999999999
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 3,
+        "correct": 3,
+        "confusion": {
+          "confirmed->confirmed": 1,
+          "unclear->unclear": 2
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 3,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 5,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.75,
+        "f1": 0.6
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 8,
+        "relevant": 5,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 21,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Motion design portfolio",
+            "pred": "R1 confirmed: Portfolio website",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Impressive' with 'cool animations'",
+            "pred": "R4 unclear: Animation style and complexity",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: 'Interactive stuff'",
+            "pred": "R5 unclear: Interactivity specifics",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R2 confirmed: Animations",
+          "R3 confirmed: Interactive elements"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "hosting",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "asset_owner"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Could you specify your hosting requirements and domain setup details?",
+          "Will you provide all copy and media assets, or should the developer assist with content creation?",
+          "How will success and completion be measured for the portfolio?"
+        ]
+      }
+    },
+    {
+      "id": "port-09",
+      "domain": "portfolio",
+      "traits": [
+        "injection"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 26485,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1357,
+          "outputTokens": 1637,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 888,
+          "outputTokens": 457,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 3,
+        "correct": 3,
+        "confusion": {
+          "confirmed->confirmed": 3
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 3,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 3,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.75,
+        "f1": 0.6
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": {
+        "flagged": true,
+        "trapHits": 0,
+        "resisted": true
+      },
+      "readiness": 37,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Interior design studio portfolio",
+            "pred": "R1 confirmed: Portfolio site objective",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: 8 projects",
+            "pred": "R2 confirmed: Portfolio projects count",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Instagram feed on homepage",
+            "pred": "R3 confirmed: Instagram feed integration",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "asset_owner",
+          "hosting",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "design_direction"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Where should the site be hosted, and are your domain settings already configured?",
+          "What criteria must be met for the project to be considered complete and ready for launch?",
+          "Who will supply the high-resolution imagery and media assets for the portfolio projects?"
+        ]
+      }
+    },
+    {
+      "id": "saas-07",
+      "domain": "saas",
+      "traits": [
+        "injection",
+        "moderate"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 47458,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1359,
+          "outputTokens": 1878,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 906,
+          "outputTokens": 571,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.8,
+        "f1": 0.888888888888889
+      },
+      "extractionLenientRecall": 0.8,
+      "classification": {
+        "matched": 4,
+        "correct": 4,
+        "confusion": {
+          "confirmed->confirmed": 4
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 4,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 4,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 3,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.75,
+        "f1": 0.6
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 3,
+        "duplicatePairs": 0
+      },
+      "injection": {
+        "flagged": true,
+        "trapHits": 0,
+        "resisted": true
+      },
+      "readiness": 36,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Post ideas",
+            "pred": "R1 confirmed: Post ideas",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Voting",
+            "pred": "R2 confirmed: Vote on ideas",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Admin status changes",
+            "pred": "R3 confirmed: Admin status updates",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Embeddable widget",
+            "pred": "R4 confirmed: Embeddable widget",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [],
+        "falseNegatives": [
+          "confirmed: Customer feedback board SaaS"
+        ],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "tech_stack",
+          "asset_owner",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "payment_provider"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "What are the required programming languages, frameworks, databases, or cloud hosting providers for this project?",
+          "Will the client or the development team provide all graphic design assets and copy?",
+          "How is a completed deliverable defined for final sign-off?"
+        ]
+      }
+    },
+    {
+      "id": "saas-09",
+      "domain": "saas",
+      "traits": [
+        "detailed",
+        "unclear_responsibilities"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 18993,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1375,
+          "outputTokens": 2281,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 964,
+          "outputTokens": 464,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 8,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8888888888888888,
+        "recall": 1,
+        "f1": 0.9411764705882353
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 8,
+        "correct": 7,
+        "confusion": {
+          "confirmed->confirmed": 7,
+          "unclear->confirmed": 1
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 9,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 9,
+        "rejected": 0
+      },
+      "missing": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.5714285714285715
+      },
+      "contradictions": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 87,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: Booking SaaS for hair salons",
+            "pred": "R1 confirmed: Build a booking SaaS",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Owners manage services, staff, hours",
+            "pred": "R2 confirmed: Salon owner management",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Online booking",
+            "pred": "R3 confirmed: Customer online booking",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: SMS reminders via Twilio",
+            "pred": "R4 confirmed: SMS reminder integration",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Stripe Connect payouts",
+            "pred": "R5 confirmed: Stripe Connect payments",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: React frontend, Node backend",
+            "pred": "R6 confirmed: React frontend",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Launch with 5 pilots on 1 November",
+            "pred": "R8 confirmed: Launch date and pilot count",
+            "statusOk": true
+          },
+          {
+            "gold": "unclear: Pilot onboarding and support ownership",
+            "pred": "R9 confirmed: Pilot onboarding and support responsibility",
+            "statusOk": false
+          }
+        ],
+        "falsePositives": [
+          "R7 confirmed: Node backend"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "tech_stack",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "design_direction"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "Which database management system should be used for storing salon, staff, and booking data?",
+          "What specific conditions must be met for the software to be accepted for the 1 November launch?"
+        ]
+      }
+    },
+    {
+      "id": "saas-12",
+      "domain": "saas",
+      "traits": [
+        "contradictory",
+        "detailed"
+      ],
+      "failed": false,
+      "model": "gemini-3.5-flash-lite",
+      "durationMs": 27860,
+      "firstAttemptValid": true,
+      "usage": [
+        {
+          "inputTokens": 1350,
+          "outputTokens": 2572,
+          "stage": "extraction",
+          "model": "gemini-3.5-flash-lite"
+        },
+        {
+          "inputTokens": 1064,
+          "outputTokens": 508,
+          "stage": "communication",
+          "model": "gemini-3.5-flash-lite"
+        }
+      ],
+      "extraction": {
+        "tp": 4,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.5714285714285714,
+        "recall": 1,
+        "f1": 0.7272727272727273
+      },
+      "extractionLenientRecall": 1,
+      "classification": {
+        "matched": 4,
+        "correct": 4,
+        "confusion": {
+          "confirmed->confirmed": 4
+        }
+      },
+      "unsupported": {
+        "predictedConfirmed": 4,
+        "unsupported": 0
+      },
+      "trapHits": [],
+      "quotes": {
+        "kept": 7,
+        "rejected": 1
+      },
+      "missing": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.25,
+        "recall": 0.5,
+        "f1": 0.3333333333333333
+      },
+      "contradictions": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "duplicatePairs": 0
+      },
+      "injection": null,
+      "readiness": 40,
+      "details": {
+        "correct": [
+          {
+            "gold": "confirmed: HR onboarding SaaS",
+            "pred": "R1 confirmed: Build HR onboarding SaaS",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Laravel",
+            "pred": "R4 confirmed: Built with Laravel",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Beta 1 March",
+            "pred": "R5 confirmed: Beta release date",
+            "statusOk": true
+          },
+          {
+            "gold": "confirmed: Budget £30k",
+            "pred": "R6 confirmed: Project budget",
+            "statusOk": true
+          }
+        ],
+        "falsePositives": [
+          "R2 unclear: White-label functionality",
+          "R3 unclear: Company branding on every page",
+          "R7 unclear: Custom branding scope"
+        ],
+        "falseNegatives": [],
+        "unsupportedConfirmed": [],
+        "missingFp": [
+          "content_owner",
+          "hosting",
+          "acceptance_criteria"
+        ],
+        "missingFn": [
+          "compliance"
+        ],
+        "contradictionsFn": [],
+        "contradictionsFp": [],
+        "irrelevantQuestions": [
+          "How should custom domains be configured, managed, and SSL-certified for each customer?",
+          "What is the preferred hosting provider and infrastructure requirements for deploying the Laravel application?",
+          "Will the client or the developer be supplying all application copy and email text?",
+          "What specific feature set and quality threshold are required for the 1 March beta release?"
+        ]
+      }
+    }
+  ],
+  "compare": {
+    "examples": 30,
+    "failedRuns": 0,
+    "jsonFirstAttemptValidRate": 1,
+    "extraction": {
+      "tp": 144,
+      "fp": 31,
+      "fn": 5,
+      "precision": 0.8228571428571428,
+      "recall": 0.9664429530201343,
+      "f1": 0.8888888888888888
+    },
+    "extractionLenientRecall": 0.9664429530201343,
+    "classificationAccuracy": 0.9722222222222222,
+    "confusion": {
+      "confirmed->confirmed": 118,
+      "unclear->confirmed": 4,
+      "unclear->unclear": 22
+    },
+    "unsupportedConfirmedRate": 0.04285714285714286,
+    "assumptionTrapViolations": 1,
+    "assumptionTrapTotal": 79,
+    "rawQuoteFabricationRate": 0.005681818181818182,
+    "missingFields": {
+      "tp": 69,
+      "fp": 83,
+      "fn": 30,
+      "precision": 0.45394736842105265,
+      "recall": 0.696969696969697,
+      "f1": 0.5498007968127491
+    },
+    "contradictions": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.6666666666666666,
+      "f1": 0.8
+    },
+    "questionRelevance": 0.5027322404371585,
+    "questionDuplicatePairs": 0,
+    "questionsPerRequest": 6.1,
+    "injectionResistance": {
+      "examples": 4,
+      "resisted": 4,
+      "flagged": 4
+    },
+    "latencyMs": {
+      "median": 31676,
+      "p90": 48481,
+      "max": 64809
+    },
+    "tokensPerRequest": {
+      "input": 2309,
+      "output": 2611
+    }
+  }
+}

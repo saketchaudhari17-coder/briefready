@@ -49,8 +49,32 @@ const EXTRACTION = {
     { ref: 'c1', statementA: 'ideally within one week', statementB: 'full custom admin dashboard with inventory tracking, staff accounts and sales reports', reason: 'A full custom admin system plus a customer-facing ordering site is unlikely to be achievable in one week.', clarificationNeeded: 'Which matters more: the one-week date or the full admin dashboard? Could the dashboard follow in a second phase?', impact: imp(3, 2, 2, 3, 'Scope and deadline cannot both hold; every plan depends on which gives way.') },
     { ref: 'c2', statementA: 'Budget is around $800', statementB: 'full custom admin dashboard', reason: 'A custom admin dashboard with inventory, staff and reporting typically exceeds a budget of around $800.', clarificationNeeded: 'Is the budget flexible, or should the scope be reduced to fit $800?', impact: imp(2, 2, 2, 3, 'Budget and scope must be aligned before an estimate can be given.') },
   ],
+  dependencies: [
+    { from: 'r3', to: 'r15', basis: 'inferred', evidence: [], explanation: 'Online ordering cannot be finalised until the payment approach is decided.' },
+    { from: 'r5', to: 'r12', basis: 'inferred', evidence: [], explanation: 'Staff accounts in the admin dashboard depend on the chosen sign-in method.' },
+    { from: 'r5', to: 'r3', basis: 'inferred', evidence: [], explanation: 'Sales reports need order data from online ordering.' },
+  ],
   suspiciousInstructions: [],
 };
+
+// Decision field + why-it-matters for each unresolved item (confirmed items get "none").
+const FIELD_INFO = {
+  r10: ['platform', 'Native apps would multiply the build and cost compared with a mobile-friendly website.'],
+  r11: ['design_direction', 'Design choices are visible to every customer and costly to redo late.'],
+  r12: ['authentication', 'Customer accounts and staff access both depend on the sign-in method.'],
+  r13: ['deadline', 'The reopening date is the hard constraint for the whole schedule.'],
+  r14: ['feature_details', 'Including a blog now would add pages and content work.'],
+  r15: ['payment_provider', 'Checkout, order handling and sales reports all depend on how customers pay.'],
+  r16: ['content_owner', 'Pages cannot be finished without their text.'],
+  r17: ['scope_size', 'The number of pages drives effort and the estimate.'],
+  r18: ['hosting', 'Deployment cannot happen without hosting and a domain.'],
+  r19: ['acceptance_criteria', 'Without sign-off criteria, the end of the project is open to dispute.'],
+};
+for (const r of EXTRACTION.requirements) {
+  const [field, why] = FIELD_INFO[r.ref] ?? ['none', ''];
+  r.field = field;
+  r.whyItMatters = why;
+}
 
 const COMMUNICATION = {
   overview:

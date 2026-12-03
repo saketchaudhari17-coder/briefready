@@ -36,6 +36,11 @@ export function checkInvariants(result) {
     }
   }
 
+  for (const d of result.analysis.dependencies ?? []) {
+    if (d.basis === 'explicit' && d.evidence.length === 0) errors.push(`${d.id}: explicit dependency without evidence`);
+    if (!reqById.has(d.from) || !reqById.has(d.to)) errors.push(`${d.id}: dependency references unknown item`);
+  }
+
   for (const c of result.analysis.contradictions) {
     if (c.resolved) errors.push(`${c.id}: contradiction resolved automatically`);
   }

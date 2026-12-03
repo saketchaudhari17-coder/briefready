@@ -4,6 +4,7 @@ import { config } from '../config.js';
 import { AppError } from '../errors.js';
 import { rateLimit } from '../rateLimit.js';
 import { analyzeRequest } from '../ai/pipeline.js';
+import { compareScope, normalizeBaseline } from '../ai/scope.js';
 import { getProvider } from '../ai/providers/index.js';
 import { SAMPLE_REQUEST, createSampleProvider } from '../ai/providers/sample.js';
 
@@ -14,54 +15,100 @@ const AnalyzeBody = z.object({
   text: z.string({ error: 'Field "text" is required.' }),
 });
 
+const CompareBody = z.object({
+  baseline: z.looseObject({}, { error: 'Field "baseline" must be an object (a previous /analyse result or { requirements: [...] }).' }),
+  text: z.string({ error: 'Field "text" (the new client message) is required.' }),
+});
+
 // Strip control characters other than tab/newline; keep everything else exactly as written.
 const sanitize = (s) => s.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
 
-export const analyzeRouter = Router();
+function checkedText(raw, label = 'client request') {
+  const text = sanitize(raw);
+  if (text.trim().length < config.minRequestChars) {
+    throw new AppError('INPUT_TOO_SHORT', `Please paste at least ${config.minRequestChars} characters of the ${label}.`, {
+      status: 400,
+    });
+  }
+  if (text.length > config.maxRequestChars) {
+    throw new AppError(
+      'INPUT_TOO_LONG',
+      `The ${label} is ${text.length.toLocaleString()} characters; the limit is ${config.maxRequestChars.toLocaleString()}.`,
+      { status: 413 },
+    );
+  }
+  return text;
+}
+
+/** Abort the model call if the HTTP client disconnects. */
+function abortOnClose(res) {
+  const ctrl = new AbortController();
+  res.on('close', () => {
+    if (!res.writableEnded) ctrl.abort();
+  });
+  return ctrl.signal;
+}
+
+export const apiRouter = Router();
 
 const aiLimiter = rateLimit({ windowMs: 10 * 60 * 1000, max: 30 });
 
-analyzeRouter.post('/analyze', aiLimiter, async (req, res, next) => {
+apiRouter.get('/health', (_req, res) => {
+  res.json({
+    status: 'ok',
+    mode: config.mode,
+    provider: config.provider,
+    model: config.mode === 'live' ? config.geminiModel : null,
+    fallbackModels: config.mode === 'live' ? config.geminiFallbackModels : [],
+    limits: { minRequestChars: config.minRequestChars, maxRequestChars: config.maxRequestChars },
+    endpoints: ['POST /analyse', 'POST /compare-scope', 'GET /health'],
+  });
+});
+
+async function analyseHandler(req, res, next) {
   try {
     const body = AnalyzeBody.safeParse(req.body);
     if (!body.success) throw new AppError('INVALID_INPUT', body.error.issues[0].message, { status: 400 });
-
-    const text = sanitize(body.data.text);
-    const meaningful = text.trim();
-    if (meaningful.length < config.minRequestChars) {
-      throw new AppError(
-        'INPUT_TOO_SHORT',
-        `Please paste at least ${config.minRequestChars} characters of the client request.`,
-        { status: 400 },
-      );
-    }
-    if (text.length > config.maxRequestChars) {
-      throw new AppError(
-        'INPUT_TOO_LONG',
-        `The request is ${text.length.toLocaleString()} characters; the limit is ${config.maxRequestChars.toLocaleString()}.`,
-        { status: 413 },
-      );
-    }
-
-    // Cancel the model call if the client disconnects.
-    const ctrl = new AbortController();
-    res.on('close', () => {
-      if (!res.writableEnded) ctrl.abort();
-    });
+    const text = checkedText(body.data.text);
 
     const provider = getProvider();
     if (!provider) {
       const result = await analyzeRequest(SAMPLE_REQUEST, { provider: createSampleProvider(), mode: 'sample' });
       return res.json({ ...result, notice: SAMPLE_NOTICE, submittedText: text });
     }
+    const result = await analyzeRequest(text, { provider, mode: 'live', signal: abortOnClose(res) });
+    return res.json(result);
+  } catch (err) {
+    next(err);
+  }
+}
 
-    const result = await analyzeRequest(text, { provider, mode: 'live', signal: ctrl.signal });
+// British spelling per the engine spec; American spelling kept for existing clients.
+apiRouter.post('/analyse', aiLimiter, analyseHandler);
+apiRouter.post('/analyze', aiLimiter, analyseHandler);
+
+apiRouter.post('/compare-scope', aiLimiter, async (req, res, next) => {
+  try {
+    const body = CompareBody.safeParse(req.body);
+    if (!body.success) throw new AppError('INVALID_INPUT', body.error.issues[0].message, { status: 400 });
+    const text = checkedText(body.data.text, 'new client message');
+    if (normalizeBaseline(body.data.baseline).length === 0) {
+      throw new AppError('INVALID_INPUT', 'The baseline contains no requirements (expected analysis.requirements or requirements with id and title).', {
+        status: 400,
+      });
+    }
+    const provider = getProvider();
+    if (!provider) {
+      // No sample fallback here: a scope comparison of the user's own data cannot be faked.
+      throw new AppError('AI_NOT_CONFIGURED', 'Scope comparison needs a configured AI key (GEMINI_API_KEY).', { status: 503 });
+    }
+    const result = await compareScope({ baseline: body.data.baseline, newText: text }, { provider, signal: abortOnClose(res) });
     return res.json(result);
   } catch (err) {
     next(err);
   }
 });
 
-analyzeRouter.get('/sample-request', (_req, res) => {
+apiRouter.get('/sample-request', (_req, res) => {
   res.json({ text: SAMPLE_REQUEST });
 });

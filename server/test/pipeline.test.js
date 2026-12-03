@@ -25,8 +25,9 @@ function scriptedProvider(responses) {
 const validExtraction = JSON.stringify({
   projectTitle: 'Shop',
   summary: 's',
-  requirements: [{ ref: 'r1', category: 'feature', status: 'confirmed', title: 'Product listings', detail: 'd', evidence: ['list our products'], clarificationNeeded: '', impact: { functional: 0, dependency: 0, rework: 0, deliveryRisk: 0, rationale: '' } }],
+  requirements: [{ ref: 'r1', category: 'feature', status: 'confirmed', title: 'Product listings', detail: 'd', evidence: ['list our products'], clarificationNeeded: '', field: 'none', whyItMatters: '', impact: { functional: 0, dependency: 0, rework: 0, deliveryRisk: 0, rationale: '' } }],
   contradictions: [],
+  dependencies: [],
   suspiciousInstructions: [],
 });
 const validComm = JSON.stringify({ overview: 'A shop.', questions: [], assumptions: [] });

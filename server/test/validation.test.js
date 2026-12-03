@@ -91,7 +91,7 @@ test('suspicious instructions are only reported if they exist in the text', () =
 test('checklist contains only confirmed feature/page/deliverable items', () => {
   const checklist = buildChecklist(v.requirements);
   const titles = checklist.map((t) => t.description);
-  assert.deepEqual(titles, ['User login', 'Twenty pages']);
+  assert.deepEqual(titles, ['User login']); // 'Twenty pages' is held by contradiction C1
   assert.ok(!titles.includes('Payment gateway'));
 });
 
@@ -146,4 +146,18 @@ test('invariant checker catches a tampered result', () => {
   };
   const errors = checkInvariants(tampered);
   assert.equal(errors.length, 5);
+});
+
+test('contradiction guard holds a contradicted statement as unclear, pointing at the conflict', () => {
+  const r = byTitle('Twenty pages');
+  assert.equal(r.status, 'unclear');
+  assert.equal(r.claimedStatus, 'confirmed');
+  assert.ok(r.flags.some((f) => f.includes('C1')));
+  assert.equal(v.stats.heldByContradiction, 1);
+  assert.ok(v.contradictions.every((c) => c.resolved === false));
+});
+
+test('contradiction guard can be disabled (used for the baseline ablation)', () => {
+  const off = validateExtraction(extraction, SOURCE, { contradictionGuard: false });
+  assert.equal(off.requirements.find((r) => r.title === 'Twenty pages').status, 'confirmed');
 });

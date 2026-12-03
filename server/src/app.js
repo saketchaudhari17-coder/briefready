@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { config } from './config.js';
 import { AppError } from './errors.js';
-import { analyzeRouter } from './routes/analyze.js';
+import { apiRouter } from './routes/analyze.js';
 
 export function createApp() {
   const app = express();
@@ -17,23 +17,28 @@ export function createApp() {
       },
     }),
   );
-  // Generous enough for the max request length plus JSON overhead; rejects anything larger.
-  app.use(express.json({ limit: '256kb' }));
+  // Room for a request (20k chars) or a baseline analysis plus a new message; rejects anything larger.
+  app.use(express.json({ limit: '512kb' }));
 
-  app.get('/api/health', (_req, res) => {
-    res.json({
-      status: 'ok',
-      mode: config.mode,
-      provider: config.provider,
-      model: config.mode === 'live' ? config.geminiModel : null,
-      limits: { minRequestChars: config.minRequestChars, maxRequestChars: config.maxRequestChars },
+  // Privacy-preserving access log: method, path, status, timing and body SIZE only.
+  // Client request text is never logged or stored by the server.
+  if (config.nodeEnv !== 'test' && !process.env.NODE_TEST_CONTEXT) {
+    app.use((req, res, next) => {
+      const t = Date.now();
+      res.on('finish', () => {
+        const size = req.headers['content-length'] ?? 0;
+        console.log(`${req.method} ${req.path} ${res.statusCode} ${Date.now() - t}ms body=${size}B`);
+      });
+      next();
     });
-  });
+  }
 
-  app.use('/api', analyzeRouter);
+  // The engine is usable both at the root (/analyse, /compare-scope, /health) and under /api.
+  app.use('/api', apiRouter);
+  app.use('/', apiRouter);
 
-  app.use('/api', (_req, res) => {
-    res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Unknown API route.' } });
+  app.use((_req, res) => {
+    res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Unknown route.' } });
   });
 
   // Central error handler: consistent JSON errors, no stack traces leaked to clients.

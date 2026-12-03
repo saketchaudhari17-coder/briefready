@@ -3,7 +3,7 @@ import { AppError } from '../errors.js';
 import { CommunicationSchema, ExtractionSchema } from './schemas.js';
 import {
   COMMUNICATION_SYSTEM,
-  EXTRACTION_SYSTEM,
+  EXTRACTION_PROMPTS,
   buildCommunicationPrompt,
   buildExtractionPrompt,
 } from './prompts.js';
@@ -13,6 +13,7 @@ import { checkInvariants } from '../validate/invariants.js';
 import { compareImpact } from '../analysis/impact.js';
 import { buildBrief, buildChecklist } from '../analysis/brief.js';
 import { validateAssumptions, validateQuestions } from '../analysis/questions.js';
+import { assessReadiness } from '../analysis/readiness.js';
 
 /**
  * BriefReady analysis pipeline.
@@ -26,15 +27,27 @@ import { validateAssumptions, validateQuestions } from '../analysis/questions.js
  *
  * Two model calls in total, so latency and cost stay low.
  */
-export async function analyzeRequest(originalText, { provider, mode = 'live', signal } = {}) {
+/**
+ * Engine options. Defaults are the configuration selected by evaluation on the
+ * validation split (see eval/reports); evaluation configs override them explicitly.
+ */
+export const ENGINE_DEFAULTS = { promptVersion: 'v3', contradictionGuard: true };
+
+export async function analyzeRequest(
+  originalText,
+  { provider, mode = 'live', signal, fewShotExamples = [], engine = {} } = {},
+) {
+  const opts = { ...ENGINE_DEFAULTS, ...engine };
+  const system = EXTRACTION_PROMPTS[opts.promptVersion];
+  if (!system) throw new AppError('CONFIG', `Unknown prompt version ${opts.promptVersion}`, { status: 500 });
   const started = Date.now();
   const timings = {};
 
   // Stage 1
   let t = Date.now();
   const extraction = await generateStructured(provider, {
-    system: EXTRACTION_SYSTEM,
-    prompt: buildExtractionPrompt(originalText),
+    system,
+    prompt: buildExtractionPrompt(originalText, { examples: fewShotExamples }),
     schema: ExtractionSchema,
     signal,
     stage: 'extraction',
@@ -42,7 +55,7 @@ export async function analyzeRequest(originalText, { provider, mode = 'live', si
   timings.extractionMs = Date.now() - t;
 
   // Stages 2 + 3
-  const validated = validateExtraction(extraction.data, originalText);
+  const validated = validateExtraction(extraction.data, originalText, { contradictionGuard: opts.contradictionGuard });
   const { requirements, contradictions, refMap } = validated;
   const confirmed = requirements.filter((r) => r.status === 'confirmed');
   const unresolved = requirements.filter((r) => r.status !== 'confirmed').sort((a, b) => compareImpact(a.impact, b.impact));
@@ -74,7 +87,9 @@ export async function analyzeRequest(originalText, { provider, mode = 'live', si
     contradictions,
     assumptions,
   });
+  brief.dependencies = validated.dependencies.map((d) => ({ id: d.id, from: d.from, to: d.to, basis: d.basis }));
   const checklist = buildChecklist(requirements);
+  const readiness = assessReadiness({ requirements, contradictions });
   const usage = [...extraction.usage, ...communication.usage];
   const modelsUsed = [...new Set(usage.map((u) => u.model))];
 
@@ -90,11 +105,13 @@ export async function analyzeRequest(originalText, { provider, mode = 'live', si
       summary: validated.summary,
       requirements,
       contradictions,
+      dependencies: validated.dependencies,
       suspiciousInstructions: validated.suspiciousInstructions,
     },
     brief,
     checklist,
     questions,
+    readiness,
     validation: {
       warnings: [...validated.warnings, ...questionWarnings],
       stats: {
@@ -109,6 +126,7 @@ export async function analyzeRequest(originalText, { provider, mode = 'live', si
     meta: {
       durationMs: Date.now() - started,
       timings,
+      engine: { ...opts, fewShot: fewShotExamples.length },
       attempts: { extraction: extraction.attempts, communication: communication.attempts },
       usage,
     },

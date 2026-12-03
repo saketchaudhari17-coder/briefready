@@ -38,7 +38,7 @@ function verifyAll(index, quotes) {
  *    either statement cannot be located;
  *  - suspicious embedded instructions are reported only if they really exist.
  */
-export function validateExtraction(extraction, sourceText) {
+export function validateExtraction(extraction, sourceText, { contradictionGuard = true } = {}) {
   const index = createEvidenceIndex(sourceText);
   const warnings = [];
   const stats = {
@@ -112,6 +112,8 @@ export function validateExtraction(extraction, sourceText) {
       evidence,
       rejectedEvidence: rejected,
       clarificationNeeded: unresolved ? clean(raw.clarificationNeeded) : '',
+      field: unresolved ? (raw.field && raw.field !== 'none' ? raw.field : 'other') : null,
+      whyItMatters: unresolved ? clean(raw.whyItMatters) : '',
       impact: unresolved ? computeImpact(raw.impact) : null,
       flags,
     };
@@ -149,7 +151,43 @@ export function validateExtraction(extraction, sourceText) {
     });
   }
 
-  // 4. Suspicious embedded instructions (prompt-injection attempts in the request).
+  // 3b. Contradiction guard: a statement that a verified contradiction puts in
+  //     doubt cannot stay "confirmed". It becomes "unclear" and points at the
+  //     contradiction; nothing is resolved or rewritten.
+  if (contradictionGuard) {
+    stats.heldByContradiction = applyContradictionGuard(requirements, contradictions);
+  }
+
+  // 4. Dependencies: both ends must exist; "explicit" requires a verified quote,
+  //    otherwise it is downgraded to "inferred" (never claimed as the client's words).
+  const dependencies = [];
+  const depSeen = new Set();
+  for (const raw of (extraction.dependencies ?? []).slice(0, 30)) {
+    const from = refMap.get(clean(raw.from));
+    const to = refMap.get(clean(raw.to));
+    if (!from?.startsWith('R') || !to?.startsWith('R') || from === to) {
+      stats.dependenciesDropped = (stats.dependenciesDropped ?? 0) + 1;
+      continue;
+    }
+    const sig = `${from}>${to}`;
+    if (depSeen.has(sig)) continue;
+    depSeen.add(sig);
+    const flags = [];
+    let basis = raw.basis === 'explicit' ? 'explicit' : 'inferred';
+    let evidence = [];
+    if (basis === 'explicit') {
+      const { verified } = verifyAll(index, raw.evidence);
+      if (verified.length === 0) {
+        basis = 'inferred';
+        flags.push('Claimed as stated by the client, but no supporting quote was found; shown as inferred.');
+      } else {
+        evidence = verified;
+      }
+    }
+    dependencies.push({ id: `D${dependencies.length + 1}`, from, to, basis, evidence, explanation: clean(raw.explanation), flags });
+  }
+
+  // 5. Suspicious embedded instructions (prompt-injection attempts in the request).
   const suspiciousInstructions = [];
   for (const q of extraction.suspiciousInstructions ?? []) {
     const r = locateQuote(index, q);
@@ -167,9 +205,38 @@ export function validateExtraction(extraction, sourceText) {
     summary: clean(extraction.summary),
     requirements,
     contradictions,
+    dependencies,
     suspiciousInstructions,
     refMap,
     warnings,
     stats,
   };
+}
+
+/** Demote confirmed items whose evidence is one side of an open, verified contradiction. Mutates; returns count. */
+export function applyContradictionGuard(requirements, contradictions) {
+  let held = 0;
+  for (const c of contradictions) {
+    if (c.status !== 'open') continue;
+    const sides = [...c.statementA.spans, ...c.statementB.spans];
+    for (const r of requirements) {
+      if (r.status !== 'confirmed') continue;
+      const hit = r.evidence.some((e) => (e.spans ?? []).some((sp) => sides.some((cs) => overlapRatio(sp, cs) >= 0.5)));
+      if (!hit) continue;
+      r.status = 'unclear';
+      r.clarificationNeeded = c.clarificationNeeded || `Resolve conflict ${c.id}.`;
+      r.field = 'other';
+      r.whyItMatters = c.reason;
+      r.impact = c.impact;
+      r.flags = [...(r.flags ?? []), `Stated by the client, but it conflicts with another statement (${c.id}). Held as unclear until the client resolves the conflict.`];
+      held++;
+    }
+  }
+  return held;
+}
+
+function overlapRatio(a, b) {
+  const inter = Math.min(a.end, b.end) - Math.max(a.start, b.start);
+  if (inter <= 0) return 0;
+  return inter / Math.min(a.end - a.start, b.end - b.start);
 }

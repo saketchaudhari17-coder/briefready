@@ -1,0 +1,98 @@
+{
+  "builtAt": "2026-12-03T16:41:24.012Z",
+  "origin": "Synthetic. Requests and gold labels authored with AI assistance (Claude), machine-validated; see dataset/README.md.",
+  "total": 120,
+  "splits": {
+    "train": {
+      "count": 60,
+      "domains": {
+        "ai": 6,
+        "business": 6,
+        "booking": 6,
+        "ecommerce": 6,
+        "education": 6,
+        "freelance": 6,
+        "management": 6,
+        "mobile": 6,
+        "portfolio": 6,
+        "saas": 6
+      },
+      "traits": {
+        "contradictory": 6,
+        "injection": 6,
+        "moderate": 14,
+        "ambiguous_features": 7,
+        "unclear_responsibilities": 9,
+        "incomplete_deadline": 10,
+        "detailed": 13,
+        "vague": 8,
+        "context_probe": 3,
+        "misleading_assumptions": 7
+      }
+    },
+    "validation": {
+      "count": 30,
+      "domains": {
+        "ai": 3,
+        "business": 3,
+        "booking": 3,
+        "ecommerce": 3,
+        "education": 3,
+        "freelance": 3,
+        "management": 3,
+        "mobile": 3,
+        "portfolio": 3,
+        "saas": 3
+      },
+      "traits": {
+        "vague": 9,
+        "detailed": 6,
+        "contradictory": 3,
+        "moderate": 6,
+        "context_probe": 5,
+        "injection": 4,
+        "incomplete_deadline": 2,
+        "unclear_responsibilities": 5,
+        "ambiguous_features": 3,
+        "misleading_assumptions": 1
+      }
+    },
+    "test": {
+      "count": 30,
+      "domains": {
+        "ai": 3,
+        "business": 3,
+        "booking": 3,
+        "ecommerce": 3,
+        "education": 3,
+        "freelance": 3,
+        "management": 3,
+        "mobile": 3,
+        "portfolio": 3,
+        "saas": 3
+      },
+      "traits": {
+        "misleading_assumptions": 5,
+        "context_probe": 2,
+        "vague": 5,
+        "unclear_responsibilities": 6,
+        "contradictory": 10,
+        "detailed": 4,
+        "ambiguous_features": 4,
+        "incomplete_deadline": 4,
+        "moderate": 5
+      }
+    }
+  },
+  "testSha256": "c78dd0a8f1c49b5c0d5d00d18068bd4fe1c025cb246a3fca4135592bae08ed14",
+  "testLockHistory": [
+    {
+      "at": "2026-12-03T16:41:24.014Z",
+      "sha256": "c78dd0a8f1c49b5c0d5d00d18068bd4fe1c025cb246a3fca4135592bae08ed14",
+      "relock": false
+    }
+  ],
+  "humanReview": {
+    "test": "pending"
+  }
+}
