@@ -39,3 +39,15 @@ test('with the right key, /analyse is served', () =>
     const ok = await fetch(`${url}/analyse`, { method: 'POST', headers: { ...json, 'x-api-key': 'test-engine-key-123' }, body });
     assert.equal(ok.status, 200);
   }));
+
+test('built-in page loads, and its same-origin /app calls work without the key', () =>
+  withServer(async (url) => {
+    const page = await fetch(`${url}/`);
+    assert.equal(page.status, 200);
+    assert.match(await page.text(), /BriefReady/);
+    const host = new URL(url).host;
+    const same = await fetch(`${url}/app/analyse`, { method: 'POST', headers: { ...json, Origin: `http://${host}` }, body });
+    assert.equal(same.status, 200);
+    const foreign = await fetch(`${url}/app/analyse`, { method: 'POST', headers: { ...json, Origin: 'https://evil.example' }, body });
+    assert.equal(foreign.status, 403); // CORS rejects other sites
+  }));

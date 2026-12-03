@@ -20,6 +20,8 @@ const EnvSchema = z.object({
   ENGINE_API_KEY: z.string().optional(),
   // Analysis calls allowed per caller IP per 10 minutes. Raise it when one website
   // server calls the engine on behalf of all its users.
+  // Serve the built-in BriefReady web page at / (set to false for API-only deployments).
+  SERVE_WEB_APP: z.enum(['true', 'false']).default('true'),
   RATE_LIMIT_PER_10MIN: z.coerce.number().int().positive().default(30),
   // Upper bound on pasted request length (characters).
   MAX_REQUEST_CHARS: z.coerce.number().int().positive().default(20000),
@@ -50,6 +52,7 @@ export const config = Object.freeze({
   minRequestChars: env.MIN_REQUEST_CHARS,
   engineApiKey: env.ENGINE_API_KEY?.trim() || '',
   rateLimitPer10Min: env.RATE_LIMIT_PER_10MIN,
+  serveWebApp: env.SERVE_WEB_APP === 'true',
   // Without an API key the server runs in clearly labelled development mode
   // and only ever returns sample data marked as such.
   mode: apiKey ? 'live' : 'development',

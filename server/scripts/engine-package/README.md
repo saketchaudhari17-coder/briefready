@@ -50,7 +50,30 @@ To try a request without a website:
 npm run try -- examples/requests/01-vague.txt
 ```
 
-## 2. How the keys work
+## 2. Put it on your website
+
+When the engine is running, open its address (for example http://localhost:8787/). You'll see a
+complete BriefReady page:
+- paste a request and see Confirmed, Unclear and Missing items with quotes;
+- the original text with highlights, contradictions and a readiness score;
+- an **editable brief** you can copy;
+- a checklist, and client questions you can copy.
+
+Choose how to bring it into your site:
+
+| Option | Effort | How |
+|---|---|---|
+| **A. Embed the ready page** | 1 minute | Paste [`examples/embed-iframe.html`](examples/embed-iframe.html) into any page and change the address to your engine's. Works with plain HTML, WordPress, Wix, React and others. |
+| **B. Use the page as your own** | 10 minutes | Copy `public/index.html` into your site and restyle it. Before its script, add `<script>window.BRIEFREADY_API = '/api/briefready'</script>`, and add a bridge route (option C) on your server. |
+| **C. Build your own UI** | Your design | Your server forwards calls to the engine with the key. Templates: [`website-server.js`](examples/website-server.js) (Express), [`nextjs-route.js`](examples/nextjs-route.js) (Next.js), [`php-proxy.php`](examples/php-proxy.php) (PHP/WordPress). [`browser.js`](examples/browser.js) shows the browser side. |
+
+Notes on option A:
+- The page talks only to its own engine server, so no key is needed in the page.
+- Anyone who can open the page can use it. The rate limit (`RATE_LIMIT_PER_10MIN`) protects your
+  Gemini quota.
+- If you want only your own server to reach the engine, use option C and set `SERVE_WEB_APP=false`.
+
+## 3. How the keys work
 
 ```
  Browser  ──►  YOUR WEBSITE SERVER  ──(x-api-key: ENGINE_API_KEY)──►  ENGINE  ──(GEMINI_API_KEY)──►  Gemini
@@ -69,7 +92,7 @@ Ready-to-copy code is in [`examples/`](examples/):
 - `website-server.js`: an Express route your website server can use as the bridge.
 - `browser.js`: how your page calls your own server.
 
-## 3. API
+## 4. API
 
 All analysis endpoints take and return JSON. Send `x-api-key` when `ENGINE_API_KEY` is set.
 
@@ -120,12 +143,12 @@ Errors have the shape `{ "error": { "code", "message", "retryable" } }`.
 An analysis takes about 15 to 45 seconds. Show a loading state, and set your own server's timeout to
 at least 90 seconds.
 
-## 4. Deploy
+## 5. Deploy
 
 The engine is a plain Node server (`npm start`), so it runs on Render, Railway, Fly.io, a VPS or
 similar. Set the same variables as in `.env` in the host's environment settings. Don't upload `.env`.
 
-## 5. Privacy
+## 6. Privacy
 
 - The engine stores nothing. It logs only method, path, status, timing and body size, never the text.
 - Client text is sent to Google Gemini for analysis. Tell your users so, and avoid pasting secrets.

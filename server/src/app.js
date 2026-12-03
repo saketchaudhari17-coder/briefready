@@ -1,4 +1,5 @@
 import { timingSafeEqual } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { config } from './config.js';
@@ -10,13 +11,13 @@ export function createApp() {
 
   app.disable('x-powered-by');
   app.use(
-    cors({
-      origin(origin, cb) {
-        // Allow same-origin / non-browser requests (no Origin header) and listed origins.
-        if (!origin || config.clientOrigins.includes(origin)) return cb(null, true);
-        return cb(new Error('Origin not allowed by CORS'));
-      },
-      allowedHeaders: ['Content-Type', 'x-api-key'],
+    cors((req, cb) => {
+      const origin = req.get('origin');
+      // Allow non-browser requests (no Origin), this server's own page, and listed origins.
+      if (!origin || isSameOrigin(req) || config.clientOrigins.includes(origin)) {
+        return cb(null, { origin: true, allowedHeaders: ['Content-Type', 'x-api-key'] });
+      }
+      return cb(new Error('Origin not allowed by CORS'));
     }),
   );
   // Room for a request (20k chars) or a baseline analysis plus a new message; rejects anything larger.
@@ -35,16 +36,28 @@ export function createApp() {
     });
   }
 
+  // Built-in web page (public/index.html), served before the key check so it can load.
+  if (config.serveWebApp) {
+    app.use(express.static(fileURLToPath(new URL('../public/', import.meta.url)), { index: 'index.html', maxAge: '1h' }));
+  }
+
   // Optional engine access key (ENGINE_API_KEY). /health stays open for uptime checks.
   if (config.engineApiKey) {
     const expected = Buffer.from(config.engineApiKey);
     app.use((req, res, next) => {
       if (req.method === 'OPTIONS' || req.path === '/health' || req.path === '/api/health') return next();
+      // The built-in page calls /app/* from this same server and cannot hold a secret.
+      // Same-origin browser calls are allowed without the key. A non-browser client can forge
+      // Origin, so a public page means public (rate-limited) use. For key-only access, set
+      // SERVE_WEB_APP=false.
+      if (config.serveWebApp && req.path.startsWith('/app/') && isSameOrigin(req)) return next();
       const given = Buffer.from(String(req.get('x-api-key') ?? ''));
       if (given.length === expected.length && timingSafeEqual(given, expected)) return next();
       return res.status(401).json({ error: { code: 'UNAUTHORIZED', message: 'Missing or invalid x-api-key header.' } });
     });
   }
+
+  if (config.serveWebApp) app.use('/app', apiRouter);
 
   // The engine is usable both at the root (/analyse, /compare-scope, /health) and under /api.
   app.use('/api', apiRouter);
@@ -78,4 +91,15 @@ export function createApp() {
   });
 
   return app;
+}
+
+/** True when the request's Origin (or, for GETs, Referer) is this server itself. */
+function isSameOrigin(req) {
+  const src = req.get('origin') || (req.method === 'GET' ? req.get('referer') : '');
+  if (!src) return false;
+  try {
+    return new URL(src).host === req.get('host');
+  } catch {
+    return false;
+  }
 }

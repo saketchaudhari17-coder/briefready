@@ -11,6 +11,7 @@ await mkdir(out, { recursive: true });
 
 await cp(new URL('src/', root), new URL('src/', out), { recursive: true });
 await cp(new URL('.env.example', root), new URL('.env.example', out));
+await cp(new URL('public/', root), new URL('public/', out), { recursive: true });
 await cp(new URL('scripts/list-models.js', root), new URL('scripts/list-models.js', out));
 await cp(new URL('scripts/try-analysis.js', root), new URL('scripts/try-analysis.js', out));
 await cp(new URL('test/fixtures/requests/', root), new URL('examples/requests/', out), { recursive: true });
