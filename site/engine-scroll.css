@@ -1,5 +1,7 @@
 /* BriefReady 3D engine room: scroll-scrubbed Blender video between the hero and "How it works". */
 body { overflow-x: clip; }
+/* The Blender engine room replaces the app's own illustrated "How it works" scroll story. */
+main > section#how { display: none !important; }
 
 .br-engine {
   --br-gold: #d4af37;

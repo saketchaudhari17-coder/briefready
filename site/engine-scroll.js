@@ -204,6 +204,15 @@
     if (section.nextElementSibling !== how) how.parentNode.insertBefore(section, how);
   }
 
+  // The header's "How It Works" button pointed at the hidden #how section; send it to the engine room.
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('header button, header a');
+    if (!b || !/how it works/i.test(b.textContent) || !section || !section.isConnected) return;
+    e.preventDefault();
+    e.stopPropagation();
+    window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' });
+  }, true);
+
   function boot() {
     const root = document.getElementById('root') || document.body;
     new MutationObserver(place).observe(root, { childList: true, subtree: true });
