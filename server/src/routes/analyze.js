@@ -6,6 +6,7 @@ import { rateLimit } from '../rateLimit.js';
 import { analyzeRequest } from '../ai/pipeline.js';
 import { compareScope, normalizeBaseline } from '../ai/scope.js';
 import { suggestFeatures } from '../ai/suggest.js';
+import { checkMedia, extractMedia } from '../ai/extract.js';
 import { getProvider } from '../ai/providers/index.js';
 import { SAMPLE_REQUEST, createSampleProvider } from '../ai/providers/sample.js';
 
@@ -20,6 +21,12 @@ const SuggestBody = z.object({
   baseline: z.looseObject({}, { error: 'Field "baseline" must be an object (a previous /analyse result or { requirements: [...] }).' }),
   projectTitle: z.string().optional(),
   summary: z.string().optional(),
+});
+
+const ExtractBody = z.object({
+  fileName: z.string({ error: 'Field "fileName" is required.' }).max(200),
+  mimeType: z.string({ error: 'Field "mimeType" is required.' }),
+  data: z.string({ error: 'Field "data" (the file as base64) is required.' }),
 });
 
 const CompareBody = z.object({
@@ -72,7 +79,7 @@ apiRouter.get('/health', (_req, res) => {
     limits,
     // Same facts in the shape the BriefReady website reads ({ engine: { mode, model, limits } }).
     engine: { mode: config.mode, model, limits },
-    endpoints: ['POST /analyse', 'POST /compare-scope', 'POST /suggest', 'GET /health'],
+    endpoints: ['POST /analyse', 'POST /compare-scope', 'POST /suggest', 'POST /extract', 'GET /health'],
   });
 });
 
@@ -137,6 +144,25 @@ apiRouter.post('/suggest', aiLimiter, async (req, res, next) => {
       throw new AppError('AI_NOT_CONFIGURED', 'Feature suggestions need a configured AI key (GEMINI_API_KEY).', { status: 503 });
     }
     const result = await suggestFeatures(body.data, { provider, signal: abortOnClose(res) });
+    return res.json(result);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Text from client media (image OCR, audio/video transcripts). Verbatim words only; visual
+// observations are returned separately. Documents are read in the browser instead.
+apiRouter.post('/extract', aiLimiter, async (req, res, next) => {
+  try {
+    const body = ExtractBody.safeParse(req.body);
+    if (!body.success) throw new AppError('INVALID_INPUT', body.error.issues[0].message, { status: 400 });
+    checkMedia(body.data);
+    const provider = getProvider();
+    if (!provider) {
+      // No sample fallback: a transcript of the user's own file cannot be faked.
+      throw new AppError('AI_NOT_CONFIGURED', 'Reading images, audio and video needs a configured AI key (GEMINI_API_KEY).', { status: 503 });
+    }
+    const result = await extractMedia(body.data, { provider, signal: abortOnClose(res) });
     return res.json(result);
   } catch (err) {
     next(err);

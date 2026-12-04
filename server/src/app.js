@@ -21,7 +21,10 @@ export function createApp() {
     }),
   );
   // Room for a request (20k chars) or a baseline analysis plus a new message; rejects anything larger.
-  app.use(express.json({ limit: '512kb' }));
+  // Only /extract (one media file as base64, max 3 MB decoded) gets a larger limit.
+  const jsonSmall = express.json({ limit: '512kb' });
+  const jsonMedia = express.json({ limit: '4.5mb' });
+  app.use((req, res, next) => (/\/extract$/.test(req.path) ? jsonMedia : jsonSmall)(req, res, next));
 
   // Privacy-preserving access log: method, path, status, timing and body SIZE only.
   // Client request text is never logged or stored by the server.
