@@ -5,6 +5,7 @@ import { AppError } from '../errors.js';
 import { rateLimit } from '../rateLimit.js';
 import { analyzeRequest } from '../ai/pipeline.js';
 import { compareScope, normalizeBaseline } from '../ai/scope.js';
+import { suggestFeatures } from '../ai/suggest.js';
 import { getProvider } from '../ai/providers/index.js';
 import { SAMPLE_REQUEST, createSampleProvider } from '../ai/providers/sample.js';
 
@@ -13,6 +14,12 @@ const SAMPLE_NOTICE =
 
 const AnalyzeBody = z.object({
   text: z.string({ error: 'Field "text" is required.' }),
+});
+
+const SuggestBody = z.object({
+  baseline: z.looseObject({}, { error: 'Field "baseline" must be an object (a previous /analyse result or { requirements: [...] }).' }),
+  projectTitle: z.string().optional(),
+  summary: z.string().optional(),
 });
 
 const CompareBody = z.object({
@@ -65,7 +72,7 @@ apiRouter.get('/health', (_req, res) => {
     limits,
     // Same facts in the shape the BriefReady website reads ({ engine: { mode, model, limits } }).
     engine: { mode: config.mode, model, limits },
-    endpoints: ['POST /analyse', 'POST /compare-scope', 'GET /health'],
+    endpoints: ['POST /analyse', 'POST /compare-scope', 'POST /suggest', 'GET /health'],
   });
 });
 
@@ -107,6 +114,29 @@ apiRouter.post('/compare-scope', aiLimiter, async (req, res, next) => {
       throw new AppError('AI_NOT_CONFIGURED', 'Scope comparison needs a configured AI key (GEMINI_API_KEY).', { status: 503 });
     }
     const result = await compareScope({ baseline: body.data.baseline, newText: text }, { provider, signal: abortOnClose(res) });
+    return res.json(result);
+  } catch (err) {
+    next(err);
+  }
+});
+
+// Optional feature ideas the client may have missed. Kept apart from the analysis:
+// suggestions are labelled optional and are never merged into requirements here.
+apiRouter.post('/suggest', aiLimiter, async (req, res, next) => {
+  try {
+    const body = SuggestBody.safeParse(req.body);
+    if (!body.success) throw new AppError('INVALID_INPUT', body.error.issues[0].message, { status: 400 });
+    if (normalizeBaseline(body.data.baseline).length === 0) {
+      throw new AppError('INVALID_INPUT', 'The baseline contains no requirements (expected analysis.requirements or requirements with id and title).', {
+        status: 400,
+      });
+    }
+    const provider = getProvider();
+    if (!provider) {
+      // No sample fallback: suggestions for the user's own project cannot be faked.
+      throw new AppError('AI_NOT_CONFIGURED', 'Feature suggestions need a configured AI key (GEMINI_API_KEY).', { status: 503 });
+    }
+    const result = await suggestFeatures(body.data, { provider, signal: abortOnClose(res) });
     return res.json(result);
   } catch (err) {
     next(err);
