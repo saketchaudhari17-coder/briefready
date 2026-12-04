@@ -10,3 +10,5 @@ coverage/
 
 .vercel
 .env*
+blender/engine_scene.log
+*.blend1

@@ -1,0 +1,210 @@
+/* BriefReady 3D engine room: scroll-scrubbed Blender video between the hero and "How it works". */
+body { overflow-x: clip; }
+
+.br-engine {
+  --br-gold: #d4af37;
+  --br-bronze: #a37e36;
+  --br-hair: rgba(212, 175, 55, 0.22);
+  --br-text: #ededed;
+  --br-muted: #9ca3af;
+  --br-bg: #0d0d11;
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: 420vh;
+  color: var(--br-text);
+  font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.br-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--br-bg);
+}
+
+.br-sticky video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+  pointer-events: none;
+}
+
+/* Fade the video into the page above and below, and darken the edges for legible text. */
+.br-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--br-bg) 0%, rgba(13, 13, 17, 0) 16%, rgba(13, 13, 17, 0) 78%, var(--br-bg) 100%),
+    radial-gradient(ellipse at 50% 55%, rgba(13, 13, 17, 0) 45%, rgba(13, 13, 17, 0.75) 100%);
+}
+
+/* Progress rail */
+.br-rail {
+  position: absolute;
+  top: 50%;
+  right: clamp(12px, 2.5vw, 36px);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+.br-rail span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  color: rgba(156, 163, 175, 0.55);
+  transition: color 0.4s ease;
+}
+.br-rail span::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--br-hair);
+  background: transparent;
+  transition: background 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.br-rail span.is-active { color: var(--br-gold); }
+.br-rail span.is-active::after {
+  background: var(--br-gold);
+  border-color: var(--br-gold);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.7);
+}
+.br-rail span.is-done::after { background: var(--br-bronze); border-color: var(--br-bronze); }
+
+/* Telemetry readout */
+.br-readout {
+  position: absolute;
+  left: clamp(16px, 3vw, 44px);
+  top: 84px;
+  z-index: 2;
+  padding: 8px 12px;
+  border: 1px solid var(--br-hair);
+  border-radius: 6px;
+  background: rgba(11, 11, 14, 0.6);
+  backdrop-filter: blur(6px);
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--br-muted);
+}
+.br-readout b { color: #f59e0b; font-weight: 600; }
+
+/* Story beats */
+.br-beat {
+  position: absolute;
+  bottom: clamp(48px, 10vh, 110px);
+  width: min(460px, calc(100vw - 32px));
+  padding: 22px 24px;
+  border: 1px solid var(--br-hair);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(18, 18, 23, 0.88), rgba(11, 11, 14, 0.82));
+  backdrop-filter: blur(10px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(212, 175, 55, 0.12);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+  z-index: 3;
+}
+.br-beat.is-left { left: clamp(16px, 5vw, 80px); }
+.br-beat.is-right { right: clamp(48px, 8vw, 130px); }
+.br-beat.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.br-beat .br-tag {
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--br-gold);
+}
+.br-beat h3 {
+  margin: 8px 0 10px;
+  font-family: "Cinzel Variable", Cinzel, "Playfair Display", Georgia, serif;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--br-text);
+}
+.br-beat p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--br-muted); }
+.br-chips { display: grid; gap: 8px; margin-top: 14px; }
+.br-chip {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid;
+  font-size: 13px;
+  color: #d4d4d8;
+}
+.br-chip b {
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  min-width: 86px;
+}
+.br-chip.ok { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); }
+.br-chip.ok b { color: #10b981; }
+.br-chip.vague { border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08); }
+.br-chip.vague b { color: #f59e0b; }
+.br-chip.miss { border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.08); }
+.br-chip.miss b { color: #ef4444; }
+
+.br-cta {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  background: linear-gradient(180deg, #e0bd4a, #b8902c);
+  color: #141414;
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(217, 119, 6, 0.25);
+}
+.br-cta:hover { filter: brightness(1.08); }
+.br-cta:focus-visible, .br-beat:focus-visible { outline: 2px solid var(--br-gold); outline-offset: 3px; }
+
+.br-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  color: rgba(212, 175, 55, 0.7);
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+
+@media (max-width: 720px) {
+  .br-engine { height: 360vh; }
+  .br-sticky video { object-position: 50% 45%; }
+  .br-beat, .br-beat.is-left, .br-beat.is-right { left: 16px; right: 16px; width: auto; bottom: 28px; padding: 16px 18px; }
+  .br-beat p { font-size: 13.5px; }
+  .br-rail { display: none; }
+  .br-readout { top: 72px; font-size: 10px; }
+  .br-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .br-beat, .br-rail span, .br-rail span::after { transition: none; }
+}
