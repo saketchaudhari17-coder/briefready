@@ -26,6 +26,8 @@ const EnvSchema = z.object({
   // Upper bound on pasted request length (characters).
   MAX_REQUEST_CHARS: z.coerce.number().int().positive().default(20000),
   MIN_REQUEST_CHARS: z.coerce.number().int().positive().default(20),
+  // Hard time budget for one analysis or scope comparison, in seconds.
+  ANALYSIS_DEADLINE_SECONDS: z.coerce.number().int().positive().default(58),
 });
 
 const parsed = EnvSchema.safeParse(process.env);
@@ -53,6 +55,7 @@ export const config = Object.freeze({
   engineApiKey: env.ENGINE_API_KEY?.trim() || '',
   rateLimitPer10Min: env.RATE_LIMIT_PER_10MIN,
   serveWebApp: env.SERVE_WEB_APP === 'true',
+  analysisDeadlineMs: env.ANALYSIS_DEADLINE_SECONDS * 1000,
   // Without an API key the server runs in clearly labelled development mode
   // and only ever returns sample data marked as such.
   mode: apiKey ? 'live' : 'development',

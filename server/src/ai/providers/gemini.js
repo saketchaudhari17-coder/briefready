@@ -1,8 +1,11 @@
 import { GoogleGenAI } from '@google/genai';
 import { AppError } from '../../errors.js';
 
-const REQUEST_TIMEOUT_MS = 90_000;
+const REQUEST_TIMEOUT_MS = 60_000;
 const COOLDOWN_MS = 60_000;
+// If the first model has not answered after this long, the next model is started in parallel
+// ("hedging") and whichever answers first is used. Keeps total latency bounded when Gemini is busy.
+const HEDGE_AFTER_MS = Number(process.env.GEMINI_HEDGE_AFTER_MS) || 15_000;
 
 /**
  * Gemini provider. Implements the provider interface used by the pipeline:
@@ -43,43 +46,90 @@ export function createGeminiProvider({ apiKey, model, fallbackModels = [] }) {
     }
   }
 
+  function raceModels(candidates, args, signal) {
+    return new Promise((resolve, reject) => {
+      const controllers = [];
+      let next = 0;
+      let pending = 0;
+      let settled = false;
+      let lastErr;
+      let hedgeTimer;
+      const onAbort = () => finish(reject, mapGeminiError(Object.assign(new Error('aborted'), { name: 'AbortError' })));
+      const finish = (fn, value) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(hedgeTimer);
+        signal?.removeEventListener('abort', onAbort);
+        for (const c of controllers) c.abort();
+        fn(value);
+      };
+      const launch = () => {
+        if (settled || next >= candidates.length) return false;
+        const m = candidates[next++];
+        const ctrl = new AbortController();
+        controllers.push(ctrl);
+        pending++;
+        const s = signal ? AbortSignal.any([signal, ctrl.signal]) : ctrl.signal;
+        callModel(m, { ...args, signal: s }).then(
+          (response) => finish(resolve, { response, model: m }),
+          (err) => {
+            pending--;
+            if (settled) return;
+            lastErr = err;
+            if (signal?.aborted) return finish(reject, err);
+            if (err.code !== 'AI_MODEL' && !TRANSIENT.has(err.code)) return finish(reject, err);
+            if (err.code === 'AI_UNAVAILABLE' || err.code === 'AI_RATE_LIMITED') {
+              cooldownUntil.set(m, Date.now() + COOLDOWN_MS);
+            }
+            console.warn(`[gemini] ${m} unavailable (${err.code}); trying next model if configured.`);
+            if (!launch() && pending === 0) finish(reject, lastErr);
+          },
+        );
+        return true;
+      };
+      if (signal?.aborted) return onAbort();
+      signal?.addEventListener('abort', onAbort, { once: true });
+      launch();
+      if (candidates.length > 1) {
+        hedgeTimer = setTimeout(() => {
+          if (!settled && next < candidates.length) {
+            console.warn(`[gemini] ${candidates[0]} is slow; starting ${candidates[next]} in parallel.`);
+            launch();
+          }
+        }, HEDGE_AFTER_MS);
+      }
+    });
+  }
+
   return {
     name: 'gemini',
     model,
     models,
     /**
-     * Tries the primary model (with one backoff retry on transient errors),
-     * then each fallback model. Returns which model actually answered.
+     * Races the models: the primary starts first; a fallback starts as soon as the primary fails
+     * with a transient error, or after HEDGE_AFTER_MS if it is still thinking. The first valid
+     * answer wins and the others are cancelled. If every model fails fast, one more round is
+     * tried after a short pause. The caller's signal (e.g. the 60 s analysis deadline) bounds it all.
      */
     async generateJson({ system, prompt, jsonSchema, temperature = 0.2, signal }) {
-      let response;
-      let usedModel;
+      const args = { system, prompt, jsonSchema, temperature };
+      let result;
       let lastErr;
-      const now = Date.now();
-      // Skip models that were overloaded very recently (unless that would leave nothing to try).
-      let candidates = models.filter((m) => !(cooldownUntil.get(m) > now));
-      if (candidates.length === 0) candidates = models;
-      outer: for (const m of candidates) {
-        const isLast = m === candidates[candidates.length - 1];
-        for (let attempt = 1; attempt <= (isLast ? 2 : 1); attempt++) {
-          try {
-            response = await callModel(m, { system, prompt, jsonSchema, temperature, signal });
-            usedModel = m;
-            break outer;
-          } catch (err) {
-            lastErr = err;
-            if (signal?.aborted) throw err;
-            if (err.code === 'AI_MODEL') break; // try next model
-            if (!TRANSIENT.has(err.code)) throw err;
-            if (err.code === 'AI_UNAVAILABLE' || err.code === 'AI_RATE_LIMITED') {
-              cooldownUntil.set(m, Date.now() + COOLDOWN_MS);
-            }
-            if (isLast && attempt === 1) await sleep(1500, signal);
-          }
+      for (let round = 1; round <= 2 && !result; round++) {
+        const now = Date.now();
+        // Skip models that were overloaded very recently (unless that would leave nothing to try).
+        let candidates = models.filter((m) => !(cooldownUntil.get(m) > now));
+        if (candidates.length === 0 || round === 2) candidates = models;
+        try {
+          result = await raceModels(candidates, args, signal);
+        } catch (err) {
+          lastErr = err;
+          if (signal?.aborted || !TRANSIENT.has(err.code)) throw err;
+          if (round === 1) await sleep(1000, signal);
         }
-        console.warn(`[gemini] ${m} unavailable (${lastErr?.code}); trying next model if configured.`);
       }
-      if (!response) throw lastErr;
+      if (!result) throw lastErr;
+      const { response, model: usedModel } = result;
 
       const candidate = response.candidates?.[0];
       const finish = candidate?.finishReason;

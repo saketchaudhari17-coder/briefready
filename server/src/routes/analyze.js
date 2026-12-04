@@ -94,7 +94,7 @@ async function analyseHandler(req, res, next) {
       const result = await analyzeRequest(SAMPLE_REQUEST, { provider: createSampleProvider(), mode: 'sample' });
       return res.json({ ...result, notice: SAMPLE_NOTICE, submittedText: text });
     }
-    const result = await analyzeRequest(text, { provider, mode: 'live', signal: abortOnClose(res) });
+    const result = await analyzeRequest(text, { provider, mode: 'live', signal: abortOnClose(res), deadlineMs: config.analysisDeadlineMs });
     return res.json(result);
   } catch (err) {
     next(err);
@@ -120,7 +120,10 @@ apiRouter.post('/compare-scope', aiLimiter, async (req, res, next) => {
       // No sample fallback here: a scope comparison of the user's own data cannot be faked.
       throw new AppError('AI_NOT_CONFIGURED', 'Scope comparison needs a configured AI key (GEMINI_API_KEY).', { status: 503 });
     }
-    const result = await compareScope({ baseline: body.data.baseline, newText: text }, { provider, signal: abortOnClose(res) });
+    const result = await compareScope(
+      { baseline: body.data.baseline, newText: text },
+      { provider, signal: AbortSignal.any([abortOnClose(res), AbortSignal.timeout(config.analysisDeadlineMs)]) },
+    );
     return res.json(result);
   } catch (err) {
     next(err);

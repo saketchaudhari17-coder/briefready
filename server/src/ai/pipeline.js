@@ -35,8 +35,26 @@ export const ENGINE_DEFAULTS = { promptVersion: 'v3', contradictionGuard: true }
 
 export async function analyzeRequest(
   originalText,
-  { provider, mode = 'live', signal, fewShotExamples = [], engine = {} } = {},
+  { provider, mode = 'live', signal: clientSignal, fewShotExamples = [], engine = {}, deadlineMs } = {},
 ) {
+  // Optional hard time budget for the whole analysis (both model calls). The website passes 60 s.
+  const deadline = deadlineMs ? AbortSignal.timeout(deadlineMs) : null;
+  const signal = deadline ? (clientSignal ? AbortSignal.any([clientSignal, deadline]) : deadline) : clientSignal;
+  try {
+    return await runPipeline(originalText, { provider, mode, signal, fewShotExamples, engine });
+  } catch (err) {
+    if (deadline?.aborted && !clientSignal?.aborted) {
+      throw new AppError(
+        'AI_TIMEOUT',
+        `The analysis took longer than ${Math.round(deadlineMs / 1000)} seconds because the AI service is busy. Please try again.`,
+        { status: 504, retryable: true },
+      );
+    }
+    throw err;
+  }
+}
+
+async function runPipeline(originalText, { provider, mode, signal, fewShotExamples, engine }) {
   const opts = { ...ENGINE_DEFAULTS, ...engine };
   const system = EXTRACTION_PROMPTS[opts.promptVersion];
   if (!system) throw new AppError('CONFIG', `Unknown prompt version ${opts.promptVersion}`, { status: 500 });
