@@ -1,4 +1,4 @@
-/* BriefReady 3D engine room: scroll-scrubbed Blender video between the hero and "How it works". */
+﻿/* BriefReady 3D engine room: scroll-scrubbed Blender video between the hero and "How it works". */
 body { overflow-x: clip; }
 /* The Blender engine room replaces the app's own illustrated "How it works" scroll story. */
 main > section#how { display: none !important; }
@@ -35,6 +35,7 @@ main > section#how { display: none !important; }
   object-fit: cover;
   object-position: 50% 60%;
   pointer-events: none;
+  transform: translateZ(0);
 }
 
 /* Fade the video into the page above and below, and darken the edges for legible text. */
@@ -96,8 +97,7 @@ main > section#how { display: none !important; }
   padding: 8px 12px;
   border: 1px solid var(--br-hair);
   border-radius: 6px;
-  background: rgba(11, 11, 14, 0.6);
-  backdrop-filter: blur(6px);
+  background: rgba(11, 11, 14, 0.82);
   font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
   font-size: 11px;
   letter-spacing: 0.12em;
@@ -113,8 +113,7 @@ main > section#how { display: none !important; }
   padding: 22px 24px;
   border: 1px solid var(--br-hair);
   border-radius: 14px;
-  background: linear-gradient(160deg, rgba(18, 18, 23, 0.88), rgba(11, 11, 14, 0.82));
-  backdrop-filter: blur(10px);
+  background: linear-gradient(160deg, rgba(18, 18, 23, 0.95), rgba(11, 11, 14, 0.93));
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(212, 175, 55, 0.12);
   opacity: 0;
   transform: translateY(24px);

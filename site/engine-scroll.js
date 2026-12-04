@@ -143,6 +143,11 @@
       }
     }
 
+    const FPS = 60;
+    let shownFrame = -1;
+    video.addEventListener('seeked', () => {
+      if (Math.round(current * FRAMES) !== shownFrame) start();
+    });
     let lastTime = 0;
     function tick(now) {
       target = progress();
@@ -150,12 +155,15 @@
       lastTime = now;
       current += (target - current) * (1 - Math.exp(-dt / 0.09)); // time-based easing, same feel at any frame rate
       if (Math.abs(target - current) < 0.0005) current = target;
-      if (video.duration && Number.isFinite(video.duration)) {
-        const t = current * (video.duration - 0.001);
-        if (Math.abs(video.currentTime - t) > 0.004) video.currentTime = t;
+      // Seek only to whole frames, and never queue a new seek while the decoder is still busy.
+      const f = Math.round(current * FRAMES);
+      if (f !== shownFrame && !video.seeking && video.readyState >= 1) {
+        video.currentTime = Math.min(f / FPS + 0.5 / FPS, video.duration - 0.001);
+        shownFrame = f;
       }
       paint(current);
-      if (inView || current !== target) requestAnimationFrame(tick);
+      // Keep animating only while easing toward the scroll position; scroll events restart the loop.
+      if (current !== target || f !== shownFrame) requestAnimationFrame(tick);
       else {
         running = false;
         lastTime = 0;
@@ -215,7 +223,11 @@
 
   function boot() {
     const root = document.getElementById('root') || document.body;
-    new MutationObserver(place).observe(root, { childList: true, subtree: true });
+    // Ignore mutations inside the engine room itself (its readout changes every frame while scrolling).
+    new MutationObserver((list) => {
+      if (section && list.every((m) => section.contains(m.target))) return;
+      place();
+    }).observe(root, { childList: true, subtree: true });
     place();
   }
 
