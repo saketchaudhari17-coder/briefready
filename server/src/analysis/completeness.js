@@ -116,7 +116,15 @@ const BUDGET_LIMIT = /fixed|max(?:imum)?|\blimit\b|stretch|up ?to|extend|increas
 // Only money counts as a budget figure: a number after a currency sign or word, or before an amount word.
 // Dates and counts in the same sentence ("due 15 March", "5 pages") are not figures.
 const MONEY = /(?:(?:₹|rs\.?|inr|\$|usd|€|£|aed)\s*(\d[\d,.]*)|(\d[\d,.]*)\s*(?:k\b|lakhs?|lacs?|crores?|thousand|rupees?|dollars?|\/-|rs\b|inr\b|usd\b))/gi;
-const amounts = (q) => [...q.matchAll(MONEY)].map((m) => (m[1] ?? m[2]).replace(/[,]/g, '').replace(/\.$/, ''));
+const clean = (n) => n.replace(/[,]/g, '').replace(/\.$/, '');
+// Once a budget quote names its currency ("Rs 40000 fixed, can stretch to 60000"), a later bare amount of
+// three or more digits is a budget figure too. Years ("by 2026") are not.
+const amounts = (q) => {
+  const money = [...q.matchAll(MONEY)].map((m) => clean(m[1] ?? m[2]));
+  if (!money.length) return money;
+  const bare = [...q.matchAll(/(?<![\p{L}\p{N}.,])(\d[\d,]{2,}(?:\.\d+)?)(?![\p{L}\p{N}])/gu)].map((m) => clean(m[1])).filter((n) => !/^(?:19|20)\d\d$/.test(n));
+  return [...new Set([...money, ...bare])];
+};
 export function addBudgetConflict(requirements, contradictions, guard) {
   // One Confirmed item quoting both figures ("₹3 lakh fixed. We can stretch to 5 lakh"): held as Unclear.
   for (const r of requirements) {

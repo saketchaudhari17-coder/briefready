@@ -1225,6 +1225,11 @@
       "t": "2026-12-05T14:47:19.649Z",
       "who": "Chair",
       "text": "Sign-off: the council finds nothing open. Live judge round 3 waits for the Gemini daily quota reset."
+    },
+    {
+      "t": "2026-12-05T14:50:23.321Z",
+      "who": "Clerk",
+      "text": "R4-J1: fixed (completeness.js amounts(): once a budget quote names a currency, a bare amount of 3+ digits counts too (years excluded). Test added.)"
     }
   ],
   "findings": [
@@ -1456,6 +1461,13 @@
         "for": 9,
         "against": 0
       }
+    },
+    {
+      "id": "R4-J1",
+      "panel": "judges",
+      "severity": "major",
+      "title": "A stretch budget with no currency on the second figure stayed Confirmed",
+      "detail": "Live check after deploy: \"Budget Rs 40000 fixed, can stretch to 60000\" was one Confirmed point. The budget check only counted numbers with a currency."
     }
   ],
   "status": {
@@ -1818,6 +1830,11 @@
       "status": "verified",
       "note": "Probe: I need you to write the content is not a client responsibility; We will send the photos is",
       "t": "2026-12-05T14:47:18.667Z"
+    },
+    "R4-J1": {
+      "status": "fixed",
+      "note": "completeness.js amounts(): once a budget quote names a currency, a bare amount of 3+ digits counts too (years excluded). Test added.",
+      "t": "2026-12-05T14:50:23.321Z"
     }
   },
   "ideas": [],
@@ -1843,5 +1860,5 @@
       "text": "Round 3: R2-E1 verified; E1 reopened (aap bana do as client); new R3-E1 (phones after GPay/from unmasked)."
     }
   },
-  "updatedAt": "2026-12-05T14:47:19.649Z"
+  "updatedAt": "2026-12-05T14:50:23.321Z"
 }

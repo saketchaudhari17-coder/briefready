@@ -170,6 +170,14 @@ test('budget check: one Confirmed item quoting a fixed budget and a stretch figu
   const range = { ...req('R2', 'confirmed', [], { category: 'budget' }), evidence: [{ quote: 'between ₹3 and ₹5 lakh', spans: [{ start: 0, end: 22 }] }] };
   addBudgetConflict([range], [], () => 0);
   assert.equal(range.status, 'confirmed', 'a stated range is a confirmed range');
+  // Found live after deploy: the stretch figure carried no currency of its own.
+  const bare = { ...req('R3', 'confirmed', [], { category: 'budget' }), evidence: [{ quote: 'Budget Rs 40000 fixed, can stretch to 60000', spans: [{ start: 0, end: 43 }] }] };
+  addBudgetConflict([bare], [], () => 0);
+  assert.equal(bare.status, 'unclear');
+  assert.match(bare.clarificationNeeded, /40000 and 60000/);
+  const year = { ...req('R4', 'confirmed', [], { category: 'budget' }), evidence: [{ quote: 'Rs 40000 fixed, paid by 2026', spans: [{ start: 0, end: 28 }] }] };
+  addBudgetConflict([year], [], () => 0);
+  assert.equal(year.status, 'confirmed', 'a year is not a second budget figure');
 });
 
 test('round-2 council: no false alarms on ordinary wording, money is not a phone, dates are not budget figures', async () => {
