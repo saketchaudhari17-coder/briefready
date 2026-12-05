@@ -8,8 +8,12 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>BriefReady</title>
     <script src="/firebase-config.js"></script>
+    <!-- Industry lens: pills above the request box, lens sent with each analysis, stage badge (see lens.js).
+         Loaded before the app so its request hook is in place first. -->
+    <script src="/lens.js"></script>
     <script type="module" crossorigin src="/assets/index-Dt7X07D1.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-DaraWL-z.css">
+    <link rel="stylesheet" href="/lens.css">
     <!-- 3D engine room: Blender scroll-scrub section, inserted before "How it works" (see engine-scroll.js) -->
     <link rel="stylesheet" href="/engine-scroll.css">
     <script src="/engine-scroll.js" defer></script>

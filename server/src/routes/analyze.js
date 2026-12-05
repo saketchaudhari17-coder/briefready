@@ -8,6 +8,7 @@ import { compareScope, normalizeBaseline } from '../ai/scope.js';
 import { suggestFeatures } from '../ai/suggest.js';
 import { checkMedia, extractMedia } from '../ai/extract.js';
 import { getProvider } from '../ai/providers/index.js';
+import { DOMAIN_CHOICES } from '../ai/lenses.js';
 import { SAMPLE_REQUEST, createSampleProvider } from '../ai/providers/sample.js';
 
 const SAMPLE_NOTICE =
@@ -15,6 +16,8 @@ const SAMPLE_NOTICE =
 
 const AnalyzeBody = z.object({
   text: z.string({ error: 'Field "text" is required.' }),
+  // Optional industry lens: auto (the model detects the domain) or a fixed one. Omit for no lens.
+  domain: z.enum(DOMAIN_CHOICES, { error: `Field "domain" must be one of: ${DOMAIN_CHOICES.join(', ')}.` }).optional(),
 });
 
 const SuggestBody = z.object({
@@ -94,7 +97,13 @@ async function analyseHandler(req, res, next) {
       const result = await analyzeRequest(SAMPLE_REQUEST, { provider: createSampleProvider(), mode: 'sample' });
       return res.json({ ...result, notice: SAMPLE_NOTICE, submittedText: text });
     }
-    const result = await analyzeRequest(text, { provider, mode: 'live', signal: abortOnClose(res), deadlineMs: config.analysisDeadlineMs });
+    const result = await analyzeRequest(text, {
+      provider,
+      mode: 'live',
+      signal: abortOnClose(res),
+      deadlineMs: config.analysisDeadlineMs,
+      domain: body.data.domain ?? null,
+    });
     return res.json(result);
   } catch (err) {
     next(err);

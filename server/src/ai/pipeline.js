@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { z } from 'zod';
 import { AppError } from '../errors.js';
 import { CommunicationSchema, ExtractionSchema } from './schemas.js';
 import {
@@ -14,6 +15,14 @@ import { compareImpact } from '../analysis/impact.js';
 import { buildBrief, buildChecklist } from '../analysis/brief.js';
 import { validateAssumptions, validateQuestions } from '../analysis/questions.js';
 import { assessReadiness } from '../analysis/readiness.js';
+import { LENS_IDS, describeLens, detectDomainByKeywords, lensPromptBlock } from './lenses.js';
+
+// With the auto-detect lens the model also names the project's domain (same call, no extra latency).
+const AutoLensExtractionSchema = ExtractionSchema.extend({
+  detectedDomain: z
+    .enum([...LENS_IDS, 'general'])
+    .describe('Which kind of professional this request is for, judged only from the request itself'),
+});
 
 /**
  * BriefReady analysis pipeline.
@@ -35,13 +44,13 @@ export const ENGINE_DEFAULTS = { promptVersion: 'v3', contradictionGuard: true }
 
 export async function analyzeRequest(
   originalText,
-  { provider, mode = 'live', signal: clientSignal, fewShotExamples = [], engine = {}, deadlineMs } = {},
+  { provider, mode = 'live', signal: clientSignal, fewShotExamples = [], engine = {}, deadlineMs, domain = null } = {},
 ) {
   // Optional hard time budget for the whole analysis (both model calls). The website passes 60 s.
   const deadline = deadlineMs ? AbortSignal.timeout(deadlineMs) : null;
   const signal = deadline ? (clientSignal ? AbortSignal.any([clientSignal, deadline]) : deadline) : clientSignal;
   try {
-    return await runPipeline(originalText, { provider, mode, signal, fewShotExamples, engine });
+    return await runPipeline(originalText, { provider, mode, signal, fewShotExamples, engine, domain });
   } catch (err) {
     if (deadline?.aborted && !clientSignal?.aborted) {
       throw new AppError(
@@ -54,10 +63,12 @@ export async function analyzeRequest(
   }
 }
 
-async function runPipeline(originalText, { provider, mode, signal, fewShotExamples, engine }) {
+async function runPipeline(originalText, { provider, mode, signal, fewShotExamples, engine, domain }) {
   const opts = { ...ENGINE_DEFAULTS, ...engine };
-  const system = EXTRACTION_PROMPTS[opts.promptVersion];
-  if (!system) throw new AppError('CONFIG', `Unknown prompt version ${opts.promptVersion}`, { status: 500 });
+  const base = EXTRACTION_PROMPTS[opts.promptVersion];
+  if (!base) throw new AppError('CONFIG', `Unknown prompt version ${opts.promptVersion}`, { status: 500 });
+  // Industry lens (optional): extra domain checks appended to the rules. No lens = evaluated prompt as is.
+  const system = base + lensPromptBlock(domain);
   const started = Date.now();
   const timings = {};
 
@@ -66,11 +77,17 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
   const extraction = await generateStructured(provider, {
     system,
     prompt: buildExtractionPrompt(originalText, { examples: fewShotExamples }),
-    schema: ExtractionSchema,
+    schema: domain === 'auto' ? AutoLensExtractionSchema : ExtractionSchema,
     signal,
     stage: 'extraction',
   });
   timings.extractionMs = Date.now() - t;
+  let lens = null;
+  if (domain) {
+    const fromModel = extraction.data.detectedDomain;
+    const detected = fromModel ?? detectDomainByKeywords(originalText);
+    lens = describeLens(domain, detected, fromModel ? 'ai' : 'keywords');
+  }
 
   // Stages 2 + 3
   const validated = validateExtraction(extraction.data, originalText, { contradictionGuard: opts.contradictionGuard });
@@ -118,6 +135,7 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
     provider: provider.name,
     model: modelsUsed.join(', '),
     originalText,
+    lens,
     analysis: {
       projectTitle: validated.projectTitle,
       summary: validated.summary,
@@ -144,7 +162,7 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
     meta: {
       durationMs: Date.now() - started,
       timings,
-      engine: { ...opts, fewShot: fewShotExamples.length },
+      engine: { ...opts, fewShot: fewShotExamples.length, ...(domain ? { lens: domain } : {}) },
       attempts: { extraction: extraction.attempts, communication: communication.attempts },
       usage,
     },

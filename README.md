@@ -33,7 +33,7 @@ The browser never talks to Gemini directly. The API key lives only in `server/.e
 | Endpoint | Purpose |
 |---|---|
 | `GET /health` | Status, mode (live/development) and endpoint list |
-| `POST /analyse` (alias `/analyze`) | `{ text }` → full analysis: requirements, contradictions, dependencies, brief, checklist, questions, readiness |
+| `POST /analyse` (alias `/analyze`) | `{ text, domain? }` → full analysis: requirements, contradictions, dependencies, brief, checklist, questions, readiness. Optional `domain` (`auto`, `web_dev`, `creator`, `video_editor`, `designer`) applies an industry lens; see [docs/industry-lens.md](docs/industry-lens.md) |
 | `POST /compare-scope` | `{ baseline, text }` → each change classified new / modified / removed / resolves, plus the unchanged items; every change stays `pending` until the user decides |
 | `GET /sample-request` | Built-in example request |
 
