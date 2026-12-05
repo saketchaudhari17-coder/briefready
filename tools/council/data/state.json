@@ -1,6 +1,6 @@
 {
-  "round": 4,
-  "phase": 7,
+  "round": 5,
+  "phase": 6,
   "phases": [
     "Capture the site",
     "Panels review",
@@ -1230,6 +1230,26 @@
       "t": "2026-12-05T14:50:23.321Z",
       "who": "Clerk",
       "text": "R4-J1: fixed (completeness.js amounts(): once a budget quote names a currency, a bare amount of 3+ digits counts too (years excluded). Test added.)"
+    },
+    {
+      "t": "2026-12-05T15:16:15.435Z",
+      "who": "Clerk",
+      "text": "Round 5 opened"
+    },
+    {
+      "t": "2026-12-05T15:16:15.530Z",
+      "who": "Clerk",
+      "text": "Phase: Re-test"
+    },
+    {
+      "t": "2026-12-05T15:16:15.626Z",
+      "who": "Chair",
+      "text": "Judges round 3: 100 runs against the live site, 21 s apart (live limit 30 per 10 min)."
+    },
+    {
+      "t": "2026-12-05T15:49:14.319Z",
+      "who": "Clerk",
+      "text": "R5-T1: fixed (el() accepts null attributes; card now placed inside the stage header so it lines up with the stage text; regression test in site-scripts.test.js)"
     }
   ],
   "findings": [
@@ -1468,6 +1488,13 @@
       "severity": "major",
       "title": "A stretch budget with no currency on the second figure stayed Confirmed",
       "detail": "Live check after deploy: \"Budget Rs 40000 fixed, can stretch to 60000\" was one Confirmed point. The budget check only counted numbers with a currency."
+    },
+    {
+      "id": "R5-T1",
+      "panel": "judges",
+      "severity": "high",
+      "title": "Terms to agree card did not render",
+      "detail": "council-fixes.js el(tag, null, text): a default parameter does not replace null, so Object.entries(null) threw and the card was never placed. Found while capturing screenshots for the report."
     }
   ],
   "status": {
@@ -1835,6 +1862,11 @@
       "status": "fixed",
       "note": "completeness.js amounts(): once a budget quote names a currency, a bare amount of 3+ digits counts too (years excluded). Test added.",
       "t": "2026-12-05T14:50:23.321Z"
+    },
+    "R5-T1": {
+      "status": "fixed",
+      "note": "el() accepts null attributes; card now placed inside the stage header so it lines up with the stage text; regression test in site-scripts.test.js",
+      "t": "2026-12-05T15:49:14.319Z"
     }
   },
   "ideas": [],
@@ -1860,5 +1892,5 @@
       "text": "Round 3: R2-E1 verified; E1 reopened (aap bana do as client); new R3-E1 (phones after GPay/from unmasked)."
     }
   },
-  "updatedAt": "2026-12-05T14:50:23.321Z"
+  "updatedAt": "2026-12-05T15:49:14.319Z"
 }

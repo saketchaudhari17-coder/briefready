@@ -70,7 +70,7 @@ header span.plaque.br-guest {
 
 /* E2: terms guard card in Stage 2. */
 .br-terms {
-  margin: 0 0 22px;
+  margin: 18px 0 4px;
   padding: 16px 18px;
   border: 1px solid rgb(245 155 59 / 0.4);
   border-radius: 16px;

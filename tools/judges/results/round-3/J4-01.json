@@ -1,0 +1,625 @@
+{
+ "case": {
+  "label": "Clean luxury logo + deck",
+  "text": "We need a clean, luxury logo and pitch deck for our startup.",
+  "lens": "designer",
+  "vague": [
+   "luxury"
+  ],
+  "vagueSoft": [
+   "clean"
+  ]
+ },
+ "status": 200,
+ "ms": 1630,
+ "check": {
+  "fail": [],
+  "warn": [
+   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
+   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
+   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
+  ],
+  "pass": [
+   "HTTP 200",
+   "quick check confirms nothing",
+   "quick check is labelled"
+  ],
+  "skipped": true,
+  "summary": "quick check only (AI unavailable) · 1.6 s"
+ },
+ "result": {
+  "id": "ee0df84f-d577-4df7-a526-a7dc27f40f7a",
+  "createdAt": "2026-12-05T15:19:05.096Z",
+  "mode": "rules",
+  "provider": "rules",
+  "model": "rules-only",
+  "originalText": "We need a clean, luxury logo and pitch deck for our startup.",
+  "lens": {
+   "requested": "auto",
+   "id": "designer",
+   "label": "Brand & Graphic Design",
+   "briefTitle": "Brand & design deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Project request",
+   "summary": "",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "“clean” needs a definition",
+     "detail": "The request says “clean” without saying what it means in practice.",
+     "evidence": [
+      {
+       "quote": "clean",
+       "spans": [
+        {
+         "start": 10,
+         "end": 15
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Can you share examples of the style you mean?",
+     "field": "design_direction",
+     "whyItMatters": "Vague wording is read differently by the client and the builder.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Visible rework if guessed wrong."
+     },
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "“luxury” needs a definition",
+     "detail": "The request says “luxury” without saying what it means in practice.",
+     "evidence": [
+      {
+       "quote": "luxury",
+       "spans": [
+        {
+         "start": 17,
+         "end": 23
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Which brands or examples show the premium look you have in mind?",
+     "field": "design_direction",
+     "whyItMatters": "Vague wording is read differently by the client and the builder.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Visible rework if guessed wrong."
+     },
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "File formats",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Which files do you need at the end (for example vector and PNG)?",
+     "field": "feature_details",
+     "whyItMatters": "Formats decide what can be printed or scaled.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Formats decide what can be printed or scaled."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Concepts and revisions",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "How many first concepts and how many revision rounds do you expect?",
+     "field": "scope_size",
+     "whyItMatters": "Concepts and rounds set the effort.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Concepts and rounds set the effort."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Print or digital use",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Will it be used in print, on screens, or both?",
+     "field": "platform",
+     "whyItMatters": "Print needs different colours and files.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Print needs different colours and files."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Deadline",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What date do you need this by?",
+     "field": "deadline",
+     "whyItMatters": "The date sets the schedule.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "The date sets the schedule."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Budget",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What budget do you have for this?",
+     "field": "budget",
+     "whyItMatters": "Scope and quality follow the budget.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Scope and quality follow the budget."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for you to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without it, the end of the project is open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without it, the end of the project is open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Project request",
+    "isWorkingTitle": true
+   },
+   "overview": "TO BE CONFIRMED",
+   "confirmedRequirements": [],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R1",
+      "R2"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R3",
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R3",
+     "kind": "missing"
+    },
+    {
+     "id": "R4",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R1",
+     "kind": "unclear"
+    },
+    {
+     "id": "R2",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [],
+   "dependencies": []
+  },
+  "checklist": [],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Which files do you need at the end (for example vector and PNG)?",
+    "group": "critical",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "How many first concepts and how many revision rounds do you expect?",
+    "group": "critical",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What date do you need this by?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What budget do you have for this?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Will it be used in print, on screens, or both?",
+    "group": "functional",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "Can you share examples of the style you mean?",
+    "group": "design_content",
+    "relatedIds": [
+     "R1"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q7",
+    "text": "Which brands or examples show the premium look you have in mind?",
+    "group": "design_content",
+    "relatedIds": [
+     "R2"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q8",
+    "text": "What has to be true for you to call this finished, and who signs it off?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 0,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 8 open item(s) (impact-weighted 6.4).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 8,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 0,
+    "unclear": 2,
+    "missing": 6,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 2,
+   "timings": {
+    "extractionMs": 1,
+    "communicationMs": 1
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 0,
+     "outputTokens": 0,
+     "model": "rules-only",
+     "stage": "extraction"
+    },
+    {
+     "inputTokens": 0,
+     "outputTokens": 0,
+     "model": "rules-only",
+     "stage": "communication"
+    }
+   ]
+  },
+  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
+  "fallbackReason": "AI_RATE_LIMITED"
+ }
+}

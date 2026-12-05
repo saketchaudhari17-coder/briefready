@@ -1,0 +1,401 @@
+{
+ "case": {
+  "label": "Paid coffee reel",
+  "text": "Hi! We're a D2C coffee brand. Want 1 Instagram reel + 3 stories, paid ₹15,000, go live on 10 Jan. Please tag @brewco and use code BREW10.",
+  "lens": "creator",
+  "confirm": [
+   "₹15,000",
+   "10 Jan",
+   "3 stories"
+  ]
+ },
+ "status": 200,
+ "ms": 1613,
+ "check": {
+  "fail": [],
+  "warn": [
+   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
+   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
+   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
+  ],
+  "pass": [
+   "HTTP 200",
+   "quick check confirms nothing",
+   "quick check is labelled"
+  ],
+  "skipped": true,
+  "summary": "quick check only (AI unavailable) · 1.6 s"
+ },
+ "result": {
+  "id": "5ee92d08-b159-467e-b6cb-82e768414c38",
+  "createdAt": "2026-12-05T15:29:52.361Z",
+  "mode": "rules",
+  "provider": "rules",
+  "model": "rules-only",
+  "originalText": "Hi! We're a D2C coffee brand. Want 1 Instagram reel + 3 stories, paid ₹15,000, go live on 10 Jan. Please tag @brewco and use code BREW10.",
+  "lens": {
+   "requested": "auto",
+   "id": "creator",
+   "label": "Creator & Influencer Sponsorship",
+   "briefTitle": "Sponsorship deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Project request",
+   "summary": "",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number and length of the posts",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "How many posts, reels or stories, and how long should each be?",
+     "field": "scope_size",
+     "whyItMatters": "Deliverables set the fee and the workload.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Deliverables set the fee and the workload."
+     },
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "constraint",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Usage rights",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Will you use the content only on my account, or also in your ads, and for how long?",
+     "field": "compliance",
+     "whyItMatters": "Ad usage is usually priced separately.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Ad usage is usually priced separately."
+     },
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Approval before posting",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Do you need to approve a script or draft before it goes live?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Approval steps add time to the schedule.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Approval steps add time to the schedule."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Project request",
+    "isWorkingTitle": true
+   },
+   "overview": "TO BE CONFIRMED",
+   "confirmedRequirements": [],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R1"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R2"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R3"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R1",
+     "kind": "missing"
+    },
+    {
+     "id": "R2",
+     "kind": "missing"
+    },
+    {
+     "id": "R3",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [],
+   "dependencies": []
+  },
+  "checklist": [],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "How many posts, reels or stories, and how long should each be?",
+    "group": "critical",
+    "relatedIds": [
+     "R1"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Will you use the content only on my account, or also in your ads, and for how long?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R2"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Do you need to approve a script or draft before it goes live?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 8,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 3 open item(s) (impact-weighted 2.2).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 3,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 0,
+    "unclear": 0,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 2,
+   "timings": {
+    "extractionMs": 0,
+    "communicationMs": 0
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 0,
+     "outputTokens": 0,
+     "model": "rules-only",
+     "stage": "extraction"
+    },
+    {
+     "inputTokens": 0,
+     "outputTokens": 0,
+     "model": "rules-only",
+     "stage": "communication"
+    }
+   ]
+  },
+  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
+  "fallbackReason": "AI_RATE_LIMITED"
+ }
+}

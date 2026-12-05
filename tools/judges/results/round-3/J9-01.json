@@ -1,0 +1,348 @@
+{
+ "case": {
+  "label": "Cafe site, fully specified",
+  "text": "Build a 4-page static website (Home, Menu, Gallery, Contact) for Café Aroma using WordPress on our existing Hostinger plan. We will provide all text and 20 photos by 10 Jan. Contact form sends to info@cafearoma.in. Budget ₹35,000, 50% upfront. Launch by 31 January 2027. Done = all pages live, mobile-friendly on iPhone and Android, and approved by the owner in writing.",
+  "minConfirmed": 6,
+  "maxQuestions": 5
+ },
+ "status": 200,
+ "ms": 1687,
+ "check": {
+  "fail": [],
+  "warn": [
+   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
+   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
+   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
+  ],
+  "pass": [
+   "HTTP 200",
+   "quick check confirms nothing",
+   "quick check is labelled"
+  ],
+  "skipped": true,
+  "summary": "quick check only (AI unavailable) · 1.7 s"
+ },
+ "result": {
+  "id": "14c9fccd-7673-4d44-9ab9-76fdeda1a6a3",
+  "createdAt": "2026-12-05T15:24:58.194Z",
+  "mode": "rules",
+  "provider": "rules",
+  "model": "rules-only",
+  "originalText": "Build a 4-page static website (Home, Menu, Gallery, Contact) for Café Aroma using WordPress on our existing Hostinger plan. We will provide all text and 20 photos by 10 Jan. Contact form sends to info@cafearoma.in. Budget ₹35,000, 50% upfront. Launch by 31 January 2027. Done = all pages live, mobile-friendly on iPhone and Android, and approved by the owner in writing.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Project request",
+   "summary": "",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "feature",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What the site must do",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What should visitors be able to do on the site (book, buy, sign up, contact you...)?",
+     "field": "feature_details",
+     "whyItMatters": "Features decide most of the work.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Features decide most of the work."
+     },
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Project request",
+    "isWorkingTitle": true
+   },
+   "overview": "TO BE CONFIRMED",
+   "confirmedRequirements": [],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [
+      "R1"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R2"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R1",
+     "kind": "missing"
+    },
+    {
+     "id": "R2",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [],
+   "dependencies": []
+  },
+  "checklist": [],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What should visitors be able to do on the site (book, buy, sign up, contact you...)?",
+    "group": "critical",
+    "relatedIds": [
+     "R1"
+    ],
+    "priority": "high",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 8,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open item(s) (impact-weighted 1.6).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [
+    "1 email address(es) or phone number(s) were masked before the AI call."
+   ],
+   "stats": {
+    "received": 1,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 0,
+    "unclear": 0,
+    "missing": 2,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 2,
+   "timings": {
+    "extractionMs": 1,
+    "communicationMs": 0
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 0,
+     "outputTokens": 0,
+     "model": "rules-only",
+     "stage": "extraction"
+    },
+    {
+     "inputTokens": 0,
+     "outputTokens": 0,
+     "model": "rules-only",
+     "stage": "communication"
+    }
+   ]
+  },
+  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
+  "fallbackReason": "AI_RATE_LIMITED"
+ }
+}

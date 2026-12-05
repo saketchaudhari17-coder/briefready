@@ -1,0 +1,557 @@
+{
+ "case": {
+  "label": "Exposure payment",
+  "text": "Collab? We'd love some content for our new sneaker drop, something viral and fun. Can pay in exposure + shoes.",
+  "lens": "creator",
+  "vague": [
+   "viral"
+  ],
+  "vagueSoft": [
+   "fun"
+  ]
+ },
+ "status": 200,
+ "ms": 1602,
+ "check": {
+  "fail": [],
+  "warn": [
+   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
+   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
+   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
+  ],
+  "pass": [
+   "HTTP 200",
+   "quick check confirms nothing",
+   "quick check is labelled"
+  ],
+  "skipped": true,
+  "summary": "quick check only (AI unavailable) · 1.6 s"
+ },
+ "result": {
+  "id": "090aabff-d122-4e99-a9d3-6d73dcb06d60",
+  "createdAt": "2026-12-05T15:40:01.950Z",
+  "mode": "rules",
+  "provider": "rules",
+  "model": "rules-only",
+  "originalText": "Collab? We'd love some content for our new sneaker drop, something viral and fun. Can pay in exposure + shoes.",
+  "lens": {
+   "requested": "auto",
+   "id": "creator",
+   "label": "Creator & Influencer Sponsorship",
+   "briefTitle": "Sponsorship deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Project request",
+   "summary": "",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "feature",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "“some” needs a definition",
+     "detail": "The request says “some” without saying what it means in practice.",
+     "evidence": [
+      {
+       "quote": "some",
+       "spans": [
+        {
+         "start": 18,
+         "end": 22
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "How many exactly?",
+     "field": "scope_size",
+     "whyItMatters": "Vague wording is read differently by the client and the builder.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Settles scope or schedule."
+     },
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "“viral” needs a definition",
+     "detail": "The request says “viral” without saying what it means in practice.",
+     "evidence": [
+      {
+       "quote": "viral",
+       "spans": [
+        {
+         "start": 67,
+         "end": 72
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What result would count as success for you?",
+     "field": "feature_details",
+     "whyItMatters": "Vague wording is read differently by the client and the builder.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Visible rework if guessed wrong."
+     },
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Compensation",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Is this paid? If so, what is the fee and when is it paid?",
+     "field": "budget",
+     "whyItMatters": "Free product alone rarely covers the work.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Free product alone rarely covers the work."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "constraint",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Usage rights",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Will you use the content only on my account, or also in your ads, and for how long?",
+     "field": "compliance",
+     "whyItMatters": "Ad usage is usually priced separately.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Ad usage is usually priced separately."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Approval before posting",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Do you need to approve a script or draft before it goes live?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Approval steps add time to the schedule.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Approval steps add time to the schedule."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Deadline",
+     "detail": "The request does not say.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What date do you need this by?",
+     "field": "deadline",
+     "whyItMatters": "The date sets the schedule.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "The date sets the schedule."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Project request",
+    "isWorkingTitle": true
+   },
+   "overview": "TO BE CONFIRMED",
+   "confirmedRequirements": [],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [
+      "R1",
+      "R2"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R3",
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R3",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R1",
+     "kind": "unclear"
+    },
+    {
+     "id": "R4",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R2",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [],
+   "dependencies": []
+  },
+  "checklist": [],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "How many exactly?",
+    "group": "critical",
+    "relatedIds": [
+     "R1"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Is this paid? If so, what is the fee and when is it paid?",
+    "group": "critical",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What date do you need this by?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What result would count as success for you?",
+    "group": "functional",
+    "relatedIds": [
+     "R2"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Will you use the content only on my account, or also in your ads, and for how long?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "Do you need to approve a script or draft before it goes live?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 8,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 6 open item(s) (impact-weighted 4.8).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [
+   {
+    "id": "exposure",
+    "label": "No fee, only exposure or product",
+    "quote": "pay in exposure",
+    "spans": [
+     {
+      "start": 86,
+      "end": 101
+     }
+    ],
+    "why": "Exposure or free product does not cover your time.",
+    "suggestedReply": "Thanks for thinking of me. For a project like this my fee starts at [amount]. Happy to discuss what fits your budget."
+   }
+  ],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 6,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 0,
+    "unclear": 2,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 2,
+   "timings": {
+    "extractionMs": 1,
+    "communicationMs": 0
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 0,
+     "outputTokens": 0,
+     "model": "rules-only",
+     "stage": "extraction"
+    },
+    {
+     "inputTokens": 0,
+     "outputTokens": 0,
+     "model": "rules-only",
+     "stage": "communication"
+    }
+   ]
+  },
+  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
+  "fallbackReason": "AI_RATE_LIMITED"
+ }
+}

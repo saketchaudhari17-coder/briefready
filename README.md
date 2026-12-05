@@ -115,7 +115,7 @@ Analyses are rate-limited per user IP: 30 per 10 minutes by default, with a `Ret
   | Question relevance | 50% | 79% |
 
   The test split has not been run yet. Industry-lens results are in [docs/industry-lens.md](docs/industry-lens.md).
-- **Unit and integration tests.** `npm test` runs 80 tests: engine, validation, scope comparison, the council's fixes and the injected site scripts.
+- **Unit and integration tests.** `npm test` runs 81 tests: engine, validation, scope comparison, the council's fixes and the injected site scripts.
 - **Review council and judges.** Five review panels raised 56 findings, and ten tester personas ran 100 real requests per round. The process, findings, verdicts and results are in [docs/review-council.md](docs/review-council.md).
 
 ## Disclosures

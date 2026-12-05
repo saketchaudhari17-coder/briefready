@@ -91,3 +91,14 @@ test('the injected site scripts parse', () => {
     assert.doesNotThrow(() => new vm.Script(fs.readFileSync(site(f), 'utf8'), { filename: f }), f);
   }
 });
+
+test('council-fixes.js: the element helper accepts null attributes (the terms card calls el(tag, null, text))', () => {
+  const src = fs.readFileSync(site('council-fixes.js'), 'utf8');
+  const def = /const el = \(tag, attrs = \{\}, text\) => \{[\s\S]*?\n  \};/.exec(src);
+  assert.ok(def, 'el helper found');
+  const made = [];
+  const document = { createElement: (tag) => { const n = { tag, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }; made.push(n); return n; } };
+  const el = vm.runInNewContext(`${def[0]}; el`, { document });
+  assert.doesNotThrow(() => el('strong', null, 'No fee, only exposure'));
+  assert.equal(made.at(-1).textContent, 'No fee, only exposure');
+});

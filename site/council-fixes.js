@@ -17,7 +17,7 @@
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const el = (tag, attrs = {}, text) => {
     const n = document.createElement(tag);
-    for (const [k, v] of Object.entries(attrs)) {
+    for (const [k, v] of Object.entries(attrs ?? {})) { // null as well as undefined: el('strong', null, text)
       if (k === 'class') n.className = v;
       else n.setAttribute(k, v);
     }
@@ -152,7 +152,7 @@
     if (old && shownFlagsKey === key && old.isConnected && section.contains(old)) return;
     if (old) old.remove();
     const card = buildTermsCard(flags);
-    if (header) header.after(card);
+    if (header) header.append(card); // inside the header, so it takes the same side padding as the stage text
     else section.prepend(card);
     shownFlagsKey = key;
   }

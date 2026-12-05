@@ -154,7 +154,9 @@ The three failures became findings T7–T9:
 - All six were probed against the code and on the local site; each has a test. 80 tests pass.
 - The dashboard shows **0 open findings**; the council signed off.
 - **Live check after deploy (R4-J1):** "Rs 40000 fixed, can stretch to 60000" stayed Confirmed, because the second figure had no currency. Fixed (a bare amount after a currency amount now counts), tested, redeployed and re-checked live: the point is now Unclear.
-- **Not done yet:** judges' round 3 (100 live runs) and the lens eval re-run. Both need the Gemini free-tier daily quota, which ran out during round 2. Commands are in `docs/industry-lens.md` and `tools/judges/run.mjs --round 3 --gap-ms 8500`.
+- **Judges round 3 (partial):** run against the live site. 3 of 3 live runs passed, then the live key's daily quota also ran out; the run was stopped rather than record 97 quick checks. The rest, and the lens eval re-run, wait for the reset (about 13:30 IST). Commands: `node tools/judges/run.mjs --round 3 --api https://briefready-gamma.vercel.app/api --gap-ms 21000` (the live limit is 30 analyses per 10 minutes) and `docs/industry-lens.md`.
+- **Found while preparing the report (R5-T1):** the "Terms to agree" card never rendered, because the element helper in `site/council-fixes.js` threw on `null` attributes. Fixed, placed inside the stage header so it lines up with the stage text, and covered by a test in `server/test/site-scripts.test.js`. 81 tests pass.
+- **Reports:** `docs/reports/BriefReady-Council-Report.pdf` and `docs/reports/BriefReady-Ideas.pdf`.
 
 ### A mistake on our side
 
@@ -166,7 +168,7 @@ The three failures became findings T7–T9:
 
 The panels proposed 28 ideas.
 
-**Built during this review (11):**
+**Built during this review: 9 of the 28 ideas, plus 2 related usability fixes from the findings (marked *):**
 - Terms to agree (risky-terms card with polite replies).
 - Hinglish and vague-word safety net.
 - Brief sections that match how clients talk (Content and assets, Out of scope).
@@ -174,12 +176,12 @@ The panels proposed 28 ideas.
 - WhatsApp and email copy.
 - Quick check when the AI is unavailable.
 - Deterministic vague-term cross-check.
-- Questions in plain words and the request's language (a prompt rule).
-- Impact details folded (a first step towards a simple view).
+- Questions in plain words and the request's language (a prompt rule).*
+- Impact details folded (a first step towards a simple view).*
 - A status legend that teaches the line styles.
 - Short stage labels on phones.
 
-**Not built yet, for your review:**
+**Not built yet, for your review (19 ideas; the three small design ideas share one row):**
 
 | Idea | Panel | Why it could matter |
 |---|---|---|
