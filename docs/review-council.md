@@ -153,6 +153,7 @@ The three failures became findings T7–T9:
 
 - All six were probed against the code and on the local site; each has a test. 80 tests pass.
 - The dashboard shows **0 open findings**; the council signed off.
+- **Live check after deploy (R4-J1):** "Rs 40000 fixed, can stretch to 60000" stayed Confirmed, because the second figure had no currency. Fixed (a bare amount after a currency amount now counts), tested, redeployed and re-checked live: the point is now Unclear.
 - **Not done yet:** judges' round 3 (100 live runs) and the lens eval re-run. Both need the Gemini free-tier daily quota, which ran out during round 2. Commands are in `docs/industry-lens.md` and `tools/judges/run.mjs --round 3 --gap-ms 8500`.
 
 ### A mistake on our side
