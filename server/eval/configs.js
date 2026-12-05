@@ -32,6 +32,14 @@ export const CONFIGS = {
     fewShot: 0,
     engine: { promptVersion: 'v3', contradictionGuard: true },
   },
+  // ---- Industry lens (docs/industry-lens.md): what the website runs, with Auto-Detect selected ----
+  'v3-lens-auto-flash-lite': {
+    description: 'Prompt v3 + contradiction guard + Auto-Detect industry lens, zero-shot, gemini-3.5-flash-lite',
+    model: 'gemini-3.5-flash-lite',
+    fewShot: 0,
+    engine: { promptVersion: 'v3', contradictionGuard: true },
+    domain: 'auto',
+  },
   'v3-fewshot3-flash-lite': {
     description: 'Prompt v3 + contradiction guard + 3 retrieved train examples, gemini-3.5-flash-lite',
     model: 'gemini-3.5-flash-lite',

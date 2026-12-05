@@ -1,4 +1,4 @@
-// BriefReady 3D engine room: a Blender-rendered video (engine_scrub.mp4) scrubbed by scroll position.
+// BriefReady 3D section ("engine room"): a Blender-rendered video (engine_scrub.mp4) scrubbed by scroll position.
 // The page is a pre-built React app, so this section is added next to it without touching the bundle:
 // it is placed just before the "How it works" section whenever the landing view is on screen.
 (() => {
@@ -6,16 +6,16 @@
 
   const VIDEO_SRC = '/engine_scrub.mp4';
   const FRAMES = 120;
-  const STEPS = ['Ingest', 'Sort', 'Verify', 'Brief'];
+  const STEPS = ['Paste', 'Sort', 'Check', 'Send'];
 
   const BEATS = [
     {
-      from: 0.0, to: 0.24, side: 'left', tag: '[ 01 // INGESTION ]',
-      title: 'A vague request enters the engine.',
+      from: 0.0, to: 0.24, side: 'left', tag: 'Step 1 · Paste',
+      title: 'Paste the request as it arrived.',
       body: 'Paste a chat message or email. The original wording is kept exactly as written, so every point in the brief can be traced back to it.',
     },
     {
-      from: 0.24, to: 0.5, side: 'right', tag: '[ 02 // THE SORTING GEARBOX ]',
+      from: 0.24, to: 0.5, side: 'right', tag: 'Step 2 · Sort',
       title: 'Every point is sorted, never guessed.',
       chips: [
         ['ok', 'CONFIRMED', 'Stated by the client and quoted word for word'],
@@ -24,15 +24,15 @@
       ],
     },
     {
-      from: 0.5, to: 0.76, side: 'left', tag: '[ 03 // THE DIAL OF TRUTH ]',
+      from: 0.5, to: 0.76, side: 'left', tag: 'Step 3 · Check',
       title: 'No quote, no confirmation.',
       body: 'Code checks every confirmed item against the original text. Anything without an exact supporting quote is downgraded, and contradictions are shown to you, never silently resolved.',
     },
     {
-      from: 0.76, to: 1.01, side: 'right', tag: '[ 04 // READY TO SEND ]',
+      from: 0.76, to: 1.01, side: 'right', tag: 'Step 4 · Send',
       title: 'An editable brief and the questions to ask.',
       body: 'The brief uses only confirmed details; everything else reads “To be confirmed”. Edit it, then copy the brief and the prioritised client questions in one click.',
-      cta: 'RUN THE ENGINE ON YOUR REQUEST',
+      cta: 'Try it on your request',
     },
   ];
 
@@ -46,7 +46,7 @@
   function build() {
     const section = el('section', 'br-engine');
     section.id = 'engine-room';
-    section.setAttribute('aria-label', 'How the BriefReady engine works');
+    section.setAttribute('aria-label', 'How BriefReady works');
 
     const sticky = el('div', 'br-sticky');
     const video = el('video');
@@ -60,18 +60,9 @@
     video.tabIndex = -1;
     sticky.append(video, el('div', 'br-vignette'));
 
-    const readout = el('div', 'br-readout');
-    readout.setAttribute('aria-hidden', 'true');
-    readout.append('[ ENGINE CYCLE ] ');
-    const pct = el('b', null, '000%');
-    readout.append(pct, ' · FRAME ');
-    const frame = el('b', null, '000');
-    readout.append(frame, '/' + FRAMES);
-    sticky.append(readout);
-
     const rail = el('div', 'br-rail');
     rail.setAttribute('aria-hidden', 'true');
-    const railItems = STEPS.map((s, i) => rail.appendChild(el('span', null, String(i + 1).padStart(2, '0') + ' ' + s)));
+    const railItems = STEPS.map((s, i) => rail.appendChild(el('span', null, `${i + 1} ${s}`)));
     sticky.append(rail);
 
     const beats = BEATS.map((b) => {
@@ -101,7 +92,7 @@
       return { ...b, card };
     });
 
-    const hint = el('div', 'br-hint', 'SCROLL TO RUN THE ENGINE ↓');
+    const hint = el('div', 'br-hint', 'Scroll to see how it works ↓');
     hint.setAttribute('aria-hidden', 'true');
     sticky.append(hint);
     section.append(sticky);
@@ -121,9 +112,6 @@
     };
 
     function paint(p) {
-      const f = Math.round(p * FRAMES);
-      pct.textContent = String(Math.round(p * 100)).padStart(3, '0') + '%';
-      frame.textContent = String(f).padStart(3, '0');
       hint.style.opacity = p > 0.04 ? '0' : '1';
       const beat = beats.findIndex((b) => p >= b.from && p < b.to);
       if (beat !== lastBeat) {
@@ -223,7 +211,7 @@
 
   function boot() {
     const root = document.getElementById('root') || document.body;
-    // Ignore mutations inside the engine room itself (its readout changes every frame while scrolling).
+    // Ignore mutations inside the engine room itself (its step rail and cards change while scrolling).
     new MutationObserver((list) => {
       if (section && list.every((m) => section.contains(m.target))) return;
       place();

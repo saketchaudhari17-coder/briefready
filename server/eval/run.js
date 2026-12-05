@@ -19,8 +19,11 @@ const { values: args } = parseArgs({
     force: { type: 'boolean', default: false },
     final: { type: 'boolean', default: false },
     concurrency: { type: 'string', default: '2' },
+    // Pause after each request (per worker), e.g. 8000 to stay under a free-tier 15 requests/minute quota.
+    'delay-ms': { type: 'string', default: '0' },
   },
 });
+const delayMs = Number(args['delay-ms']) || 0;
 
 const cfg = CONFIGS[args.config];
 if (!cfg) {
@@ -71,7 +74,13 @@ async function worker() {
     let out;
     try {
       const fewShotExamples = cfg.fewShot > 0 ? selectFewShot(rec.request, train, cfg.fewShot) : [];
-      const result = await analyzeRequest(rec.request, { provider, mode: 'eval', fewShotExamples, engine: cfg.engine ?? {} });
+      const result = await analyzeRequest(rec.request, {
+        provider,
+        mode: 'eval',
+        fewShotExamples,
+        engine: cfg.engine ?? {},
+        domain: cfg.domain ?? null,
+      });
       out = { config: args.config, id: rec.id, result };
       done++;
     } catch (e) {
@@ -80,6 +89,7 @@ async function worker() {
     }
     await writeFile(file, JSON.stringify(out));
     console.log(`${out.error ? '✖' : '✔'} ${rec.id} ${Date.now() - t}ms${out.error ? ' ' + out.error : ''}`);
+    if (delayMs && queue.length) await new Promise((r) => setTimeout(r, delayMs));
   }
 }
 

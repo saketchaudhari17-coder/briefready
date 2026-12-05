@@ -5,7 +5,7 @@
 // 2. Every analysis request carries the chosen lens ("domain") to the engine. With Auto-Detect the engine
 //    names the domain itself. The lens only adds domain checks; it never confirms anything the client
 //    did not write (see server/src/ai/lenses.js).
-// 3. Stage 1 and Stage 4 show a "DOMAIN LENS" badge, and Stage 4's title follows the lens
+// 3. Stage 1 and Stage 4 show the project type, and Stage 4's title follows the lens
 //    (e.g. "Sponsorship deliverables brief").
 //
 // Loaded as a plain script BEFORE the app bundle so the request hook is in place when the app starts.
@@ -14,15 +14,15 @@
 
   const KEY = 'briefready:lens';
   const DOMAINS = [
-    { id: 'auto', label: '✨ Auto-Detect' },
-    { id: 'web_dev', label: '💻 Web & Dev', sample: 'Build a modern website quickly with 200k budget' },
+    { id: 'auto', label: 'Auto-detect' },
+    { id: 'web_dev', label: 'Web & app', sample: 'Build a modern website quickly with 200k budget' },
     {
       id: 'creator',
-      label: '🎬 Creator & Sponsor',
+      label: 'Creator sponsorship',
       sample: 'Loved your feed! Can you post 2 aesthetic reels for our skincare launch next week? We will send free products.',
     },
-    { id: 'video_editor', label: '✂️ Video Editor', sample: 'Need a dynamic hype recap video from 4 hours of conference footage ASAP.' },
-    { id: 'designer', label: '🎨 Brand & Design', sample: 'We need a clean, luxury logo and pitch deck for our startup.' },
+    { id: 'video_editor', label: 'Video editing', sample: 'Need a dynamic hype recap video from 4 hours of conference footage ASAP.' },
+    { id: 'designer', label: 'Brand & design', sample: 'We need a clean, luxury logo and pitch deck for our startup.' },
   ];
   const IDS = DOMAINS.map((d) => d.id);
   // The app's own "Test:" samples count as samples too, so a lens pill may replace them.
@@ -123,23 +123,20 @@
     const label = document.createElement('span');
     label.className = 'br-lens-label';
     label.id = 'br-lens-label';
-    label.textContent = 'SELECT LENS:';
+    label.textContent = 'Project type';
     const group = document.createElement('div');
     group.className = 'br-lens-pills';
     group.setAttribute('role', 'radiogroup');
     group.setAttribute('aria-labelledby', 'br-lens-label');
+    group.setAttribute('aria-describedby', 'br-lens-hint');
     for (const d of DOMAINS) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'br-lens-pill';
       b.dataset.lens = d.id;
       b.setAttribute('role', 'radio');
-      const [icon, ...words] = d.label.split(' ');
-      const emoji = document.createElement('span');
-      emoji.setAttribute('aria-hidden', 'true');
-      emoji.textContent = `${icon} `;
-      b.append(emoji, words.join(' '));
-      b.title = d.sample ? 'Fills in a sample request if the box is empty' : 'The engine detects the kind of project itself';
+      b.textContent = d.label;
+      b.title = d.sample ? 'Fills in a sample request if the box is empty' : 'BriefReady works out the kind of project itself';
       b.addEventListener('click', () => choose(d.id, bar));
       group.appendChild(b);
     }
@@ -152,7 +149,11 @@
       choose(next, bar);
       group.querySelector(`[data-lens="${next}"]`).focus();
     });
-    bar.append(label, group);
+    const hint = document.createElement('span');
+    hint.className = 'br-lens-hint';
+    hint.id = 'br-lens-hint';
+    hint.textContent = 'Adds the checks that matter for this kind of work.';
+    bar.append(label, group, hint);
     paint(bar);
     return bar;
   }
@@ -178,8 +179,10 @@
 
   // ---- 3. Domain badge (Stages 1 and 4) and the Stage 4 title
   function badgeText(lens) {
-    const how = lens.detectedBy === 'selected' ? '' : ' · AUTO-DETECTED';
-    return `[ DOMAIN LENS: ${String(lens.label).toUpperCase()}${how} ]`;
+    const how = lens.detectedBy === 'selected' ? '' : ' (detected automatically)';
+    // Sentence case, like the rest of the page ("Web & app development").
+    const label = String(lens.label).replace(/(?<=[\s-])\p{Lu}(?=\p{Ll})/gu, (c) => c.toLowerCase());
+    return `Project type: ${label}${how}`;
   }
 
   function decorateStages() {
@@ -191,9 +194,7 @@
         if (!badge) {
           badge = document.createElement('div');
           badge.className = 'br-lens-badge';
-          const span = document.createElement('span');
-          span.className = 'readout font-mono';
-          badge.appendChild(span);
+          badge.appendChild(document.createElement('span'));
           header.prepend(badge);
         }
         const text = badgeText(shownLens);

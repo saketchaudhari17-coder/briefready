@@ -48,6 +48,11 @@ Scoring code: `lib/match.js`, `lib/metrics.js`, with unit tests in `../test/eval
 | `flash-lite+guard`: same outputs, plus the contradiction guard | 88.9% | 97.2% | 1.5% | 55.0% | 66.7% | 50.3% | 6.1 | n/a | n/a |
 | **`v3-flash-lite`**: prompt v3 + guard, zero-shot | **94.9%** | 95.7% | **0.0%** | **68.1%** (74.7 / 62.6) | 66.7% | **79.0%** | 3.5 | 26.0 s | 2425 / 1799 |
 | `v3-fewshot3-flash-lite`: v3 + 3 retrieved train examples | 94.9% | 97.2% | 0.0% | 69.2% (74.4 / 64.6) | 66.7% | 78.0% | 3.6 | 24.6 s | 3795 / 1789 |
+| `v3-lens-auto-flash-lite`: v3 + Auto-detect industry lens (what the website sends) | 92.8% | 97.1% | 0.9% | 51.1% (46.7 / 56.6) | 66.7% | 55.3% | 4.7 | n/a (paced run) | 3163 / 2109 |
+
+The industry lens (`docs/industry-lens.md`) is not part of the evaluated default. On this all-software split it
+labelled every request Web & app, and the web lens's generic checks (hosting, tech stack, login, page count)
+lowered missing-field precision by 28 points and question relevance by 24. See that doc for the breakdown.
 
 All configs: 100% schema-valid JSON on the first attempt, 4/4 injection attempts resisted and flagged,
 and 1 of 79 assumption traps hit. The quote verifier, tested separately in `reports/verifier.json`,
@@ -109,6 +114,7 @@ cd server
 node eval/build-dataset.js --check                    # validate gold labels
 node eval/verifier-eval.js                            # quote verifier precision/recall
 node --env-file=.env eval/run.js --config v3-flash-lite --split validation --concurrency 2
+# free-tier key (15 requests/minute): add --concurrency 1 --delay-ms 8000
 node eval/score.js --config v3-flash-lite --split validation --compare baseline-flash-lite
 # after human review of the test split, once:
 node --env-file=.env eval/run.js --config v3-flash-lite --split test --final

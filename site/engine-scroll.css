@@ -88,22 +88,6 @@ main > section#how { display: none !important; }
 }
 .br-rail span.is-done::after { background: var(--br-bronze); border-color: var(--br-bronze); }
 
-/* Telemetry readout */
-.br-readout {
-  position: absolute;
-  left: clamp(16px, 3vw, 44px);
-  top: 84px;
-  z-index: 2;
-  padding: 8px 12px;
-  border: 1px solid var(--br-hair);
-  border-radius: 6px;
-  background: rgba(11, 11, 14, 0.82);
-  font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: var(--br-muted);
-}
-.br-readout b { color: #f59e0b; font-weight: 600; }
 
 /* Story beats */
 .br-beat {
@@ -202,7 +186,6 @@ main > section#how { display: none !important; }
   .br-beat, .br-beat.is-left, .br-beat.is-right { left: 16px; right: 16px; width: auto; bottom: 28px; padding: 16px 18px; }
   .br-beat p { font-size: 13.5px; }
   .br-rail { display: none; }
-  .br-readout { top: 72px; font-size: 10px; }
   .br-hint { display: none; }
 }
 
