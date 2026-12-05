@@ -1,0 +1,24 @@
+{
+ "case": {
+  "label": "Missing text field",
+  "raw": "{\"domain\":\"auto\"}",
+  "status": 400
+ },
+ "status": 400,
+ "ms": 8,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 400",
+   "clear error: \"Field \"text\" is required.\""
+  ]
+ },
+ "result": {
+  "error": {
+   "code": "INVALID_INPUT",
+   "message": "Field \"text\" is required.",
+   "retryable": false
+  }
+ }
+}

@@ -1,0 +1,603 @@
+{
+ "case": {
+  "label": "TikTok exclusivity",
+  "text": "Brand deal: 3 TikTok videos featuring our energy drink, exclusivity in beverages for 30 days, payment net 30 after posting.",
+  "lens": "creator",
+  "confirm": [
+   "3 TikTok videos",
+   "30 days"
+  ]
+ },
+ "status": 200,
+ "ms": 5944,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "project type creator",
+   "\"3 TikTok videos\" confirmed",
+   "\"30 days\" confirmed"
+  ],
+  "summary": "2 confirmed · 1 unclear · 4 missing · 5 questions · 5.9 s"
+ },
+ "result": {
+  "id": "0ecdd9bc-6590-4fd5-a9ff-2d8cb6af6c18",
+  "createdAt": "2026-12-05T14:26:27.876Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Brand deal: 3 TikTok videos featuring our energy drink, exclusivity in beverages for 30 days, payment net 30 after posting.",
+  "lens": {
+   "requested": "auto",
+   "id": "creator",
+   "label": "Creator & Influencer Sponsorship",
+   "briefTitle": "Sponsorship deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Energy Drink TikTok Brand Deal",
+   "summary": "The client wants three TikTok videos featuring their energy drink with a thirty-day beverage exclusivity period and payment net thirty after posting.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Three TikTok Videos",
+     "detail": "Deliver 3 TikTok videos featuring the energy drink.",
+     "evidence": [
+      {
+       "quote": "3 TikTok videos featuring our energy drink",
+       "spans": [
+        {
+         "start": 12,
+         "end": 54
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "constraint",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Beverage Exclusivity",
+     "detail": "Exclusivity in beverages for 30 days.",
+     "evidence": [
+      {
+       "quote": "exclusivity in beverages for 30 days",
+       "spans": [
+        {
+         "start": 56,
+         "end": 92
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "budget",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Compensation Fee",
+     "detail": "Payment terms are mentioned as net 30, but the actual monetary fee or compensation amount is not stated.",
+     "evidence": [
+      {
+       "quote": "payment net 30 after posting",
+       "spans": [
+        {
+         "start": 94,
+         "end": 122
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the exact financial compensation amount for the three videos.",
+     "field": "budget",
+     "whyItMatters": "The creator needs to know the exact payment amount to evaluate the value of the deal.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 1
+      },
+      "score": 0.4,
+      "level": "low",
+      "rationale": "Without knowing the compensation amount, the project cannot be commercially evaluated or agreed upon."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Posting Dates",
+     "detail": "No deadline or specific posting schedule has been specified for the TikTok videos.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the exact dates or timeframe when the three TikTok videos must be posted.",
+     "field": "deadline",
+     "whyItMatters": "Posting dates determine the production schedule and delivery milestones.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 0.8,
+      "level": "low",
+      "rationale": "Publishing without a timeline makes scheduling content creation impossible."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Script or Concept Approval",
+     "detail": "The request does not mention whether drafts or concepts must be approved before posting.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify if the client requires content approval prior to publishing.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Knowing whether review rounds are required affects the production workflow.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 0.9,
+      "level": "low",
+      "rationale": "Failing to establish approval requirements can lead to extensive rework if the client dislikes the posted content."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Usage Rights",
+     "detail": "The request does not state whether the videos are for organic posting only or include paid ads and whitelisting.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify if usage rights include paid ads or whitelisting alongside organic posting.",
+     "field": "compliance",
+     "whyItMatters": "Paid usage rights typically command higher pricing than organic-only posts.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 0.9,
+      "level": "low",
+      "rationale": "Licensing terms impact the commercial value and legal scope of the deliverables."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "client_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Product Delivery Date",
+     "detail": "The request does not state when the energy drink product will be delivered to the creator.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State when the product samples will be shipped to the creator.",
+     "field": "deadline",
+     "whyItMatters": "The creator needs the product on hand before filming the videos.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.9,
+      "level": "low",
+      "rationale": "Filming cannot begin without the physical product available to feature."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Energy Drink TikTok Brand Deal",
+    "isWorkingTitle": true
+   },
+   "overview": "This project involves creating three TikTok videos featuring an energy drink along with a 30-day beverage exclusivity requirement. As the current details are limited, several items regarding compensation, posting schedule, product delivery, usage rights, and content approval remain to be defined.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Three TikTok Videos",
+     "detail": "Deliver 3 TikTok videos featuring the energy drink.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Beverage Exclusivity",
+     "detail": "Exclusivity in beverages for 30 days.",
+     "sourceIds": [
+      "R2"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Three TikTok Videos",
+       "detail": "Deliver 3 TikTok videos featuring the energy drink.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Beverage Exclusivity",
+       "detail": "Exclusivity in beverages for 30 days.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [
+      "R3"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R5",
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R4",
+     "kind": "missing"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the creator can publish the three videos at any time within a mutually agreed week once samples arrive, unless specific dates are provided.",
+     "reason": "Posting dates are currently unspecified.",
+     "relatedIds": [
+      "R4"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume organic posting only with no paid ads or whitelisting included.",
+     "reason": "Usage rights details are not provided.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Three TikTok Videos",
+    "detail": "Deliver 3 TikTok videos featuring the energy drink.",
+    "sourceId": "R1",
+    "sourceQuote": "3 TikTok videos featuring our energy drink",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "On what specific dates or timeframe should the three TikTok videos be posted?",
+    "group": "critical",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "When will the product samples be shipped so the creator can start making the videos?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What is the exact financial payment for creating and posting these three videos?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Do you need to review and approve the scripts or video concepts before they are published?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Will the usage rights cover paid advertising and whitelisting, or just organic posting?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 45,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.57,
+     "contribution": 17.1,
+     "explanation": "2 confirmed vs 5 open item(s) (impact-weighted 1.5).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "1 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 2,
+    "unclear": 1,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 5941,
+   "timings": {
+    "extractionMs": 3888,
+    "communicationMs": 2053
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2438,
+     "outputTokens": 1345,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 974,
+     "outputTokens": 464,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

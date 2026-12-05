@@ -31,7 +31,7 @@
     {
       from: 0.76, to: 1.01, side: 'right', tag: 'Step 4 · Send',
       title: 'An editable brief and the questions to ask.',
-      body: 'The brief uses only confirmed details; everything else reads “To be confirmed”. Edit it, then copy the brief and the prioritised client questions in one click.',
+      body: 'The brief uses only confirmed details; everything else reads “To be confirmed”. Edit it, copy the brief, and copy the questions as a ready-to-send message.',
       cta: 'Try it on your request',
     },
   ];
@@ -53,7 +53,8 @@
     video.src = VIDEO_SRC;
     video.muted = true;
     video.playsInline = true;
-    video.preload = 'auto';
+    // Only the first frames load until the section is near the screen (saves data on the landing page).
+    video.preload = 'metadata';
     video.setAttribute('muted', '');
     video.setAttribute('playsinline', '');
     video.setAttribute('aria-hidden', 'true');
@@ -91,6 +92,12 @@
       sticky.append(card);
       return { ...b, card };
     });
+
+    // Screen readers: the four steps as one list; the animated cards repeat it, so they are hidden from them.
+    const srList = el('ol', 'br-sr');
+    for (const b of BEATS) srList.append(el('li', null, b.tag + ': ' + b.title + ' ' + (b.body || (b.chips || []).map((c) => c[1] + ': ' + c[2] + '.').join(' '))));
+    section.append(srList);
+    beats.forEach((b) => b.card.querySelectorAll('.br-tag, h3, p, .br-chips').forEach((n) => n.setAttribute('aria-hidden', 'true')));
 
     const hint = el('div', 'br-hint', 'Scroll to see how it works ↓');
     hint.setAttribute('aria-hidden', 'true');
@@ -164,6 +171,21 @@
         requestAnimationFrame(tick);
       }
     };
+
+    // Reduced motion or data saver: show the four steps as a static grid, no video.
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (reduce || saveData) {
+      section.classList.add('is-static');
+      video.removeAttribute('src');
+      video.preload = 'none';
+      beats.forEach((b) => { b.card.classList.add('is-visible'); b.card.removeAttribute('inert'); });
+      return section;
+    }
+
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && video.preload !== 'auto') video.preload = 'auto';
+    }, { rootMargin: '600px 0px' }).observe(section);
 
     new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;

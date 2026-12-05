@@ -1,0 +1,677 @@
+{
+ "case": {
+  "label": "NGO donate + blog",
+  "text": "Make a website for our NGO, we need a donate button with Razorpay and a blog. Content will come from our volunteers. Budget Rs 40,000.",
+  "confirm": [
+   "Razorpay",
+   "blog",
+   "Rs 40,000"
+  ],
+  "confirmSoft": [
+   "Content will come from our volunteers"
+  ]
+ },
+ "status": 200,
+ "ms": 7266,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "3 questions",
+   "\"Razorpay\" confirmed",
+   "\"blog\" confirmed",
+   "\"Rs 40,000\" confirmed"
+  ],
+  "summary": "5 confirmed · 0 unclear · 3 missing · 3 questions · 7.3 s"
+ },
+ "result": {
+  "id": "a083a3a2-adee-4610-9483-b3120f9946d4",
+  "createdAt": "2026-12-05T14:27:39.399Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Make a website for our NGO, we need a donate button with Razorpay and a blog. Content will come from our volunteers. Budget Rs 40,000.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "NGO Website Development",
+   "summary": "The client wants a website for their NGO featuring a donate button with Razorpay and a blog, with content provided by volunteers and a budget of Rs 40,000.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Build NGO website",
+     "detail": "Make a website for our NGO",
+     "evidence": [
+      {
+       "quote": "Make a website for our NGO",
+       "spans": [
+        {
+         "start": 0,
+         "end": 26
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Donate button with Razorpay",
+     "detail": "We need a donate button with Razorpay",
+     "evidence": [
+      {
+       "quote": "we need a donate button with Razorpay",
+       "spans": [
+        {
+         "start": 28,
+         "end": 65
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Include a blog",
+     "detail": "and a blog",
+     "evidence": [
+      {
+       "quote": "and a blog",
+       "spans": [
+        {
+         "start": 66,
+         "end": 76
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "content",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Volunteer content sourcing",
+     "detail": "Content will come from our volunteers",
+     "evidence": [
+      {
+       "quote": "Content will come from our volunteers",
+       "spans": [
+        {
+         "start": 78,
+         "end": 115
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Rs 40,000 budget",
+     "detail": "Budget Rs 40,000",
+     "evidence": [
+      {
+       "quote": "Budget Rs 40,000",
+       "spans": [
+        {
+         "start": 117,
+         "end": 133
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No deadline has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the target delivery date or deadline for the website.",
+     "field": "deadline",
+     "whyItMatters": "A deadline is needed to schedule development milestones and deployment.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Without a timeline, planning team capacity and hitting project goals becomes difficult."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "page",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number of pages or screens",
+     "detail": "The total page count or structure of the website is not defined.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify how many pages or screens the website needs to include.",
+     "field": "scope_size",
+     "whyItMatters": "Knowing the scope size is required to estimate development effort and fit within the budget.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Scope uncertainty can lead to misunderstandings about what is included in the fixed budget."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R5",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Integrating payment gateway processing requires allocating a portion of the total budget for setup and fees.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "NGO Website Development",
+    "isWorkingTitle": true
+   },
+   "overview": "The project is to build an NGO website with a donate button using Razorpay and a blog. Content for the website will come from volunteers, operating within a budget of Rs 40,000. Beyond these items, the details of the project are not yet fully defined.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Build NGO website",
+     "detail": "Make a website for our NGO",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Donate button with Razorpay",
+     "detail": "We need a donate button with Razorpay",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Include a blog",
+     "detail": "and a blog",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Volunteer content sourcing",
+     "detail": "Content will come from our volunteers",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Rs 40,000 budget",
+     "detail": "Budget Rs 40,000",
+     "sourceIds": [
+      "R5"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Build NGO website",
+       "detail": "Make a website for our NGO",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Donate button with Razorpay",
+       "detail": "We need a donate button with Razorpay",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "Include a blog",
+       "detail": "and a blog",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R7"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Volunteer content sourcing",
+       "detail": "Content will come from our volunteers",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R5",
+       "text": "Rs 40,000 budget",
+       "detail": "Budget Rs 40,000",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the website will include a standard set of pages such as Home, About Us, Donate, Blog, and Contact.",
+     "reason": "Needed to estimate work since the exact number of pages was not specified.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the project delivery timeline is four weeks from the start date.",
+     "reason": "Needed to plan the schedule because no project deadline was provided.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R5",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Build NGO website",
+    "detail": "Make a website for our NGO",
+    "sourceId": "R1",
+    "sourceQuote": "Make a website for our NGO",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Donate button with Razorpay",
+    "detail": "We need a donate button with Razorpay",
+    "sourceId": "R2",
+    "sourceQuote": "we need a donate button with Razorpay",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Include a blog",
+    "detail": "and a blog",
+    "sourceId": "R3",
+    "sourceQuote": "and a blog",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "How many pages or screens should the website include?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is your target delivery date for the website?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What counts as finished for this project, and who will review and approve the final work?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 43,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.72,
+     "contribution": 21.6,
+     "explanation": "5 confirmed vs 3 open item(s) (impact-weighted 1.9).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 5,
+    "unclear": 0,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 7262,
+   "timings": {
+    "extractionMs": 5215,
+    "communicationMs": 2046
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2442,
+     "outputTokens": 1274,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 969,
+     "outputTokens": 335,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

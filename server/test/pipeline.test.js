@@ -67,13 +67,14 @@ test('POST /api/analyze validates input length', async () => {
   });
 });
 
-test('POST /api/analyze in development mode returns clearly labelled sample data', { skip: !!process.env.GEMINI_API_KEY }, async () => {
+test('POST /api/analyze without an AI key returns a labelled quick check of the user’s own text', { skip: !!process.env.GEMINI_API_KEY }, async () => {
   await withServer(async (base) => {
     const res = await fetch(`${base}/api/analyze`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: 'Build me an online store with a blog and login.' }) });
     assert.equal(res.status, 200);
     const body = await res.json();
-    assert.equal(body.mode, 'sample');
-    assert.match(body.notice, /DEVELOPMENT MODE/);
-    assert.equal(body.originalText, SAMPLE_REQUEST, 'sample never pretends to analyse the user text');
+    assert.equal(body.mode, 'rules');
+    assert.match(body.notice, /Quick check without the AI/);
+    assert.equal(body.originalText, 'Build me an online store with a blog and login.', 'the quick check reviews the user’s own text');
+    assert.equal(body.analysis.requirements.filter((r) => r.status === 'confirmed').length, 0, 'the quick check never confirms anything');
   });
 });

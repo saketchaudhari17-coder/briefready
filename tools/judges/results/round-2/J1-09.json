@@ -1,0 +1,771 @@
+{
+ "case": {
+  "label": "School portal",
+  "text": "Please build a web portal for our school where parents can see attendance and fees. Must support Marathi and English. Login for parents and teachers.",
+  "confirm": [
+   "attendance",
+   "Marathi"
+  ],
+  "confirmSoft": [
+   "Login for parents and teachers"
+  ]
+ },
+ "status": 200,
+ "ms": 10007,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "\"attendance\" confirmed",
+   "\"Marathi\" confirmed"
+  ],
+  "summary": "5 confirmed · 0 unclear · 5 missing · 5 questions · 10.0 s"
+ },
+ "result": {
+  "id": "93a14b20-d1f5-4c83-b217-7530d18c3ea2",
+  "createdAt": "2026-12-05T14:30:24.871Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Please build a web portal for our school where parents can see attendance and fees. Must support Marathi and English. Login for parents and teachers.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "School Web Portal for Parents",
+   "summary": "The client requests a web portal for a school that allows parents to view attendance and fees, supports Marathi and English languages, and provides logins for parents and teachers.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Build a school web portal",
+     "detail": "Build a web portal for our school",
+     "evidence": [
+      {
+       "quote": "web portal for our school",
+       "spans": [
+        {
+         "start": 15,
+         "end": 40
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Attendance viewing feature",
+     "detail": "Parents can see attendance",
+     "evidence": [
+      {
+       "quote": "parents can see attendance",
+       "spans": [
+        {
+         "start": 47,
+         "end": 73
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Fees viewing feature",
+     "detail": "parents can see attendance and fees",
+     "evidence": [
+      {
+       "quote": "fees",
+       "spans": [
+        {
+         "start": 78,
+         "end": 82
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Marathi and English language support",
+     "detail": "Must support Marathi and English.",
+     "evidence": [
+      {
+       "quote": "Must support Marathi and English",
+       "spans": [
+        {
+         "start": 84,
+         "end": 116
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Login system for parents and teachers",
+     "detail": "Login for parents and teachers.",
+     "evidence": [
+      {
+       "quote": "Login for parents and teachers",
+       "spans": [
+        {
+         "start": 118,
+         "end": 148
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "page",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number of pages or screens",
+     "detail": "No page count or screen inventory has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the total number of pages or screens required for the portal.",
+     "field": "scope_size",
+     "whyItMatters": "Without knowing the number of pages or screens, the development effort cannot be accurately estimated.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Scope size is necessary to plan the development effort and estimate timeline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership and supply",
+     "detail": "It is not specified who provides the text, translations, and images for the portal.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the client or the developer will provide the content and translations.",
+     "field": "content_owner",
+     "whyItMatters": "Content readiness directly affects the ability to populate the bilingual portal on schedule.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Missing content ownership can stall development if text and translations are not available."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No delivery timeline or deadline has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the target deadline for completing and launching the portal.",
+     "field": "deadline",
+     "whyItMatters": "A deadline is required to plan resource allocation and delivery milestones.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 0.95,
+      "level": "low",
+      "rationale": "Without a deadline, delivery scheduling and prioritization are not possible."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No financial budget has been stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the budget allocated for this project.",
+     "field": "budget",
+     "whyItMatters": "Knowing the budget ensures the proposed architecture and scope align with financial constraints.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 0.8,
+      "level": "low",
+      "rationale": "Budget constraints dictate resource allocation and feature depth."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R6",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Displaying attendance requires designing and building the corresponding screen or page.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R3",
+     "to": "R6",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Displaying fees requires designing and building the corresponding screen or page.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "School Web Portal for Parents",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves building a school web portal that includes a login system for parents and teachers. The portal will feature attendance and fees viewing capabilities for parents. Additionally, it must support both Marathi and English languages.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Build a school web portal",
+     "detail": "Build a web portal for our school",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Attendance viewing feature",
+     "detail": "Parents can see attendance",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Fees viewing feature",
+     "detail": "parents can see attendance and fees",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Marathi and English language support",
+     "detail": "Must support Marathi and English.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Login system for parents and teachers",
+     "detail": "Login for parents and teachers.",
+     "sourceIds": [
+      "R5"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Build a school web portal",
+       "detail": "Build a web portal for our school",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Attendance viewing feature",
+       "detail": "Parents can see attendance",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "Fees viewing feature",
+       "detail": "parents can see attendance and fees",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R6"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Marathi and English language support",
+       "detail": "Must support Marathi and English.",
+       "sourceIds": [
+        "R4"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Login system for parents and teachers",
+       "detail": "Login for parents and teachers.",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R10"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will supply all text content and translations for both Marathi and English.",
+     "reason": "No information was provided regarding who is responsible for content and translation creation.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the project will follow a standard list of core screens including a login screen, teacher dashboard, and parent dashboard.",
+     "reason": "The exact number and type of pages were not specified.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R6",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R3",
+     "to": "R6",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Build a school web portal",
+    "detail": "Build a web portal for our school",
+    "sourceId": "R1",
+    "sourceQuote": "web portal for our school",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Attendance viewing feature",
+    "detail": "Parents can see attendance",
+    "sourceId": "R2",
+    "sourceQuote": "parents can see attendance",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Fees viewing feature",
+    "detail": "parents can see attendance and fees",
+    "sourceId": "R3",
+    "sourceQuote": "fees",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Could you list the specific pages or screens you expect to have in the portal?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is your target launch date for this portal?",
+    "group": "critical",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Will you provide the text and translations for Marathi and English, or should the developer handle that?",
+    "group": "design_content",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What needs to be finished for you to accept the portal as complete, and who will review it?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What is the total budget set aside for this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 48,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.64,
+     "contribution": 19.2,
+     "explanation": "5 confirmed vs 5 open item(s) (impact-weighted 2.8).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 1,
+     "contribution": 15,
+     "explanation": "2 confirmed vs 0 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 9,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 5,
+    "unclear": 0,
+    "missing": 5,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 10004,
+   "timings": {
+    "extractionMs": 7732,
+    "communicationMs": 2272
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2434,
+     "outputTokens": 1659,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1028,
+     "outputTokens": 421,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

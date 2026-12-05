@@ -1,0 +1,817 @@
+{
+ "case": {
+  "label": "Music video like an artist",
+  "text": "Can you edit a music video? Fast cuts, trendy transitions, the artist wants it to feel like a Travis Scott video.",
+  "lens": "video_editor",
+  "vague": [
+   "trendy"
+  ],
+  "vagueSoft": [
+   "like a Travis Scott video"
+  ]
+ },
+ "status": 200,
+ "ms": 8037,
+ "check": {
+  "fail": [],
+  "warn": [
+   "vague \"like a Travis Scott video\" not flagged"
+  ],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "8 questions",
+   "project type video_editor",
+   "vague \"trendy\" flagged"
+  ],
+  "summary": "3 confirmed · 1 unclear · 7 missing · 8 questions · 8.0 s"
+ },
+ "result": {
+  "id": "94321512-6437-47c0-96ac-72ce35aaa14c",
+  "createdAt": "2026-12-05T14:29:14.852Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Can you edit a music video? Fast cuts, trendy transitions, the artist wants it to feel like a Travis Scott video.",
+  "lens": {
+   "requested": "auto",
+   "id": "video_editor",
+   "label": "Video Editing & Post-Production",
+   "briefTitle": "Post-production specification",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Music Video Editing",
+   "summary": "The client wants to edit a music video featuring fast cuts and “trendy” (to be confirmed) transitions, styled like a Travis Scott video.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Edit a music video",
+     "detail": "The request asks to edit a music video.",
+     "evidence": [
+      {
+       "quote": "edit a music video",
+       "spans": [
+        {
+         "start": 8,
+         "end": 26
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Fast cuts and trendy transitions",
+     "detail": "The edit requires fast cuts and “trendy” (to be confirmed) transitions.",
+     "evidence": [
+      {
+       "quote": "Fast cuts, trendy transitions",
+       "spans": [
+        {
+         "start": 28,
+         "end": 57
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "design",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Travis Scott video style",
+     "detail": "The artist wants the video to feel like a Travis Scott video.",
+     "evidence": [
+      {
+       "quote": "feel like a Travis Scott video",
+       "spans": [
+        {
+         "start": 82,
+         "end": 112
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Target length of final video and runtime of source footage",
+     "detail": "No information has been provided regarding the target length of the final video or the duration of the source footage.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the target runtime of the final edited video and the duration of the raw source footage.",
+     "field": "scope_size",
+     "whyItMatters": "Editing time and pacing scale directly with source footage volume and final video duration.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Without knowing the scale of the footage, estimating the editing effort and pricing is impossible."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Aspect ratio and resolution",
+     "detail": "The request does not specify the aspect ratio or resolution for the final video output.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define whether the video should be formatted in horizontal, vertical, or square aspect ratios and at what resolution.",
+     "field": "platform",
+     "whyItMatters": "Aspect ratio dictates framing, cropping, and sequence setup before editing begins.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Editing in the wrong aspect ratio would require reframing the entire project."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "client_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Source footage delivery method",
+     "detail": "The request does not state how the source footage will be supplied to the editor.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify how the raw footage files will be transferred.",
+     "field": "responsibilities",
+     "whyItMatters": "Large video files require a reliable cloud transfer method or hard drive delivery plan.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 0,
+       "deliveryRisk": 1
+      },
+      "score": 1,
+      "level": "low",
+      "rationale": "Work cannot start without accessing the raw media files."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Music licensing and supply",
+     "detail": "It is not specified who supplies or licenses the audio track.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify if the client provides the audio track and whether they hold the rights for it.",
+     "field": "asset_owner",
+     "whyItMatters": "The edit is built directly to the rhythm and beat of the supplied music track.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "An edit cannot proceed without the final audio track to sync cuts."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Revision rounds included",
+     "detail": "The request does not state how many revision rounds are included in the project scope.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define the number of included revision rounds before additional fees apply.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without a revision limit, feedback cycles can prolong the project indefinitely.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.05,
+      "level": "low",
+      "rationale": "Uncapped revisions can destroy project profitability and timeline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No delivery deadline has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the target delivery date for the completed music video.",
+     "field": "deadline",
+     "whyItMatters": "Scheduling and turnaround time depend entirely on the required delivery date.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Without a schedule, resource allocation and delivery planning are unconstrained."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget information has been provided.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Provide the allocated budget for this video editing project.",
+     "field": "budget",
+     "whyItMatters": "Budget determines the level of complexity, color grading, and visual effects that can be provided.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 0.8,
+      "level": "low",
+      "rationale": "Commercial terms must align with the effort required for a heavily styled edit."
+     },
+     "flags": []
+    },
+    {
+     "id": "R11",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "“trendy” needs a clear meaning",
+     "detail": "The request says “trendy” in “Fast cuts, trendy transitions”, which different people read differently.",
+     "evidence": [
+      {
+       "found": true,
+       "quote": "trendy",
+       "spans": [
+        {
+         "start": 39,
+         "end": 45
+        }
+       ],
+       "matchedText": "trendy"
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Can you point to an example of the style you mean?",
+     "field": "design_direction",
+     "whyItMatters": "A vague word left unasked becomes a guess, and a guess is the most common reason for rework.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 0,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1,
+      "level": "low",
+      "rationale": "Vague wording."
+     },
+     "flags": [
+      "Added by BriefReady’s vague-word check: this word is vague in nearly every request."
+     ]
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R7",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Fast cuts and trendy transitions depend on having the final audio track to cut to the beat.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R4",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Editing work cannot be scoped or priced without knowing the duration of the source footage and final video.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Music Video Editing",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves editing a music video featuring fast cuts and “trendy” (to be confirmed) transitions. The artist wants the video to feel like a Travis Scott video. Beyond these points, specific project details are not yet provided.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Edit a music video",
+     "detail": "The request asks to edit a music video.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Fast cuts and trendy transitions",
+     "detail": "The edit requires fast cuts and “trendy” (to be confirmed) transitions.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Travis Scott video style",
+     "detail": "The artist wants the video to feel like a Travis Scott video.",
+     "sourceIds": [
+      "R3"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Edit a music video",
+       "detail": "The request asks to edit a music video.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Fast cuts and trendy transitions",
+       "detail": "The edit requires fast cuts and “trendy” (to be confirmed) transitions.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Travis Scott video style",
+       "detail": "The artist wants the video to feel like a Travis Scott video.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R11"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R10"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R4",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R11",
+     "kind": "unclear"
+    },
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will supply the audio track with proper usage rights.",
+     "reason": "An audio track is mandatory to edit a music video.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the final video will be delivered in standard horizontal 1080p resolution.",
+     "reason": "Resolution and aspect ratio need to be defined before export.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R7",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R4",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Edit a music video",
+    "detail": "The request asks to edit a music video.",
+    "sourceId": "R1",
+    "sourceQuote": "edit a music video",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Fast cuts and trendy transitions",
+    "detail": "The edit requires fast cuts and “trendy” (to be confirmed) transitions.",
+    "sourceId": "R2",
+    "sourceQuote": "Fast cuts, trendy transitions",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Could you provide the audio track and confirm that you hold the rights to use it?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is the expected length of the final video, and how much raw footage do you have?",
+    "group": "critical",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Should the video be horizontal, vertical, or square, and at what resolution do you need it?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What is your target delivery date for the completed music video?",
+    "group": "critical",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Could you point to 2-3 specific video examples that show the exact style you mean by \"trendy\"?",
+    "group": "design_content",
+    "relatedIds": [
+     "R11"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "How do you plan to send the raw footage files to us?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q7",
+    "text": "How many rounds of changes are included in this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q8",
+    "text": "What is your allocated budget for this video editing project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 22,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.4,
+     "contribution": 12,
+     "explanation": "3 confirmed vs 8 open item(s) (impact-weighted 4.5).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "1 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 10,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 7,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 8033,
+   "timings": {
+    "extractionMs": 5573,
+    "communicationMs": 2459
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2437,
+     "outputTokens": 1973,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1117,
+     "outputTokens": 615,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

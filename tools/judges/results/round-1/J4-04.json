@@ -1,0 +1,608 @@
+{
+ "case": {
+  "label": "Deck professional + modern",
+  "text": "Make our pitch deck look professional and modern, 15 slides, investor meeting on Monday.",
+  "lens": "designer",
+  "vague": [
+   "modern"
+  ],
+  "vagueSoft": [
+   "professional"
+  ],
+  "confirm": [
+   "15 slides"
+  ]
+ },
+ "status": 200,
+ "ms": 10088,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "project type designer",
+   "vague \"modern\" flagged",
+   "\"15 slides\" confirmed"
+  ],
+  "summary": "2 confirmed · 1 unclear · 4 missing · 5 questions · 10.1 s"
+ },
+ "result": {
+  "id": "2b1f5e35-c237-402c-be8e-ed9168e0d579",
+  "createdAt": "2026-12-05T14:00:24.367Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Make our pitch deck look professional and modern, 15 slides, investor meeting on Monday.",
+  "lens": {
+   "requested": "auto",
+   "id": "designer",
+   "label": "Brand & Graphic Design",
+   "briefTitle": "Brand & design deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Investor Pitch Deck Design",
+   "summary": "The client wants a 15-slide pitch deck designed to look professional and modern for an investor meeting scheduled on Monday.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "15-slide pitch deck",
+     "detail": "The project consists of 15 slides.",
+     "evidence": [
+      {
+       "quote": "15 slides",
+       "spans": [
+        {
+         "start": 50,
+         "end": 59
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Investor meeting on Monday",
+     "detail": "The investor meeting is on Monday.",
+     "evidence": [
+      {
+       "quote": "investor meeting on Monday",
+       "spans": [
+        {
+         "start": 61,
+         "end": 87
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Professional and modern look",
+     "detail": "The client requests a professional and modern look without specific brand guidelines or stylistic preferences.",
+     "evidence": [
+      {
+       "quote": "professional and modern",
+       "spans": [
+        {
+         "start": 25,
+         "end": 48
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify what specific design style, brand colors, or visual references constitute 'professional and modern' for this company.",
+     "field": "design_direction",
+     "whyItMatters": "Guessing the design direction risks delivering a visual style that does not align with the company's brand or investor expectations.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "A misunderstanding of the desired design direction will require redoing the entire visual layout of all slides right before the Monday deadline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Deliverable file formats",
+     "detail": "No specific final file formats were requested.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm whether the final deck should be delivered as a native presentation file, PDF, or editable format.",
+     "field": "feature_details",
+     "whyItMatters": "Without knowing the required file formats, the final deliverable may not be compatible with the software used during the investor meeting.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 0,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 1.1,
+      "level": "low",
+      "rationale": "Delivering the wrong format could prevent the client from presenting or editing the slides effectively."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership and text supply",
+     "detail": "The request does not state whether text and data for the 15 slides are already written or if copywriting is needed.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the client will provide all slide copy or if content writing is required.",
+     "field": "content_owner",
+     "whyItMatters": "Design work cannot proceed efficiently without finalized slide content.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 3
+      },
+      "score": 2.5,
+      "level": "high",
+      "rationale": "Missing content blocks the layout process entirely and threatens the tight Monday timeline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Revision rounds",
+     "detail": "The request does not specify how many revision rounds are included.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define the number of included revision rounds before the deadline.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Uncapped revisions before a tight deadline can jeopardize delivery.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without a defined feedback limit, endless adjustments could make meeting the Monday deadline impossible."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the allocated budget for this design project.",
+     "field": "budget",
+     "whyItMatters": "Budget constraints help determine the level of custom graphic design and asset creation possible.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 0,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 0.4,
+      "level": "low",
+      "rationale": "Working without a budget leaves financial expectations unaligned."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R5",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Designing the 15 slides depends on having the content provided.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Investor Pitch Deck Design",
+    "isWorkingTitle": true
+   },
+   "overview": "The project consists of 15 slides for an investor pitch deck. The investor meeting is scheduled for Monday.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "15-slide pitch deck",
+     "detail": "The project consists of 15 slides.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Investor meeting on Monday",
+     "detail": "The investor meeting is on Monday.",
+     "sourceIds": [
+      "R2"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R3",
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "15-slide pitch deck",
+       "detail": "The project consists of 15 slides.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [
+      "R4"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Investor meeting on Monday",
+       "detail": "The investor meeting is on Monday.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R4",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will supply all final slide copy and text content.",
+     "reason": "Needed to determine the scope of writing work required before starting layout design.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the final deck will be delivered in both native presentation format and PDF.",
+     "reason": "Needed to know export requirements for the final deliverables.",
+     "relatedIds": [
+      "R4"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R5",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "15-slide pitch deck",
+    "detail": "The project consists of 15 slides.",
+    "sourceId": "R1",
+    "sourceQuote": "15 slides",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Will you provide all slide copy, or do you need content writing services included?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What file formats do you need for the final deliverables, such as a native presentation file, PDF, or editable format?",
+    "group": "functional",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Could you share 2-3 reference decks or specific brand guidelines that represent your definition of 'professional and modern'?",
+    "group": "design_content",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "How many revision rounds do you require before the final delivery?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What is the allocated budget for this pitch deck design project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 50,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.42,
+     "contribution": 12.6,
+     "explanation": "2 confirmed vs 5 open item(s) (impact-weighted 2.8).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "1 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 2,
+    "unclear": 1,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 10083,
+   "timings": {
+    "extractionMs": 8043,
+    "communicationMs": 2040
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2245,
+     "outputTokens": 1418,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 863,
+     "outputTokens": 443,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

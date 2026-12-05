@@ -1,0 +1,587 @@
+{
+ "case": {
+  "label": "Four pages in 15 days",
+  "text": "Website simple rakhna, 4 pages: Home, About, Products, Contact. 15 din mein deliver karo.",
+  "confirm": [
+   "4 pages",
+   "15 din"
+  ]
+ },
+ "status": 200,
+ "ms": 5413,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "4 questions",
+   "\"4 pages\" confirmed",
+   "\"15 din\" confirmed"
+  ],
+  "summary": "2 confirmed · 1 unclear · 3 missing · 4 questions · 5.4 s"
+ },
+ "result": {
+  "id": "3530ac6d-a53a-4ce4-a454-18789ec9334e",
+  "createdAt": "2026-12-05T14:29:37.748Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Website simple rakhna, 4 pages: Home, About, Products, Contact. 15 din mein deliver karo.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Four Page Website Development",
+   "summary": "The client wants a simple website with four pages consisting of Home, About, Products, and Contact, delivered within fifteen days.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Simple design approach",
+     "detail": "The request asks to keep the website simple.",
+     "evidence": [
+      {
+       "quote": "simple rakhna",
+       "spans": [
+        {
+         "start": 8,
+         "end": 21
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify what specific design or architectural simplicity is expected.",
+     "field": "design_direction",
+     "whyItMatters": "Without knowing what simple means, the visual style and technical complexity cannot be properly aligned with expectations.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Misunderstanding the intended level of simplicity could lead to wasted design effort and rework."
+     },
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "page",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Four page structure",
+     "detail": "The website must contain four pages: Home, About, Products, and Contact.",
+     "evidence": [
+      {
+       "quote": "4 pages: Home, About, Products, Contact",
+       "spans": [
+        {
+         "start": 23,
+         "end": 62
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Fifteen day delivery",
+     "detail": "The project must be delivered in 15 days.",
+     "evidence": [
+      {
+       "quote": "15 din mein deliver karo",
+       "spans": [
+        {
+         "start": 64,
+         "end": 88
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership",
+     "detail": "No mention is made of who provides the text and images for the four pages.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the client will provide all text and images or if content creation is required.",
+     "field": "content_owner",
+     "whyItMatters": "Content availability directly impacts the design process and the 15-day delivery timeline.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 3
+      },
+      "score": 2.15,
+      "level": "high",
+      "rationale": "Lacking content delays page assembly and threatens the tight fifteen-day schedule."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Hosting and domain configuration",
+     "detail": "No information is provided regarding where the website will be hosted or which domain it will use.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm hosting provider details and domain access information.",
+     "field": "hosting",
+     "whyItMatters": "Deployment and final delivery depend on having access to a hosting environment and domain.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Deployment cannot be completed without knowing the target hosting platform."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R4",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "The four pages cannot be fully built without their respective content.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Four Page Website Development",
+    "isWorkingTitle": true
+   },
+   "overview": "This project involves the development of a four-page website consisting of Home, About, Products, and Contact pages. The project must be completed and delivered within a fifteen-day timeframe.",
+   "confirmedRequirements": [
+    {
+     "id": "R2",
+     "text": "Four page structure",
+     "detail": "The website must contain four pages: Home, About, Products, and Contact.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Fifteen day delivery",
+     "detail": "The project must be delivered in 15 days.",
+     "sourceIds": [
+      "R3"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Four page structure",
+       "detail": "The website must contain four pages: Home, About, Products, and Contact.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R1"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Four page structure",
+       "detail": "The website must contain four pages: Home, About, Products, and Contact.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Fifteen day delivery",
+       "detail": "The project must be delivered in 15 days.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R4",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R1",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume you will supply all the necessary text and images for the four pages.",
+     "reason": "Required to plan work if content ownership is not specified.",
+     "relatedIds": [
+      "R4"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume you will provide hosting and domain access details when the site is ready for deployment.",
+     "reason": "Needed to know how and where the website will be published.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R4",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Four page structure",
+    "detail": "The website must contain four pages: Home, About, Products, and Contact.",
+    "sourceId": "R2",
+    "sourceQuote": "4 pages: Home, About, Products, Contact",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Will you provide all text and images for the four pages, or do you need content creation to be included?",
+    "group": "critical",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Could you share your hosting provider details and domain access information so the site can be set up?",
+    "group": "functional",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Could you share 2-3 reference websites or describe the specific design style you expect for the simple design approach?",
+    "group": "design_content",
+    "relatedIds": [
+     "R1"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What needs to be true for you to consider this website finished, and who will give the final sign-off?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 53,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.42,
+     "contribution": 12.6,
+     "explanation": "2 confirmed vs 4 open item(s) (impact-weighted 2.8).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "1 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 5,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 2,
+    "unclear": 1,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 5411,
+   "timings": {
+    "extractionMs": 3812,
+    "communicationMs": 1598
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2428,
+     "outputTokens": 1033,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 949,
+     "outputTokens": 424,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

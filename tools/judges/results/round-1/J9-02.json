@@ -1,0 +1,598 @@
+{
+ "case": {
+  "label": "Sponsored reel, fully specified",
+  "text": "Sponsored Instagram reel: 1 reel, 30-45 seconds, vertical, featuring our ZenBrew cold coffee. Post on 12 Feb 2027 at 7 pm IST. Fee ₹25,000, paid within 7 days of posting. We get usage rights for paid ads for 3 months. Script and draft due 8 Feb for our approval, one revision round. Disclose with #ad.",
+  "lens": "creator",
+  "minConfirmed": 6,
+  "maxQuestions": 5
+ },
+ "status": 200,
+ "ms": 26453,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "1 questions",
+   "project type creator"
+  ],
+  "summary": "6 confirmed · 0 unclear · 1 missing · 1 questions · 26.5 s"
+ },
+ "result": {
+  "id": "bf91c3b5-ed2d-4752-b768-0b36809c7cda",
+  "createdAt": "2026-12-05T13:56:52.655Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "originalText": "Sponsored Instagram reel: 1 reel, 30-45 seconds, vertical, featuring our ZenBrew cold coffee. Post on 12 Feb 2027 at 7 pm IST. Fee ₹25,000, paid within 7 days of posting. We get usage rights for paid ads for 3 months. Script and draft due 8 Feb for our approval, one revision round. Disclose with #ad.",
+  "lens": {
+   "requested": "auto",
+   "id": "creator",
+   "label": "Creator & Influencer Sponsorship",
+   "briefTitle": "Sponsorship deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "ZenBrew Instagram Reel Sponsorship",
+   "summary": "The client requires a 30-45 second vertical Instagram reel featuring ZenBrew cold coffee to be posted on 12 Feb 2027 at 7 pm IST with #ad disclosure. A fee of ₹25,000 will be paid within 7 days of posting, with 3 months of paid ad usage rights granted. Script and draft approval with one revision round is required by 8 Feb.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Instagram Reel Deliverable and Format",
+     "detail": "One vertical Instagram reel, 30-45 seconds long, featuring ZenBrew cold coffee.",
+     "evidence": [
+      {
+       "quote": "1 reel, 30-45 seconds, vertical, featuring our ZenBrew cold coffee",
+       "spans": [
+        {
+         "start": 26,
+         "end": 92
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Posting Date and Time",
+     "detail": "The reel must be posted on 12 Feb 2027 at 7 pm IST.",
+     "evidence": [
+      {
+       "quote": "Post on 12 Feb 2027 at 7 pm IST",
+       "spans": [
+        {
+         "start": 94,
+         "end": 125
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Fee and Payment Schedule",
+     "detail": "Fee of ₹25,000, payable within 7 days of posting.",
+     "evidence": [
+      {
+       "quote": "Fee ₹25,000, paid within 7 days of posting",
+       "spans": [
+        {
+         "start": 127,
+         "end": 169
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "constraint",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Paid Ad Usage Rights",
+     "detail": "Client receives rights to use the content for paid ads for 3 months.",
+     "evidence": [
+      {
+       "quote": "We get usage rights for paid ads for 3 months",
+       "spans": [
+        {
+         "start": 171,
+         "end": 216
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "acceptance",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Script and Draft Approval Schedule",
+     "detail": "Script and video draft must be submitted by 8 Feb for client approval, including one revision round.",
+     "evidence": [
+      {
+       "quote": "Script and draft due 8 Feb for our approval, one revision round",
+       "spans": [
+        {
+         "start": 218,
+         "end": 281
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "constraint",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Sponsorship Disclosure",
+     "detail": "The post must include disclosure using #ad.",
+     "evidence": [
+      {
+       "quote": "Disclose with #ad",
+       "spans": [
+        {
+         "start": 283,
+         "end": 300
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "client_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Product Delivery Schedule",
+     "detail": "No delivery date or arrangement is specified for getting the ZenBrew cold coffee product to the creator.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify when and how the ZenBrew cold coffee product will be delivered to the creator.",
+     "field": "deadline",
+     "whyItMatters": "The creator needs the physical product in hand before filming the draft due on 8 Feb.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 3,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 2.15,
+      "level": "high",
+      "rationale": "If product delivery is delayed, the creator cannot meet the 8 Feb draft deadline or the 12 Feb post date."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R5",
+     "to": "R7",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Filming and submitting the video draft by 8 Feb depends on receiving the physical product first.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R2",
+     "to": "R5",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Posting on 12 Feb requires prior approval of the script and draft due 8 Feb.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "ZenBrew Instagram Reel Sponsorship",
+    "isWorkingTitle": true
+   },
+   "overview": "This project involves creating one vertical Instagram Reel of 30-45 seconds featuring ZenBrew cold coffee, scheduled to be posted on 12 February 2027 at 7:00 PM IST with the #ad disclosure tag. The script and video draft are due by 8 February for client approval, which includes one round of revisions. The agreed fee is ₹25,000 payable within 7 days of posting, and grants the client paid advertisement usage rights for 3 months.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Instagram Reel Deliverable and Format",
+     "detail": "One vertical Instagram reel, 30-45 seconds long, featuring ZenBrew cold coffee.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Posting Date and Time",
+     "detail": "The reel must be posted on 12 Feb 2027 at 7 pm IST.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Fee and Payment Schedule",
+     "detail": "Fee of ₹25,000, payable within 7 days of posting.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Paid Ad Usage Rights",
+     "detail": "Client receives rights to use the content for paid ads for 3 months.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Script and Draft Approval Schedule",
+     "detail": "Script and video draft must be submitted by 8 Feb for client approval, including one revision round.",
+     "sourceIds": [
+      "R5"
+     ]
+    },
+    {
+     "id": "R6",
+     "text": "Sponsorship Disclosure",
+     "detail": "The post must include disclosure using #ad.",
+     "sourceIds": [
+      "R6"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Instagram Reel Deliverable and Format",
+       "detail": "One vertical Instagram reel, 30-45 seconds long, featuring ZenBrew cold coffee.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Fee and Payment Schedule",
+       "detail": "Fee of ₹25,000, payable within 7 days of posting.",
+       "sourceIds": [
+        "R3"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "Paid Ad Usage Rights",
+       "detail": "Client receives rights to use the content for paid ads for 3 months.",
+       "sourceIds": [
+        "R4"
+       ]
+      },
+      {
+       "id": "R6",
+       "text": "Sponsorship Disclosure",
+       "detail": "The post must include disclosure using #ad.",
+       "sourceIds": [
+        "R6"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Posting Date and Time",
+       "detail": "The reel must be posted on 12 Feb 2027 at 7 pm IST.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [
+      {
+       "id": "R5",
+       "text": "Script and Draft Approval Schedule",
+       "detail": "Script and video draft must be submitted by 8 Feb for client approval, including one revision round.",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R7",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will deliver the ZenBrew cold coffee product to the creator by 4 February 2027.",
+     "reason": "The creator requires physical product access several days before the 8 February script and video draft deadline to allow time for scripting, filming, and editing.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R5",
+     "to": "R7",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R2",
+     "to": "R5",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Instagram Reel Deliverable and Format",
+    "detail": "One vertical Instagram reel, 30-45 seconds long, featuring ZenBrew cold coffee.",
+    "sourceId": "R1",
+    "sourceQuote": "1 reel, 30-45 seconds, vertical, featuring our ZenBrew cold coffee",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "When and by what shipping method will the ZenBrew cold coffee product be delivered to the creator to ensure sufficient time for production before the 8 February draft submission deadline?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 63,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.86,
+     "contribution": 25.8,
+     "explanation": "6 confirmed vs 1 open item(s) (impact-weighted 1).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "A timeline is stated but 1 timeline question(s) remain.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "1 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 6,
+    "unclear": 0,
+    "missing": 1,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 26452,
+   "timings": {
+    "extractionMs": 16606,
+    "communicationMs": 9844
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2318,
+     "outputTokens": 1493,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash"
+    },
+    {
+     "inputTokens": 867,
+     "outputTokens": 230,
+     "stage": "communication",
+     "model": "gemini-3.5-flash"
+    }
+   ]
+  }
+ }
+}

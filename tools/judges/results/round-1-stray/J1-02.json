@@ -1,0 +1,770 @@
+{
+ "case": {
+  "label": "Bakery, simple + ASAP",
+  "text": "Need a simple website for my bakery, should look clean and be ready ASAP. We want an online order form.",
+  "vague": [
+   "ASAP"
+  ],
+  "vagueSoft": [
+   "simple",
+   "clean"
+  ],
+  "confirm": [
+   "online order form"
+  ]
+ },
+ "status": 200,
+ "ms": 11960,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "7 questions",
+   "vague \"ASAP\" flagged",
+   "\"online order form\" confirmed"
+  ],
+  "summary": "2 confirmed · 3 unclear · 5 missing · 7 questions · 12.0 s"
+ },
+ "result": {
+  "id": "7d31e563-85d1-40b0-a419-8284d60351f4",
+  "createdAt": "2026-12-05T14:18:20.357Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Need a simple website for my bakery, should look clean and be ready ASAP. We want an online order form.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Bakery Website with Order Form",
+   "summary": "The client needs a simple and clean website for their bakery featuring an online order form, delivered as soon as possible.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Bakery Website",
+     "detail": "The client requests a website for a bakery.",
+     "evidence": [
+      {
+       "quote": "website for my bakery",
+       "spans": [
+        {
+         "start": 14,
+         "end": 35
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Online Order Form",
+     "detail": "The website must include an online order form.",
+     "evidence": [
+      {
+       "quote": "online order form",
+       "spans": [
+        {
+         "start": 85,
+         "end": 102
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Simple Design Scope",
+     "detail": "The client describes the website as simple.",
+     "evidence": [
+      {
+       "quote": "simple website",
+       "spans": [
+        {
+         "start": 7,
+         "end": 21
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the specific number of pages, sections, and exact design layout expected for the simple website.",
+     "field": "scope_size",
+     "whyItMatters": "Without knowing what is included in 'simple', estimating time and cost accurately is impossible.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Misunderstanding the scope and design expectations will lead to significant rework."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Clean Aesthetic",
+     "detail": "The client wants the website to look clean.",
+     "evidence": [
+      {
+       "quote": "look clean",
+       "spans": [
+        {
+         "start": 44,
+         "end": 54
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the specific visual style, color palette, or reference sites that define 'clean'.",
+     "field": "design_direction",
+     "whyItMatters": "Clean is subjective and can lead to multiple design iterations if not defined.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 0.9,
+      "level": "low",
+      "rationale": "Vague visual direction risks building a design the client dislikes, requiring a complete restyle."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "ASAP Timeline",
+     "detail": "The client states the website should be ready ASAP.",
+     "evidence": [
+      {
+       "quote": "ready ASAP",
+       "spans": [
+        {
+         "start": 62,
+         "end": 72
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Establish a fixed target completion date or specific timeframe instead of ASAP.",
+     "field": "deadline",
+     "whyItMatters": "ASAP does not provide an actionable delivery date for resource planning.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 1.2,
+      "level": "medium",
+      "rationale": "Lack of a concrete deadline creates scheduling uncertainty and delivery pressure."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "page",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number of Pages",
+     "detail": "No page count or structural breakdown is specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Determine how many pages or views the website needs.",
+     "field": "scope_size",
+     "whyItMatters": "Development effort depends directly on the total number of pages required.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 3,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.25,
+      "level": "high",
+      "rationale": "Building the wrong number of pages will disrupt the project plan and timeline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content Ownership",
+     "detail": "It is not specified who provides the text, product descriptions, and images.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the client or the developer will supply text and images.",
+     "field": "content_owner",
+     "whyItMatters": "Missing content can halt development progress while waiting for materials.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without agreed content responsibilities, launch dates can slip while waiting for assets."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project Budget",
+     "detail": "No financial budget has been provided.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the available budget or pricing expectations for this project.",
+     "field": "budget",
+     "whyItMatters": "Budget constraints dictate the level of customization and feature depth feasible.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.15,
+      "level": "low",
+      "rationale": "Proposing a solution without knowing the budget can lead to mismatched expectations."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Payment Provider",
+     "detail": "No payment gateway or processor is mentioned for the online order form.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify if orders require online payment processing and which provider to use.",
+     "field": "payment_provider",
+     "whyItMatters": "Integrating checkout functionality requires a designated payment gateway.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Order forms often require payment handling, which impacts technical architecture."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R9",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "The online order form feature depends on deciding whether payment processing is required.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Bakery Website with Order Form",
+    "isWorkingTitle": true
+   },
+   "overview": "The project is to build a bakery website that includes an online order form. Currently, the project details are very limited, and several core requirements still need to be defined.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Bakery Website",
+     "detail": "The client requests a website for a bakery.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Online Order Form",
+     "detail": "The website must include an online order form.",
+     "sourceIds": [
+      "R2"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Bakery Website",
+       "detail": "The client requests a website for a bakery.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Online Order Form",
+       "detail": "The website must include an online order form.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [
+      "R6"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R3",
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R10"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "unclear"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R4",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will supply all text and images for the website.",
+     "reason": "Needed to estimate content preparation time and tasks.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume orders submitted through the form are sent via email without online payment processing.",
+     "reason": "Needed to determine whether to integrate a payment gateway.",
+     "relatedIds": [
+      "R9"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R9",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Bakery Website",
+    "detail": "The client requests a website for a bakery.",
+    "sourceId": "R1",
+    "sourceQuote": "website for my bakery",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Online Order Form",
+    "detail": "The website must include an online order form.",
+    "sourceId": "R2",
+    "sourceQuote": "online order form",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Do customers need to pay online when placing an order, and if so, which payment service should we use?",
+    "group": "critical",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "How many pages or sections should the website have?",
+    "group": "critical",
+    "relatedIds": [
+     "R6",
+     "R3"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Could you share 2-3 reference websites that represent the visual style and design you want?",
+    "group": "critical",
+    "relatedIds": [
+     "R3",
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What is your target launch date or deadline for this project?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Will you provide the text and images for the website, or do you need us to create them?",
+    "group": "design_content",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "What needs to be completed for you to consider the project finished, and who will review and approve it?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q7",
+    "text": "What is your budget range for this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 15,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.27,
+     "contribution": 8.1,
+     "explanation": "2 confirmed vs 8 open item(s) (impact-weighted 5.4).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.33,
+     "contribution": 6.6,
+     "explanation": "1 confirmed vs 2 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 9,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 2,
+    "unclear": 3,
+    "missing": 5,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 11954,
+   "timings": {
+    "extractionMs": 5335,
+    "communicationMs": 6619
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2432,
+     "outputTokens": 1732,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1073,
+     "outputTokens": 508,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

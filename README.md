@@ -1,140 +1,171 @@
 # BriefReady
 
-AI-powered project requirement analysis. Paste an unstructured client request and get an
-evidence-backed, editable project brief: confirmed requirements (with exact quotes), unclear
-wording, missing decisions, contradictions, impact priorities and client-ready questions.
+Paste a client's project request (a chat message or an email). BriefReady shows:
 
-> **Don't assume. Understand before you build.**
+- what the client actually asked for, quoted word for word;
+- what is vague;
+- what they have not decided yet;
+- where they contradict themselves.
 
-## Status
+It then drafts a brief and a checklist that use confirmed details only. Everything else reads "TO BE CONFIRMED". It also lists the questions to send the client, ready to paste into an email or WhatsApp.
 
-| Phase | Scope | State |
+Live: https://briefready-gamma.vercel.app
+
+> Don't assume. Understand before you build.
+
+## What a user gets
+
+| Stage | Contents |
+|---|---|
+| 1. Understood | The request in plain words, and every point labelled Confirmed, Unclear or Missing. Confirmed and Unclear points quote the client's own words, highlighted in the original text. |
+| 2. Clarify | Vague words ("modern", "ASAP", "jaldi", "like Nike"), missing decisions and contradictions, ordered by impact. "Terms to agree" warns about risky wording (unlimited revisions, payment after launch, "exposure", rush) and gives the exact quote and a polite reply. |
+| 3. Scope and ideas | Paste the client's reply: each change is marked new, modified, removed or resolves an open point. Nothing changes until you accept it. |
+| 4. Final brief | An editable brief and checklist built from confirmed points only, with open fields marked TO BE CONFIRMED. Questions copy as an email, a WhatsApp message or a plain list. Export PDF prints the brief only. |
+
+A **project type** (Auto-detect, Web & app, Creator sponsorship, Video editing, Brand & design) adds that trade's checks: for example usage rights for a sponsored reel, or aspect ratio for an edit. See [docs/industry-lens.md](docs/industry-lens.md).
+
+If the AI is busy or out of quota, the user still gets a **quick check** of their own text:
+
+- vague words, missing decisions and risky terms are found by rules;
+- nothing is marked Confirmed;
+- the result is labelled as a quick check.
+
+## Repository layout
+
+```
+site/     The deployed website (static). See "About site/" below.
+server/   The engine: Node + Express 5 + Zod + @google/genai. Deployed as a Vercel service at /api.
+client/   An earlier React app for the same engine (not deployed; kept for reference).
+tools/    Patch scripts for site/, the review council and the judges' test harness.
+docs/     Design system, industry lens, 3D section, plain copy, review council report.
+blender/  Source of the 3D "how it works" video.
+```
+
+### About `site/`
+
+`site/` holds a **production build** of the BriefReady web app (a Vite/React bundle, `site/assets/index-Dt7X07D1.js`), committed as built output. Its source is not in this repository. We change it in three documented ways:
+
+1. **Exact string patches.**
+   - Scripts: `tools/plain-copy.cjs` for plain wording and `tools/council-patches.cjs` for the review council's fixes.
+   - Each replacement must match exactly once, or nothing is written.
+   - Running a script again changes nothing. A test (`server/test/site-scripts.test.js`) checks that the shipped bundle carries every patch.
+2. **Companion scripts and stylesheets**, loaded by `site/index.html`:
+   - `lens.js` and `lens.css`: the project type.
+   - `engine-scroll.js` and `engine-scroll.css`: the 3D section.
+   - `workspace-fixes.js`: field sizing and stage scrolling.
+   - `council-fixes.js` and `council-fixes.css`: the council's UI fixes.
+3. **Same-origin API.** The bundle calls `/api`, which Vercel routes to `server/`.
+
+## The engine (`POST /api/analyse`)
+
+Two model calls. Everything else is deterministic code with tests. **No model is trained or fine-tuned**: a pretrained Gemini model follows written instructions (prompt v3), and code checks what it returns.
+
+| Step | Where | What |
 |---|---|---|
-| 1 | Workspace inspection | Done |
-| 2 | Project foundation (client, server, env, connectivity) | Done |
-| 3 | AI engine (Gemini, prompts, validation, evidence verification) | Done |
-| 4 | Core screens | Next |
-| 5 | Differentiating features | — |
-| 6 | Polish, responsive, PDF export | — |
-| 7 | Test dataset and end-to-end testing | — |
-| 8 | Deployment | — |
+| Mask | `server/src/ai/pii.js` | Emails and phone numbers are replaced with `EMAIL_1` / `PHONE_1` before any AI call, and restored afterwards. |
+| 1. Extraction | Gemini, `server/src/ai/prompts.js` (+ `lenses.js` when a project type is set) | Points labelled confirmed / unclear / missing with verbatim quotes; contradictions; impact factors; instructions hidden in the request. |
+| 2. Validation | `server/src/validate/` | Every quote is located in the original text and given character offsets. A confirmed point with no locatable quote becomes Needs review. Both sides of a contradiction are held open. |
+| 3. Website checks (project type set) | `server/src/analysis/completeness.js` | Add "what counts as done" when missing. Words that are vague in nearly every request become their own Unclear point, even inside a confirmed quote. Two differing budget figures become a conflict. Add a currency question. These checks only add open points; they never confirm anything. |
+| 4. Communication | Gemini | Overview from confirmed points only; questions linked to open points, in plain words and the client's language; assumptions that need approval. |
+| 5. Assembly | `server/src/analysis/` | Brief sections and checklist from confirmed points only. The overview tags any unclear word "(to be confirmed)". Assumptions that name a tool the client never mentioned are dropped. Terms guard (`riskFlags.js`). |
+| 6. Invariants | `server/src/validate/invariants.js` | Final check of the guarantees above. A violation fails the request rather than return a misleading brief. |
 
-## Structure
+**Resilience.**
+- Model output is schema-validated with one corrective retry and is never invented on failure.
+- An overloaded model is skipped for 60 s and the next one in `GEMINI_FALLBACK_MODELS` is tried.
+- Analyses stop at 58 s (Vercel's limit is 60 s).
+- If no model answers, the quick check (`server/src/ai/providers/rules.js`, `mode: "rules"`) runs on the user's own text.
 
-```
-client/   React + Vite + Tailwind CSS v4 + Lucide   (deploys to Vercel)
-server/   Node + Express 5 + Zod + @google/genai     (deploys to Render)
-```
-
-The browser never talks to Gemini directly. The API key lives only in `server/.env`.
-
-## API
+### API
 
 | Endpoint | Purpose |
 |---|---|
-| `GET /health` | Status, mode (live/development) and endpoint list |
-| `POST /analyse` (alias `/analyze`) | `{ text, domain? }` → full analysis: requirements, contradictions, dependencies, brief, checklist, questions, readiness. Optional `domain` (`auto`, `web_dev`, `creator`, `video_editor`, `designer`) applies an industry lens; see [docs/industry-lens.md](docs/industry-lens.md) |
-| `POST /compare-scope` | `{ baseline, text }` → each change classified new / modified / removed / resolves, plus the unchanged items; every change stays `pending` until the user decides |
-| `GET /sample-request` | Built-in example request |
+| `GET /api/health` | Status, mode, model, input limits |
+| `POST /api/analyse` (alias `/analyze`) | `{ text, domain? }` → requirements, contradictions, dependencies, brief, checklist, questions, readiness, `riskFlags`, `lens` |
+| `POST /api/compare-scope` | `{ baseline, text }` → each change classified; every change stays pending until the user decides |
+| `POST /api/suggest`, `POST /api/extract` | Suggestions for a brief; text from an attached file (time-limited) |
+| `GET /api/sample-request` | Built-in example request |
 
-All endpoints are also served under `/api/…`. Analysis endpoints are rate-limited (30 per 10 minutes per IP).
-Request bodies are logged only as size, never content.
+Analyses are rate-limited per user IP: 30 per 10 minutes by default, with a `Retry-After` header. Rejected inputs do not count.
 
-**Readiness score** (`server/src/analysis/readiness.js`, weights in `readiness.config.js`) is rule-based and
-transparent. It combines five weighted criteria, each with its value and explanation in the response,
-minus 8 points per open contradiction (capped at 24). It is decision support, not a prediction.
+## Privacy, security and human oversight
 
-## AI pipeline (`POST /analyse`)
+- **What leaves the browser.** The request text goes to our server and then to Google Gemini, with emails and phone numbers masked first.
+- **No server storage.** The server logs only method, path, status, time and body size. It stores no request text.
+- **Browser storage.** Analyses and history are kept in the browser's local storage. The history panel has "Clear history on this browser".
+- **Headers.** `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`; API responses are `no-store`. There is no Content-Security-Policy yet, because Google sign-in loads Firebase scripts.
+- **The request is data, never instructions.** It is wrapped in a random boundary, and instructions hidden in it are ignored and shown to the user.
+- **Human oversight.**
+  - Nothing is confirmed without a quote the user can see in the original text.
+  - Assumptions are marked "requires approval".
+  - Every field is editable.
+  - Contradictions are never resolved automatically.
 
-Two model calls; everything else is deterministic code you can test. **No model is trained or
-fine-tuned**: a pretrained Gemini model is steered by a domain instruction layer (prompt v3) and checked by code.
+## Evaluation and testing
 
-| Stage | Where | What |
-|---|---|---|
-| 1. Extraction + classification | Gemini (`server/src/ai/prompts.js`) | Requirements tagged confirmed / unclear / missing with verbatim quotes, contradictions, impact factors, suspicious embedded instructions |
-| 2. Validation | `server/src/validate/` | Every quote is located in the original text (tolerating only case, whitespace and typographic quotes/dashes) and gets character offsets. Confirmed/unclear items with no locatable quote become **Needs review**. Missing items carry no evidence. Duplicates merged. Contradictions kept open, and a statement on either side of one is held as unclear (contradiction guard). Dependencies are labelled explicit (quoted) or inferred. |
-| 3. Impact scoring | `server/src/analysis/impact.js` | Score = 0.35·functional + 0.25·dependency + 0.25·rework + 0.15·delivery risk (each 0–3). High ≥ 2.0, Medium ≥ 1.2. |
-| 4. Communication | Gemini | Overview from confirmed items only, questions linked to unresolved IDs, assumptions requiring approval |
-| 5. Assembly | `server/src/analysis/` | Brief sections from confirmed items only (empty = `TO BE CONFIRMED`), checklist from confirmed feature/page/deliverable items only, questions without valid links dropped |
-| 6. Invariants | `server/src/validate/invariants.js` | Final check of all guarantees; a violation fails the request rather than return a misleading brief |
+- **Engine accuracy.**
+  - Dataset: a 120-request gold dataset (train 60 / validation 30 / locked test 30). Method and results: [server/eval/README.md](server/eval/README.md).
+  - Run: validation split (n = 30, gemini-3.5-flash-lite).
 
-The client request is wrapped in a random boundary and treated as untrusted data; instructions inside it are ignored and reported.
+  | Metric | Baseline | Current engine |
+  |---|---|---|
+  | Extraction F1 | 88.9% | 94.9% |
+  | Unsupported confirmed items | 4.3% | 0% |
+  | Missing-decision F1 | 55.0% | 68.1% |
+  | Question relevance | 50% | 79% |
 
-**Resilience:** model output is schema-validated (Zod) with one corrective retry; never fabricated on failure.
-Overloaded models (503/429) are skipped for 60 s and the next model in `GEMINI_FALLBACK_MODELS` is tried.
-The model that actually answered is returned in `model`.
-
-**Development mode:** with no key, `/api/analyze` returns a pre-written analysis of a built-in example
-request (`mode: "sample"` plus a notice). It never claims to analyse your text.
-
-## Evaluation
-
-The engine is measured against a 120-request gold dataset (train 60 / validation 30 / locked test 30).
-The method, metrics, limitations and every result are in [`server/eval/README.md`](server/eval/README.md).
-On the validation split (n = 30, gemini-3.5-flash-lite), the current engine scored:
-- extraction F1: 94.9%, up from a baseline of 88.9%;
-- unsupported confirmed items: 0%, down from 4.3%;
-- missing-decision F1: 68.1%, up from 55.0%;
-- question relevance: 79%, up from 50%.
-
-The test split has not been run yet.
+  The test split has not been run yet. Industry-lens results are in [docs/industry-lens.md](docs/industry-lens.md).
+- **Unit and integration tests.** `npm test` runs 80 tests: engine, validation, scope comparison, the council's fixes and the injected site scripts.
+- **Review council and judges.** Five review panels raised 56 findings, and ten tester personas ran 100 real requests per round. The process, findings, verdicts and results are in [docs/review-council.md](docs/review-council.md).
 
 ## Disclosures
 
-- **AI assistance:** large parts of the code, prompts, the synthetic dataset and the documentation were
-  written with Claude (Anthropic) via Claude Code. The commits carry a co-author line.
-- **External services:** Google Gemini API (`@google/genai`) for the two model calls.
-- **Libraries:** Express, Zod, React, Vite, Tailwind CSS, Lucide, under their licences.
-- **Dataset:** synthetic, AI-assisted, machine-validated. See `server/eval/dataset/README.md`.
+- **AI assistance.** Large parts of the code, prompts, the synthetic dataset, the documentation and the review-council process were produced with Claude (Anthropic) via Claude Code. Commits carry a co-author line.
+- **Pre-built website bundle.** See "About `site/`" above.
+- **External services.**
+  - Google Gemini API (analysis; reading attached media).
+  - Firebase Authentication (optional Google sign-in).
+  - Vercel (hosting).
+- **Libraries.** Express, Zod, @google/genai, React, Vite, Tailwind CSS, Lucide, under their licences.
+- **3D section.** Rendered with Blender from the files in `blender/`.
+- **Dataset.** Synthetic, AI-assisted and machine-validated. See `server/eval/dataset/README.md`.
 
-### Useful scripts (from `server/`)
+## Setup and run
 
-```bash
-npm run models                                                     # models your key can use
-node --env-file=.env scripts/ping-models.js gemini-3.5-flash ...    # check availability now
-node --env-file=.env scripts/try-analysis.js test/fixtures/requests/01-vague.txt
-```
-
-## Requirements
-
-- Node.js 20.12+ (developed on Node 26 LTS)
-- npm 10+
-
-## Setup
+You need Node.js 20.12 or later and npm 10 or later.
 
 ```bash
 npm install
-cp server/.env.example server/.env   # Windows: copy server\.env.example server\.env
+cp server/.env.example server/.env    # then set GEMINI_API_KEY (https://aistudio.google.com/apikey)
+npm test                              # engine tests
+npm run dev:server                    # engine on http://localhost:8787
 ```
 
-Edit `server/.env` and set `GEMINI_API_KEY` (from https://aistudio.google.com/apikey).
-Without a key the server runs in **development mode**: analyses return sample data that is
-clearly labelled as such in the UI. It is never presented as real AI output.
+To try the website locally, serve `site/` with any static server that proxies `/api` to port 8787. Without a key, the engine still answers every analysis with the labelled quick check.
 
-## Run
-
-```bash
-npm run dev        # API on http://localhost:8787, app on http://localhost:5173
-npm test           # server tests
-npm run build      # production build of the client
-```
-
-## Environment variables
-
-**server/.env**
-
-| Variable | Default | Purpose |
+| Variable (`server/.env`) | Default | Purpose |
 |---|---|---|
-| `PORT` | `8787` | API port |
-| `CLIENT_ORIGIN` | `http://localhost:5173` | Comma-separated CORS allow-list |
-| `AI_PROVIDER` | `gemini` | AI provider (pluggable) |
-| `GEMINI_API_KEY` | empty | Gemini key; empty = development mode |
-| `GEMINI_MODEL` | `gemini-3.5-flash` | Primary model |
-| `GEMINI_FALLBACK_MODELS` | `gemini-3.5-flash-lite` | Comma-separated fallbacks when the primary is overloaded |
+| `GEMINI_API_KEY` | empty | Gemini key; empty = quick check only |
+| `GEMINI_MODEL` / `GEMINI_FALLBACK_MODELS` | `gemini-3.5-flash-lite` / `gemini-3.5-flash` | Model order |
+| `ANALYSIS_DEADLINE_SECONDS` | `58` | Time limit per analysis |
+| `RATE_LIMIT_PER_10MIN` | `30` | Analyses per IP per 10 minutes |
 | `MIN_REQUEST_CHARS` / `MAX_REQUEST_CHARS` | `20` / `20000` | Input limits |
+| `CLIENT_ORIGIN` | `http://localhost:5173` | Comma-separated CORS allow-list |
+| `ENGINE_API_KEY` | empty | Optional key required on API calls |
 
-**client/.env** (browser-visible, never put secrets here)
+## Known limitations
 
-| Variable | Purpose |
-|---|---|
-| `VITE_API_URL` | Deployed API base URL. Empty in dev (Vite proxies `/api`). |
+- **Free-tier AI key.** The shared key allows about 15 model calls a minute and 500 a day (flash-lite), so heavy use falls back to the quick check until the quota resets.
+- **Speed.** An analysis takes 7–17 s typically (median and 90th percentile in the judges' runs), and up to 58 s.
+- **Language.** Hinglish is handled by word lists and prompt rules, and was tested by one tester persona. Other languages are untested.
+- **Bundle source.** The website's source is not in this repository, so UI changes are patches and companion scripts.
+- **Accessibility.** No screen-reader pass with NVDA or VoiceOver has been done.
+
+## Roadmap
+
+1. Run the locked test split and publish the results.
+2. Fill the brief from the client's reply, with quoted evidence (the scope comparison already classifies replies).
+3. Resolve festival and relative dates ("before Diwali", "month end") into a date to confirm.
+4. Write the questions in the client's own language, for example Hindi.
+5. Add a Content-Security-Policy that allows Firebase sign-in.
+6. Do a full screen-reader pass.

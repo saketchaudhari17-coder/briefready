@@ -1,0 +1,705 @@
+{
+ "case": {
+  "label": "Maybe a chatbot",
+  "text": "Build a booking site for our salon with service menu and staff profiles. Maybe we could also add a chatbot later, not sure.",
+  "notConfirm": [
+   "chatbot"
+  ],
+  "confirm": [
+   "service menu"
+  ]
+ },
+ "status": 200,
+ "ms": 7018,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "6 questions",
+   "\"service menu\" confirmed",
+   "\"chatbot\" not confirmed"
+  ],
+  "summary": "3 confirmed · 1 unclear · 5 missing · 6 questions · 7.0 s"
+ },
+ "result": {
+  "id": "77ce7204-888d-4b3f-b208-dd77de531202",
+  "createdAt": "2026-12-05T14:28:13.204Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Build a booking site for our salon with service menu and staff profiles. Maybe we could also add a chatbot later, not sure.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Salon Booking Site",
+   "summary": "The client wants a salon booking site featuring a service menu and staff profiles. They are also considering adding a chatbot later.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Build a booking site",
+     "detail": "The project is to build a booking site for a salon.",
+     "evidence": [
+      {
+       "quote": "Build a booking site for our salon",
+       "spans": [
+        {
+         "start": 0,
+         "end": 34
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Service menu",
+     "detail": "The site must include a service menu.",
+     "evidence": [
+      {
+       "quote": "service menu",
+       "spans": [
+        {
+         "start": 40,
+         "end": 52
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Staff profiles",
+     "detail": "The site must include staff profiles.",
+     "evidence": [
+      {
+       "quote": "staff profiles",
+       "spans": [
+        {
+         "start": 57,
+         "end": 71
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "feature",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Chatbot feature",
+     "detail": "The client mentions the possibility of adding a chatbot later.",
+     "evidence": [
+      {
+       "quote": "Maybe we could also add a chatbot later, not sure",
+       "spans": [
+        {
+         "start": 73,
+         "end": 122
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the chatbot should be included in the initial scope or excluded.",
+     "field": "feature_details",
+     "whyItMatters": "Deciding whether to build the chatbot now affects the initial architecture and timeline.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 1,
+      "level": "low",
+      "rationale": "Uncertainty around the chatbot affects initial scope and development effort."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "page",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number of pages or screens",
+     "detail": "No page count or screen breakdown has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Determine the total number of pages or screens required for the site.",
+     "field": "scope_size",
+     "whyItMatters": "Without a defined page count, estimating the workload and pricing is impossible.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Scope size is fundamental for planning project timelines and resource allocation."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership",
+     "detail": "The request does not specify who provides text, service details, and staff photos.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm whether the client or the development team will supply the text, service list, and staff images.",
+     "field": "content_owner",
+     "whyItMatters": "Content readiness directly impacts the ability to populate service menus and staff profiles on schedule.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Missing content can stall development and delay project delivery."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No deadline or target launch date has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify a target launch date or delivery timeline.",
+     "field": "deadline",
+     "whyItMatters": "A deadline is required to schedule milestones and allocate team resources.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 3
+      },
+      "score": 0.7,
+      "level": "low",
+      "rationale": "Lack of a target date makes it difficult to manage delivery schedules effectively."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget amount or range has been provided.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the available budget or financial constraints for the project.",
+     "field": "budget",
+     "whyItMatters": "Budget limits determine what features and integrations can be realistically built.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.15,
+      "level": "low",
+      "rationale": "Knowing the budget ensures the proposed solution aligns with the client's financial expectations."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Salon Booking Site",
+    "isWorkingTitle": true
+   },
+   "overview": "The project is to build a booking site for a salon. The confirmed features include a service menu and staff profiles. Further details are needed to finalize the rest of the project scope.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Build a booking site",
+     "detail": "The project is to build a booking site for a salon.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Service menu",
+     "detail": "The site must include a service menu.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Staff profiles",
+     "detail": "The site must include staff profiles.",
+     "sourceIds": [
+      "R3"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Build a booking site",
+       "detail": "The project is to build a booking site for a salon.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Service menu",
+       "detail": "The site must include a service menu.",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "Staff profiles",
+       "detail": "The site must include staff profiles.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R4",
+      "R5"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R4",
+     "kind": "unclear"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will supply all text, service lists, and staff images.",
+     "reason": "Content ownership is currently unconfirmed.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the chatbot feature is excluded from the initial scope.",
+     "reason": "The chatbot inclusion is unclear.",
+     "relatedIds": [
+      "R4"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Build a booking site",
+    "detail": "The project is to build a booking site for a salon.",
+    "sourceId": "R1",
+    "sourceQuote": "Build a booking site for our salon",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Service menu",
+    "detail": "The site must include a service menu.",
+    "sourceId": "R2",
+    "sourceQuote": "service menu",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Staff profiles",
+    "detail": "The site must include staff profiles.",
+    "sourceId": "R3",
+    "sourceQuote": "staff profiles",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "How many pages or screens are needed for the site in total?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is your target launch date or delivery timeline?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Should the chatbot feature be included in the initial scope or excluded?",
+    "group": "functional",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Will you supply the text, service list, and staff images, or should the development team create them?",
+    "group": "design_content",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What has to be true for you to call this finished, and who will sign it off?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "What is the available budget or financial constraint for the project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 32,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.49,
+     "contribution": 14.7,
+     "explanation": "3 confirmed vs 6 open item(s) (impact-weighted 3.1).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "2 confirmed vs 2 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 8,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 5,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 7015,
+   "timings": {
+    "extractionMs": 4665,
+    "communicationMs": 2350
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2432,
+     "outputTokens": 1449,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1028,
+     "outputTokens": 432,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

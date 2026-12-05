@@ -1,0 +1,546 @@
+{
+ "case": {
+  "label": "Boutique reels",
+  "text": "Mere boutique ka Instagram page manage karna hai, 3 reels per week, thoda premium feel.",
+  "confirm": [
+   "3 reels per week"
+  ],
+  "vagueSoft": [
+   "premium"
+  ]
+ },
+ "status": 200,
+ "ms": 5808,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "4 questions",
+   "\"3 reels per week\" confirmed"
+  ],
+  "summary": "2 confirmed · 1 unclear · 3 missing · 4 questions · 5.8 s"
+ },
+ "result": {
+  "id": "910dbb3e-104b-4a5e-a380-35be67aa4660",
+  "createdAt": "2026-12-05T14:00:42.442Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Mere boutique ka Instagram page manage karna hai, 3 reels per week, thoda premium feel.",
+  "lens": {
+   "requested": "auto",
+   "id": "creator",
+   "label": "Creator & Influencer Sponsorship",
+   "briefTitle": "Sponsorship deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Boutique Instagram page management",
+   "summary": "The client wants to manage their boutique Instagram page with three reels per week and a premium feel.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Manage Instagram page",
+     "detail": "Mere boutique ka Instagram page manage karna hai",
+     "evidence": [
+      {
+       "quote": "Instagram page manage karna hai",
+       "spans": [
+        {
+         "start": 17,
+         "end": 48
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Three reels per week",
+     "detail": "3 reels per week",
+     "evidence": [
+      {
+       "quote": "3 reels per week",
+       "spans": [
+        {
+         "start": 50,
+         "end": 66
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Premium feel design direction",
+     "detail": "thoda premium feel",
+     "evidence": [
+      {
+       "quote": "thoda premium feel",
+       "spans": [
+        {
+         "start": 68,
+         "end": 86
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify what specific visual style, color palette, or branding elements define the premium feel for the boutique.",
+     "field": "design_direction",
+     "whyItMatters": "Without a clear definition of premium feel, the produced content may not align with the client's expectations, leading to frequent revisions.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Guessing the design style without clarification risks creating content that does not meet the client's aesthetic standards."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline or duration",
+     "detail": "No deadline or campaign duration has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the start date, end date, or total duration for managing the Instagram page.",
+     "field": "deadline",
+     "whyItMatters": "Without a timeline, it is impossible to plan resource allocation or determine the total volume of deliverables.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 1.2,
+      "level": "medium",
+      "rationale": "Lacking a timeline makes schedule planning and milestone tracking impossible."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Compensation or budget",
+     "detail": "No budget or pricing details have been provided.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the agreed budget or rate for managing the page and creating the reels.",
+     "field": "budget",
+     "whyItMatters": "Compensation terms must be defined before work begins to ensure alignment on project value.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Unspecified budget creates commercial risk and prevents accurate project scoping."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "client_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Source footage and asset owner",
+     "detail": "It is not specified who provides the raw video clips, product photos, or raw materials for the reels.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the client will provide raw footage and photos, or if the creator needs to shoot them.",
+     "field": "asset_owner",
+     "whyItMatters": "Production planning depends entirely on whether source assets are supplied by the client or need to be produced from scratch.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 3,
+      "level": "high",
+      "rationale": "Not knowing who provides source assets blocks the content creation workflow completely."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Boutique Instagram page management",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves managing the Instagram page for a boutique, which includes creating and posting three reels per week. At this stage, specific details regarding asset ownership, design direction, timeline, and budget remain undefined.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Manage Instagram page",
+     "detail": "Mere boutique ka Instagram page manage karna hai",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Three reels per week",
+     "detail": "3 reels per week",
+     "sourceIds": [
+      "R2"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Manage Instagram page",
+       "detail": "Mere boutique ka Instagram page manage karna hai",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R3"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Three reels per week",
+       "detail": "3 reels per week",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
+    },
+    {
+     "id": "R4",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will supply all raw video footage and product photos for the weekly reels.",
+     "reason": "Necessary to determine production scope and equipment requirements.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume a standard one-month trial duration for the initial management period.",
+     "reason": "Needed to estimate workload and pricing.",
+     "relatedIds": [
+      "R4",
+      "R5"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Three reels per week",
+    "detail": "3 reels per week",
+    "sourceId": "R2",
+    "sourceQuote": "3 reels per week",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Will you provide the raw footage and photos for the reels, or do you expect the creator to shoot them?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What specific visual style, color palette, or branding elements define the premium feel for your boutique?",
+    "group": "design_content",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What is the expected start date and total duration or end date for managing the Instagram page?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What is the agreed budget or compensation rate for this ongoing page management and reel creation?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 41,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.44,
+     "contribution": 13.2,
+     "explanation": "2 confirmed vs 4 open item(s) (impact-weighted 2.5).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "1 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 6,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 2,
+    "unclear": 1,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 5805,
+   "timings": {
+    "extractionMs": 3694,
+    "communicationMs": 2110
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2243,
+     "outputTokens": 1167,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 835,
+     "outputTokens": 416,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

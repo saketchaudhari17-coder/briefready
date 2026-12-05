@@ -1,0 +1,985 @@
+{
+ "case": {
+  "label": "App's own game example",
+  "text": "Hey, we're launching our indie game next month and need a website: trailer at the top, a Discord link and a newsletter signup. Also a leaderboard would be awesome. Oh and maybe a small playable browser demo? And a merch store if possible. Budget is fixed at ₹1,50,000, can't go higher. Should be done before launch day.",
+  "notConfirm": [
+   "maybe a small playable browser demo"
+  ],
+  "confirm": [
+   "Discord link",
+   "₹1,50,000"
+  ]
+ },
+ "status": 200,
+ "ms": 12524,
+ "check": {
+  "fail": [
+   "\"₹1,50,000\" NOT confirmed"
+  ],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "8 questions",
+   "\"Discord link\" confirmed",
+   "\"maybe a small playable browser demo\" not confirmed"
+  ],
+  "summary": "5 confirmed · 4 unclear · 4 missing · 8 questions · 12.5 s"
+ },
+ "result": {
+  "id": "68a8ed5f-7328-4524-9279-20ac8f20c71c",
+  "createdAt": "2026-12-05T14:24:54.047Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Hey, we're launching our indie game next month and need a website: trailer at the top, a Discord link and a newsletter signup. Also a leaderboard would be awesome. Oh and maybe a small playable browser demo? And a merch store if possible. Budget is fixed at ₹1,50,000, can't go higher. Should be done before launch day.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Indie Game Promotional Website",
+   "summary": "The client needs a website launched before their game release next month with a trailer, Discord link, newsletter signup, and fixed budget of ₹1,50,000. They also expressed interest in a leaderboard, a playable browser demo, and a merch store.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Launch website for indie game",
+     "detail": "The project is to build a website for launching an indie game.",
+     "evidence": [
+      {
+       "quote": "launching our indie game next month and need a website",
+       "spans": [
+        {
+         "start": 11,
+         "end": 65
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Trailer at the top",
+     "detail": "The website must display a trailer at the top of the page.",
+     "evidence": [
+      {
+       "quote": "trailer at the top",
+       "spans": [
+        {
+         "start": 67,
+         "end": 85
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Discord link",
+     "detail": "The website must include a Discord link.",
+     "evidence": [
+      {
+       "quote": "a Discord link",
+       "spans": [
+        {
+         "start": 87,
+         "end": 101
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Newsletter signup",
+     "detail": "The website must include a newsletter signup feature.",
+     "evidence": [
+      {
+       "quote": "a newsletter signup",
+       "spans": [
+        {
+         "start": 106,
+         "end": 125
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "feature",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Leaderboard feature",
+     "detail": "The client mentioned that a leaderboard would be awesome, but it is not confirmed as a mandatory scope.",
+     "evidence": [
+      {
+       "quote": "Also a leaderboard would be awesome",
+       "spans": [
+        {
+         "start": 127,
+         "end": 162
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm whether the leaderboard is required for the initial release.",
+     "field": "feature_details",
+     "whyItMatters": "Adding a leaderboard introduces backend and database complexity that affects the fixed budget and timeline.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Building an unconfirmed feature risks exhausting the fixed budget before core delivery."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "feature",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Playable browser demo",
+     "detail": "The client asked about a small playable browser demo using uncertain phrasing.",
+     "evidence": [
+      {
+       "quote": "Oh and maybe a small playable browser demo",
+       "spans": [
+        {
+         "start": 164,
+         "end": 206
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify if a playable browser demo must be embedded and developed for the website.",
+     "field": "feature_details",
+     "whyItMatters": "Hosting and integrating a playable game demo significantly changes the technical scope and hosting requirements.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.75,
+      "level": "high",
+      "rationale": "A browser demo requires substantial technical scoping that cannot fit into a fixed budget without confirmation."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "feature",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Merch store",
+     "detail": "The client mentioned a merch store conditionally.",
+     "evidence": [
+      {
+       "quote": "And a merch store if possible",
+       "spans": [
+        {
+         "start": 208,
+         "end": 237
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm whether an e-commerce merch store is part of the required scope.",
+     "field": "feature_details",
+     "whyItMatters": "Adding e-commerce functionality requires payment gateway integrations and inventory management systems.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.75,
+      "level": "high",
+      "rationale": "Implementing a store without confirmation conflicts with the fixed budget and strict deadline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "budget",
+     "status": "unclear",
+     "claimedStatus": "confirmed",
+     "title": "Fixed budget of ₹1,50,000",
+     "detail": "The budget is strictly fixed at ₹1,50,000.",
+     "evidence": [
+      {
+       "quote": "Budget is fixed at ₹1,50,000, can't go higher",
+       "spans": [
+        {
+         "start": 239,
+         "end": 284
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm if all optional features (leaderboard, browser demo, merch store) must fit within the fixed ₹1,50,000 budget or if the scope should be reduced.",
+     "field": "other",
+     "whyItMatters": "Building a merch store, leaderboard, and browser demo alongside a website within a fixed budget of ₹1,50,000 may exceed financial constraints.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.75,
+      "level": "high",
+      "rationale": "Attempting to fit a full e-commerce store, demo, and leaderboard into a fixed moderate budget risks project failure."
+     },
+     "flags": [
+      "Stated by the client, but it conflicts with another statement (C1). Held as unclear until the client resolves the conflict."
+     ]
+    },
+    {
+     "id": "R9",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Completion before launch day next month",
+     "detail": "The project should be completed before launch day next month.",
+     "evidence": [
+      {
+       "quote": "launching our indie game next month",
+       "spans": [
+        {
+         "start": 11,
+         "end": 46
+        }
+       ]
+      },
+      {
+       "quote": "Should be done before launch day",
+       "spans": [
+        {
+         "start": 286,
+         "end": 318
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership and supply",
+     "detail": "No mention of who provides text, trailer video files, imagery, and branding assets.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the client or the developer will supply the game trailer, copywriting, and graphical assets.",
+     "field": "content_owner",
+     "whyItMatters": "Without provided assets, development can be stalled waiting for content.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Unsupplied assets directly threaten the tight timeline before launch day."
+     },
+     "flags": []
+    },
+    {
+     "id": "R11",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Hosting and domain setup",
+     "detail": "The request does not state where the website will be hosted or who manages the domain.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify who provides the hosting platform and domain registrar details.",
+     "field": "hosting",
+     "whyItMatters": "Deployment environment and domain configuration are required to launch the site.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Deployment cannot occur without knowing the hosting environment."
+     },
+     "flags": []
+    },
+    {
+     "id": "R12",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Payment provider for merch store",
+     "detail": "If the merch store is included, no payment gateway has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify which payment gateway provider should be integrated if the merch store is built.",
+     "field": "payment_provider",
+     "whyItMatters": "A payment processor is mandatory for handling financial transactions on an e-commerce store.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "E-commerce checkout depends entirely on integrating a valid payment provider."
+     },
+     "flags": []
+    },
+    {
+     "id": "R13",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [
+    {
+     "id": "C1",
+     "status": "open",
+     "statementA": {
+      "quote": "Budget is fixed at ₹1,50,000, can't go higher",
+      "spans": [
+       {
+        "start": 239,
+        "end": 284
+       }
+      ],
+      "verified": true
+     },
+     "statementB": {
+      "quote": "And a merch store if possible",
+      "spans": [
+       {
+        "start": 208,
+        "end": 237
+       }
+      ],
+      "verified": true
+     },
+     "reason": "Building a merch store, leaderboard, and browser demo alongside a website within a fixed budget of ₹1,50,000 may exceed financial constraints.",
+     "clarificationNeeded": "Confirm if all optional features (leaderboard, browser demo, merch store) must fit within the fixed ₹1,50,000 budget or if the scope should be reduced.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.75,
+      "level": "high",
+      "rationale": "Attempting to fit a full e-commerce store, demo, and leaderboard into a fixed moderate budget risks project failure."
+     },
+     "resolved": false,
+     "resolutionNote": "",
+     "flags": []
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R7",
+     "to": "R12",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "The merch store feature requires a payment provider to function.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Indie Game Promotional Website",
+    "isWorkingTitle": true
+   },
+   "overview": "The project is to build a website for launching an indie game that features a trailer at the top of the page, a newsletter signup, and a Discord link. The work needs to be completed before launch day next month.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Launch website for indie game",
+     "detail": "The project is to build a website for launching an indie game.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Trailer at the top",
+     "detail": "The website must display a trailer at the top of the page.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Discord link",
+     "detail": "The website must include a Discord link.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Newsletter signup",
+     "detail": "The website must include a newsletter signup feature.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R9",
+     "text": "Completion before launch day next month",
+     "detail": "The project should be completed before launch day next month.",
+     "sourceIds": [
+      "R9"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Launch website for indie game",
+       "detail": "The project is to build a website for launching an indie game.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Trailer at the top",
+       "detail": "The website must display a trailer at the top of the page.",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "Discord link",
+       "detail": "The website must include a Discord link.",
+       "sourceIds": [
+        "R3"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "Newsletter signup",
+       "detail": "The website must include a newsletter signup feature.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [
+      "R5",
+      "R6",
+      "R7"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R10"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R11",
+      "R12"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R9",
+       "text": "Completion before launch day next month",
+       "detail": "The project should be completed before launch day next month.",
+       "sourceIds": [
+        "R9"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R13"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "C1",
+     "kind": "contradiction"
+    },
+    {
+     "id": "R6",
+     "kind": "unclear"
+    },
+    {
+     "id": "R7",
+     "kind": "unclear"
+    },
+    {
+     "id": "R8",
+     "kind": "unclear"
+    },
+    {
+     "id": "R12",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "unclear"
+    },
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R11",
+     "kind": "missing"
+    },
+    {
+     "id": "R13",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client supplies all game trailers, copywriting, and graphical assets.",
+     "reason": "Needed to plan asset integration without delays.",
+     "relatedIds": [
+      "R10"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the client provides hosting and domain access details.",
+     "reason": "Needed to know where to deploy the website.",
+     "relatedIds": [
+      "R11"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R7",
+     "to": "R12",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Launch website for indie game",
+    "detail": "The project is to build a website for launching an indie game.",
+    "sourceId": "R1",
+    "sourceQuote": "launching our indie game next month and need a website",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Trailer at the top",
+    "detail": "The website must display a trailer at the top of the page.",
+    "sourceId": "R2",
+    "sourceQuote": "trailer at the top",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Discord link",
+    "detail": "The website must include a Discord link.",
+    "sourceId": "R3",
+    "sourceQuote": "a Discord link",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T4",
+    "description": "Newsletter signup",
+    "detail": "The website must include a newsletter signup feature.",
+    "sourceId": "R4",
+    "sourceQuote": "a newsletter signup",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Since your budget is fixed at ₹1,50,000, which features take priority between the browser demo, merch store, and leaderboard to stay within budget?",
+    "group": "critical",
+    "relatedIds": [
+     "R6",
+     "R7",
+     "R8",
+     "R5",
+     "C1"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Should we include a playable browser demo on the website?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Should we build an e-commerce merch store into the website?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Which payment provider should be integrated for the merch store?",
+    "group": "critical",
+    "relatedIds": [
+     "R12"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Should the leaderboard feature be included in the initial release?",
+    "group": "functional",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "Who will set up and provide the hosting platform and domain registrar details?",
+    "group": "functional",
+    "relatedIds": [
+     "R11"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q7",
+    "text": "Will you provide the game trailer, copywriting, and graphical assets, or should the developer create them?",
+    "group": "design_content",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q8",
+    "text": "What needs to happen for you to consider this project finished, and who will sign off on it?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R13"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 35,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.44,
+     "contribution": 13.2,
+     "explanation": "5 confirmed vs 8 open item(s) (impact-weighted 6.4).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "3 confirmed vs 3 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 1,
+     "points": -8,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 12,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 1,
+    "confirmed": 5,
+    "unclear": 4,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 1
+   }
+  },
+  "meta": {
+   "durationMs": 12520,
+   "timings": {
+    "extractionMs": 7801,
+    "communicationMs": 4718
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2485,
+     "outputTokens": 2517,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1265,
+     "outputTokens": 574,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

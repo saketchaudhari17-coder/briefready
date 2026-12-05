@@ -66,7 +66,7 @@ test('POST /compare-scope validates input and refuses to fake results without a 
     assert.equal(health.status, 200);
     const analyse = await fetch(`${base}/analyse`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: 'Build an online shop with a blog and login.' }) });
     const body = await analyse.json();
-    assert.equal(body.mode, 'sample');
+    assert.equal(body.mode, 'rules');
     assert.ok(body.readiness.score >= 0 && body.readiness.criteria.length === 5);
   } finally {
     server.close();

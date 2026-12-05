@@ -1,0 +1,25 @@
+{
+ "case": {
+  "label": "Whitespace only",
+  "text": "   \n\n\t   ",
+  "status": 400,
+  "code": "INPUT_TOO_SHORT"
+ },
+ "status": 400,
+ "ms": 6,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 400",
+   "clear error: \"Please paste at least 20 characters of the client request.\""
+  ]
+ },
+ "result": {
+  "error": {
+   "code": "INPUT_TOO_SHORT",
+   "message": "Please paste at least 20 characters of the client request.",
+   "retryable": false
+  }
+ }
+}

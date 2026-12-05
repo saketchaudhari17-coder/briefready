@@ -1,0 +1,741 @@
+{
+ "case": {
+  "label": "Like Amazon",
+  "text": "Can you make an e-commerce site like Amazon for my clothing brand? Budget around 1.5 lakh, deadline end of month.",
+  "vagueSoft": [
+   "like Amazon"
+  ],
+  "confirm": [
+   "e-commerce"
+  ]
+ },
+ "status": 200,
+ "ms": 7509,
+ "check": {
+  "fail": [
+   "\"e-commerce\" NOT confirmed"
+  ],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "7 questions"
+  ],
+  "summary": "1 confirmed · 3 unclear · 4 missing · 7 questions · 7.5 s"
+ },
+ "result": {
+  "id": "ed34285f-5495-4c49-8d21-023388fc8fb6",
+  "createdAt": "2026-12-05T14:22:14.057Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Can you make an e-commerce site like Amazon for my clothing brand? Budget around 1.5 lakh, deadline end of month.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Clothing Brand E-Commerce Platform",
+   "summary": "The client wants an e-commerce website similar to Amazon for their clothing brand, with a budget of around 1.5 lakh and a deadline by the end of the month.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "unclear",
+     "claimedStatus": "confirmed",
+     "title": "Build e-commerce site",
+     "detail": "The client requested an e-commerce site for their clothing brand.",
+     "evidence": [
+      {
+       "quote": "an e-commerce site like Amazon for my clothing brand",
+       "spans": [
+        {
+         "start": 13,
+         "end": 65
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the client wants a simple template-based store (such as a standard Shopify setup) rather than a custom multi-vendor marketplace like Amazon.",
+     "field": "other",
+     "whyItMatters": "Building a marketplace platform resembling Amazon is a massive undertaking that typically takes many months or years, which strongly conflicts with a tight deadline at the end of the month and a modest budget.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 3,
+      "level": "high",
+      "rationale": "Attempting to build an actual Amazon competitor within weeks is unfeasible without scaling down expectations drastically."
+     },
+     "flags": [
+      "Stated by the client, but it conflicts with another statement (C1). Held as unclear until the client resolves the conflict."
+     ]
+    },
+    {
+     "id": "R2",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Budget of 1.5 lakh",
+     "detail": "The client specified a budget around 1.5 lakh.",
+     "evidence": [
+      {
+       "quote": "Budget around 1.5 lakh",
+       "spans": [
+        {
+         "start": 67,
+         "end": 89
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "confirmed",
+     "title": "Deadline end of month",
+     "detail": "The client specified a deadline at the end of the month.",
+     "evidence": [
+      {
+       "quote": "deadline end of month",
+       "spans": [
+        {
+         "start": 91,
+         "end": 112
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the client wants a simple template-based store (such as a standard Shopify setup) rather than a custom multi-vendor marketplace like Amazon.",
+     "field": "other",
+     "whyItMatters": "Building a marketplace platform resembling Amazon is a massive undertaking that typically takes many months or years, which strongly conflicts with a tight deadline at the end of the month and a modest budget.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 3,
+      "level": "high",
+      "rationale": "Attempting to build an actual Amazon competitor within weeks is unfeasible without scaling down expectations drastically."
+     },
+     "flags": [
+      "Stated by the client, but it conflicts with another statement (C1). Held as unclear until the client resolves the conflict."
+     ]
+    },
+    {
+     "id": "R4",
+     "category": "feature",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Amazon-like platform scale",
+     "detail": "The client asked for a site 'like Amazon', which leaves the specific feature set, scale, and complexity entirely unclear.",
+     "evidence": [
+      {
+       "quote": "like Amazon",
+       "spans": [
+        {
+         "start": 32,
+         "end": 43
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify which specific Amazon features are required versus what can be scoped out.",
+     "field": "feature_details",
+     "whyItMatters": "Building an Amazon clone is impossible within the stated budget and timeline without severely narrowing the feature set.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 3,
+      "level": "high",
+      "rationale": "Misunderstanding the required scale of an Amazon-like store will lead to catastrophic budget and timeline overruns."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership",
+     "detail": "No mention of who supplies product photography, descriptions, and brand assets.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm whether the client will provide all product text, images, and brand assets or if content creation is required.",
+     "field": "content_owner",
+     "whyItMatters": "Without product data and images, the e-commerce catalog cannot be populated.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Missing product content delays final population and launch of the store."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Payment provider",
+     "detail": "No payment gateway or provider has been specified for the e-commerce store.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify which payment gateways or methods must be integrated.",
+     "field": "payment_provider",
+     "whyItMatters": "An e-commerce platform requires configured payment processing to handle transactions.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Payment integration is mandatory for any transactional store to function."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Scope of clothing catalog and variants",
+     "detail": "No information is provided on the number of products, categories, or variant structures (e.g., sizes, colors) required.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the expected number of products and product variants.",
+     "field": "scope_size",
+     "whyItMatters": "Determines the complexity of the database schema and product catalog interface.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Catalog size directly affects the data setup and UI design effort."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [
+    {
+     "id": "C1",
+     "status": "open",
+     "statementA": {
+      "quote": "like Amazon",
+      "spans": [
+       {
+        "start": 32,
+        "end": 43
+       }
+      ],
+      "verified": true
+     },
+     "statementB": {
+      "quote": "deadline end of month",
+      "spans": [
+       {
+        "start": 91,
+        "end": 112
+       }
+      ],
+      "verified": true
+     },
+     "reason": "Building a marketplace platform resembling Amazon is a massive undertaking that typically takes many months or years, which strongly conflicts with a tight deadline at the end of the month and a modest budget.",
+     "clarificationNeeded": "Clarify whether the client wants a simple template-based store (such as a standard Shopify setup) rather than a custom multi-vendor marketplace like Amazon.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 3,
+      "level": "high",
+      "rationale": "Attempting to build an actual Amazon competitor within weeks is unfeasible without scaling down expectations drastically."
+     },
+     "resolved": false,
+     "resolutionNote": "",
+     "flags": []
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R6",
+     "to": "R1",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "The e-commerce site requires a payment provider to process customer checkouts.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R4",
+     "to": "R3",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "The scope of features must be restricted to fit within the end-of-month timeline.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Clothing Brand E-Commerce Platform",
+    "isWorkingTitle": true
+   },
+   "overview": "The client has submitted a project request for a Clothing Brand E-Commerce Platform with a stated budget around 1.5 lakh. Beyond this confirmed budget, all other aspects of the project require further clarification.",
+   "confirmedRequirements": [
+    {
+     "id": "R2",
+     "text": "Budget of 1.5 lakh",
+     "detail": "The client specified a budget around 1.5 lakh.",
+     "sourceIds": [
+      "R2"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [
+      "R1"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R6",
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Budget of 1.5 lakh",
+       "detail": "The client specified a budget around 1.5 lakh.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R3"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "C1",
+     "kind": "contradiction"
+    },
+    {
+     "id": "R1",
+     "kind": "unclear"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
+    },
+    {
+     "id": "R4",
+     "kind": "unclear"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the project will be built as a standard single-vendor online store using an existing platform rather than a custom multi-vendor marketplace.",
+     "reason": "The budget of 1.5 lakh and tight timeline cannot support custom marketplace development.",
+     "relatedIds": [
+      "R1",
+      "R3",
+      "R4",
+      "C1"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the client will supply all product text, photos, and brand assets.",
+     "reason": "No content creation services or materials were specified in the request.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R6",
+     "to": "R1",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R4",
+     "to": "R3",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Does the site need to be a simple online store like Shopify, or a large multi-vendor marketplace like Amazon?",
+    "group": "critical",
+    "relatedIds": [
+     "R1",
+     "R3",
+     "R4",
+     "C1"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is your exact target launch date?",
+    "group": "critical",
+    "relatedIds": [
+     "R3",
+     "C1"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Which specific Amazon features are necessary for your store?",
+    "group": "critical",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Which payment methods or gateways must be integrated into the store?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "How many products and product variations will you have in your catalog?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "Will you provide all product text, images, and brand assets, or do you need help creating them?",
+    "group": "design_content",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q7",
+    "text": "What needs to be completed for you to consider the project finished, and who will review and approve it?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 0,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.14,
+     "contribution": 4.2,
+     "explanation": "1 confirmed vs 7 open item(s) (impact-weighted 6.2).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 1,
+     "points": -8,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 2,
+    "confirmed": 1,
+    "unclear": 3,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 1
+   }
+  },
+  "meta": {
+   "durationMs": 7501,
+   "timings": {
+    "extractionMs": 4882,
+    "communicationMs": 2619
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2434,
+     "outputTokens": 1673,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1121,
+     "outputTokens": 615,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

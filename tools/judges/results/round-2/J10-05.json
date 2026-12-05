@@ -1,0 +1,702 @@
+{
+ "case": {
+  "label": "App's own restaurant example",
+  "text": "Please redesign our restaurant's website using our new branding. We'll send the logo, photos and menu soon, still finalising them. The menu should be easy for us to update ourselves. Needs online table booking. Must be live before Diwali.",
+  "confirm": [
+   "online table booking"
+  ],
+  "vagueSoft": [
+   "soon"
+  ]
+ },
+ "status": 200,
+ "ms": 6046,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "4 questions",
+   "\"online table booking\" confirmed"
+  ],
+  "summary": "5 confirmed · 1 unclear · 3 missing · 4 questions · 6.0 s"
+ },
+ "result": {
+  "id": "81597c3d-39e6-4f1f-8eff-2eef3d82b378",
+  "createdAt": "2026-12-05T14:26:10.948Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Please redesign our restaurant's website using our new branding. We'll send the logo, photos and menu soon, still finalising them. The menu should be easy for us to update ourselves. Needs online table booking. Must be live before Diwali.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Restaurant Website Redesign",
+   "summary": "The client wants a website redesign for their restaurant using new branding, including self-service menu updates and online table booking, with a deadline before Diwali.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Website Redesign",
+     "detail": "Please redesign our restaurant's website using our new branding.",
+     "evidence": [
+      {
+       "quote": "redesign our restaurant's website using our new branding",
+       "spans": [
+        {
+         "start": 7,
+         "end": 63
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "content",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Client Providing Assets",
+     "detail": "We'll send the logo, photos and menu “soon” (to be confirmed), still finalising them.",
+     "evidence": [
+      {
+       "quote": "We'll send the logo, photos and menu soon",
+       "spans": [
+        {
+         "start": 65,
+         "end": 106
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Self-Update Menu",
+     "detail": "The menu should be easy for us to update ourselves.",
+     "evidence": [
+      {
+       "quote": "easy for us to update ourselves",
+       "spans": [
+        {
+         "start": 150,
+         "end": 181
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Online Table Booking",
+     "detail": "Needs online table booking.",
+     "evidence": [
+      {
+       "quote": "online table booking",
+       "spans": [
+        {
+         "start": 189,
+         "end": 209
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Diwali Deadline",
+     "detail": "Must be live before Diwali.",
+     "evidence": [
+      {
+       "quote": "Must be live before Diwali",
+       "spans": [
+        {
+         "start": 211,
+         "end": 237
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "page",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number of pages or screens",
+     "detail": "No page count or screen list has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the required pages or sections for the restaurant website.",
+     "field": "scope_size",
+     "whyItMatters": "Without knowing the page count, development effort and timeline cannot be accurately estimated.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "An unspecified scope makes it impossible to accurately price or plan the website build."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project Budget",
+     "detail": "No financial budget has been stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the available budget for this project.",
+     "field": "budget",
+     "whyItMatters": "Knowing the budget ensures the proposed implementation matches financial expectations.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 0.8,
+      "level": "low",
+      "rationale": "Lack of budget information risks proposing solutions that exceed the client's financial limits."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "“soon” needs a clear meaning",
+     "detail": "The request says “soon” in “We'll send the logo, photos and menu soon”, which different people read differently.",
+     "evidence": [
+      {
+       "found": true,
+       "quote": "soon",
+       "spans": [
+        {
+         "start": 102,
+         "end": 106
+        }
+       ],
+       "matchedText": "soon"
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What date do you need it by?",
+     "field": "deadline",
+     "whyItMatters": "A vague word left unasked becomes a guess, and a guess is the most common reason for rework.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 0,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.15,
+      "level": "low",
+      "rationale": "Vague wording."
+     },
+     "flags": [
+      "Added by BriefReady’s vague-word check: this word is vague in nearly every request."
+     ]
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Restaurant Website Redesign",
+    "isWorkingTitle": true
+   },
+   "overview": "The project is a restaurant website redesign that incorporates new branding and must go live before Diwali. Key planned features include an online table booking system and an easy-to-update menu managed by the client. The client will supply the logo, photos, and menu assets “soon” (to be confirmed) once they are finalised.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Website Redesign",
+     "detail": "Please redesign our restaurant's website using our new branding.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Client Providing Assets",
+     "detail": "We'll send the logo, photos and menu “soon” (to be confirmed), still finalising them.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Self-Update Menu",
+     "detail": "The menu should be easy for us to update ourselves.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Online Table Booking",
+     "detail": "Needs online table booking.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Diwali Deadline",
+     "detail": "Must be live before Diwali.",
+     "sourceIds": [
+      "R5"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Website Redesign",
+       "detail": "Please redesign our restaurant's website using our new branding.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Self-Update Menu",
+       "detail": "The menu should be easy for us to update ourselves.",
+       "sourceIds": [
+        "R3"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "Online Table Booking",
+       "detail": "Needs online table booking.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [
+      "R6"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Client Providing Assets",
+       "detail": "We'll send the logo, photos and menu “soon” (to be confirmed), still finalising them.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R5",
+       "text": "Diwali Deadline",
+       "detail": "Must be live before Diwali.",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [
+      "R9"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "unclear"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the website will include a standard set of pages: Home, Menu, About, Table Booking, and Contact.",
+     "reason": "Needed to estimate the workload and design layout since the exact number of pages is not specified.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Website Redesign",
+    "detail": "Please redesign our restaurant's website using our new branding.",
+    "sourceId": "R1",
+    "sourceQuote": "redesign our restaurant's website using our new branding",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Self-Update Menu",
+    "detail": "The menu should be easy for us to update ourselves.",
+    "sourceId": "R3",
+    "sourceQuote": "easy for us to update ourselves",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Online Table Booking",
+    "detail": "Needs online table booking.",
+    "sourceId": "R4",
+    "sourceQuote": "online table booking",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Which specific pages or sections need to be built for the new restaurant website?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What specifically needs to be completed for you to consider this project finished, and who will approve it?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "By what exact date do you expect to send us your logo, photos, and finalized menu?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What is the available budget range for this website redesign project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 52,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.69,
+     "contribution": 20.7,
+     "explanation": "5 confirmed vs 4 open item(s) (impact-weighted 2.2).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "A timeline is stated but 1 timeline question(s) remain.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 5,
+    "unclear": 1,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 6044,
+   "timings": {
+    "extractionMs": 3848,
+    "communicationMs": 2196
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2460,
+     "outputTokens": 1207,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1007,
+     "outputTokens": 449,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

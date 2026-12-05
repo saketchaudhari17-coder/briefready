@@ -1,0 +1,537 @@
+{
+ "case": {
+  "label": "Diwali ordering app",
+  "text": "Humare restaurant ke liye online ordering app chahiye, Diwali se pehle live hona chahiye. Payment UPI se ho.",
+  "confirm": [
+   "UPI"
+  ],
+  "confirmSoft": [
+   "Diwali se pehle"
+  ]
+ },
+ "status": 200,
+ "ms": 5574,
+ "check": {
+  "fail": [],
+  "warn": [
+   "assumption names AWS, which the client never mentioned"
+  ],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "3 questions",
+   "\"UPI\" confirmed"
+  ],
+  "summary": "3 confirmed · 0 unclear · 3 missing · 3 questions · 5.6 s"
+ },
+ "result": {
+  "id": "118ced5d-b9c5-4baf-92ef-131042f1f02b",
+  "createdAt": "2026-12-05T13:55:54.081Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Humare restaurant ke liye online ordering app chahiye, Diwali se pehle live hona chahiye. Payment UPI se ho.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Restaurant Online Ordering App",
+   "summary": "The client wants an online ordering app for their restaurant that must go live before Diwali and support UPI payments.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Online ordering app",
+     "detail": "An online ordering app for a restaurant is requested.",
+     "evidence": [
+      {
+       "quote": "online ordering app chahiye",
+       "spans": [
+        {
+         "start": 26,
+         "end": 53
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Live before Diwali",
+     "detail": "The app must be live before Diwali.",
+     "evidence": [
+      {
+       "quote": "Diwali se pehle live hona chahiye",
+       "spans": [
+        {
+         "start": 55,
+         "end": 88
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "UPI payment integration",
+     "detail": "Payment must be done via UPI.",
+     "evidence": [
+      {
+       "quote": "Payment UPI se ho",
+       "spans": [
+        {
+         "start": 90,
+         "end": 107
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Platform specification",
+     "detail": "No platform has been specified for the app.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the app should be built for Android, iOS, web, or multiple platforms.",
+     "field": "platform",
+     "whyItMatters": "Choosing the wrong platform requires rebuilding the app from scratch.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 3,
+      "level": "high",
+      "rationale": "Platform choice dictates the entire technology stack and development approach."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "feature",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Scope and menu details",
+     "detail": "No details on the menu structure, item count, or order management workflow have been provided.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Provide the menu items, categories, and order management requirements.",
+     "field": "scope_size",
+     "whyItMatters": "Without knowing the menu size and features, development effort cannot be estimated.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Menu size and ordering flow define the core data models and screens needed."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Hosting and infrastructure",
+     "detail": "No hosting provider or deployment environment has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify where the application will be hosted and who will pay for it.",
+     "field": "hosting",
+     "whyItMatters": "Hosting setup is required to make the application live for users.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.5,
+      "level": "medium",
+      "rationale": "Deployment infrastructure must be set up before the Diwali launch deadline."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Restaurant Online Ordering App",
+    "isWorkingTitle": true
+   },
+   "overview": "The client has requested an online ordering app for a restaurant with UPI payment integration. The application must be live before Diwali. There are currently several unresolved items regarding the target platform, menu details, and hosting infrastructure.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Online ordering app",
+     "detail": "An online ordering app for a restaurant is requested.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Live before Diwali",
+     "detail": "The app must be live before Diwali.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "UPI payment integration",
+     "detail": "Payment must be done via UPI.",
+     "sourceIds": [
+      "R3"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Online ordering app",
+       "detail": "An online ordering app for a restaurant is requested.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "UPI payment integration",
+       "detail": "Payment must be done via UPI.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R5"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R4",
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Live before Diwali",
+       "detail": "The app must be live before Diwali.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R4",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the application will be developed as a cross-platform mobile app (Android and iOS) to reach maximum customers.",
+     "reason": "Development cannot begin without knowing the target platform specification.",
+     "relatedIds": [
+      "R4"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the developer will provision and configure cloud hosting (such as AWS or Google Cloud), with hosting expenses billed directly to the client.",
+     "reason": "Infrastructure setup is required before deployment.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "UPI payment integration",
+    "detail": "Payment must be done via UPI.",
+    "sourceId": "R3",
+    "sourceQuote": "Payment UPI se ho",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Should the online ordering app be built for Android, iOS, web, or multiple platforms?",
+    "group": "critical",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Could you provide the menu items, categories, and specific order management requirements?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Where should the application be hosted, and who will cover the hosting and infrastructure costs?",
+    "group": "functional",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 46,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.54,
+     "contribution": 16.2,
+     "explanation": "3 confirmed vs 3 open item(s) (impact-weighted 2.6).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "1 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 6,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 3,
+    "unclear": 0,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 5570,
+   "timings": {
+    "extractionMs": 3609,
+    "communicationMs": 1961
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2246,
+     "outputTokens": 1070,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 803,
+     "outputTokens": 362,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

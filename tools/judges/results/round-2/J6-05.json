@@ -1,0 +1,704 @@
+{
+ "case": {
+  "label": "Filmy wedding edit",
+  "text": "Wedding video edit karna hai, 2 cameras ka footage hai, highlight 4-5 min ka, ekdum filmy style.",
+  "lensSoft": "video_editor",
+  "vague": [
+   "filmy"
+  ],
+  "confirmSoft": [
+   "2 cameras"
+  ]
+ },
+ "status": 200,
+ "ms": 8902,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "6 questions",
+   "vague \"filmy\" flagged"
+  ],
+  "summary": "3 confirmed · 1 unclear · 5 missing · 6 questions · 8.9 s"
+ },
+ "result": {
+  "id": "cfcfe79a-c718-4788-ba4a-ae06ff5a58b1",
+  "createdAt": "2026-12-05T14:25:47.597Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Wedding video edit karna hai, 2 cameras ka footage hai, highlight 4-5 min ka, ekdum filmy style.",
+  "lens": {
+   "requested": "auto",
+   "id": "video_editor",
+   "label": "Video Editing & Post-Production",
+   "briefTitle": "Post-production specification",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Wedding Highlight Video Editing",
+   "summary": "The client wants to edit footage from two cameras into a 4 to 5 minute wedding highlight video in a cinematic style.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Wedding highlight edit",
+     "detail": "Wedding video edit karna hai",
+     "evidence": [
+      {
+       "quote": "Wedding video edit karna hai",
+       "spans": [
+        {
+         "start": 0,
+         "end": 28
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Two-camera footage",
+     "detail": "2 cameras ka footage hai",
+     "evidence": [
+      {
+       "quote": "2 cameras ka footage hai",
+       "spans": [
+        {
+         "start": 30,
+         "end": 54
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "4 to 5 minute highlight length",
+     "detail": "highlight 4-5 min ka",
+     "evidence": [
+      {
+       "quote": "highlight 4-5 min ka",
+       "spans": [
+        {
+         "start": 56,
+         "end": 76
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Filmy style",
+     "detail": "ekdum filmy style",
+     "evidence": [
+      {
+       "quote": "ekdum filmy style",
+       "spans": [
+        {
+         "start": 78,
+         "end": 95
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify what specific editing pace, color grading, and storytelling references are expected for the filmy style.",
+     "field": "design_direction",
+     "whyItMatters": "Guessing the wrong cinematic aesthetic will require re-editing the entire video.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.25,
+      "level": "high",
+      "rationale": "Without knowing the exact cinematic style desired, the entire edit may need to be redone."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Deadline",
+     "detail": "No deadline has been specified for the delivery of the final video.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the required delivery date for the wedding highlight video.",
+     "field": "deadline",
+     "whyItMatters": "A completion date is needed to plan the editing schedule.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Without a deadline, timeline planning and prioritization become impossible."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Budget",
+     "detail": "No budget has been stated for the video editing project.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the financial budget allocated for this editing project.",
+     "field": "budget",
+     "whyItMatters": "Budget limits determine how much time and advanced post-production work can be allocated.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 0,
+       "rework": 0,
+       "deliveryRisk": 1
+      },
+      "score": 0.15,
+      "level": "low",
+      "rationale": "An unspecified budget leaves project scoping open-ended."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Revision rounds",
+     "detail": "The number of included revision rounds is not mentioned.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify how many rounds of revisions are included in the editing scope.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Unbounded revisions can cause scope creep and affect delivery time.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Unclear revision limits risk endless change requests without defined boundaries."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "client_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Footage transfer method",
+     "detail": "How the source footage will be delivered to the editor is not specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify how the 2-camera source footage will be transferred.",
+     "field": "responsibilities",
+     "whyItMatters": "Large raw camera files require a defined transfer method like cloud storage or hard drive delivery.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 3,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Work cannot begin until the source files are accessible."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Music licensing and supply",
+     "detail": "Who supplies and licenses the music for the highlight video is not stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the client provides specific songs or if the editor must license them.",
+     "field": "asset_owner",
+     "whyItMatters": "Music selection drives the rhythm and copyright compliance of the wedding edit.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Choosing the wrong music or lacking rights can halt publication."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R8",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "The video edit cannot start until the raw footage is delivered.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Wedding Highlight Video Editing",
+    "isWorkingTitle": true
+   },
+   "overview": "The project is for a wedding highlight video edit using two-camera footage. The final deliverable will be a highlight video with a length of 4 to 5 minutes. Few items are confirmed at this stage.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Wedding highlight edit",
+     "detail": "Wedding video edit karna hai",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Two-camera footage",
+     "detail": "2 cameras ka footage hai",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "4 to 5 minute highlight length",
+     "detail": "highlight 4-5 min ka",
+     "sourceIds": [
+      "R3"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Wedding highlight edit",
+       "detail": "Wedding video edit karna hai",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Two-camera footage",
+       "detail": "2 cameras ka footage hai",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R3",
+       "text": "4 to 5 minute highlight length",
+       "detail": "highlight 4-5 min ka",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R4",
+     "kind": "unclear"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will supply the preferred music tracks for the highlight video.",
+     "reason": "Music supply and licensing details were not provided.",
+     "relatedIds": [
+      "R9"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R8",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Wedding highlight edit",
+    "detail": "Wedding video edit karna hai",
+    "sourceId": "R1",
+    "sourceQuote": "Wedding video edit karna hai",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "4 to 5 minute highlight length",
+    "detail": "highlight 4-5 min ka",
+    "sourceId": "R3",
+    "sourceQuote": "highlight 4-5 min ka",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Could you share a sample video or describe the editing pace and look you expect for the filmy style?",
+    "group": "critical",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is your target delivery date for the completed highlight video?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Will you provide the specific songs for the video, or should the editor choose and license them?",
+    "group": "design_content",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "How will you send the 2-camera source footage to the editor?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "How many rounds of changes or revisions are included in the work?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "What is your budget for this editing project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 49,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.47,
+     "contribution": 14.1,
+     "explanation": "3 confirmed vs 6 open item(s) (impact-weighted 3.4).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "1 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 1,
+     "contribution": 15,
+     "explanation": "1 confirmed vs 0 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 9,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 5,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 8897,
+   "timings": {
+    "extractionMs": 6300,
+    "communicationMs": 2597
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2435,
+     "outputTokens": 1688,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1022,
+     "outputTokens": 502,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,728 @@
+{
+ "case": {
+  "label": "Podcast Shorts 9:16",
+  "text": "Cut 10 YouTube Shorts from my podcast episodes, vertical 9:16, burned-in captions, 3 per week.",
+  "lens": "video_editor",
+  "confirm": [
+   "9:16",
+   "captions",
+   "10 YouTube Shorts"
+  ]
+ },
+ "status": 200,
+ "ms": 6941,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "project type video_editor",
+   "\"9:16\" confirmed",
+   "\"captions\" confirmed",
+   "\"10 YouTube Shorts\" confirmed"
+  ],
+  "summary": "4 confirmed · 0 unclear · 5 missing · 5 questions · 6.9 s"
+ },
+ "result": {
+  "id": "03d8cb3e-9fb6-4eec-b70e-e52417acc6cd",
+  "createdAt": "2026-12-05T14:22:34.921Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Cut 10 YouTube Shorts from my podcast episodes, vertical 9:16, burned-in captions, 3 per week.",
+  "lens": {
+   "requested": "auto",
+   "id": "video_editor",
+   "label": "Video Editing & Post-Production",
+   "briefTitle": "Post-production specification",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Podcast YouTube Shorts Editing",
+   "summary": "Cut 10 vertical 9:16 YouTube Shorts with burned-in captions from podcast episodes at a rate of 3 per week.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Cut 10 YouTube Shorts",
+     "detail": "Cut 10 YouTube Shorts from my podcast episodes",
+     "evidence": [
+      {
+       "quote": "Cut 10 YouTube Shorts from my podcast episodes",
+       "spans": [
+        {
+         "start": 0,
+         "end": 46
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Vertical 9:16 aspect ratio",
+     "detail": "vertical 9:16",
+     "evidence": [
+      {
+       "quote": "vertical 9:16",
+       "spans": [
+        {
+         "start": 48,
+         "end": 61
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Burned-in captions",
+     "detail": "burned-in captions",
+     "evidence": [
+      {
+       "quote": "burned-in captions",
+       "spans": [
+        {
+         "start": 63,
+         "end": 81
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Three shorts per week delivery rate",
+     "detail": "3 per week",
+     "evidence": [
+      {
+       "quote": "3 per week",
+       "spans": [
+        {
+         "start": 83,
+         "end": 93
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Target length of the final video",
+     "detail": "No target length for the final shorts has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the target duration for each Short.",
+     "field": "scope_size",
+     "whyItMatters": "Without knowing the target length, the editing pacing and clip selection scope remain undefined.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.6,
+      "level": "medium",
+      "rationale": "Editing style and pacing directly depend on the target duration of the final shorts."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Runtime of the source footage",
+     "detail": "No runtime of the source podcast episodes has been provided.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the length of the source podcast files.",
+     "field": "scope_size",
+     "whyItMatters": "Source footage runtime determines the effort required to review and select highlights.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.15,
+      "level": "low",
+      "rationale": "Longer source footage increases ingestion and review time before editing can begin."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "client_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Source footage delivery method",
+     "detail": "How the source footage is delivered is not stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify how source podcast files will be transferred to the editor.",
+     "field": "responsibilities",
+     "whyItMatters": "The editor needs a defined transfer method to access raw podcast files.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 2.1,
+      "level": "high",
+      "rationale": "Work cannot start until the editor receives the source files through a confirmed channel."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "design",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Music supply and licensing",
+     "detail": "Who supplies and licenses background music is not mentioned.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify if background music is required and who provides the licensing.",
+     "field": "asset_owner",
+     "whyItMatters": "Music selection impacts the emotional tone and copyright compliance of the final videos.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 0,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 0.75,
+      "level": "low",
+      "rationale": "Adding unapproved tracks without licensing clarity can lead to copyright strikes."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number of revision rounds",
+     "detail": "The number of revision rounds included in the scope is not specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State how many revision rounds are included per short.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without a revision limit, feedback cycles can expand project effort unpredictably.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Unbounded revisions create severe delivery risk and misaligned expectations on effort."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R7",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Cutting shorts requires receiving the source podcast footage.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R5",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Editing shorts requires knowing their target duration.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Podcast YouTube Shorts Editing",
+    "isWorkingTitle": true
+   },
+   "overview": "This project involves cutting 10 YouTube Shorts from podcast episodes in a vertical 9:16 aspect ratio with burned-in captions, delivered at a rate of 3 shorts per week. As only a few requirements are confirmed so far, additional details are needed on file transfer, target video lengths, revision rounds, and music.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Cut 10 YouTube Shorts",
+     "detail": "Cut 10 YouTube Shorts from my podcast episodes",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Vertical 9:16 aspect ratio",
+     "detail": "vertical 9:16",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Burned-in captions",
+     "detail": "burned-in captions",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Three shorts per week delivery rate",
+     "detail": "3 per week",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Burned-in captions",
+       "detail": "burned-in captions",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Cut 10 YouTube Shorts",
+       "detail": "Cut 10 YouTube Shorts from my podcast episodes",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R2",
+       "text": "Vertical 9:16 aspect ratio",
+       "detail": "vertical 9:16",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [
+      "R5",
+      "R6"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Three shorts per week delivery rate",
+       "detail": "3 per week",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume each Short will target a duration between 30 to 60 seconds.",
+     "reason": "Needed to understand the editing scope and pacing.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume up to two rounds of revisions are included per short.",
+     "reason": "Needed to estimate the time required for feedback implementation.",
+     "relatedIds": [
+      "R9"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R7",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R5",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Cut 10 YouTube Shorts",
+    "detail": "Cut 10 YouTube Shorts from my podcast episodes",
+    "sourceId": "R1",
+    "sourceQuote": "Cut 10 YouTube Shorts from my podcast episodes",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Vertical 9:16 aspect ratio",
+    "detail": "vertical 9:16",
+    "sourceId": "R2",
+    "sourceQuote": "vertical 9:16",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Burned-in captions",
+    "detail": "burned-in captions",
+    "sourceId": "R3",
+    "sourceQuote": "burned-in captions",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "How will you share the source podcast files with the editor?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What should be the target duration for each Short?",
+    "group": "functional",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What is the typical length of the source podcast files you will provide?",
+    "group": "functional",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Do you need background music added, and if so, who will provide the tracks and licensing?",
+    "group": "design_content",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "How many revision rounds are included for each short?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 57,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.59,
+     "contribution": 17.7,
+     "explanation": "4 confirmed vs 5 open item(s) (impact-weighted 2.8).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.6,
+     "contribution": 12,
+     "explanation": "3 confirmed vs 2 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 9,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 4,
+    "unclear": 0,
+    "missing": 5,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 6935,
+   "timings": {
+    "extractionMs": 4723,
+    "communicationMs": 2212
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2437,
+     "outputTokens": 1715,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1013,
+     "outputTokens": 522,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

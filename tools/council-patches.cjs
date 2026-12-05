@@ -1,0 +1,60 @@
+// Review-council fixes applied to the pre-built app bundle (in place, like tools/plain-copy.cjs).
+// Usage: node tools/council-patches.cjs site/assets/index-Dt7X07D1.js
+// Each "from" must occur exactly once, or nothing is written. Run after plain-copy.cjs.
+const fs = require('fs');
+const file = process.argv[2];
+let s = fs.readFileSync(file, 'utf8');
+
+const reps = [
+  // U1: remember "Continue without signing in" across visits (cleared on sign-out).
+  ['let[t,n]=(0,v.useState)(void 0),[r,i]=(0,v.useState)(!1);',
+    'let[t,n]=(0,v.useState)(void 0),[r,i]=(0,v.useState)(()=>{try{return yl&&localStorage.getItem(`briefready:guest`)===`1`}catch{return!1}});'],
+  ['enterPreview:()=>yl&&i(!0),signOut:async()=>{i(!1),await gl()}',
+    'enterPreview:()=>{if(yl){try{localStorage.setItem(`briefready:guest`,`1`)}catch{}i(!0)}},signOut:async()=>{try{localStorage.removeItem(`briefready:guest`)}catch{}i(!1),await gl()}'],
+  // D2: Missing is rust everywhere (oxblood is the Conflict colour).
+  ['[`oxblood`,`Missing decisions become questions you can send`]', '[`rust`,`Missing decisions become questions you can send`]'],
+  // D5: "5 of 12 decisions confirmed (39% brief readiness)" read as a wrong sum; the score is shown elsewhere.
+  ['children:[n,` of `,r,` decisions confirmed `,(0,x.jsxs)(`span`,{className:`font-normal text-muted`,children:[`(`,i,`% brief readiness)`]})]}',
+    'children:[n,` of `,r,` decisions confirmed`]}'],
+  // D7 / U6: the seconds counter is not read out every second by screen readers.
+  ['(0,x.jsxs)(`span`,{className:`readout ml-1 !py-0.5 text-[12px]`,children:[Math.floor(a),` s`]})',
+    '(0,x.jsxs)(`span`,{"aria-hidden":!0,className:`readout ml-1 !py-0.5 text-[12px]`,children:[Math.floor(a),` s`]})'],
+  // D10: example buttons in the body font.
+  ['className:`btn-glass px-3 py-1.5 font-mono !text-[12px] tracking-wide`', 'className:`btn-glass px-3 py-1.5 !text-[13px]`'],
+  // U4: Stage 1 lists show the client's own words when there is a quote, not the AI's paraphrase.
+  ['e.detail&&e.detail!==e.title&&(0,x.jsxs)(`span`,{className:`text-muted`,children:[`: `,e.detail]})]})]},e.id))})}',
+    '(e.evidence?.[0]?.quote?(0,x.jsxs)(`span`,{className:`text-muted`,children:[`: “`,e.evidence[0].quote,`”`]}):e.detail&&e.detail!==e.title&&(0,x.jsxs)(`span`,{className:`text-muted`,children:[`: `,e.detail]}))]})]},e.id))})}'],
+  ['children:`In the client’s own terms: `', 'children:`Summary (written by BriefReady): `'],
+  // F1: the quick check (mode "rules") shows its notice like the sample did.
+  ['m&&(0,x.jsxs)(`div`,{role:`note`,', '(m||o.mode===`rules`)&&(0,x.jsxs)(`div`,{role:`note`,'],
+  ['children:`This is the engine’s built-in sample, not an analysis of your text.`', 'children:o.mode===`rules`?`Quick check only: the AI was unavailable`:`This is the engine’s built-in sample, not an analysis of your text.`'],
+  // U2 / E7: questions copy as a ready-to-send message (email by default; WhatsApp or plain list via council-fixes.js).
+  ['function Sn(e,t){return e.questions.filter(e=>!e.answered&&(t[e.id]??e.selected)).map((e,t)=>`${t+1}. ${e.text}`).join(`\n\n`)}',
+    'function Sn(e,t){let n=e.questions.filter(e=>!e.answered&&(t[e.id]??e.selected)).map((e,t)=>`${t+1}. ${e.text}`),r=window.__brCopyFormat,i=(e.analysis?.projectTitle||``).trim();if(r===`plain`)return n.join(`\\n\\n`);if(r===`whatsapp`)return[`Hi! A few quick questions before I start${i?` on *${i}*`:``}:`,``,...n,``,`Thanks!`].join(`\\n`);return[`Hi,`,``,`Thank you for the details${i?` about ${i}`:``}. Before I start, could you help me with a few questions?`,``,...n.flatMap(e=>[e,``]),`Thank you,`].join(`\\n`)}'],
+  // U1 / U5: the sign-in dialog leads with trying the app (no account needed); Google sign-in comes second.
+  ['children:`Sign in`}),(0,x.jsx)(`p`,{className:`mt-3 text-[14.5px] text-muted`,children:`Your request text stays where you left it. Analyses and history are kept in this browser.`})',
+    'children:`Try it now, or sign in`}),(0,x.jsx)(`p`,{className:`mt-3 text-[14.5px] text-muted`,children:`No account is needed to review a request. Your request text stays where you left it, and analyses and history are kept in this browser.`})'],
+  ['className:`mt-7 space-y-3`,children:[(0,x.jsxs)(`button`,{type:`button`,onClick:c,',
+    'className:`mt-7 space-y-3`,children:[yl&&(0,x.jsxs)(`button`,{type:`button`,onClick:r,"data-br-guest":`1`,className:`btn-glass w-full justify-center gap-2 rounded-2xl py-3 text-[15.5px] font-semibold`,children:[(0,x.jsx)(Ye,{className:`h-4 w-4`}),`Continue without signing in`]}),(0,x.jsxs)(`button`,{type:`button`,onClick:c,'],
+  ['yl&&(0,x.jsxs)(`button`,{type:`button`,onClick:r,className:`btn-quiet w-full justify-center py-2`,children:[(0,x.jsx)(Ye,{className:`h-4 w-4`}),`Continue without signing in`]}),', null],
+  // U7 (round 2): Clarify gets the green "done" check only when no point there is still open.
+  ['children:Vd.map(n=>{let r=n.n===e,i=n.n<e;', 'children:Vd.map(n=>{let r=n.n===e,i=n.n<e&&!(n.n===2&&a>0);'],
+];
+
+// A patch whose result is already in the file (and whose source is gone) was applied on an earlier run.
+// A null "to" deletes its "from".
+const problems = [];
+const todo = [];
+for (const [from, to] of reps) {
+  const count = s.split(from).length - 1;
+  if (count === 1) todo.push([from, to ?? '']);
+  else if (count === 0 && (to === null || s.includes(to))) continue;
+  else problems.push(`${count}x (want 1): ${from.slice(0, 90)}`);
+}
+if (problems.length) {
+  console.error('Nothing written. Mismatches:\n' + problems.join('\n'));
+  process.exit(1);
+}
+for (const [from, to] of todo) s = s.split(from).join(to);
+fs.writeFileSync(file, s);
+console.log(`${todo.length} council patches applied (${reps.length - todo.length} already in place)`);

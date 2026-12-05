@@ -1,0 +1,794 @@
+{
+ "case": {
+  "label": "Laundry app, fully specified",
+  "text": "Android app (Kotlin) for our 3 laundry stores: customers book a pickup slot, track order status, and pay via Razorpay. A web admin panel lets staff update order status. Hindi and English. We provide the Play Store account. Deadline 30 April 2027. Budget ₹4,50,000 in 3 milestones.",
+  "minConfirmed": 6,
+  "maxQuestions": 6
+ },
+ "status": 200,
+ "ms": 6883,
+ "check": {
+  "fail": [],
+  "warn": [
+   "assumption names AWS, which the client never mentioned"
+  ],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "2 questions"
+  ],
+  "summary": "9 confirmed · 0 unclear · 2 missing · 2 questions · 6.9 s"
+ },
+ "result": {
+  "id": "dccf2043-d737-4883-8487-42747f12a2a7",
+  "createdAt": "2026-12-05T14:03:29.927Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Android app (Kotlin) for our 3 laundry stores: customers book a pickup slot, track order status, and pay via Razorpay. A web admin panel lets staff update order status. Hindi and English. We provide the Play Store account. Deadline 30 April 2027. Budget ₹4,50,000 in 3 milestones.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Laundry Booking App and Admin Panel",
+   "summary": "Build an Android app in Kotlin for three laundry stores enabling customer pickup booking, order status tracking, and Razorpay payments, along with a web admin panel for staff, supporting Hindi and English.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Android App Platform and Language",
+     "detail": "Android app built using Kotlin.",
+     "evidence": [
+      {
+       "quote": "Android app (Kotlin)",
+       "spans": [
+        {
+         "start": 0,
+         "end": 20
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Pickup Slot Booking",
+     "detail": "Customers can book a pickup slot.",
+     "evidence": [
+      {
+       "quote": "book a pickup slot",
+       "spans": [
+        {
+         "start": 57,
+         "end": 75
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Order Status Tracking",
+     "detail": "Customers can track order status.",
+     "evidence": [
+      {
+       "quote": "track order status",
+       "spans": [
+        {
+         "start": 77,
+         "end": 95
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Razorpay Payment Integration",
+     "detail": "Customers pay via Razorpay.",
+     "evidence": [
+      {
+       "quote": "pay via Razorpay",
+       "spans": [
+        {
+         "start": 101,
+         "end": 117
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Web Admin Panel",
+     "detail": "A web admin panel lets staff update order status.",
+     "evidence": [
+      {
+       "quote": "web admin panel lets staff update order status",
+       "spans": [
+        {
+         "start": 121,
+         "end": 167
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Bilingual Support",
+     "detail": "Hindi and English languages.",
+     "evidence": [
+      {
+       "quote": "Hindi and English",
+       "spans": [
+        {
+         "start": 169,
+         "end": 186
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "client_responsibility",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Play Store Account Provision",
+     "detail": "The client provides the Play Store account.",
+     "evidence": [
+      {
+       "quote": "We provide the Play Store account",
+       "spans": [
+        {
+         "start": 188,
+         "end": 221
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Project Deadline",
+     "detail": "Deadline 30 April 2027.",
+     "evidence": [
+      {
+       "quote": "Deadline 30 April 2027",
+       "spans": [
+        {
+         "start": 223,
+         "end": 245
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Project Budget and Milestones",
+     "detail": "Budget ₹4,50,000 in 3 milestones.",
+     "evidence": [
+      {
+       "quote": "Budget ₹4,50,000 in 3 milestones",
+       "spans": [
+        {
+         "start": 247,
+         "end": 279
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Hosting and Infrastructure",
+     "detail": "No hosting provider or backend infrastructure location has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify where the backend and web admin panel will be hosted.",
+     "field": "hosting",
+     "whyItMatters": "Without a hosting provider, the backend and admin panel cannot be deployed or priced.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 1.6,
+      "level": "medium",
+      "rationale": "Backend infrastructure must be established before deploying the admin panel and app APIs."
+     },
+     "flags": []
+    },
+    {
+     "id": "R11",
+     "category": "feature",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Customer Authentication Method",
+     "detail": "The request does not state how customers log in or authenticate.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define whether customers use phone numbers, email/password, or social logins.",
+     "field": "authentication",
+     "whyItMatters": "Pickup booking and order tracking require identifying users.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "User accounts and authentication mechanisms are fundamental to order management."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R11",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Booking a pickup slot requires identifying the customer through an authentication system.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Laundry Booking App and Admin Panel",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves building an Android app in Kotlin for laundry booking, featuring pickup slot booking, order status tracking, Razorpay payment integration, bilingual support in Hindi and English, and a web admin panel for staff. The client provides the Play Store account, the project deadline is 30 April 2027, and the total budget is ₹4,50,000 divided into 3 milestones.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Android App Platform and Language",
+     "detail": "Android app built using Kotlin.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Pickup Slot Booking",
+     "detail": "Customers can book a pickup slot.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Order Status Tracking",
+     "detail": "Customers can track order status.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Razorpay Payment Integration",
+     "detail": "Customers pay via Razorpay.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Web Admin Panel",
+     "detail": "A web admin panel lets staff update order status.",
+     "sourceIds": [
+      "R5"
+     ]
+    },
+    {
+     "id": "R6",
+     "text": "Bilingual Support",
+     "detail": "Hindi and English languages.",
+     "sourceIds": [
+      "R6"
+     ]
+    },
+    {
+     "id": "R7",
+     "text": "Play Store Account Provision",
+     "detail": "The client provides the Play Store account.",
+     "sourceIds": [
+      "R7"
+     ]
+    },
+    {
+     "id": "R8",
+     "text": "Project Deadline",
+     "detail": "Deadline 30 April 2027.",
+     "sourceIds": [
+      "R8"
+     ]
+    },
+    {
+     "id": "R9",
+     "text": "Project Budget and Milestones",
+     "detail": "Budget ₹4,50,000 in 3 milestones.",
+     "sourceIds": [
+      "R9"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Pickup Slot Booking",
+       "detail": "Customers can book a pickup slot.",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "Order Status Tracking",
+       "detail": "Customers can track order status.",
+       "sourceIds": [
+        "R3"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "Razorpay Payment Integration",
+       "detail": "Customers pay via Razorpay.",
+       "sourceIds": [
+        "R4"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Web Admin Panel",
+       "detail": "A web admin panel lets staff update order status.",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [
+      "R11"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Android App Platform and Language",
+       "detail": "Android app built using Kotlin.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [
+      "R10"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R6",
+       "text": "Bilingual Support",
+       "detail": "Hindi and English languages.",
+       "sourceIds": [
+        "R6"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R9",
+       "text": "Project Budget and Milestones",
+       "detail": "Budget ₹4,50,000 in 3 milestones.",
+       "sourceIds": [
+        "R9"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R8",
+       "text": "Project Deadline",
+       "detail": "Deadline 30 April 2027.",
+       "sourceIds": [
+        "R8"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [
+      {
+       "id": "R7",
+       "text": "Play Store Account Provision",
+       "detail": "The client provides the Play Store account.",
+       "sourceIds": [
+        "R7"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R11",
+     "kind": "missing"
+    },
+    {
+     "id": "R10",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume customers will authenticate using a mobile number with OTP verification.",
+     "reason": "Authentication method is currently undefined, and OTP via mobile number is standard for booking apps in this region.",
+     "relatedIds": [
+      "R11"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the developer will deploy the backend and web admin panel to a standard cloud provider (such as AWS or DigitalOcean) using a server provisioned and paid for by the client.",
+     "reason": "Hosting location and provider details are not specified in the request.",
+     "relatedIds": [
+      "R10"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R11",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Pickup Slot Booking",
+    "detail": "Customers can book a pickup slot.",
+    "sourceId": "R2",
+    "sourceQuote": "book a pickup slot",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Order Status Tracking",
+    "detail": "Customers can track order status.",
+    "sourceId": "R3",
+    "sourceQuote": "track order status",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Razorpay Payment Integration",
+    "detail": "Customers pay via Razorpay.",
+    "sourceId": "R4",
+    "sourceQuote": "pay via Razorpay",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T4",
+    "description": "Web Admin Panel",
+    "detail": "A web admin panel lets staff update order status.",
+    "sourceId": "R5",
+    "sourceQuote": "web admin panel lets staff update order status",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T5",
+    "description": "Bilingual Support",
+    "detail": "Hindi and English languages.",
+    "sourceId": "R6",
+    "sourceQuote": "Hindi and English",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Which customer authentication method should be implemented for the Android app (e.g., phone number with OTP, email/password, or social logins)?",
+    "group": "critical",
+    "relatedIds": [
+     "R11"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Where should the backend and web admin panel be hosted, or do you have a preferred cloud provider and server environment?",
+    "group": "functional",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 82,
+   "band": "ready",
+   "label": "Ready to start",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.85,
+     "contribution": 25.5,
+     "explanation": "9 confirmed vs 2 open item(s) (impact-weighted 1.6).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.83,
+     "contribution": 16.6,
+     "explanation": "5 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 1,
+     "contribution": 15,
+     "explanation": "1 confirmed vs 0 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.33,
+     "contribution": 4.95,
+     "explanation": "1 confirmed vs 2 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 11,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 9,
+    "unclear": 0,
+    "missing": 2,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 6881,
+   "timings": {
+    "extractionMs": 4904,
+    "communicationMs": 1975
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2301,
+     "outputTokens": 1876,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 905,
+     "outputTokens": 389,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

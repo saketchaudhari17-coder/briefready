@@ -14,8 +14,14 @@
   document.head.appendChild(style);
 
   // ---- 1. Fit every visible brief field to its content
-  function fit(t) {
+  // Re-measure a field only when its text or width changed since its last fit (avoids a layout pass
+  // for every field on every re-render).
+  const lastFit = new WeakMap();
+  function fit(t, force) {
     if (!t.offsetParent) return; // hidden (another stage): measure when it is shown
+    const key = t.value.length + ':' + t.value.slice(-24) + ':' + t.clientWidth;
+    if (!force && lastFit.get(t) === key && t.style.height) return;
+    lastFit.set(t, key);
     const before = t.style.height;
     t.style.height = 'auto';
     const h = t.scrollHeight + (t.offsetHeight - t.clientHeight); // include borders
@@ -27,7 +33,7 @@
 
   // Typing is handled by the app; this keeps fields right after paste/undo too.
   document.addEventListener('input', (e) => {
-    if (e.target instanceof HTMLTextAreaElement && e.target.classList.contains('field')) fit(e.target);
+    if (e.target instanceof HTMLTextAreaElement && e.target.classList.contains('field')) fit(e.target, true);
   });
 
   // ---- 2. Scroll to the top of the stage when the stage changes
@@ -66,6 +72,7 @@
   // ---- React to the app re-rendering (stage switches, new analyses, edits)
   let queued = false;
   function check() {
+    if (!queued) return;
     queued = false;
     fitAll();
     const s = stageOf();
@@ -80,6 +87,7 @@
     if (!queued) {
       queued = true;
       requestAnimationFrame(check);
+      setTimeout(check, 150); // a background tab does not paint, so animation frames never come
     }
   };
 

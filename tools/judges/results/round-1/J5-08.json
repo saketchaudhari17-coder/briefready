@@ -1,0 +1,734 @@
+{
+ "case": {
+  "label": "Integrations and compliance",
+  "text": "Must integrate with Salesforce and HubSpot. Must be GDPR compliant. Target audience: European SMBs. Build a lead-capture website.",
+  "confirm": [
+   "Salesforce",
+   "GDPR",
+   "European SMBs"
+  ]
+ },
+ "status": 200,
+ "ms": 11869,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "\"Salesforce\" confirmed",
+   "\"GDPR\" confirmed",
+   "\"European SMBs\" confirmed"
+  ],
+  "summary": "5 confirmed · 0 unclear · 5 missing · 5 questions · 11.9 s"
+ },
+ "result": {
+  "id": "491bc8dd-1825-4c64-a209-4ff81ae11197",
+  "createdAt": "2026-12-05T14:07:08.356Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Must integrate with Salesforce and HubSpot. Must be GDPR compliant. Target audience: European SMBs. Build a lead-capture website.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Lead-Capture Website Integration",
+   "summary": "The client wants a lead-capture website targeted at European SMBs that integrates with Salesforce and HubSpot and must be GDPR compliant.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Build lead-capture website",
+     "detail": "Build a lead-capture website.",
+     "evidence": [
+      {
+       "quote": "Build a lead-capture website",
+       "spans": [
+        {
+         "start": 100,
+         "end": 128
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Salesforce integration",
+     "detail": "Must integrate with Salesforce.",
+     "evidence": [
+      {
+       "quote": "Must integrate with Salesforce",
+       "spans": [
+        {
+         "start": 0,
+         "end": 30
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "HubSpot integration",
+     "detail": "Must integrate with HubSpot.",
+     "evidence": [
+      {
+       "quote": "HubSpot",
+       "spans": [
+        {
+         "start": 35,
+         "end": 42
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "constraint",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "GDPR compliance",
+     "detail": "Must be GDPR compliant.",
+     "evidence": [
+      {
+       "quote": "Must be GDPR compliant",
+       "spans": [
+        {
+         "start": 44,
+         "end": 66
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "content",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Target European SMBs",
+     "detail": "Target audience: European SMBs.",
+     "evidence": [
+      {
+       "quote": "Target audience: European SMBs",
+       "spans": [
+        {
+         "start": 68,
+         "end": 98
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No deadline has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the required completion date or timeline.",
+     "field": "deadline",
+     "whyItMatters": "Without a deadline, scheduling and resource allocation cannot be properly planned.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 0.8,
+      "level": "low",
+      "rationale": "Missing a delivery timeframe makes it impossible to manage milestones and project pacing."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the allocated budget for this project.",
+     "field": "budget",
+     "whyItMatters": "Budget constraints dictate the scope of work and architectural choices.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.05,
+      "level": "low",
+      "rationale": "Without knowing the budget, it is difficult to size the development effort correctly."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "page",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number of pages or screens",
+     "detail": "No page or screen count has been defined.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the number of pages or screens needed.",
+     "field": "scope_size",
+     "whyItMatters": "The page count determines the overall scope and implementation effort.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "The development team cannot estimate effort without knowing how many pages to build."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Tech stack or platform",
+     "detail": "No specific technology stack or platform has been stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the preferred technology stack or platform for the website.",
+     "field": "tech_stack",
+     "whyItMatters": "The technology stack impacts how CRM integrations and GDPR features are implemented.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.5,
+      "level": "high",
+      "rationale": "Choosing the wrong stack could complicate Salesforce and HubSpot integrations."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Hosting and domain",
+     "detail": "No hosting provider or domain arrangements have been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify who provides and manages hosting and domain.",
+     "field": "hosting",
+     "whyItMatters": "Deployment and environment setup depend on where the site will be hosted.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Deployment configurations require knowing the target hosting provider."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R9",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Integrating Salesforce requires knowing the chosen technology stack.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R3",
+     "to": "R9",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Integrating HubSpot requires knowing the chosen technology stack.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Lead-Capture Website Integration",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves building a lead-capture website targeting European SMBs with mandatory GDPR compliance. It requires technical integration with both Salesforce and HubSpot. Further details regarding the tech stack, number of pages, hosting, budget, and timeline are currently unspecified.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Build lead-capture website",
+     "detail": "Build a lead-capture website.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Salesforce integration",
+     "detail": "Must integrate with Salesforce.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "HubSpot integration",
+     "detail": "Must integrate with HubSpot.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "GDPR compliance",
+     "detail": "Must be GDPR compliant.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Target European SMBs",
+     "detail": "Target audience: European SMBs.",
+     "sourceIds": [
+      "R5"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Build lead-capture website",
+       "detail": "Build a lead-capture website.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [
+      {
+       "id": "R5",
+       "text": "Target European SMBs",
+       "detail": "Target audience: European SMBs.",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Salesforce integration",
+       "detail": "Must integrate with Salesforce.",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "HubSpot integration",
+       "detail": "Must integrate with HubSpot.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R9",
+      "R10"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R4",
+       "text": "GDPR compliance",
+       "detail": "Must be GDPR compliant.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [
+      "R7"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the development team can choose the technology stack.",
+     "reason": "Needed to proceed with architecture planning since no preferred platform was specified.",
+     "relatedIds": [
+      "R9"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume a standard multi-page structure (Home, About, Contact, Privacy Policy) unless specified otherwise.",
+     "reason": "Needed to estimate scope and effort since the number of pages was not provided.",
+     "relatedIds": [
+      "R8"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A3",
+     "text": "Assume the client will provide hosting and domain management.",
+     "reason": "Needed to plan deployment procedures since hosting responsibilities are unstated.",
+     "relatedIds": [
+      "R10"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R9",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R3",
+     "to": "R9",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What is the preferred technology stack or platform for building the website?",
+    "group": "critical",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "How many pages or screens will the website include?",
+    "group": "critical",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Who will be responsible for providing and managing the hosting and domain?",
+    "group": "functional",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What is the required completion date or timeline for this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What is the allocated budget for this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 26,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.61,
+     "contribution": 18.3,
+     "explanation": "5 confirmed vs 5 open item(s) (impact-weighted 3.2).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "2 confirmed vs 2 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 10,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 5,
+    "unclear": 0,
+    "missing": 5,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 11866,
+   "timings": {
+    "extractionMs": 10086,
+    "communicationMs": 1780
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2249,
+     "outputTokens": 1784,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 875,
+     "outputTokens": 458,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,690 @@
+{
+ "case": {
+  "label": "Webflow from Figma",
+  "text": "Set up a Webflow site with 6 pages from our Figma file (link attached), a CMS collection for blog posts and Google Analytics 4. Launch by 28 Feb on our domain acme.studio.",
+  "minConfirmed": 5,
+  "maxQuestions": 6
+ },
+ "status": 200,
+ "ms": 10257,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "2 questions"
+  ],
+  "summary": "7 confirmed · 0 unclear · 2 missing · 2 questions · 10.3 s"
+ },
+ "result": {
+  "id": "f0e9c1e0-30f1-4558-8247-c203771a1bbb",
+  "createdAt": "2026-12-05T14:07:44.145Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Set up a Webflow site with 6 pages from our Figma file (link attached), a CMS collection for blog posts and Google Analytics 4. Launch by 28 Feb on our domain acme.studio.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Webflow Site Setup",
+   "summary": "The client wants a Webflow site built with 6 pages based on a provided Figma file, including a CMS collection for blog posts and Google Analytics 4, launching by 28 Feb on their domain acme.studio.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Platform selection",
+     "detail": "Set up a Webflow site.",
+     "evidence": [
+      {
+       "quote": "Set up a Webflow site",
+       "spans": [
+        {
+         "start": 0,
+         "end": 21
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "page",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Page count",
+     "detail": "The site must have 6 pages.",
+     "evidence": [
+      {
+       "quote": "6 pages",
+       "spans": [
+        {
+         "start": 27,
+         "end": 34
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "design",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Design source",
+     "detail": "The site is built from a Figma file.",
+     "evidence": [
+      {
+       "quote": "from our Figma file",
+       "spans": [
+        {
+         "start": 35,
+         "end": 54
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "CMS collection",
+     "detail": "Include a CMS collection for blog posts.",
+     "evidence": [
+      {
+       "quote": "a CMS collection for blog posts",
+       "spans": [
+        {
+         "start": 72,
+         "end": 103
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Google Analytics 4",
+     "detail": "Include Google Analytics 4.",
+     "evidence": [
+      {
+       "quote": "Google Analytics 4",
+       "spans": [
+        {
+         "start": 108,
+         "end": 126
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Launch deadline",
+     "detail": "Launch by 28 Feb.",
+     "evidence": [
+      {
+       "quote": "Launch by 28 Feb",
+       "spans": [
+        {
+         "start": 128,
+         "end": 144
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Domain name",
+     "detail": "Deploy on domain acme.studio.",
+     "evidence": [
+      {
+       "quote": "acme.studio",
+       "spans": [
+        {
+         "start": 159,
+         "end": 170
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Budget allocation",
+     "detail": "No budget has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the financial budget allocated for this project.",
+     "field": "budget",
+     "whyItMatters": "Without a budget, it is impossible to align on the expected depth of implementation and resource allocation.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.05,
+      "level": "low",
+      "rationale": "Proceeding without a budget creates financial misalignment and scope mismatch."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership",
+     "detail": "Who will supply the text and blog content is not specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm whether the client or the developer will provide the final copy and blog content.",
+     "field": "content_owner",
+     "whyItMatters": "Delays in content delivery can block the final population of the 6 pages and blog CMS collection.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 1.9,
+      "level": "medium",
+      "rationale": "Missing content directly impacts the ability to complete page assembly and launch on time."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R9",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Building the 6 pages depends on having the content provided.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Webflow Site Setup",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves setting up a Webflow site featuring 6 pages built from a provided Figma file. The implementation includes a CMS collection for blog posts and Google Analytics 4 integration. The site is scheduled for deployment on the domain acme.studio with a launch deadline of 28 Feb.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Platform selection",
+     "detail": "Set up a Webflow site.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Page count",
+     "detail": "The site must have 6 pages.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Design source",
+     "detail": "The site is built from a Figma file.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "CMS collection",
+     "detail": "Include a CMS collection for blog posts.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Google Analytics 4",
+     "detail": "Include Google Analytics 4.",
+     "sourceIds": [
+      "R5"
+     ]
+    },
+    {
+     "id": "R6",
+     "text": "Launch deadline",
+     "detail": "Launch by 28 Feb.",
+     "sourceIds": [
+      "R6"
+     ]
+    },
+    {
+     "id": "R7",
+     "text": "Domain name",
+     "detail": "Deploy on domain acme.studio.",
+     "sourceIds": [
+      "R7"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Page count",
+       "detail": "The site must have 6 pages.",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "CMS collection",
+       "detail": "Include a CMS collection for blog posts.",
+       "sourceIds": [
+        "R4"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Google Analytics 4",
+       "detail": "Include Google Analytics 4.",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Design source",
+       "detail": "The site is built from a Figma file.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R9"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Platform selection",
+       "detail": "Set up a Webflow site.",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R7",
+       "text": "Domain name",
+       "detail": "Deploy on domain acme.studio.",
+       "sourceIds": [
+        "R7"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Page count",
+       "detail": "The site must have 6 pages.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R6",
+       "text": "Launch deadline",
+       "detail": "Launch by 28 Feb.",
+       "sourceIds": [
+        "R6"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client provides all final copy and blog content before development begins.",
+     "reason": "Content ownership and provision responsibilities are currently unspecified.",
+     "relatedIds": [
+      "R9"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R9",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Page count",
+    "detail": "The site must have 6 pages.",
+    "sourceId": "R2",
+    "sourceQuote": "6 pages",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "CMS collection",
+    "detail": "Include a CMS collection for blog posts.",
+    "sourceId": "R4",
+    "sourceQuote": "a CMS collection for blog posts",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Google Analytics 4",
+    "detail": "Include Google Analytics 4.",
+    "sourceId": "R5",
+    "sourceQuote": "Google Analytics 4",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Could you confirm whether you or the developer will provide the final copy and blog content?",
+    "group": "design_content",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is the financial budget allocated for this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 82,
+   "band": "ready",
+   "label": "Ready to start",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.89,
+     "contribution": 26.7,
+     "explanation": "7 confirmed vs 2 open item(s) (impact-weighted 0.9).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "3 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 1,
+     "contribution": 15,
+     "explanation": "2 confirmed vs 0 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 9,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 7,
+    "unclear": 0,
+    "missing": 2,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 10254,
+   "timings": {
+    "extractionMs": 8200,
+    "communicationMs": 2054
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2270,
+     "outputTokens": 1558,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 838,
+     "outputTokens": 161,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

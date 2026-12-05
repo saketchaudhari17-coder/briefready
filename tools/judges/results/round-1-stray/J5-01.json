@@ -1,0 +1,1081 @@
+{
+ "case": {
+  "label": "Simple but huge",
+  "text": "Keep it simple, just a basic site. Pages: home, about, services, blog, careers, client portal with login, booking engine, multilingual support in 5 languages, and an admin dashboard.",
+  "vagueSoft": [
+   "simple"
+  ],
+  "contradictionSoft": true
+ },
+ "status": 200,
+ "ms": 10931,
+ "check": {
+  "fail": [],
+  "warn": [
+   "brief overview states the unclear \"booking engine\" as if settled",
+   "brief overview states the unclear \"admin dashboard\" as if settled"
+  ],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "6 questions"
+  ],
+  "summary": "5 confirmed · 5 unclear · 5 missing · 6 questions · 10.9 s"
+ },
+ "result": {
+  "id": "e51e158d-e19b-4ab8-9525-f2c26188793b",
+  "createdAt": "2026-12-05T14:17:34.376Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Keep it simple, just a basic site. Pages: home, about, services, blog, careers, client portal with login, booking engine, multilingual support in 5 languages, and an admin dashboard.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Website with Portal and Booking",
+   "summary": "The client requests a basic website including a home page, about, services, blog, careers, a “client portal with login” (to be confirmed), a “booking engine” (to be confirmed), multilingual support in five languages, and an “admin dashboard” (to be confirmed).",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Keep it simple design",
+     "detail": "The request asks to keep it simple and just a basic site, which is vague regarding visual and architectural complexity.",
+     "evidence": [
+      {
+       "quote": "Keep it simple, just a basic site",
+       "spans": [
+        {
+         "start": 0,
+         "end": 33
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify what 'simple' and 'basic' mean regarding design style and technical architecture given the extensive feature list.",
+     "field": "design_direction",
+     "whyItMatters": "Building a simple site conflicts with having a booking engine, multilingual support, client portal, and admin dashboard.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.25,
+      "level": "high",
+      "rationale": "Misunderstanding the intended simplicity versus the complex feature set will cause major rework."
+     },
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "page",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Home page",
+     "detail": "The site must include a home page.",
+     "evidence": [
+      {
+       "quote": "home",
+       "spans": [
+        {
+         "start": 42,
+         "end": 46
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "page",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "About page",
+     "detail": "The site must include an about page.",
+     "evidence": [
+      {
+       "quote": "about",
+       "spans": [
+        {
+         "start": 48,
+         "end": 53
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "page",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Services page",
+     "detail": "The site must include a services page.",
+     "evidence": [
+      {
+       "quote": "services",
+       "spans": [
+        {
+         "start": 55,
+         "end": 63
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "page",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Blog page",
+     "detail": "The site must include a blog.",
+     "evidence": [
+      {
+       "quote": "blog",
+       "spans": [
+        {
+         "start": 65,
+         "end": 69
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "page",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Careers page",
+     "detail": "The site must include careers.",
+     "evidence": [
+      {
+       "quote": "careers",
+       "spans": [
+        {
+         "start": 71,
+         "end": 78
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "feature",
+     "status": "unclear",
+     "claimedStatus": "confirmed",
+     "title": "Client portal with login",
+     "detail": "The site must include a client portal with login.",
+     "evidence": [
+      {
+       "quote": "client portal with login",
+       "spans": [
+        {
+         "start": 80,
+         "end": 104
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether this is intended to be a minimal prototype or a fully-featured complex web application.",
+     "field": "other",
+     "whyItMatters": "Calling a project with a client portal, booking engine, admin dashboard, and 5-language multilingual support 'simple' and a 'basic site' creates a direct contradiction in expected complexity.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.75,
+      "level": "high",
+      "rationale": "Misjudging the complexity due to this contradiction will cause severe budgeting and architectural errors."
+     },
+     "flags": [
+      "Stated by the client, but it conflicts with another statement (C1). Held as unclear until the client resolves the conflict."
+     ]
+    },
+    {
+     "id": "R8",
+     "category": "feature",
+     "status": "unclear",
+     "claimedStatus": "confirmed",
+     "title": "Booking engine",
+     "detail": "The site must include a booking engine.",
+     "evidence": [
+      {
+       "quote": "booking engine",
+       "spans": [
+        {
+         "start": 106,
+         "end": 120
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether this is intended to be a minimal prototype or a fully-featured complex web application.",
+     "field": "other",
+     "whyItMatters": "Calling a project with a client portal, booking engine, admin dashboard, and 5-language multilingual support 'simple' and a 'basic site' creates a direct contradiction in expected complexity.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.75,
+      "level": "high",
+      "rationale": "Misjudging the complexity due to this contradiction will cause severe budgeting and architectural errors."
+     },
+     "flags": [
+      "Stated by the client, but it conflicts with another statement (C1). Held as unclear until the client resolves the conflict."
+     ]
+    },
+    {
+     "id": "R9",
+     "category": "technical",
+     "status": "unclear",
+     "claimedStatus": "confirmed",
+     "title": "Multilingual support in 5 languages",
+     "detail": "The site must have multilingual support in 5 languages.",
+     "evidence": [
+      {
+       "quote": "multilingual support in 5 languages",
+       "spans": [
+        {
+         "start": 122,
+         "end": 157
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether this is intended to be a minimal prototype or a fully-featured complex web application.",
+     "field": "other",
+     "whyItMatters": "Calling a project with a client portal, booking engine, admin dashboard, and 5-language multilingual support 'simple' and a 'basic site' creates a direct contradiction in expected complexity.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.75,
+      "level": "high",
+      "rationale": "Misjudging the complexity due to this contradiction will cause severe budgeting and architectural errors."
+     },
+     "flags": [
+      "Stated by the client, but it conflicts with another statement (C1). Held as unclear until the client resolves the conflict."
+     ]
+    },
+    {
+     "id": "R10",
+     "category": "feature",
+     "status": "unclear",
+     "claimedStatus": "confirmed",
+     "title": "Admin dashboard",
+     "detail": "The site must include an admin dashboard.",
+     "evidence": [
+      {
+       "quote": "admin dashboard",
+       "spans": [
+        {
+         "start": 166,
+         "end": 181
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether this is intended to be a minimal prototype or a fully-featured complex web application.",
+     "field": "other",
+     "whyItMatters": "Calling a project with a client portal, booking engine, admin dashboard, and 5-language multilingual support 'simple' and a 'basic site' creates a direct contradiction in expected complexity.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.75,
+      "level": "high",
+      "rationale": "Misjudging the complexity due to this contradiction will cause severe budgeting and architectural errors."
+     },
+     "flags": [
+      "Stated by the client, but it conflicts with another statement (C1). Held as unclear until the client resolves the conflict."
+     ]
+    },
+    {
+     "id": "R11",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the available budget for the project.",
+     "field": "budget",
+     "whyItMatters": "Without a budget, it is impossible to determine if the requested features fit within the client's financial expectations.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 0.8,
+      "level": "low",
+      "rationale": "Proceeding without a budget risks scope misalignment and financial disagreement."
+     },
+     "flags": []
+    },
+    {
+     "id": "R12",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No deadline has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the target launch date or deadline.",
+     "field": "deadline",
+     "whyItMatters": "Knowing the timeline is critical for planning the delivery of a complex set of features like a portal and booking engine.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 0.95,
+      "level": "low",
+      "rationale": "A complex set of features requires timeline planning to ensure successful delivery."
+     },
+     "flags": []
+    },
+    {
+     "id": "R13",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership",
+     "detail": "Who provides page text, images, and translations is not stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify who will supply the text, images, and translations for the 5 languages.",
+     "field": "content_owner",
+     "whyItMatters": "Multilingual content creation for 5 languages takes significant time and resources.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Translating content into 5 languages impacts the delivery schedule and requires clear ownership."
+     },
+     "flags": []
+    },
+    {
+     "id": "R14",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Languages specification",
+     "detail": "The specific 5 languages required are not named.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify which exact 5 languages the site must support.",
+     "field": "languages",
+     "whyItMatters": "Different languages require specific character sets, font support, and right-to-left layout capabilities.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.85,
+      "level": "medium",
+      "rationale": "Language selection affects font choices and text layout implementation."
+     },
+     "flags": []
+    },
+    {
+     "id": "R15",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [
+    {
+     "id": "C1",
+     "status": "open",
+     "statementA": {
+      "quote": "Keep it simple, just a basic site",
+      "spans": [
+       {
+        "start": 0,
+        "end": 33
+       }
+      ],
+      "verified": true
+     },
+     "statementB": {
+      "quote": "client portal with login, booking engine, multilingual support in 5 languages, and an admin dashboard",
+      "spans": [
+       {
+        "start": 80,
+        "end": 181
+       }
+      ],
+      "verified": true
+     },
+     "reason": "Calling a project with a client portal, booking engine, admin dashboard, and 5-language multilingual support 'simple' and a 'basic site' creates a direct contradiction in expected complexity.",
+     "clarificationNeeded": "Clarify whether this is intended to be a minimal prototype or a fully-featured complex web application.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.75,
+      "level": "high",
+      "rationale": "Misjudging the complexity due to this contradiction will cause severe budgeting and architectural errors."
+     },
+     "resolved": false,
+     "resolutionNote": "",
+     "flags": []
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R9",
+     "to": "R14",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Multilingual support requires knowing the exact languages to implement proper font support and localization.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Website with Portal and Booking",
+    "isWorkingTitle": true
+   },
+   "overview": "The project is a website that includes a home page, about page, services page, blog, and careers. The request also mentions advanced features such as a client portal, “booking engine” (to be confirmed), “admin dashboard” (to be confirmed), and multilingual support. Due to missing and unclear requirements regarding features, design style, content, and timeline, these additional elements need clarification.",
+   "confirmedRequirements": [
+    {
+     "id": "R2",
+     "text": "Home page",
+     "detail": "The site must include a home page.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "About page",
+     "detail": "The site must include an about page.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Services page",
+     "detail": "The site must include a services page.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Blog page",
+     "detail": "The site must include a blog.",
+     "sourceIds": [
+      "R5"
+     ]
+    },
+    {
+     "id": "R6",
+     "text": "Careers page",
+     "detail": "The site must include careers.",
+     "sourceIds": [
+      "R6"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Home page",
+       "detail": "The site must include a home page.",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "About page",
+       "detail": "The site must include an about page.",
+       "sourceIds": [
+        "R3"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "Services page",
+       "detail": "The site must include a services page.",
+       "sourceIds": [
+        "R4"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Blog page",
+       "detail": "The site must include a blog.",
+       "sourceIds": [
+        "R5"
+       ]
+      },
+      {
+       "id": "R6",
+       "text": "Careers page",
+       "detail": "The site must include careers.",
+       "sourceIds": [
+        "R6"
+       ]
+      }
+     ],
+     "pending": [
+      "R7",
+      "R8",
+      "R10"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R1"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R13"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R9",
+      "R14"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Home page",
+       "detail": "The site must include a home page.",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "About page",
+       "detail": "The site must include an about page.",
+       "sourceIds": [
+        "R3"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "Services page",
+       "detail": "The site must include a services page.",
+       "sourceIds": [
+        "R4"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Blog page",
+       "detail": "The site must include a blog.",
+       "sourceIds": [
+        "R5"
+       ]
+      },
+      {
+       "id": "R6",
+       "text": "Careers page",
+       "detail": "The site must include careers.",
+       "sourceIds": [
+        "R6"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R11"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R12"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R15"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "C1",
+     "kind": "contradiction"
+    },
+    {
+     "id": "R7",
+     "kind": "unclear"
+    },
+    {
+     "id": "R8",
+     "kind": "unclear"
+    },
+    {
+     "id": "R9",
+     "kind": "unclear"
+    },
+    {
+     "id": "R10",
+     "kind": "unclear"
+    },
+    {
+     "id": "R1",
+     "kind": "unclear"
+    },
+    {
+     "id": "R14",
+     "kind": "missing"
+    },
+    {
+     "id": "R13",
+     "kind": "missing"
+    },
+    {
+     "id": "R15",
+     "kind": "missing"
+    },
+    {
+     "id": "R12",
+     "kind": "missing"
+    },
+    {
+     "id": "R11",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume you will provide all text, images, and the translations for the 5 languages.",
+     "reason": "No content sources or translation providers were specified in the request.",
+     "relatedIds": [
+      "R13",
+      "R14"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the project will use a standard design template to align with the 'simple' request while accommodating the portal and booking features.",
+     "reason": "The request asks to keep it simple while including complex features, so a pre-built template approach is assumed until a custom design style is defined.",
+     "relatedIds": [
+      "R1",
+      "C1"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R9",
+     "to": "R14",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Home page",
+    "detail": "The site must include a home page.",
+    "sourceId": "R2",
+    "sourceQuote": "home",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "About page",
+    "detail": "The site must include an about page.",
+    "sourceId": "R3",
+    "sourceQuote": "about",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Services page",
+    "detail": "The site must include a services page.",
+    "sourceId": "R4",
+    "sourceQuote": "services",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T4",
+    "description": "Blog page",
+    "detail": "The site must include a blog.",
+    "sourceId": "R5",
+    "sourceQuote": "blog",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T5",
+    "description": "Careers page",
+    "detail": "The site must include careers.",
+    "sourceId": "R6",
+    "sourceQuote": "careers",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "You mentioned wanting a simple and basic site, but you also asked for a client portal, booking engine, multilingual support, and an admin dashboard. Which of these takes priority: keeping the technical setup simple, or building all these advanced features?",
+    "group": "critical",
+    "relatedIds": [
+     "C1",
+     "R1",
+     "R7",
+     "R8",
+     "R9",
+     "R10"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is your target launch date or deadline?",
+    "group": "critical",
+    "relatedIds": [
+     "R12"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Which exact 5 languages should the website support?",
+    "group": "functional",
+    "relatedIds": [
+     "R14"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Who will supply the text, images, and translations for the 5 languages?",
+    "group": "design_content",
+    "relatedIds": [
+     "R13"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What has to be true for you to call this project finished, and who signs it off?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R15"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "What is your available budget for this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R11"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 17,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.4,
+     "contribution": 12,
+     "explanation": "5 confirmed vs 10 open item(s) (impact-weighted 7.4).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.63,
+     "contribution": 12.6,
+     "explanation": "5 confirmed vs 3 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 1,
+     "points": -8,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 14,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 4,
+    "confirmed": 5,
+    "unclear": 5,
+    "missing": 5,
+    "needsReview": 0,
+    "contradictions": 1
+   }
+  },
+  "meta": {
+   "durationMs": 10925,
+   "timings": {
+    "extractionMs": 6681,
+    "communicationMs": 4244
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2447,
+     "outputTokens": 2625,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1295,
+     "outputTokens": 573,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

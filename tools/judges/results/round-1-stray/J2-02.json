@@ -1,0 +1,658 @@
+{
+ "case": {
+  "label": "Paid coffee reel",
+  "text": "Hi! We're a D2C coffee brand. Want 1 Instagram reel + 3 stories, paid ₹15,000, go live on 10 Jan. Please tag @brewco and use code BREW10.",
+  "lens": "creator",
+  "confirm": [
+   "₹15,000",
+   "10 Jan",
+   "3 stories"
+  ]
+ },
+ "status": 200,
+ "ms": 6957,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "4 questions",
+   "project type creator",
+   "\"₹15,000\" confirmed",
+   "\"10 Jan\" confirmed",
+   "\"3 stories\" confirmed"
+  ],
+  "summary": "4 confirmed · 1 unclear · 3 missing · 4 questions · 7.0 s"
+ },
+ "result": {
+  "id": "97516013-3ed0-460c-80ea-b3ea459ca328",
+  "createdAt": "2026-12-05T14:18:27.319Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Hi! We're a D2C coffee brand. Want 1 Instagram reel + 3 stories, paid ₹15,000, go live on 10 Jan. Please tag @brewco and use code BREW10.",
+  "lens": {
+   "requested": "auto",
+   "id": "creator",
+   "label": "Creator & Influencer Sponsorship",
+   "briefTitle": "Sponsorship deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "D2C Coffee Brand Instagram Campaign",
+   "summary": "A direct-to-consumer coffee brand wants “1 Instagram reel” (to be confirmed) and 3 stories for a fee of 15,000 INR, to go live on 10 January with specific tagging and promo code instructions.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Deliverables count and format",
+     "detail": "The client requested “1 Instagram reel” (to be confirmed) and 3 stories.",
+     "evidence": [
+      {
+       "quote": "1 Instagram reel + 3 stories",
+       "spans": [
+        {
+         "start": 35,
+         "end": 63
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Compensation",
+     "detail": "The offered payment is 15,000 INR.",
+     "evidence": [
+      {
+       "quote": "paid ₹15,000",
+       "spans": [
+        {
+         "start": 65,
+         "end": 77
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Go-live date",
+     "detail": "The content must go live on 10 January.",
+     "evidence": [
+      {
+       "quote": "go live on 10 Jan",
+       "spans": [
+        {
+         "start": 79,
+         "end": 96
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Required tagging and promo code",
+     "detail": "The content must tag @brewco and use the code BREW10.",
+     "evidence": [
+      {
+       "quote": "tag @brewco and use code BREW10",
+       "spans": [
+        {
+         "start": 105,
+         "end": 136
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "deliverable",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Reel length",
+     "detail": "The duration of the reel was not specified.",
+     "evidence": [
+      {
+       "quote": "1 Instagram reel",
+       "spans": [
+        {
+         "start": 35,
+         "end": 51
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the target duration for the Instagram reel.",
+     "field": "scope_size",
+     "whyItMatters": "Video duration impacts production effort, pacing, and platform distribution requirements.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.6,
+      "level": "medium",
+      "rationale": "Without a target duration, editing scope cannot be accurately estimated and may require complete re-editing."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Script or concept approval",
+     "detail": "No mention of whether scripts or concepts need to be approved before filming and posting.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify if the client requires concept or draft review prior to publishing.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Unapproved drafts can lead to late-stage revisions and missed go-live dates.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.25,
+      "level": "high",
+      "rationale": "Filming without prior approval risks creating content that fails client expectations, forcing a complete reshoot."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "client_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Product delivery schedule",
+     "detail": "No information provided on when product samples will be delivered to the creator.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify when the product will be shipped to the creator.",
+     "field": "responsibilities",
+     "whyItMatters": "Physical products are needed for content creation before the posting date.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 2.5,
+      "level": "high",
+      "rationale": "Content creation is blocked until the creator receives the product."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "constraint",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Usage rights and whitelisting",
+     "detail": "The request does not specify if usage rights include organic posting only or paid ads / whitelisting duration.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the brand intends to run paid ads or whitelist the content, and for how long.",
+     "field": "compliance",
+     "whyItMatters": "Paid usage rights and whitelisting involve different licensing terms and compensation structures.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Running paid ads without pre-agreed licensing rights can breach creator agreements."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "D2C Coffee Brand Instagram Campaign",
+    "isWorkingTitle": true
+   },
+   "overview": "The client requires an Instagram campaign for a D2C coffee brand, consisting of 1 reel and 3 stories to go live on 10 January. The deliverables must include tagging @brewco and featuring the promo code BREW10. The offered compensation for this project is 15,000 INR.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Deliverables count and format",
+     "detail": "The client requested “1 Instagram reel” (to be confirmed) and 3 stories.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Compensation",
+     "detail": "The offered payment is 15,000 INR.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Go-live date",
+     "detail": "The content must go live on 10 January.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Required tagging and promo code",
+     "detail": "The content must tag @brewco and use the code BREW10.",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Required tagging and promo code",
+       "detail": "The content must tag @brewco and use the code BREW10.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Deliverables count and format",
+       "detail": "The client requested “1 Instagram reel” (to be confirmed) and 3 stories.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [
+      "R5"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Compensation",
+       "detail": "The offered payment is 15,000 INR.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [
+      "R8"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Go-live date",
+       "detail": "The content must go live on 10 January.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "unclear"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the product will be delivered at least one week prior to the 10 January go-live date.",
+     "reason": "Needed to ensure enough time for content creation and editing.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the content can be published directly without a draft review if feedback is not provided 48 hours before launch.",
+     "reason": "Needed to prevent launch delays on 10 January if approval is pending.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Deliverables count and format",
+    "detail": "The client requested “1 Instagram reel” (to be confirmed) and 3 stories.",
+    "sourceId": "R1",
+    "sourceQuote": "1 Instagram reel + 3 stories",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Required tagging and promo code",
+    "detail": "The content must tag @brewco and use the code BREW10.",
+    "sourceId": "R4",
+    "sourceQuote": "tag @brewco and use code BREW10",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "When will the product be shipped to you so we have it in time for the 10 January launch?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Would you like to review the script or a draft of the content before it goes live?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What should be the target duration or length for the Instagram reel?",
+    "group": "functional",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Do you plan to run paid ads or whitelist this content, and if so, for how long?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 58,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.56,
+     "contribution": 16.8,
+     "explanation": "4 confirmed vs 4 open item(s) (impact-weighted 3.2).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 8,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 4,
+    "unclear": 1,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 6951,
+   "timings": {
+    "extractionMs": 4971,
+    "communicationMs": 1979
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2458,
+     "outputTokens": 1509,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1011,
+     "outputTokens": 465,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

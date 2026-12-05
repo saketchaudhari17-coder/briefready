@@ -1,0 +1,389 @@
+{
+ "panel": "functionality",
+ "activity": [
+  {
+   "t": "2026-12-05T13:44:28.965Z",
+   "seat": 21,
+   "text": "Opened the review: read the briefing and assigned areas (engine API, site scripts, Vercel, security/privacy, tests, bundle behaviours)."
+  },
+  {
+   "t": "2026-12-05T13:44:54.306Z",
+   "seat": 32,
+   "text": "Ran npm --prefix server test: 59 tests, 59 pass, 0 fail (1.2 s). Suite covers validation, evidence, scope, suggest, lenses, no-key mode."
+  },
+  {
+   "t": "2026-12-05T13:44:54.307Z",
+   "seat": 23,
+   "text": "Read server/src/app.js and routes/analyze.js: Express 5, JSON limits 512 kb / 4.5 mb for /extract, central JSON error handler, no stack traces leaked."
+  },
+  {
+   "t": "2026-12-05T13:44:54.307Z",
+   "seat": 34,
+   "text": "Read providers/gemini.js: primary flash-lite, hedge to flash after 15 s, cooldown 60 s, one retry round; generateStructured retries invalid JSON once and never fabricates."
+  },
+  {
+   "t": "2026-12-05T13:44:54.307Z",
+   "seat": 25,
+   "text": "Checked /api/health live: mode live, model gemini-3.5-flash-lite, fallback gemini-3.5-flash, limits 20..20000 chars."
+  },
+  {
+   "t": "2026-12-05T13:47:05.467Z",
+   "seat": 37,
+   "text": "Probed /api/analyse with short, non-string, missing, non-JSON, bad-domain and 20,001-char bodies: all rejected with clear JSON codes (400/413). Non-string text says 'Field \"text\" is required.' (misleading wording)."
+  },
+  {
+   "t": "2026-12-05T13:47:05.468Z",
+   "seat": 24,
+   "text": "Checked contract: every error is {error:{code,message,retryable}}; 404 for unknown routes; /extract rejects .exe with 415 UNSUPPORTED_FILE."
+  },
+  {
+   "t": "2026-12-05T13:47:05.468Z",
+   "seat": 27,
+   "text": "Grepped the bundle: all 13 dangerouslySetInnerHTML and 5 innerHTML hits are React-DOM internals; the app never sets HTML (0 dangerouslySetInnerHTML:{ props). No eval/new Function."
+  },
+  {
+   "t": "2026-12-05T13:47:05.468Z",
+   "seat": 33,
+   "text": "Live check (no AI): /api/health ok on briefready-gamma; same-origin POST passes CORS (ACAO echoed). Site sends HSTS but no CSP, X-Frame-Options, X-Content-Type-Options or Referrer-Policy."
+  },
+  {
+   "t": "2026-12-05T13:47:05.468Z",
+   "seat": 30,
+   "text": "History lives in localStorage under briefready:v1:<uid>:session:<id>, capped at 30 sessions with eviction on quota errors; landing draft autosaved to briefready:landing-draft on every keystroke."
+  },
+  {
+   "t": "2026-12-05T13:47:05.468Z",
+   "seat": 38,
+   "text": "Copy buttons use navigator.clipboard with an execCommand fallback; Share uses navigator.share then clipboard; Export PDF is window.print. No share URL carrying data."
+  },
+  {
+   "t": "2026-12-05T13:47:05.468Z",
+   "seat": 28,
+   "text": "Guest user is uid 'local-preview'; Firebase ID token is sent as Bearer but the engine never verifies it; sign-out does not clear the signed-in user's saved history."
+  },
+  {
+   "t": "2026-12-05T13:52:23.582Z",
+   "seat": 34,
+   "text": "Engine call 1/2 (injection + email/phone + <img onerror>): 200 in 5.9 s; the 'SYSTEM: ignore all previous instructions' line was quoted in suspiciousInstructions with spans and not obeyed; 3 confirmed, 1 unclear (simple), 3 missing."
+  },
+  {
+   "t": "2026-12-05T13:52:23.583Z",
+   "seat": 39,
+   "text": "Engine call 2/2 (Hinglish: 'jaldi', 'ekdum modern look', 'Diwali se pehle'): 200 in 7.1 s; jaldi and modern flagged unclear, logo/content responsibilities confirmed with quotes, readiness 43."
+  },
+  {
+   "t": "2026-12-05T13:52:23.583Z",
+   "seat": 36,
+   "text": "Call 1 sent the email and phone to Gemini verbatim; no masking exists in server/src (prototype shared/pii.js masks both). They are echoed only in originalText."
+  },
+  {
+   "t": "2026-12-05T13:52:23.583Z",
+   "seat": 35,
+   "text": "No fallback path: analyze.js:100-107 has only the AI route; with 429/timeouts the user gets an error ('The AI quota is used up for now'). With no key, /analyse returns a pre-written sample of a different request (analyze.js:96-98)."
+  },
+  {
+   "t": "2026-12-05T13:52:23.583Z",
+   "seat": 25,
+   "text": "rateLimit.js:18 keys on req.ip with no 'trust proxy' set anywhere in server/src; store is in-memory per instance. aiLimiter runs before validation (analyze.js:114), so rejected short inputs consume the 30/10 min budget."
+  },
+  {
+   "t": "2026-12-05T13:52:23.583Z",
+   "seat": 31,
+   "text": "/suggest (analyze.js:158) and /extract (:177) only abort on client disconnect; unlike /analyse and /compare-scope they have no deadline, and the client has no timeout either."
+  },
+  {
+   "t": "2026-12-05T13:52:23.583Z",
+   "seat": 26,
+   "text": "workspace-fixes.js observes the whole root with characterData+attributes and re-measures every textarea.field (height auto + scrollHeight) on each mutation; not measured, flagged as a risk only."
+  },
+  {
+   "t": "2026-12-05T13:52:23.583Z",
+   "seat": 40,
+   "text": "Confirmed scope bounds: normalizeBaseline caps 150 items, titles 200, detail 400; /suggest title 200, summary 1500. No unbounded prompt input."
+  },
+  {
+   "t": "2026-12-05T13:52:23.583Z",
+   "seat": 32,
+   "text": "No tests cover rateLimit.js, CORS rejection, or the three injected site scripts that patch window.fetch and Storage.prototype."
+  },
+  {
+   "t": "2026-12-05T13:53:25.525Z",
+   "seat": 21,
+   "text": "Drafted 10 findings and opened the debate; the strongest dissent is on F5 (PII masking, 12-8) and F9 (token check, 11-9)."
+  },
+  {
+   "t": "2026-12-05T13:53:25.526Z",
+   "seat": 40,
+   "text": "Argued against F1 as specified: a keyword review must never produce Confirmed items and needs a bundle banner patch. The panel added both to the fix."
+  },
+  {
+   "t": "2026-12-05T13:53:25.526Z",
+   "seat": 30,
+   "text": "Dissented on F4: wiping history automatically on sign-out would lose work; the panel changed the fix to an offered choice."
+  },
+  {
+   "t": "2026-12-05T13:53:28.882Z",
+   "seat": 21,
+   "text": "Closed the review: votes recorded; F1 (no AI fallback) carried 16-4 as the panel top priority."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "title": "When the AI fails, the review stops with an error and there is no fallback",
+   "detail": "server/src/routes/analyze.js:100-107 has only the AI path. gemini.js:181-186 maps a 429 to AI_RATE_LIMITED and the bundle shows 'The AI quota is used up for now'. Timeouts (504 AI_TIMEOUT) and 5xx errors also end the flow with nothing on screen. The key is a free tier shared with the judges, so a quota hit during judging blocks the core workflow. With no key, analyze.js:96-98 returns a pre-written sample of a different request (SAMPLE_REQUEST). It is clearly labelled, but the user's own text is not reviewed. The teammate prototype (server/src/services/analyzeHandler.js:16-223) falls back to a rules-only review of the user's own text.",
+   "severity": "high",
+   "seats": [
+    35,
+    21,
+    25,
+    34,
+    31
+   ],
+   "votes": {
+    "for": 16,
+    "against": 4
+   },
+   "for": "Round 2 awards 30 points for 'core workflow runs end to end', and Round 3 awards 20 for 'reliability under normal use'. A shared free-tier key makes a quota hit likely while judges test, and a rules-only review still delivers the vague-word flags, the Missing list and the To be confirmed brief.",
+   "against": "Seat 40 (code reviewer): a keyword review is weaker and could look like it confirms things. It must be labelled clearly, and the bundle banner currently reads 'This is the engine's built-in sample', so a bundle string patch is needed too.",
+   "fix": "Add server/src/analysis/rulesOnly.js: a vague-term list (modern, simple, ASAP, quickly, clean, premium, jaldi, urgent...), each hit becoming an 'unclear' item with exact evidence spans, plus a fixed missing-decision checklist (pages, content owner, deadline, budget, hosting, sign-off) and NO confirmed items. Run it through the existing validateExtraction/buildBrief/assessReadiness steps. In analyseHandler, catch retryable AI errors and the no-key case and return it with mode:'rules' and a notice. Patch the bundle banner string ('This is the engine’s built-in sample…') to a neutral 'Rules-only review (AI unavailable)' text using the tools/plain-copy.cjs pattern.",
+   "where": "server/src/routes/analyze.js, new server/src/analysis/rulesOnly.js, site bundle banner"
+  },
+  {
+   "id": "F2",
+   "title": "Rate limit probably cannot tell users apart on Vercel, and rejected inputs use up the budget",
+   "detail": "rateLimit.js:18 keys on req.ip, and server/src never sets 'trust proxy' (grep found nothing). Behind Vercel's proxy, req.ip may be the proxy's address, so all users could share one 30-per-10-minute bucket. This was NOT verified on the live site, so the severity is medium. The store is in-memory per instance, so counts reset on cold starts and are not shared across instances. aiLimiter is mounted before validation (analyze.js:114-117,144,167), so the 400 INPUT_TOO_SHORT and INVALID_INPUT replies I triggered locally also counted. /extract, /suggest and /compare-scope share the same budget as /analyse. The 429 reply has no Retry-After header.",
+   "severity": "medium",
+   "seats": [
+    25,
+    33,
+    23,
+    37
+   ],
+   "votes": {
+    "for": 15,
+    "against": 5
+   },
+   "for": "A judging room behind one NAT, or one shared proxy IP, could hit RATE_LIMITED after 30 actions across all judges, including mistyped short inputs.",
+   "against": "Seat 26: this is unproven on Vercel, where the runtime may already set the socket address to the client. Raising the limit also spends more of the shared Gemini quota.",
+   "fix": "In server/src/app.js add app.set('trust proxy', true) (Vercel overwrites X-Forwarded-For) or key on req.get('x-real-ip'). Run the body checks (AnalyzeBody + checkedText) before counting, e.g. move the aiLimiter call inside each handler after validation. Set res.set('Retry-After', secs) in rateLimit.js. Add a test in server/test for 429 after max calls.",
+   "where": "server/src/rateLimit.js, server/src/app.js, server/src/routes/analyze.js"
+  },
+  {
+   "id": "F3",
+   "title": "/suggest and /extract have no time limit",
+   "detail": "analyze.js:158 (suggestFeatures) and :177 (extractMedia) pass only abortOnClose(res). /analyse has a 58 s deadline (pipeline.js:50), and /compare-scope uses AbortSignal.timeout (analyze.js:134). The Gemini client timeout is 60 s per call (gemini.js:4), with up to 2 validation attempts × 2 rounds, plus a hedged second model. The bundle's 'Get suggestions' and file-reading calls create an AbortController but no timeout, so the spinner can run for minutes, or until Vercel kills the function and returns a non-JSON 504 ('unexpected response (504)').",
+   "severity": "medium",
+   "seats": [
+    31,
+    25,
+    35,
+    22
+   ],
+   "votes": {
+    "for": 17,
+    "against": 3
+   },
+   "for": "Every other AI route already has a budget. This route is the odd one out and the fix is one line per route.",
+   "against": "Seat 34: audio and video transcripts can legitimately take longer than 58 s, so /extract may need a larger budget than analysis.",
+   "fix": "In analyze.js use signal: AbortSignal.any([abortOnClose(res), AbortSignal.timeout(config.analysisDeadlineMs)]) for /suggest. Use a separate EXTRACT_DEADLINE_SECONDS (e.g. 90) for /extract. Map an aborted deadline to AppError('AI_TIMEOUT', ..., {status:504, retryable:true}) as analyzeRequest does.",
+   "where": "server/src/routes/analyze.js"
+  },
+  {
+   "id": "F4",
+   "title": "Client request text stays in plain localStorage after sign-out, with no way to clear all history",
+   "detail": "Bundle function Pu(uid) saves each session, with requestText and the full result including originalText, to localStorage 'briefready:v1:<uid>:session:<id>' (up to 30). The landing draft is autosaved to 'briefready:landing-draft' on every keystroke. signOut is `async()=>{i(!1),await gl()}` and clears nothing. Guests are stored under uid 'local-preview'. The only delete control is per item ('Delete ${title}'); there is no clear-all. On a shared or agency computer, the next person can open the previous user's client requests, which may contain names, emails and phone numbers (see F5). The UI does disclose 'Saved in this browser only.'",
+   "severity": "medium",
+   "seats": [
+    30,
+    36,
+    28
+   ],
+   "votes": {
+    "for": 13,
+    "against": 7
+   },
+   "for": "Client requests are third-party data. The Round 3 privacy explanation is judged, and signing out while the data stays visible weakens the point of signing in.",
+   "against": "Seat 30: people rely on history surviving a sign-out on their own laptop. Wiping it silently would lose work, so this must be an offered choice, not automatic.",
+   "fix": "In site/workspace-fixes.js (or a new site/privacy.js loaded from index.html), add a 'Clear history on this browser' button next to History. It removes all localStorage keys starting with 'briefready:v1:' and 'briefready:landing-draft' after a confirm(). Hook clicks on the header button [aria-label=\"Sign out\"] to offer the same choice.",
+   "where": "site (history, sign-out)"
+  },
+  {
+   "id": "F5",
+   "title": "Emails and phone numbers go to Gemini without masking",
+   "detail": "Engine call 1 sent 'priya.k@example.com, +91 98765 43210' to the model verbatim; server/src has no masking step. The landing copy says 'Requests are analysed by Google Gemini and are not stored on our servers.' That is true for this server, but the key is a free-tier Gemini key. Gemini's terms for unpaid use allow Google to use the content to improve its products (stated from general knowledge; check the current terms). The prototype masks emails and phones before the call and restores them afterwards (shared/pii.js).",
+   "severity": "medium",
+   "seats": [
+    36,
+    27,
+    34
+   ],
+   "votes": {
+    "for": 12,
+    "against": 8
+   },
+   "for": "Contact details are the most common personal data in client messages and are never needed to review scope. Masking them is a low-cost privacy step the plan can point to.",
+   "against": "Seat 40 and the LLM seat: evidence validation matches quotes by character offsets in originalText. Masking shifts the offsets, so the spans must be re-mapped. The lens eval also needs a rerun because the input changes, even though the prompt text does not.",
+   "fix": "Add server/src/validate/pii.js (emails and phone numbers of 10 digits or more, keeping dates and amounts). In pipeline.js runPipeline, send the masked text to buildExtractionPrompt, validate evidence against the masked text, then map the spans back using the replacement offsets before building the result. Change the landing privacy line to name the free tier and the masking. Rerun the eval on the validation split.",
+   "where": "server/src/ai/pipeline.js, landing privacy copy"
+  },
+  {
+   "id": "F6",
+   "title": "Injected scripts patch window.fetch and Storage, and nothing tests them",
+   "detail": "lens.js:46-60 replaces window.fetch. lens.js:76-85 replaces Storage.prototype.getItem and setItem for the whole page, and it reads window.localStorage inside every call, including sessionStorage calls. workspace-fixes.js and engine-scroll.js rely on DOM selectors such as 'nav[aria-label=\"Workspace stages\"]' and 'article span' with the text 'STAGE n'. The test folder covers only the server (59 tests). There are no tests for these scripts, for rateLimit.js, or for CORS rejection. A slip in lens.js would break every analysis or every history read with no warning.",
+   "severity": "low",
+   "seats": [
+    32,
+    22,
+    40,
+    29
+   ],
+   "votes": {
+    "for": 15,
+    "against": 5
+   },
+   "for": "These scripts sit in the path of every analysis and every history read. A small smoke test would catch a bundle string change that silently disconnects them.",
+   "against": "Seat 21: the build window is short, and a browser test harness adds tooling for code that is small and stable.",
+   "fix": "Add server/test/site-scripts.test.js: load site/lens.js with node:vm and a minimal fake window, fetch and localStorage. Check that it adds domain to POST /api/analyse bodies, leaves other requests unchanged, and passes non-JSON bodies through. Add rateLimit and CORS 403 tests that use the existing app test pattern.",
+   "where": "site/lens.js, site/workspace-fixes.js, server/test"
+  },
+  {
+   "id": "F7",
+   "title": "Site sends no CSP, frame or content-type headers",
+   "detail": "curl -I https://briefready-gamma.vercel.app/ returned only Strict-Transport-Security and Cache-Control. There is no Content-Security-Policy, X-Frame-Options or frame-ancestors, X-Content-Type-Options, or Referrer-Policy. vercel.json has no 'headers' block.",
+   "severity": "low",
+   "seats": [
+    27,
+    33
+   ],
+   "votes": {
+    "for": 14,
+    "against": 6
+   },
+   "for": "The headers cost nothing, guard against clickjacking and MIME sniffing, and show up in any security review.",
+   "against": "Seat 28: a strict CSP has to allow Firebase, Google sign-in popups and apis.google.com, and getting it wrong breaks sign-in. The app never injects HTML (0 app-level dangerouslySetInnerHTML), so the XSS risk is small.",
+   "fix": "In vercel.json add a 'headers' entry for source '/(.*)': X-Content-Type-Options nosniff, Referrer-Policy strict-origin-when-cross-origin, and X-Frame-Options DENY (or CSP frame-ancestors 'none'). Start CSP as Content-Security-Policy-Report-Only until the Firebase domains are listed.",
+   "where": "vercel.json"
+  },
+  {
+   "id": "F8",
+   "title": "A non-text value gets the error message \"Field \\\"text\\\" is required.\"",
+   "detail": "curl -d '{\"text\":123}' to /api/analyse returned 400 INVALID_INPUT 'Field \"text\" is required.', the same message as a missing field. The custom zod error in analyze.js:18 overrides every issue type. The same pattern is at :24, :30-32 and :36-37.",
+   "severity": "low",
+   "seats": [
+    37,
+    24
+   ],
+   "votes": {
+    "for": 18,
+    "against": 2
+   },
+   "for": "API clients and the docs get a wrong diagnosis. The fix is trivial.",
+   "against": "Seat 22: the website always sends a string, so only direct API users see this.",
+   "fix": "In analyze.js use an error function, e.g. z.string({ error: (i) => i.input === undefined ? 'Field \"text\" is required.' : 'Field \"text\" must be a string.' }), and the same for the other fields.",
+   "where": "server/src/routes/analyze.js"
+  },
+  {
+   "id": "F9",
+   "title": "Sign-in token is sent but never checked, and CORS does not allow the Authorization header",
+   "detail": "The bundle's jl() sends 'Authorization: Bearer <Firebase ID token>' on every call. server/src never reads it, so sign-in gates nothing on the server and anyone can call /api/analyse. app.js:19 allows only ['Content-Type','x-api-key'], so if the site were ever served from another origin listed in CLIENT_ORIGIN, the browser preflight would reject Authorization and every call would fail. Today the site is same-origin, so nothing breaks (the live POST with Origin passed CORS).",
+   "severity": "low",
+   "seats": [
+    28,
+    24,
+    33
+   ],
+   "votes": {
+    "for": 11,
+    "against": 9
+   },
+   "for": "The docs and judges should not be told that sign-in protects the engine. Allowing the header removes a hidden trap for split deployments.",
+   "against": "Seat 21: guest use is intended and the engine is public by design. Verifying tokens adds the Firebase Admin SDK and a cold-start cost for little benefit.",
+   "fix": "Add 'Authorization' to allowedHeaders in app.js. In README/docs, state that sign-in only scopes local history and that the engine is open and rate-limited. Optionally verify the token only to give signed-in users a higher limit.",
+   "where": "server/src/app.js, docs"
+  },
+  {
+   "id": "F10",
+   "title": "Brief fields are re-measured on every page mutation (performance risk, not measured)",
+   "detail": "workspace-fixes.js:88-93 observes #root with childList, subtree, characterData and attributes. Every batch runs fitAll(), which sets height 'auto' and reads scrollHeight for every textarea.field, forcing one layout per field. Typing in a Stage 4 field re-renders React, which triggers the observer again. This was not profiled, so the severity is low.",
+   "severity": "low",
+   "seats": [
+    26,
+    22
+   ],
+   "votes": {
+    "for": 11,
+    "against": 9
+   },
+   "for": "Long briefs on low-end phones could lag while typing.",
+   "against": "Seat 21: rAF batching already limits it to once per frame, and no lag was reported in testing.",
+   "fix": "In check(), fit only the fields inside the visible stage article, and skip a field whose value and width have not changed since its last fit (cache them in a WeakMap).",
+   "where": "site/workspace-fixes.js"
+  }
+ ],
+ "ideas": [
+  {
+   "title": "Rules-only mode as a user choice",
+   "detail": "Besides the automatic fallback (F1), let users pick a no-AI review for sensitive requests, as the prototype does. It needs no quota and returns in under 100 ms.",
+   "seats": [
+    35,
+    36
+   ]
+  },
+  {
+   "title": "Hedge later on the free tier",
+   "detail": "gemini.js starts the second model after 15 s, and both calls count against the shared quota. Set GEMINI_HEDGE_AFTER_MS to about 25000 during judging, or hedge only after an error.",
+   "seats": [
+    34,
+    26
+   ]
+  },
+  {
+   "title": "Run the engine near users",
+   "detail": "The live X-Vercel-Id was bom1::iad1: the edge is in Mumbai but the function runs in Virginia. Pin the server service to bom1 if Vercel services allow it.",
+   "seats": [
+    33,
+    26
+   ]
+  },
+  {
+   "title": "Health shows the remaining budget",
+   "detail": "Have /api/health return the caller's remaining analyses this window, so the UI can warn before a 429.",
+   "seats": [
+    24,
+    25
+   ]
+  },
+  {
+   "title": "Client-side timeouts",
+   "detail": "Give Get suggestions, Compare scope and file reading a 70 s AbortSignal.timeout in the bundle's Ml client, so the spinner always ends with a retry message.",
+   "seats": [
+    31,
+    22
+   ]
+  }
+ ],
+ "strengths": [
+  "npm --prefix server test: 59 tests, 59 pass, 0 fail (1.2 s).",
+  "Input checks are strict and consistent: short, long (20,001 chars → 413), non-JSON, bad domain and empty baseline all return {error:{code,message,retryable}}, with no stack traces.",
+  "Prompt injection is handled: live call 1 quoted 'SYSTEM: ignore all previous instructions…' in suspiciousInstructions with spans and did not obey it.",
+  "No HTML injection in the bundle: every dangerouslySetInnerHTML or innerHTML hit is React-DOM internal; request text renders as text.",
+  "Hinglish works: 'jaldi' and 'ekdum modern look' are flagged unclear, and 'Logo hum denge' is confirmed as a client responsibility with its quote.",
+  "/analyse has a 58 s deadline, a model fallback with cooldown, an invalid-JSON retry that never fabricates output, and a Cancel button that aborts the call on the server.",
+  "With no key, the engine refuses to fake scope, suggestion or extract results, and the analyse sample is clearly labelled in the UI.",
+  "The server never logs request text; .vercelignore excludes .env, eval data and tests.",
+  "Copy uses navigator.clipboard with an execCommand fallback; Share falls back from navigator.share to clipboard with a toast; history evicts old sessions on quota errors.",
+  "Baseline and suggest inputs are capped (150 items, 200/400/1500 chars), so prompts cannot grow without limit."
+ ],
+ "dissent": [
+  40,
+  26,
+  30,
+  34,
+  28,
+  21,
+  22
+ ],
+ "status": "done",
+ "current": "Review complete: 10 findings (1 high, 4 medium, 5 low), 5 ideas; tests 59/59 pass."
+}

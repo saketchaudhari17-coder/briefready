@@ -9,13 +9,14 @@ import { suggestFeatures } from '../ai/suggest.js';
 import { checkMedia, extractMedia } from '../ai/extract.js';
 import { getProvider } from '../ai/providers/index.js';
 import { DOMAIN_CHOICES } from '../ai/lenses.js';
-import { SAMPLE_REQUEST, createSampleProvider } from '../ai/providers/sample.js';
+import { SAMPLE_REQUEST } from '../ai/providers/sample.js';
+import { RULES_NOTICE, createRulesProvider } from '../ai/providers/rules.js';
 
-const SAMPLE_NOTICE =
-  'DEVELOPMENT MODE: no AI key is configured. This is a pre-written sample analysis of the built-in example request, not an AI analysis of your text.';
+// AI errors after which the user's own text still gets the rules-only quick check (never someone else's sample).
+const QUICK_CHECK_CODES = new Set(['AI_NOT_CONFIGURED', 'AI_RATE_LIMITED', 'AI_UNAVAILABLE', 'AI_TIMEOUT', 'AI_ERROR', 'AI_EMPTY', 'AI_BLOCKED', 'AI_TRUNCATED', 'AI_INVALID_OUTPUT', 'AI_MODEL', 'AI_AUTH']);
 
 const AnalyzeBody = z.object({
-  text: z.string({ error: 'Field "text" is required.' }),
+  text: z.string({ error: (iss) => (iss.input === undefined ? 'Field "text" is required.' : 'Field "text" must be a string.') }),
   // Optional industry lens: auto (the model detects the domain) or a fixed one. Omit for no lens.
   domain: z.enum(DOMAIN_CHOICES, { error: `Field "domain" must be one of: ${DOMAIN_CHOICES.join(', ')}.` }).optional(),
 });
@@ -92,27 +93,33 @@ async function analyseHandler(req, res, next) {
     if (!body.success) throw new AppError('INVALID_INPUT', body.error.issues[0].message, { status: 400 });
     const text = checkedText(body.data.text);
 
+    const domain = body.data.domain ?? null;
+    // Count only requests that reach the AI (invalid input above does not use up the caller's quota).
+    aiLimiter.consume(req, res);
+
+    const quickCheck = async (reason) => {
+      const result = await analyzeRequest(text, { provider: createRulesProvider(text, { domain }), mode: 'rules', domain });
+      return res.json({ ...result, notice: RULES_NOTICE, fallbackReason: reason });
+    };
     const provider = getProvider();
-    if (!provider) {
-      const result = await analyzeRequest(SAMPLE_REQUEST, { provider: createSampleProvider(), mode: 'sample' });
-      return res.json({ ...result, notice: SAMPLE_NOTICE, submittedText: text });
+    if (!provider) return await quickCheck('AI_NOT_CONFIGURED');
+    const signal = abortOnClose(res);
+    try {
+      const result = await analyzeRequest(text, { provider, mode: 'live', signal, deadlineMs: config.analysisDeadlineMs, domain });
+      return res.json(result);
+    } catch (err) {
+      // The AI is busy, down or too slow: review the user's own text with fixed rules instead of failing.
+      if (!signal.aborted && QUICK_CHECK_CODES.has(err?.code)) return await quickCheck(err.code);
+      throw err;
     }
-    const result = await analyzeRequest(text, {
-      provider,
-      mode: 'live',
-      signal: abortOnClose(res),
-      deadlineMs: config.analysisDeadlineMs,
-      domain: body.data.domain ?? null,
-    });
-    return res.json(result);
   } catch (err) {
     next(err);
   }
 }
 
 // British spelling per the engine spec; American spelling kept for existing clients.
-apiRouter.post('/analyse', aiLimiter, analyseHandler);
-apiRouter.post('/analyze', aiLimiter, analyseHandler);
+apiRouter.post('/analyse', analyseHandler);
+apiRouter.post('/analyze', analyseHandler);
 
 apiRouter.post('/compare-scope', aiLimiter, async (req, res, next) => {
   try {
@@ -155,7 +162,7 @@ apiRouter.post('/suggest', aiLimiter, async (req, res, next) => {
       // No sample fallback: suggestions for the user's own project cannot be faked.
       throw new AppError('AI_NOT_CONFIGURED', 'Feature suggestions need a configured AI key (GEMINI_API_KEY).', { status: 503 });
     }
-    const result = await suggestFeatures(body.data, { provider, signal: abortOnClose(res) });
+    const result = await suggestFeatures(body.data, { provider, signal: AbortSignal.any([abortOnClose(res), AbortSignal.timeout(config.analysisDeadlineMs)]) });
     return res.json(result);
   } catch (err) {
     next(err);
@@ -174,7 +181,9 @@ apiRouter.post('/extract', aiLimiter, async (req, res, next) => {
       // No sample fallback: a transcript of the user's own file cannot be faked.
       throw new AppError('AI_NOT_CONFIGURED', 'Reading images, audio and video needs a configured AI key (GEMINI_API_KEY).', { status: 503 });
     }
-    const result = await extractMedia(body.data, { provider, signal: abortOnClose(res) });
+    // Same budget as an analysis: the hosting platform stops every request at 60 s, so a longer limit
+    // would only end in the platform's own error instead of a clear, retryable message.
+    const result = await extractMedia(body.data, { provider, signal: AbortSignal.any([abortOnClose(res), AbortSignal.timeout(config.analysisDeadlineMs)]) });
     return res.json(result);
   } catch (err) {
     next(err);

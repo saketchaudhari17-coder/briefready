@@ -1,0 +1,593 @@
+{
+ "case": {
+  "label": "Pitch deck, fully specified",
+  "text": "Write and design a 12-slide investor pitch deck in Google Slides using our existing brand guide. We provide financials and team bios. Deliver a draft by 5 Jan and the final by 10 Jan. Fee $1,200.",
+  "lensSoft": "designer",
+  "minConfirmed": 5,
+  "maxQuestions": 5
+ },
+ "status": 200,
+ "ms": 5502,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "1 questions"
+  ],
+  "summary": "6 confirmed · 0 unclear · 1 missing · 1 questions · 5.5 s"
+ },
+ "result": {
+  "id": "815c4662-f297-4865-8956-341e8b1e0c0f",
+  "createdAt": "2026-12-05T14:06:09.326Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Write and design a 12-slide investor pitch deck in Google Slides using our existing brand guide. We provide financials and team bios. Deliver a draft by 5 Jan and the final by 10 Jan. Fee $1,200.",
+  "lens": {
+   "requested": "auto",
+   "id": "designer",
+   "label": "Brand & Graphic Design",
+   "briefTitle": "Brand & design deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Investor Pitch Deck Design",
+   "summary": "The client wants a 12-slide investor pitch deck designed and written in Google Slides using their existing brand guide and provided financials and team bios, with a draft due by 5 Jan and final delivery by 10 Jan for a fee of $1,200.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "12-slide pitch deck",
+     "detail": "Write and design a 12-slide investor pitch deck",
+     "evidence": [
+      {
+       "quote": "12-slide investor pitch deck",
+       "spans": [
+        {
+         "start": 19,
+         "end": 47
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Google Slides format",
+     "detail": "in Google Slides",
+     "evidence": [
+      {
+       "quote": "in Google Slides",
+       "spans": [
+        {
+         "start": 48,
+         "end": 64
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "client_responsibility",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Provide brand guide, financials, and bios",
+     "detail": "using our existing brand guide. We provide financials and team bios.",
+     "evidence": [
+      {
+       "quote": "using our existing brand guide. We provide financials and team bios",
+       "spans": [
+        {
+         "start": 65,
+         "end": 132
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Draft deadline 5 Jan",
+     "detail": "Deliver a draft by 5 Jan",
+     "evidence": [
+      {
+       "quote": "Deliver a draft by 5 Jan",
+       "spans": [
+        {
+         "start": 134,
+         "end": 158
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Final deadline 10 Jan",
+     "detail": "final by 10 Jan",
+     "evidence": [
+      {
+       "quote": "final by 10 Jan",
+       "spans": [
+        {
+         "start": 167,
+         "end": 182
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Fee $1,200",
+     "detail": "Fee $1,200.",
+     "evidence": [
+      {
+       "quote": "Fee $1,200",
+       "spans": [
+        {
+         "start": 184,
+         "end": 194
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Revision rounds",
+     "detail": "No information is provided on how many revision rounds are included between the draft and final delivery.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify how many revision rounds are included after the draft submission.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without knowing the revision limit, excessive client changes could consume time and threaten the final deadline.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.05,
+      "level": "high",
+      "rationale": "Unbounded revisions risk missing the final 10 Jan deadline and increasing project costs."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R5",
+     "to": "R4",
+     "basis": "explicit",
+     "evidence": [
+      {
+       "quote": "Deliver a draft by 5 Jan and the final by 10 Jan",
+       "spans": [
+        {
+         "start": 134,
+         "end": 182
+        }
+       ]
+      }
+     ],
+     "explanation": "The final delivery depends on completing and reviewing the draft by 5 Jan.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Investor Pitch Deck Design",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves writing and designing a 12-slide investor pitch deck in Google Slides format for a fixed fee of $1,200. The client will provide the brand guide, financials, and team bios, while the developer is responsible for delivering a draft by January 5 and the final deck by January 10.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "12-slide pitch deck",
+     "detail": "Write and design a 12-slide investor pitch deck",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Google Slides format",
+     "detail": "in Google Slides",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Provide brand guide, financials, and bios",
+     "detail": "using our existing brand guide. We provide financials and team bios.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Draft deadline 5 Jan",
+     "detail": "Deliver a draft by 5 Jan",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Final deadline 10 Jan",
+     "detail": "final by 10 Jan",
+     "sourceIds": [
+      "R5"
+     ]
+    },
+    {
+     "id": "R6",
+     "text": "Fee $1,200",
+     "detail": "Fee $1,200.",
+     "sourceIds": [
+      "R6"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Google Slides format",
+       "detail": "in Google Slides",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "12-slide pitch deck",
+       "detail": "Write and design a 12-slide investor pitch deck",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R6",
+       "text": "Fee $1,200",
+       "detail": "Fee $1,200.",
+       "sourceIds": [
+        "R6"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Draft deadline 5 Jan",
+       "detail": "Deliver a draft by 5 Jan",
+       "sourceIds": [
+        "R4"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Final deadline 10 Jan",
+       "detail": "final by 10 Jan",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Provide brand guide, financials, and bios",
+       "detail": "using our existing brand guide. We provide financials and team bios.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R7",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the fee includes up to two rounds of revisions after the draft submission.",
+     "reason": "This is needed to define the scope of post-draft changes since the number of revision rounds was not specified.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R5",
+     "to": "R4",
+     "basis": "explicit"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "12-slide pitch deck",
+    "detail": "Write and design a 12-slide investor pitch deck",
+    "sourceId": "R1",
+    "sourceQuote": "12-slide investor pitch deck",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "How many revision rounds are included in the $1,200 fee after the draft is submitted on January 5?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 96,
+   "band": "ready",
+   "label": "Ready to start",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.86,
+     "contribution": 25.8,
+     "explanation": "6 confirmed vs 1 open item(s) (impact-weighted 1).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "1 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 1,
+     "contribution": 15,
+     "explanation": "1 confirmed vs 0 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 1,
+     "contribution": 15,
+     "explanation": "1 confirmed vs 0 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 6,
+    "unclear": 0,
+    "missing": 1,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 5499,
+   "timings": {
+    "extractionMs": 3873,
+    "communicationMs": 1624
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2269,
+     "outputTokens": 1321,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 817,
+     "outputTokens": 228,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

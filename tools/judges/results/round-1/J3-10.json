@@ -1,0 +1,627 @@
+{
+ "case": {
+  "label": "Tight budget, flexible deadline",
+  "text": "Edit a documentary trailer. Budget tight. Deadline flexible.",
+  "lens": "video_editor",
+  "vague": [
+   "tight"
+  ],
+  "vagueSoft": [
+   "flexible"
+  ]
+ },
+ "status": 200,
+ "ms": 7575,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "7 questions",
+   "project type video_editor",
+   "vague \"tight\" flagged"
+  ],
+  "summary": "1 confirmed · 2 unclear · 5 missing · 7 questions · 7.6 s"
+ },
+ "result": {
+  "id": "fe7395c1-3292-4a65-a1ec-203c8664e7c3",
+  "createdAt": "2026-12-05T14:10:26.406Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Edit a documentary trailer. Budget tight. Deadline flexible.",
+  "lens": {
+   "requested": "auto",
+   "id": "video_editor",
+   "label": "Video Editing & Post-Production",
+   "briefTitle": "Post-production specification",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Documentary Trailer Editing",
+   "summary": "The client wants a documentary trailer edited with a tight budget and flexible deadline.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Edit trailer",
+     "detail": "Edit a documentary trailer.",
+     "evidence": [
+      {
+       "quote": "Edit a documentary trailer",
+       "spans": [
+        {
+         "start": 0,
+         "end": 26
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "budget",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Budget tight",
+     "detail": "Budget tight.",
+     "evidence": [
+      {
+       "quote": "Budget tight",
+       "spans": [
+        {
+         "start": 28,
+         "end": 40
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the exact financial budget available for this project.",
+     "field": "budget",
+     "whyItMatters": "Knowing the specific budget is required to determine whether the scope and time investment are financially feasible.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "A vague budget description makes financial planning and scope negotiation difficult."
+     },
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Deadline flexible",
+     "detail": "Deadline flexible.",
+     "evidence": [
+      {
+       "quote": "Deadline flexible",
+       "spans": [
+        {
+         "start": 42,
+         "end": 59
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define the target completion date or acceptable timeframe for the project.",
+     "field": "deadline",
+     "whyItMatters": "Without a specific deadline, scheduling and prioritizing tasks become problematic.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 1
+      },
+      "score": 0.4,
+      "level": "low",
+      "rationale": "Flexibility without boundaries can cause the timeline to stretch indefinitely."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Aspect ratio and resolution",
+     "detail": "No aspect ratio or resolution has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the desired aspect ratio and resolution for the final video.",
+     "field": "platform",
+     "whyItMatters": "The editor needs to know the format requirements before starting the edit to avoid re-framing work later.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Guessing the incorrect aspect ratio requires re-editing and re-framing the source footage."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Target length and source runtime",
+     "detail": "No target length of the final video or runtime of the source footage has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Provide the target runtime for the trailer and the duration of the source footage.",
+     "field": "scope_size",
+     "whyItMatters": "The scale of the editing work depends entirely on the duration of input and output material.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 3
+      },
+      "score": 2.5,
+      "level": "high",
+      "rationale": "Without knowing the scale of the source footage and target length, time estimates are impossible."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Music sourcing",
+     "detail": "No information about who supplies and licenses the music has been provided.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify who provides and licenses the music for the trailer.",
+     "field": "asset_owner",
+     "whyItMatters": "Music selection and licensing impact costs, legal compliance, and editing workflow.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Editing to specific tracks requires knowing if licensed music or temporary audio will be used."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Revision rounds",
+     "detail": "The number of revision rounds included has not been stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State how many revision rounds are included in the scope.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Uncapped revisions can easily exceed a tight budget and flexible timeline.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 1.8,
+      "level": "medium",
+      "rationale": "Without defined revision limits, feedback loops can cause project scope creep."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "developer_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Source footage delivery method",
+     "detail": "How the source footage is delivered to the editor is not specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Explain how the editor will receive the source footage.",
+     "field": "responsibilities",
+     "whyItMatters": "Logistics for transferring large video files must be established before work begins.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "File transfer method affects how quickly the project can actually start."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Documentary Trailer Editing",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves editing a documentary trailer. As there are very few confirmed items, further details regarding deliverables, specifications, and scope are required to proceed.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Edit trailer",
+     "detail": "Edit a documentary trailer.",
+     "sourceIds": [
+      "R1"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Edit trailer",
+       "detail": "Edit a documentary trailer.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R4",
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R2"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R3"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R4",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R2",
+     "kind": "unclear"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume a standard 1080p resolution in 16:9 aspect ratio unless otherwise specified.",
+     "reason": "Needed to set export settings and editing sequences without confirmed resolution and aspect ratio details.",
+     "relatedIds": [
+      "R4"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the client will provide licensed or royalty-free music tracks for the editor to use.",
+     "reason": "Needed to proceed with audio editing without clarity on music sourcing responsibilities.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What is the desired target runtime for the trailer, and how long is the total source footage?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What aspect ratio and resolution do you require for the final video?",
+    "group": "critical",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Who is responsible for providing and licensing the music for the trailer?",
+    "group": "design_content",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "How will the editor receive the source footage?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "How many revision rounds are included in the scope of this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "What is the exact financial budget available for this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R2"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q7",
+    "text": "What is your target completion date or acceptable timeframe for the project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 5,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.18,
+     "contribution": 5.4,
+     "explanation": "1 confirmed vs 7 open item(s) (impact-weighted 4.7).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 8,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 1,
+    "unclear": 2,
+    "missing": 5,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 7573,
+   "timings": {
+    "extractionMs": 4896,
+    "communicationMs": 2676
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2237,
+     "outputTokens": 1508,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 873,
+     "outputTokens": 493,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

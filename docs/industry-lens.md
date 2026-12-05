@@ -45,6 +45,31 @@ Stages 2–6 (evidence verification, brief from confirmed items only, invariants
 
 ### Evaluation (validation split, n = 30)
 
+> **Re-run pending.** The numbers below were measured before the review council's changes, on 5 December 2026.
+>
+> What changed on the website path since:
+> - **Lens rules:**
+>   - web checks for pages, what the site must do and who provides the content;
+>   - login, tech stack and hosting asked only when the request gives a reason;
+>   - Hinglish wording;
+>   - "too much scope is not a contradiction".
+> - **Deterministic checks after the AI:**
+>   - a vague-word guard;
+>   - a budget check;
+>   - "what counts as done";
+>   - a currency question;
+>   - an honesty tag in free text.
+> - **A plain-language rule for client questions.**
+>
+> The no-lens engine is unchanged.
+>
+> The re-run needs about 60 model calls. It was not possible on the day of the review, because the free-tier key's daily quota (500 requests) had been used by the judges' 200+ test runs. To re-run it:
+>
+> ```
+> node --env-file=.env eval/run.js --config v3-lens-auto-flash-lite --split validation --force --concurrency 1 --delay-ms 8000
+> node eval/score.js --config v3-lens-auto-flash-lite --split validation --compare v3-flash-lite
+> ```
+
 The evaluated engine is the one **without** a lens: with no `domain` the prompt and output are byte-for-byte
 what was evaluated (covered by `server/test/lenses.test.js`). The website always sends a lens (Auto-detect by
 default), so the lens-extended prompt was scored on the same 30 validation requests

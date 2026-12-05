@@ -1,0 +1,771 @@
+{
+ "case": {
+  "label": "Gym app ASAP premium",
+  "text": "Need a mobile app and website for my gym ASAP. Members should track workouts. Make it premium.",
+  "vague": [
+   "ASAP",
+   "premium"
+  ],
+  "confirm": [
+   "track workouts"
+  ]
+ },
+ "status": 200,
+ "ms": 10110,
+ "check": {
+  "fail": [],
+  "warn": [
+   "assumption names React, which the client never mentioned"
+  ],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "7 questions",
+   "vague \"ASAP\" flagged",
+   "vague \"premium\" flagged",
+   "\"track workouts\" confirmed"
+  ],
+  "summary": "3 confirmed · 2 unclear · 5 missing · 7 questions · 10.1 s"
+ },
+ "result": {
+  "id": "47fa91af-366f-4401-8074-aa17078326a5",
+  "createdAt": "2026-12-05T14:06:30.951Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Need a mobile app and website for my gym ASAP. Members should track workouts. Make it premium.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Gym Mobile App and Website",
+   "summary": "The client needs a mobile app and website for a gym where members can track workouts, requested as soon as possible with a premium feel.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Mobile App",
+     "detail": "The client requested a mobile app for their gym.",
+     "evidence": [
+      {
+       "quote": "mobile app",
+       "spans": [
+        {
+         "start": 7,
+         "end": 17
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Website",
+     "detail": "The client requested a website for their gym.",
+     "evidence": [
+      {
+       "quote": "website",
+       "spans": [
+        {
+         "start": 22,
+         "end": 29
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Workout Tracking",
+     "detail": "Members should be able to track workouts.",
+     "evidence": [
+      {
+       "quote": "track workouts",
+       "spans": [
+        {
+         "start": 62,
+         "end": 76
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "ASAP Deadline",
+     "detail": "The client wants the project delivered ASAP without a specific calendar date.",
+     "evidence": [
+      {
+       "quote": "ASAP",
+       "spans": [
+        {
+         "start": 41,
+         "end": 45
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define a specific target launch date or timeframe instead of ASAP.",
+     "field": "deadline",
+     "whyItMatters": "Without a specific deadline, it is impossible to plan resourcing or evaluate if the scope is feasible.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 1.2,
+      "level": "medium",
+      "rationale": "An undefined deadline creates high delivery risk and prevents proper sprint planning."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Premium Design",
+     "detail": "The client requested a premium feel without concrete style guidelines.",
+     "evidence": [
+      {
+       "quote": "premium",
+       "spans": [
+        {
+         "start": 86,
+         "end": 93
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify what aesthetic, references, or specific brand elements constitute a premium feel.",
+     "field": "design_direction",
+     "whyItMatters": "Leaving premium undefined risks subjective dissatisfaction and extensive design rework.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 1.3,
+      "level": "medium",
+      "rationale": "Guessing the design direction can lead to rejecting the UI entirely and starting over."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project Budget",
+     "detail": "No budget has been specified for the project.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the financial budget allocated for building the mobile app and website.",
+     "field": "budget",
+     "whyItMatters": "Without knowing the budget, scoping the features and team size cannot be aligned with the client's financial expectations.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 3
+      },
+      "score": 1.8,
+      "level": "medium",
+      "rationale": "Building features without budget constraints can lead to scope mismatch and contract cancellation."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Target Mobile Platform",
+     "detail": "The request does not specify whether the mobile app is for iOS, Android, or both.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the mobile app must be built for iOS, Android, or cross-platform.",
+     "field": "platform",
+     "whyItMatters": "Platform choice dictates the technology stack and core architecture for the mobile application.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 3,
+      "level": "high",
+      "rationale": "Developing for the wrong platform requires rewriting the mobile application from scratch."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Authentication Method",
+     "detail": "The request mentions members tracking workouts but does not specify how members log in or authenticate.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the login and user authentication methods for members.",
+     "field": "authentication",
+     "whyItMatters": "Workout tracking requires user accounts to store personal data securely.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Authentication architecture must be established before database and API development."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Tech Stack",
+     "detail": "No specific technologies or frameworks are mentioned.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify any required frameworks, languages, or infrastructure preferences.",
+     "field": "tech_stack",
+     "whyItMatters": "The development approach depends heavily on the chosen tech stack.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Choosing an unapproved tech stack could conflict with the client's existing infrastructure."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Hosting and Domain",
+     "detail": "Hosting and domain arrangements are not specified for the website and app backend.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify who provides and pays for hosting and domain registration.",
+     "field": "hosting",
+     "whyItMatters": "Deployment and server configuration require designated hosting environments.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Deployment cannot be finalized without knowing where the application will be hosted."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R3",
+     "to": "R8",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Workout tracking requires user authentication to associate data with specific members.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R7",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Building a mobile app requires knowing the target platform.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Gym Mobile App and Website",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves building both a mobile app and a website for a gym. A key included feature is workout tracking for members. At this stage, few specific details are confirmed.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Mobile App",
+     "detail": "The client requested a mobile app for their gym.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Website",
+     "detail": "The client requested a website for their gym.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Workout Tracking",
+     "detail": "Members should be able to track workouts.",
+     "sourceIds": [
+      "R3"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Workout Tracking",
+       "detail": "Members should be able to track workouts.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R7",
+      "R8",
+      "R9",
+      "R10"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Mobile App",
+       "detail": "The client requested a mobile app for their gym.",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R2",
+       "text": "Website",
+       "detail": "The client requested a website for their gym.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "unclear"
+    },
+    {
+     "id": "R4",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the mobile app will be built as a cross-platform solution using React Native or Flutter.",
+     "reason": "Needed to estimate development time and cost without a specified platform.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume standard email and password authentication will be used, with optional social logins.",
+     "reason": "Needed to design and implement the user sign-up and login flow.",
+     "relatedIds": [
+      "R8"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R3",
+     "to": "R8",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R7",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Mobile App",
+    "detail": "The client requested a mobile app for their gym.",
+    "sourceId": "R1",
+    "sourceQuote": "mobile app",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Website",
+    "detail": "The client requested a website for their gym.",
+    "sourceId": "R2",
+    "sourceQuote": "website",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Workout Tracking",
+    "detail": "Members should be able to track workouts.",
+    "sourceId": "R3",
+    "sourceQuote": "track workouts",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Should the mobile app be developed for iOS, Android, or as a cross-platform application?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What login and user authentication methods should be implemented for members?",
+    "group": "critical",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Are there any required frameworks, programming languages, or infrastructure preferences for the project?",
+    "group": "functional",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Who will provide and pay for the hosting and domain registration?",
+    "group": "functional",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Could you share references, specific brand elements, or visual examples that represent the expected premium feel?",
+    "group": "design_content",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "What is the financial budget allocated for building the mobile app and website?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q7",
+    "text": "What is your exact target launch date or timeframe instead of ASAP?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 31,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.38,
+     "contribution": 11.4,
+     "explanation": "3 confirmed vs 7 open item(s) (impact-weighted 5).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "3 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 4 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 10,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 3,
+    "unclear": 2,
+    "missing": 5,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 10105,
+   "timings": {
+    "extractionMs": 5548,
+    "communicationMs": 4557
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2249,
+     "outputTokens": 1932,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 924,
+     "outputTokens": 557,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

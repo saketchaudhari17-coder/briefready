@@ -1,0 +1,629 @@
+{
+ "case": {
+  "label": "Mast logo by tomorrow",
+  "text": "Ek logo bana do mast sa, modern type, kal tak chahiye.",
+  "lensSoft": "designer",
+  "vague": [
+   "modern"
+  ],
+  "vagueSoft": [
+   "mast sa"
+  ]
+ },
+ "status": 200,
+ "ms": 6441,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "vague \"modern\" flagged"
+  ],
+  "summary": "2 confirmed · 2 unclear · 4 missing · 5 questions · 6.4 s"
+ },
+ "result": {
+  "id": "175235fd-5435-4ba8-9b5d-23e36a54df9a",
+  "createdAt": "2026-12-05T13:59:10.588Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Ek logo bana do mast sa, modern type, kal tak chahiye.",
+  "lens": {
+   "requested": "auto",
+   "id": "designer",
+   "label": "Brand & Graphic Design",
+   "briefTitle": "Brand & design deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Logo Design Project",
+   "summary": "The client wants a modern logo created by tomorrow.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Create a logo",
+     "detail": "The request asks to create a logo.",
+     "evidence": [
+      {
+       "quote": "logo bana do",
+       "spans": [
+        {
+         "start": 3,
+         "end": 15
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Delivery by tomorrow",
+     "detail": "The client requested the deliverable by tomorrow.",
+     "evidence": [
+      {
+       "quote": "kal tak chahiye",
+       "spans": [
+        {
+         "start": 38,
+         "end": 53
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Modern design direction",
+     "detail": "The client requested a modern type logo.",
+     "evidence": [
+      {
+       "quote": "modern type",
+       "spans": [
+        {
+         "start": 25,
+         "end": 36
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify what specific visual style, aesthetics, or references constitute 'modern' for this logo.",
+     "field": "design_direction",
+     "whyItMatters": "Without specific aesthetic guidelines, the designer's concept may not match the client's subjective taste, leading to extensive rework.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 1.8,
+      "level": "medium",
+      "rationale": "Misinterpreting modern style under a tight one-day deadline will force complete redesigns and risk missing the delivery schedule."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "feature",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Mast sa style",
+     "detail": "The client described the desired quality or style as 'mast sa'.",
+     "evidence": [
+      {
+       "quote": "mast sa",
+       "spans": [
+        {
+         "start": 16,
+         "end": 23
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the specific design elements, mood, or quality expectations meant by 'mast sa'.",
+     "field": "other",
+     "whyItMatters": "Vague stylistic descriptions leave room for misinterpretation, causing potential design misalignment.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "An ambiguous quality descriptor can lead to a concept the client dislikes, requiring wasted revision time."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Deliverable file formats",
+     "detail": "No specific file formats have been specified for the logo.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify which file formats (such as vector .SVG, .AI, or raster .PNG) are required upon delivery.",
+     "field": "feature_details",
+     "whyItMatters": "Providing the wrong file formats will prevent the client from using the logo properly across print and digital mediums.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Without knowing required formats, the final delivery might lack necessary editable or high-resolution assets."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget has been specified for this project.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the financial compensation or budget allocated for this logo design.",
+     "field": "budget",
+     "whyItMatters": "A budget determines the scope of work and resources that can be dedicated within the tight timeframe.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 0.65,
+      "level": "low",
+      "rationale": "Lack of a defined budget makes it unclear whether the compensation aligns with the rushed timeline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Initial concepts and revision rounds",
+     "detail": "The request does not state how many initial concepts or revision rounds are included.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define the number of initial design concepts and revision rounds included before final sign-off.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without agreed limits on revisions, a next-day turnaround could be stalled by endless feedback cycles.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.05,
+      "level": "high",
+      "rationale": "Unbounded revisions combined with a one-day deadline creates an extreme risk of failing to deliver on time."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "design",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Platform colour space",
+     "detail": "It is not specified whether the logo is intended for print, digital use, or both.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the design requires CMYK for print or RGB for digital use.",
+     "field": "platform",
+     "whyItMatters": "Colour profiles differ significantly between print and screen, affecting how the final logo renders.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Designing in the wrong colour space will cause visual discrepancies when the logo is deployed."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Logo Design Project",
+    "isWorkingTitle": true
+   },
+   "overview": "The client requested the creation of a logo with delivery expected by tomorrow. Beyond this high-level goal and urgent timeline, specific details regarding the design style, file formats, and project parameters remain to be defined.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Create a logo",
+     "detail": "The request asks to create a logo.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Delivery by tomorrow",
+     "detail": "The client requested the deliverable by tomorrow.",
+     "sourceIds": [
+      "R2"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R3",
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Create a logo",
+       "detail": "The request asks to create a logo.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [
+      "R5"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Delivery by tomorrow",
+       "detail": "The client requested the deliverable by tomorrow.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R4",
+     "kind": "unclear"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the delivery will consist of standard vector (.AI, .EPS, .SVG) and raster (.PNG, .JPG) formats in RGB color space.",
+     "reason": "Needed to proceed with production given the lack of specified formats and color spaces.",
+     "relatedIds": [
+      "R5",
+      "R8"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume a single initial concept and one round of revisions due to the tight deadline.",
+     "reason": "Required to schedule work within the requested delivery timeline of tomorrow.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Create a logo",
+    "detail": "The request asks to create a logo.",
+    "sourceId": "R1",
+    "sourceQuote": "logo bana do",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Given the tomorrow deadline, how many initial design concepts and revision rounds do you expect before final sign-off?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Which specific file formats (such as vector .SVG, .AI, or raster .PNG) are required upon delivery?",
+    "group": "functional",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Could you clarify what specific visual style, aesthetics, or references constitute 'modern' for this logo, and what you mean by 'mast sa'?",
+    "group": "design_content",
+    "relatedIds": [
+     "R3",
+     "R4"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Does the design require CMYK for print, RGB for digital use, or both?",
+    "group": "design_content",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What is the financial compensation or budget allocated for this logo design?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 37,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.35,
+     "contribution": 10.5,
+     "explanation": "2 confirmed vs 6 open item(s) (impact-weighted 3.7).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.33,
+     "contribution": 6.6,
+     "explanation": "1 confirmed vs 2 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 8,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 2,
+    "unclear": 2,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 6438,
+   "timings": {
+    "extractionMs": 4296,
+    "communicationMs": 2142
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2243,
+     "outputTokens": 1568,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 903,
+     "outputTokens": 468,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

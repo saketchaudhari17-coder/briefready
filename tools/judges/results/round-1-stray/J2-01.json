@@ -1,0 +1,737 @@
+{
+ "case": {
+  "label": "Skincare reels for products",
+  "text": "Loved your feed! Can you post 2 aesthetic reels for our skincare launch next week? We will send free products.",
+  "lens": "creator",
+  "vague": [
+   "aesthetic"
+  ],
+  "confirmSoft": [
+   "free products"
+  ]
+ },
+ "status": 200,
+ "ms": 9951,
+ "check": {
+  "fail": [],
+  "warn": [
+   "brief overview states the unclear \"aesthetic\" as if settled"
+  ],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "6 questions",
+   "project type creator",
+   "vague \"aesthetic\" flagged"
+  ],
+  "summary": "3 confirmed · 2 unclear · 4 missing · 6 questions · 10.0 s"
+ },
+ "result": {
+  "id": "e304ac75-b99f-44b2-a502-8b93a365aebb",
+  "createdAt": "2026-12-05T14:17:00.761Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Loved your feed! Can you post 2 aesthetic reels for our skincare launch next week? We will send free products.",
+  "lens": {
+   "requested": "auto",
+   "id": "creator",
+   "label": "Creator & Influencer Sponsorship",
+   "briefTitle": "Sponsorship deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Skincare Launch Reels",
+   "summary": "The client wants two “aesthetic” (to be confirmed) reels posted for a skincare launch “next week” (to be confirmed) in exchange for free products.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Two aesthetic reels",
+     "detail": "The request asks for 2 “aesthetic” (to be confirmed) reels.",
+     "evidence": [
+      {
+       "quote": "2 aesthetic reels",
+       "spans": [
+        {
+         "start": 30,
+         "end": 47
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Skincare launch campaign",
+     "detail": "The purpose of the content is a skincare launch.",
+     "evidence": [
+      {
+       "quote": "skincare launch",
+       "spans": [
+        {
+         "start": 56,
+         "end": 71
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Compensation via free products",
+     "detail": "Compensation consists of free products.",
+     "evidence": [
+      {
+       "quote": "We will send free products",
+       "spans": [
+        {
+         "start": 83,
+         "end": 109
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Posting next week",
+     "detail": "The request mentions posting next week without a specific date or deadline.",
+     "evidence": [
+      {
+       "quote": "next week",
+       "spans": [
+        {
+         "start": 72,
+         "end": 81
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the exact posting dates and deadlines.",
+     "field": "deadline",
+     "whyItMatters": "An exact posting date is critical to schedule filming, editing, and product delivery.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 1.9,
+      "level": "medium",
+      "rationale": "Without exact dates, delivery scheduling and content planning remain uncoordinated."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Deliverable length",
+     "detail": "The exact duration or length of the reels is not specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the required duration for each reel.",
+     "field": "scope_size",
+     "whyItMatters": "Knowing the runtime is necessary to plan filming and editing effort.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Different video lengths require different production strategies."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "client_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Product delivery schedule",
+     "detail": "The request does not specify when free products will be shipped or received.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the arrival date for the free products.",
+     "field": "deadline",
+     "whyItMatters": "Production cannot begin until the physical products arrive.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 2.5,
+      "level": "high",
+      "rationale": "The creator cannot film without having the products in hand."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Script or concept approval",
+     "detail": "The request does not state whether a script or concept must be approved before posting.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify if concepts or drafts require client sign-off prior to publication.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Lack of an approval process creates risk of last-minute revisions.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Unapproved concepts can lead to complete content redos."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "other",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Usage rights",
+     "detail": "The request does not state whether the content is for organic posting only or paid advertising.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify if usage rights include paid ads, whitelisting, or organic-only posting.",
+     "field": "compliance",
+     "whyItMatters": "Usage rights affect compensation expectations and content licensing agreements.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Paid usage rights require different terms compared to organic-only posting."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "“aesthetic” needs a clear meaning",
+     "detail": "The request says “aesthetic” in “2 aesthetic reels”, which different people read differently.",
+     "evidence": [
+      {
+       "found": true,
+       "quote": "aesthetic",
+       "spans": [
+        {
+         "start": 32,
+         "end": 41
+        }
+       ],
+       "matchedText": "aesthetic"
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Which examples show the look you want?",
+     "field": "design_direction",
+     "whyItMatters": "A vague word left unasked becomes a guess, and a guess is the most common reason for rework.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 0,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1,
+      "level": "low",
+      "rationale": "Vague wording."
+     },
+     "flags": [
+      "Added by BriefReady’s vague-word check: this word is vague in nearly every request."
+     ]
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R6",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Producing the reels depends on receiving the physical products first.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Skincare Launch Reels",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves creating two “aesthetic” (to be confirmed) reels for a skincare launch campaign. Compensation for this work consists of free products.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Two aesthetic reels",
+     "detail": "The request asks for 2 “aesthetic” (to be confirmed) reels.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Skincare launch campaign",
+     "detail": "The purpose of the content is a skincare launch.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Compensation via free products",
+     "detail": "Compensation consists of free products.",
+     "sourceIds": [
+      "R3"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Skincare launch campaign",
+       "detail": "The purpose of the content is a skincare launch.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Two aesthetic reels",
+       "detail": "The request asks for 2 “aesthetic” (to be confirmed) reels.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [
+      "R5"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Compensation via free products",
+       "detail": "Compensation consists of free products.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R4",
+     "kind": "unclear"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the free products will arrive at least five days before filming begins.",
+     "reason": "Required to schedule production and editing without delays.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the reels will be between 15 and 30 seconds long.",
+     "reason": "Needed to plan the pacing and content of the videos.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A3",
+     "text": "Assume the usage rights cover organic posting only.",
+     "reason": "Needed to define the licensing terms for the delivered content.",
+     "relatedIds": [
+      "R8"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R6",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Two aesthetic reels",
+    "detail": "The request asks for 2 “aesthetic” (to be confirmed) reels.",
+    "sourceId": "R1",
+    "sourceQuote": "2 aesthetic reels",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Skincare launch campaign",
+    "detail": "The purpose of the content is a skincare launch.",
+    "sourceId": "R2",
+    "sourceQuote": "skincare launch",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "When do you need the free products to arrive?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What are the exact posting dates and deadlines for next week?",
+    "group": "critical",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What is the required duration for each reel?",
+    "group": "functional",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Will the usage rights include paid ads, whitelisting, or only organic posting?",
+    "group": "functional",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Could you share 2-3 reference videos that represent the aesthetic look you expect?",
+    "group": "design_content",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "Do scripts or draft videos need your sign-off before they are published?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 31,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.45,
+     "contribution": 13.5,
+     "explanation": "3 confirmed vs 6 open item(s) (impact-weighted 3.7).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "1 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 8,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 3,
+    "unclear": 2,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 9945,
+   "timings": {
+    "extractionMs": 7927,
+    "communicationMs": 2017
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2433,
+     "outputTokens": 1487,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1018,
+     "outputTokens": 469,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

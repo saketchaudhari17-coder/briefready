@@ -1,0 +1,451 @@
+{
+ "panel": "design",
+ "status": "done",
+ "current": "Review complete: 13 findings (3 high, 6 medium, 4 low), ideas and strengths recorded.",
+ "activity": [
+  {
+   "t": "2026-12-05T13:44:14Z",
+   "seat": 1,
+   "text": "Chair opened the briefing: fixes must go through injected scripts/CSS or exact bundle string patches; no browser tools."
+  },
+  {
+   "t": "2026-12-05T13:44:30Z",
+   "seat": 4,
+   "text": "Design-systems lead listed the surfaces to audit: bundle CSS index-DaraWL-z.css, lens.css, engine-scroll.css, workspace-fixes.js, docs/design-system.md."
+  },
+  {
+   "t": "2026-12-05T13:44:40Z",
+   "seat": 8,
+   "text": "Landing-page designer queued the six screenshots (landing desktop, example loaded, sign-in, progress, workspace, phone)."
+  },
+  {
+   "t": "2026-12-05T13:44:53.777Z",
+   "seat": 8,
+   "text": "Landing (800x600): brass/steampunk hero is distinctive; Cinzel small-caps headline lands. But the Review request button is cut off at the fold, below 3 example chips, a file drop and dictation."
+  },
+  {
+   "t": "2026-12-05T13:44:53.777Z",
+   "seat": 12,
+   "text": "Phone screenshot: hero + 3 bullets fill the whole first screen; the Client request panel only starts ~880px down, so the primary task is invisible on arrival."
+  },
+  {
+   "t": "2026-12-05T13:44:53.777Z",
+   "seat": 9,
+   "text": "Workspace top (480 wide): two scores say the same thing twice - Readiness Score 39/100 in the toolbar and 5 of 12 decisions confirmed (39% brief readiness) under the title; stage pill truncated to Scope & id..."
+  },
+  {
+   "t": "2026-12-05T13:44:53.777Z",
+   "seat": 18,
+   "text": "Progress screen: each step shows both a radio-style dot and an ASCII [ ] / [•] / [✓] checkbox - two indicators for one state."
+  },
+  {
+   "t": "2026-12-05T13:44:53.777Z",
+   "seat": 4,
+   "text": "docs/design-system.md describes Inter + indigo accent, Linear/Notion calm, no gradients/glows, Missing = sky blue; the shipped site is Cinzel + brass gradients + glows, Missing = red. The doc does not describe the product."
+  },
+  {
+   "t": "2026-12-05T13:47:26.579Z",
+   "seat": 15,
+   "text": "Status colour audit: landing bullets paint Missing as oxblood (red, the Conflict colour); workspace maps Missing to rust (orange) and Unclear to ochre (yellow); engine-scroll.css uses Tailwind #10b981/#f59e0b/#ef4444; the design doc says Missing = sky. Four encodings for one concept."
+  },
+  {
+   "t": "2026-12-05T13:47:26.579Z",
+   "seat": 7,
+   "text": "Contrast (computed): text-faint #857b6a on the panel #141110 = 4.47:1 (just under AA) - used for waiting progress steps at 13px mono; muted #b3a892 = 7.9:1 and parchment = 15.5:1 are fine; engine rail idle labels (#9ca3af at 55%) = 3.07:1 at 10.5px."
+  },
+  {
+   "t": "2026-12-05T13:47:26.579Z",
+   "seat": 19,
+   "text": "engine-scroll.css introduces a cool palette (#0d0d11, #ededed, #9ca3af, #d4af37) and lens.css uses Tailwind amber (#fbbf24/#fcd34d) instead of the bundle tokens --color-brass #c6923e / --color-parchment #f1e9da / --color-muted #b3a892."
+  },
+  {
+   "t": "2026-12-05T13:47:26.579Z",
+   "seat": 20,
+   "text": "Print: one window.print() handler (pe) serves both Export PDF buttons, so the Stage 4 Export PDF beside Copy brief prints all four stages, not the brief. Print CSS forces every colour to #1b1712 and every .mark to #f3e6c9, so status hues vanish in the PDF."
+  },
+  {
+   "t": "2026-12-05T13:47:26.579Z",
+   "seat": 20,
+   "text": "Likely print bug: workspace-fixes.js only fits visible textarea.field elements; Stage 4 fields print via print:block but were never measured if the user never opened Stage 4, so multi-line brief values would print clipped to one line (min-height 1lh+10px). Not verified in a browser."
+  },
+  {
+   "t": "2026-12-05T13:47:26.579Z",
+   "seat": 5,
+   "text": "engine-scroll.js has no prefers-reduced-motion branch: a 420vh scroll-scrubbed section with a 9.1 MB mp4 at preload=auto runs for everyone; only transitions are disabled in CSS."
+  },
+  {
+   "t": "2026-12-05T13:47:26.579Z",
+   "seat": 11,
+   "text": "Bundle already sets html[data-view=report|analysing] and hides the steam/station there, so a calmer workspace skin can be scoped with CSS alone."
+  },
+  {
+   "t": "2026-12-05T13:52:23.279Z",
+   "seat": 16,
+   "text": "Progress card: the whole card is role=status aria-live=polite and contains the seconds readout (Math.floor(a) s), so a screen reader is offered an update every second."
+  },
+  {
+   "t": "2026-12-05T13:52:23.279Z",
+   "seat": 3,
+   "text": "Typography: Cinzel + Inter + JetBrains Mono; mono is used 30 times in the bundle, including button labels and full sentences (Example chips at 12px, DICTATE THE REQUEST, progress steps)."
+  },
+  {
+   "t": "2026-12-05T13:52:23.279Z",
+   "seat": 15,
+   "text": "Readiness appears three times; under the title it reads 5 of 12 decisions confirmed (39% brief readiness) - 5/12 is 42%, so the count and the percentage look like a maths error."
+  },
+  {
+   "t": "2026-12-05T13:52:23.279Z",
+   "seat": 7,
+   "text": "Unclear ochre #e2bb55 and Missing rust #f59b3b differ by only 1.19:1 in luminance; highlights differ only by hue (all 1.5px solid underlines), so colour-blind users and printed PDFs lose the status."
+  },
+  {
+   "t": "2026-12-05T13:52:23.279Z",
+   "seat": 17,
+   "text": "Compared with the prototype: it encodes highlight status by underline style (solid / dashed / dotted) as well as colour - a cheap idea worth borrowing."
+  },
+  {
+   "t": "2026-12-05T13:52:23.279Z",
+   "seat": 1,
+   "text": "Chair framed the central debate: keep the brass identity on the landing, but should the workspace drop the frame, rivets and plaque? Brand seats (2, 6, 10) object."
+  },
+  {
+   "t": "2026-12-05T13:53:29.270Z",
+   "seat": 2,
+   "text": "Dissent on D1: the brass frame is the product memory hook; argued for thinning it, not removing it. The panel adopted the thin 1px brass hairline as the compromise."
+  },
+  {
+   "t": "2026-12-05T13:53:29.270Z",
+   "seat": 10,
+   "text": "Dissent on D8: the Blender engine room is the most striking thing on the site; agreed only to the reduced-motion and data-saver fallback, not to shortening it."
+  },
+  {
+   "t": "2026-12-05T13:53:29.270Z",
+   "seat": 20,
+   "text": "Print seat confirmed both Export PDF buttons call the same handler (onClick:pe), so a brief-only print scope needs a flag set by the Stage 4 button."
+  },
+  {
+   "t": "2026-12-05T13:53:29.270Z",
+   "seat": 1,
+   "text": "Chair closed the vote: 13 findings, 3 high. Report sent to the coordinator."
+  }
+ ],
+ "findings": [
+  {
+   "id": "D1",
+   "title": "Workspace keeps the full landing theatre instead of calming down",
+   "severity": "high",
+   "seats": [
+    1,
+    9,
+    11,
+    13,
+    17,
+    18
+   ],
+   "votes": {
+    "for": 16,
+    "against": 4
+   },
+   "detail": "The result article is rendered by the same frame component as the hero (bundle fn w: class brass-frame + rivets C + plaque label \"Project workspace\" + glass + blueprint). Screenshot of workspace top: brass toolbar, GUEST plaque, Cinzel title, a brass frame with rivets and a plaque, all above a 39/100 score. The brief asks the work area to become calm; here intensity is constant from landing to final brief. The bundle already sets html[data-view=report] (useEffect: document.documentElement.dataset.view=r) and uses it only to hide steam/station.",
+   "for": "Users spend minutes reading lists in the workspace; ornaments, glows and inset shadows compete with the evidence quotes the doc calls \"the hero\". A scoped CSS change costs nothing on the landing.",
+   "against": "Seats 2, 6, 10 and 5: the brass identity is what judges remember; stripping it makes the workspace generic. Compromise accepted: keep a thin brass hairline and the Cinzel stage titles.",
+   "fix": "New rules in an injected stylesheet (e.g. append to site/lens.css), scoped to html[data-view=report]: .brass-frame{background:none;padding:0;border:1px solid #b8924f55;box-shadow:none} .brass-frame>.rivet, .brass-frame .rivet{display:none} article.brass-frame > div:has(> .plaque){display:none} .glass{background:#141110;box-shadow:none} .readout{text-shadow:none} .mark-unclear{text-shadow:none}. Landing untouched.",
+   "where": "Workspace (all stages)"
+  },
+  {
+   "id": "D2",
+   "title": "Status colours mean different things on different screens",
+   "severity": "high",
+   "seats": [
+    4,
+    7,
+    15,
+    16,
+    19
+   ],
+   "votes": {
+    "for": 18,
+    "against": 2
+   },
+   "detail": "Missing is oxblood/red on the landing bullets (bundle: [`oxblood`,`Missing decisions become questions you can send`]), but oxblood is Conflict in the workspace (rn map: missing tone rust, conflict tone oxblood). engine-scroll.css paints Missing #ef4444 and Confirmed #10b981 (Tailwind), not --color-rust/--color-patina. docs/design-system.md says Missing = sky. Ochre #e2bb55 (Unclear) vs rust #f59b3b (Missing) differ by only 1.19:1 luminance.",
+   "for": "The product promise is Confirmed / Unclear / Missing; a user who learns \"red = missing\" on the landing then sees red for conflicts in the workspace.",
+   "against": "Seat 6: labels always accompany the colours, so nobody is actually misled; this is polish.",
+   "fix": "Exact bundle patch: [`oxblood`,`Missing decisions become questions you can send`] -> [`rust`,`Missing decisions become questions you can send`]. In engine-scroll.css: .br-chip.ok b{color:#a6cf86} .vague b{color:#e2bb55} .miss b{color:#f59b3b} (and matching rgba borders). Pick one mapping and state it in docs/design-system.md.",
+   "where": "Landing bullets, engine room chips, workspace, docs"
+  },
+  {
+   "id": "D3",
+   "title": "Export PDF beside Copy brief prints the whole 4-stage report, and brief fields can print clipped",
+   "severity": "high",
+   "seats": [
+    20,
+    9,
+    18,
+    19
+   ],
+   "votes": {
+    "for": 17,
+    "against": 3
+   },
+   "detail": "Only one window.print() exists (handler pe). Both the toolbar Export PDF and the Stage 4 Export PDF next to Copy brief use onClick:pe, and every stage section has print:block, so the brief export includes Understood, Clarify, Scope and the original request. Separately, workspace-fixes.js fit() skips hidden textareas (if (!t.offsetParent) return), so if Stage 4 was never opened its textarea.field elements keep min-height 1lh+10px and would print one line tall. The clipping is inferred from code, not seen in a browser.",
+   "for": "A freelancer exporting \"the brief\" to send to a developer gets a long internal review instead, possibly with truncated fields.",
+   "against": "Seat 13: a full report PDF is useful for the client meeting; removing it loses value. Answer: keep the toolbar button as the full report, scope only the Stage 4 one.",
+   "fix": "workspace-fixes.js: on click of a button inside section[aria-labelledby=stage-4-title] whose text is Export PDF, set document.documentElement.dataset.printScope=\"brief\" (clear on afterprint). CSS: @media print{html[data-print-scope=brief] section[aria-labelledby^=stage-]:not([aria-labelledby=stage-4-title]), html[data-print-scope=brief] .report-aside{display:none!important}}. On beforeprint, for each textarea.field insert a sibling <div class=\"print-only\" style=\"white-space:pre-wrap\"> with its value and hide textarea.field in print; remove on afterprint.",
+   "where": "Stage 4, print/PDF"
+  },
+  {
+   "id": "D4",
+   "title": "Status is shown by hue alone in highlights, and print erases it",
+   "severity": "medium",
+   "seats": [
+    7,
+    16,
+    20,
+    15
+   ],
+   "votes": {
+    "for": 17,
+    "against": 3
+   },
+   "detail": ".mark-confirmed/.mark-unclear/.mark-needs_review/.mark-conflict are all a 1.5px solid inset underline in different hues. The print rule sets *{color:#1b1712!important} and .mark{background:#f3e6c9!important;box-shadow:none!important}, so in the PDF every highlight in the original request looks identical and status lamps become grey borders.",
+   "for": "Colour-blind users and anyone reading the PDF can no longer tell confirmed quotes from vague words, which is the core output.",
+   "against": "Seat 11: extra underline styles add noise to an already dense dark UI.",
+   "fix": "CSS (injected): .mark-confirmed{text-decoration:underline solid 1.5px} .mark-unclear{text-decoration:underline wavy 1px} .mark-needs_review{text-decoration:underline dotted 2px} .mark-conflict{text-decoration:underline double} with text-underline-offset:3px and box-shadow underline removed; text-decoration survives the print rule. Borrowed from the prototype (hl-confirmed solid, hl-unclear dashed, hl-vague dotted).",
+   "where": "Original request panel, PDF"
+  },
+  {
+   "id": "D5",
+   "title": "Readiness is shown three times and the numbers look inconsistent",
+   "severity": "medium",
+   "seats": [
+    15,
+    9,
+    17
+   ],
+   "votes": {
+    "for": 14,
+    "against": 6
+   },
+   "detail": "Toolbar: \"Readiness Score: 39/100 (Not ready)\"; under the title: \"5 of 12 decisions confirmed (39% brief readiness)\" with a bar at 39%; Stage 1: \"Readiness 39/100 Not ready\". 5 of 12 is 42%, so the sentence reads like a maths error (the 39 is a weighted score).",
+   "for": "Repeating a number invites checking it; a visible mismatch undermines a product that sells precision.",
+   "against": "Seats 8, 18 and others: the toolbar score is the at-a-glance hook and repetition helps scanning on long pages.",
+   "fix": "Exact bundle patch: remove the parenthetical - replace `(`,i,`% brief readiness)` with `` (empty) or with `(weighted readiness ${i}/100, see Stage 1)`; keep the bar but drive the sentence as a count only. Optionally drop the toolbar score on narrow screens.",
+   "where": "Workspace header"
+  },
+  {
+   "id": "D6",
+   "title": "On a phone the request box starts below the first screen",
+   "severity": "medium",
+   "seats": [
+    12,
+    8,
+    13
+   ],
+   "votes": {
+    "for": 15,
+    "against": 5
+   },
+   "detail": "Phone screenshot (375 px): Online pill, a 4-line Cinzel headline, a 5-line paragraph and three bullets fill the screen; the CLIENT REQUEST plaque appears only at the very bottom (~880 px). Desktop 800x600 also cuts the Review request button at the fold.",
+   "for": "The first action is pasting text; on mobile the user must scroll past marketing before seeing where to paste.",
+   "against": "Seat 8 (partly) and 6: the bullets carry the value proposition; hiding them weakens the pitch.",
+   "fix": "CSS: @media (max-width:639px){main>section:first-child>.plate-in>ul{display:none} main>section:first-child h1{font-size:1.9rem} main>section:first-child>.plate-in>p{font-size:15px}} - the bullets are repeated in the engine room and Accuracy sections anyway.",
+   "where": "Landing, mobile"
+  },
+  {
+   "id": "D7",
+   "title": "Progress card announces the seconds counter to screen readers every second",
+   "severity": "medium",
+   "seats": [
+    16,
+    18
+   ],
+   "votes": {
+    "for": 18,
+    "against": 2
+   },
+   "detail": "The progress card wrapper has role:`status`,\"aria-live\":`polite` and contains the readout span rendering Math.floor(a),` s` which changes every second.",
+   "for": "Screen-reader users hear a stream of \"3 s, 4 s, 5 s...\" instead of the step changes.",
+   "against": "Seat 5: polite announcements are usually coalesced; impact may be smaller than feared (not tested with a screen reader).",
+   "fix": "Exact bundle patch: {className:`readout ml-1 !py-0.5 text-[12px]`,children:[Math.floor(a) -> {\"aria-hidden\":!0,className:`readout ml-1 !py-0.5 text-[12px]`,children:[Math.floor(a).",
+   "where": "Progress screen"
+  },
+  {
+   "id": "D8",
+   "title": "3D engine room ignores reduced motion and data cost, and uses a different palette",
+   "severity": "medium",
+   "seats": [
+    5,
+    12,
+    19,
+    11
+   ],
+   "votes": {
+    "for": 13,
+    "against": 7
+   },
+   "detail": "engine-scroll.js inserts a 420vh (360vh on mobile) scroll-scrubbed section with engine_scrub.mp4 (9,133,744 bytes) and video.preload=`auto`; there is no prefers-reduced-motion or Save-Data branch in the JS (only transitions are disabled in CSS). Its tokens are cool (#0d0d11, #ededed, #9ca3af, #d4af37) while the app is warm (#f1e9da, #b3a892, #c6923e).",
+   "for": "Reduced-motion users still get scroll-driven animation; mobile users download 9 MB before reading how it works.",
+   "against": "Seats 10, 2, 6, 5, 8, 1, 17 (split): the engine room is the striking first impression the panel brief asks for; leave it as is except the fallback.",
+   "fix": "engine-scroll.js: if matchMedia(\"(prefers-reduced-motion: reduce)\").matches || navigator.connection?.saveData, skip the video and render the four beats as a static grid (height:auto, all .br-beat visible); otherwise preload=`metadata` until the section is within one viewport. engine-scroll.css: --br-text:#f1e9da; --br-muted:#b3a892; --br-gold:#c6923e; --br-bg:#0d0d11 is fine.",
+   "where": "Landing, engine room"
+  },
+  {
+   "id": "D9",
+   "title": "Faint text is just below WCAG AA",
+   "severity": "low",
+   "seats": [
+    7,
+    16,
+    11
+   ],
+   "votes": {
+    "for": 19,
+    "against": 1
+   },
+   "detail": "--color-faint #857b6a: 4.47:1 on the panel #141110, 3.81:1 on btn-glass (#2b2019); text-faint appears 43 times in the bundle (e.g. waiting progress steps at 13px mono). Engine rail idle labels rgba(156,163,175,.55) = 3.07:1 at 10.5px.",
+   "for": "One token change fixes 43 uses.",
+   "against": "Seat 11: the dim steps are meant to recede; lifting them flattens the hierarchy.",
+   "fix": "Injected CSS: :root{--color-faint:#948a78} (5.52:1 on panel, 4.66:1 on btn-glass). engine-scroll.css .br-rail span color rgba(179,168,146,.8).",
+   "where": "Global"
+  },
+  {
+   "id": "D10",
+   "title": "Monospace used for buttons and sentences",
+   "severity": "low",
+   "seats": [
+    3,
+    6,
+    17
+   ],
+   "votes": {
+    "for": 13,
+    "against": 7
+   },
+   "detail": "Example chips use font-mono !text-[12px] tracking-wide; DICTATE THE REQUEST and Listen to the brief are uppercase mono; progress steps are 13px mono sentences with ASCII [ ] / [•] / [✓] next to a separate lamp dot (two indicators for one state). Lens pills right above use Inter 13px, so the request panel shows two chip styles.",
+   "for": "Mono at 12px is slower to read and the panel looks assembled from two systems.",
+   "against": "Seats 6, 10, 5: mono gives the \"machine\" voice of the brand.",
+   "fix": "Exact bundle patches: `btn-glass px-3 py-1.5 font-mono !text-[12px] tracking-wide` -> `btn-glass px-3 py-1.5 !text-[13px]`; progress li `flex items-center gap-3 font-mono text-[13px]` -> `flex items-center gap-3 text-[14px]` and drop the [`[`,...,`]`] span (keep the lamp). Keep mono for IDs, Ref and timers.",
+   "where": "Landing request panel, progress screen"
+  },
+  {
+   "id": "D11",
+   "title": "Design-system doc describes a different product",
+   "severity": "low",
+   "seats": [
+    4,
+    17
+   ],
+   "votes": {
+    "for": 17,
+    "against": 3
+   },
+   "detail": "docs/design-system.md: Inter + indigo accent, \"Linear / Notion\", \"no gradients, glows\", radii max 10px, Missing = sky, source of truth client/src/index.css (a placeholder). Shipped: Cinzel + brass gradients, glows, 20-26px radii, Missing = rust.",
+   "for": "Round 3 judges score documentation; a doc that contradicts the product reads as copied or stale.",
+   "against": "Seat 2: it records the original intent; editing it is paperwork, not design.",
+   "fix": "Rewrite tokens tables from index-DaraWL-z.css (--color-ink, brass, parchment, muted, faint, patina, ochre, rust, oxblood, slate), fonts Cinzel/Inter/JetBrains Mono, components brass-frame, plaque, readout, lamp, and the status mapping chosen in D2.",
+   "where": "docs/design-system.md"
+  },
+  {
+   "id": "D12",
+   "title": "Injected lens pills use off-palette colours; the GUEST plaque looks like a button",
+   "severity": "low",
+   "seats": [
+    4,
+    19,
+    14,
+    2
+   ],
+   "votes": {
+    "for": 12,
+    "against": 8
+   },
+   "detail": "lens.css selected pill uses Tailwind amber #fbbf24 / #fcd34d / rgb(245 158 11) rather than --color-brass-hi #e5b869 / --color-amber #ffbf5e. Workspace header shows GUEST as a brass plaque beside the brass History control, same treatment as section labels and the Open workspace button.",
+   "for": "Small drift adds up; a status that looks like a button invites a click that does nothing.",
+   "against": "Seats 2, 6 and others: the difference in amber is barely visible.",
+   "fix": "lens.css: .br-lens-pill[aria-checked=true]{border-color:var(--color-brass-hi);color:var(--color-amber);background:rgb(198 146 62/.12)}. Guest: render as plain muted text (bundle string patch of its plaque class) or add a tooltip.",
+   "where": "Request panel, workspace header"
+  },
+  {
+   "id": "D13",
+   "title": "Choosing a project type types sample text into an empty box",
+   "severity": "low",
+   "seats": [
+    18,
+    9
+   ],
+   "votes": {
+    "for": 11,
+    "against": 9
+   },
+   "detail": "lens.js choose(): if (sample && textarea && isSampleText(textarea.value)) fill(textarea, sample) - a radio-group setting also inserts e.g. \"Need a dynamic hype recap video ... ASAP.\" when the box is empty.",
+   "for": "A setting that writes content mixes two jobs; users may review a sample by accident.",
+   "against": "Seats 8, 12 and others: it demonstrates each lens instantly and only touches empty or sample text.",
+   "fix": "Keep the radio as a setting only; offer the sample as a separate \"Try a Video editing example\" link under the pills.",
+   "where": "Request panel"
+  }
+ ],
+ "ideas": [
+  {
+   "title": "Status legend on Stage 1",
+   "detail": "A single line key (lamp + label + underline style) above the original request so the encoding is learnt once.",
+   "seats": [
+    15,
+    16
+   ]
+  },
+  {
+   "title": "Move Listen to the brief into Stage 4 or an overflow menu",
+   "detail": "On 480px the speed/volume controls take a whole toolbar row; it is a niche action next to the primary Copy brief.",
+   "seats": [
+    9,
+    12,
+    13
+   ]
+  },
+  {
+   "title": "Short stage labels on mobile",
+   "detail": "Stage pills truncate (\"Scope & id...\"); use 1 Understood / 2 Clarify / 3 Scope / 4 Brief below 480px.",
+   "seats": [
+    12,
+    3
+   ]
+  },
+  {
+   "title": "Show the progress gears beside the steps on tablets",
+   "detail": "The 260px gear column stacks above the steps below md, pushing the list and Cancel below the fold; shrink the porthole to ~140px under 768px.",
+   "seats": [
+    13,
+    5
+   ]
+  },
+  {
+   "title": "Retire the Online pill from the hero",
+   "detail": "A server-status badge is the first element of the headline block; move it to the footer or show only when offline.",
+   "seats": [
+    8,
+    17
+   ]
+  }
+ ],
+ "strengths": [
+  "Distinctive first impression: the brass/steampunk landing with a Cinzel headline is memorable and unlike template SaaS sites.",
+  "Core text contrast is strong: parchment 15.5:1, muted #b3a892 7.9:1, brass 6.7:1, plaque text 6.9:1 on their backgrounds.",
+  "Status is labelled in words everywhere in the workspace (Confirmed / Unclear / Missing headings, lamps plus text), not by colour alone.",
+  "Print CSS already exists: backdrops, rivets and glass are removed, colours forced to dark ink, h1-h4 avoid page breaks.",
+  "Reduced motion is respected in the bundle (global transition/animation kill, steam hidden) and in lens.css.",
+  "The progress screen names real steps and gives a time expectation (15 to 45 s) with Cancel, instead of a bare spinner.",
+  "Injected lens pills are a proper radio group with arrow-key support, aria-checked and a visible focus ring.",
+  "TO BE CONFIRMED placeholders keep unresolved brief fields visibly unfinished."
+ ],
+ "dissent": [
+  2,
+  5,
+  6,
+  8,
+  10,
+  11,
+  12,
+  13,
+  18
+ ]
+}

@@ -1,0 +1,891 @@
+{
+ "case": {
+  "label": "Laundry app, fully specified",
+  "text": "Android app (Kotlin) for our 3 laundry stores: customers book a pickup slot, track order status, and pay via Razorpay. A web admin panel lets staff update order status. Hindi and English. We provide the Play Store account. Deadline 30 April 2027. Budget ₹4,50,000 in 3 milestones.",
+  "minConfirmed": 6,
+  "maxQuestions": 6
+ },
+ "status": 200,
+ "ms": 8784,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "3 questions"
+  ],
+  "summary": "10 confirmed · 0 unclear · 3 missing · 3 questions · 8.8 s"
+ },
+ "result": {
+  "id": "196dd4a2-0fde-4815-a8e7-335b8aa75f57",
+  "createdAt": "2026-12-05T14:26:04.899Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Android app (Kotlin) for our 3 laundry stores: customers book a pickup slot, track order status, and pay via Razorpay. A web admin panel lets staff update order status. Hindi and English. We provide the Play Store account. Deadline 30 April 2027. Budget ₹4,50,000 in 3 milestones.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Laundry Stores Android App",
+   "summary": "Build an Android app in Kotlin for three laundry stores to allow customer pickup booking, order tracking, and Razorpay payments, alongside a web admin panel for staff, supporting Hindi and English, with client-provided Play Store account, a 30 April 2027 deadline, and a budget of ₹4,50,000 across three milestones.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Android app in Kotlin",
+     "detail": "Build an Android app using Kotlin.",
+     "evidence": [
+      {
+       "quote": "Android app (Kotlin)",
+       "spans": [
+        {
+         "start": 0,
+         "end": 20
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Support for three laundry stores",
+     "detail": "The system serves three laundry stores.",
+     "evidence": [
+      {
+       "quote": "our 3 laundry stores",
+       "spans": [
+        {
+         "start": 25,
+         "end": 45
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Customer pickup slot booking",
+     "detail": "Customers can book a pickup slot.",
+     "evidence": [
+      {
+       "quote": "customers book a pickup slot",
+       "spans": [
+        {
+         "start": 47,
+         "end": 75
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Order status tracking",
+     "detail": "Customers can track order status.",
+     "evidence": [
+      {
+       "quote": "track order status",
+       "spans": [
+        {
+         "start": 77,
+         "end": 95
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Razorpay payments",
+     "detail": "Customers pay via Razorpay.",
+     "evidence": [
+      {
+       "quote": "pay via Razorpay",
+       "spans": [
+        {
+         "start": 101,
+         "end": 117
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Web admin panel for staff",
+     "detail": "A web admin panel lets staff update order status.",
+     "evidence": [
+      {
+       "quote": "A web admin panel lets staff update order status",
+       "spans": [
+        {
+         "start": 119,
+         "end": 167
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Hindi and English languages",
+     "detail": "The application supports Hindi and English.",
+     "evidence": [
+      {
+       "quote": "Hindi and English",
+       "spans": [
+        {
+         "start": 169,
+         "end": 186
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "client_responsibility",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Client provides Play Store account",
+     "detail": "The client provides the Play Store account.",
+     "evidence": [
+      {
+       "quote": "We provide the Play Store account",
+       "spans": [
+        {
+         "start": 188,
+         "end": 221
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Deadline 30 April 2027",
+     "detail": "The deadline is 30 April 2027.",
+     "evidence": [
+      {
+       "quote": "Deadline 30 April 2027",
+       "spans": [
+        {
+         "start": 223,
+         "end": 245
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Budget ₹4,50,000 in three milestones",
+     "detail": "The budget is ₹4,50,000 structured in 3 milestones.",
+     "evidence": [
+      {
+       "quote": "Budget ₹4,50,000 in 3 milestones",
+       "spans": [
+        {
+         "start": 247,
+         "end": 279
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R11",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership and creation",
+     "detail": "No mention of who provides text, translations, and store listing assets.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify who is responsible for writing app copy, Hindi translations, and marketing assets.",
+     "field": "content_owner",
+     "whyItMatters": "Without knowing who supplies text and translations, localization and interface design cannot be completed.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 1,
+      "level": "low",
+      "rationale": "App text and translations are required before building localized UI screens."
+     },
+     "flags": []
+    },
+    {
+     "id": "R12",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Backend and database architecture",
+     "detail": "No tech stack or hosting specified for the backend and web admin panel.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the backend technology, API structure, and hosting provider for the admin panel and app database.",
+     "field": "hosting",
+     "whyItMatters": "Without a defined backend and hosting setup, API development and web admin deployment cannot proceed.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.85,
+      "level": "high",
+      "rationale": "The mobile app and admin panel require a shared backend architecture to function."
+     },
+     "flags": []
+    },
+    {
+     "id": "R13",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R6",
+     "to": "R12",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "The web admin panel requires a backend and hosting environment to be built and deployed.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Laundry Stores Android App",
+    "isWorkingTitle": true
+   },
+   "overview": "The project is to build an Android app using Kotlin with Hindi and English support, serving three laundry stores by the deadline of 30 April 2027 within a budget of ₹4,50,000 in three milestones. The app features customer pickup slot booking, order status tracking, and Razorpay payments, alongside a web admin panel for staff to update order statuses. The client is responsible for providing the Play Store account.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Android app in Kotlin",
+     "detail": "Build an Android app using Kotlin.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Support for three laundry stores",
+     "detail": "The system serves three laundry stores.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Customer pickup slot booking",
+     "detail": "Customers can book a pickup slot.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Order status tracking",
+     "detail": "Customers can track order status.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Razorpay payments",
+     "detail": "Customers pay via Razorpay.",
+     "sourceIds": [
+      "R5"
+     ]
+    },
+    {
+     "id": "R6",
+     "text": "Web admin panel for staff",
+     "detail": "A web admin panel lets staff update order status.",
+     "sourceIds": [
+      "R6"
+     ]
+    },
+    {
+     "id": "R7",
+     "text": "Hindi and English languages",
+     "detail": "The application supports Hindi and English.",
+     "sourceIds": [
+      "R7"
+     ]
+    },
+    {
+     "id": "R8",
+     "text": "Client provides Play Store account",
+     "detail": "The client provides the Play Store account.",
+     "sourceIds": [
+      "R8"
+     ]
+    },
+    {
+     "id": "R9",
+     "text": "Deadline 30 April 2027",
+     "detail": "The deadline is 30 April 2027.",
+     "sourceIds": [
+      "R9"
+     ]
+    },
+    {
+     "id": "R10",
+     "text": "Budget ₹4,50,000 in three milestones",
+     "detail": "The budget is ₹4,50,000 structured in 3 milestones.",
+     "sourceIds": [
+      "R10"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Support for three laundry stores",
+       "detail": "The system serves three laundry stores.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Customer pickup slot booking",
+       "detail": "Customers can book a pickup slot.",
+       "sourceIds": [
+        "R3"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "Order status tracking",
+       "detail": "Customers can track order status.",
+       "sourceIds": [
+        "R4"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Razorpay payments",
+       "detail": "Customers pay via Razorpay.",
+       "sourceIds": [
+        "R5"
+       ]
+      },
+      {
+       "id": "R6",
+       "text": "Web admin panel for staff",
+       "detail": "A web admin panel lets staff update order status.",
+       "sourceIds": [
+        "R6"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R11"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Android app in Kotlin",
+       "detail": "Build an Android app using Kotlin.",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R7",
+       "text": "Hindi and English languages",
+       "detail": "The application supports Hindi and English.",
+       "sourceIds": [
+        "R7"
+       ]
+      }
+     ],
+     "pending": [
+      "R12"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R10",
+       "text": "Budget ₹4,50,000 in three milestones",
+       "detail": "The budget is ₹4,50,000 structured in 3 milestones.",
+       "sourceIds": [
+        "R10"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R9",
+       "text": "Deadline 30 April 2027",
+       "detail": "The deadline is 30 April 2027.",
+       "sourceIds": [
+        "R9"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [
+      {
+       "id": "R8",
+       "text": "Client provides Play Store account",
+       "detail": "The client provides the Play Store account.",
+       "sourceIds": [
+        "R8"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R13"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R12",
+     "kind": "missing"
+    },
+    {
+     "id": "R13",
+     "kind": "missing"
+    },
+    {
+     "id": "R11",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the development team chooses the backend technology, database setup, and hosting provider unless you specify a preference.",
+     "reason": "Backend and database architecture are missing from the request.",
+     "relatedIds": [
+      "R12"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume you will supply the app text, Hindi translations, and marketing assets.",
+     "reason": "Content ownership and creation details are not specified.",
+     "relatedIds": [
+      "R11"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R6",
+     "to": "R12",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Support for three laundry stores",
+    "detail": "The system serves three laundry stores.",
+    "sourceId": "R2",
+    "sourceQuote": "our 3 laundry stores",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Customer pickup slot booking",
+    "detail": "Customers can book a pickup slot.",
+    "sourceId": "R3",
+    "sourceQuote": "customers book a pickup slot",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Order status tracking",
+    "detail": "Customers can track order status.",
+    "sourceId": "R4",
+    "sourceQuote": "track order status",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T4",
+    "description": "Razorpay payments",
+    "detail": "Customers pay via Razorpay.",
+    "sourceId": "R5",
+    "sourceQuote": "pay via Razorpay",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T5",
+    "description": "Web admin panel for staff",
+    "detail": "A web admin panel lets staff update order status.",
+    "sourceId": "R6",
+    "sourceQuote": "A web admin panel lets staff update order status",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Which tools and hosting providers should we use for the backend, database, and admin panel?",
+    "group": "critical",
+    "relatedIds": [
+     "R12"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Who will write the app text, handle Hindi translations, and provide the marketing images?",
+    "group": "design_content",
+    "relatedIds": [
+     "R11"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What checklist needs to be completed and who needs to approve it for the work to be considered finished?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R13"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 83,
+   "band": "ready",
+   "label": "Ready to start",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.84,
+     "contribution": 25.2,
+     "explanation": "10 confirmed vs 3 open item(s) (impact-weighted 1.9).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "4 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "1 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.67,
+     "contribution": 10.05,
+     "explanation": "2 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 12,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 10,
+    "unclear": 0,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 8782,
+   "timings": {
+    "extractionMs": 5404,
+    "communicationMs": 3378
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2478,
+     "outputTokens": 2117,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1129,
+     "outputTokens": 414,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

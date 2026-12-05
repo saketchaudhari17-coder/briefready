@@ -9,13 +9,17 @@ import {
   buildExtractionPrompt,
 } from './prompts.js';
 import { generateStructured } from './structured.js';
-import { validateExtraction } from '../validate/validateExtraction.js';
+import { applyContradictionGuard, validateExtraction } from '../validate/validateExtraction.js';
 import { checkInvariants } from '../validate/invariants.js';
 import { compareImpact } from '../analysis/impact.js';
 import { buildBrief, buildChecklist } from '../analysis/brief.js';
 import { validateAssumptions, validateQuestions } from '../analysis/questions.js';
 import { assessReadiness } from '../analysis/readiness.js';
 import { LENS_IDS, describeLens, detectDomainByKeywords, lensPromptBlock } from './lenses.js';
+import { findPii, maskText, unmaskDeep } from './pii.js';
+import { applyHonesty } from '../analysis/honesty.js';
+import { findRiskFlags } from '../analysis/riskFlags.js';
+import { addBudgetConflict, addCurrencyQuestion, addMissingDecisions, addVagueWordGuard, asQuestions } from '../analysis/completeness.js';
 
 // With the auto-detect lens the model also names the project's domain (same call, no extra latency).
 const AutoLensExtractionSchema = ExtractionSchema.extend({
@@ -63,7 +67,18 @@ export async function analyzeRequest(
   }
 }
 
+// Added to the communication prompt only when a project type is set (the website always sets one).
+const CLIENT_WORDING_RULES = `
+
+CLIENT WORDING (questions are sent to the client as written):
+- Use plain, everyday words a non-technical client understands. No jargon such as "stack", "CMS", "deliverables", "acceptance criteria" or "scope"; say "which tools", "what counts as finished", "what is included".
+- Write the questions in the language the request is written in. For a Hinglish request (Hindi in Latin letters mixed with English), keep the questions in simple English that a Hinglish speaker reads easily.
+- One question per decision; keep each question short (one sentence where possible).`;
+
 async function runPipeline(originalText, { provider, mode, signal, fewShotExamples, engine, domain }) {
+  // Emails and phone numbers never reach the AI provider: masked here, restored before verification.
+  const pii = findPii(originalText);
+  const aiText = maskText(originalText, pii);
   const opts = { ...ENGINE_DEFAULTS, ...engine };
   const base = EXTRACTION_PROMPTS[opts.promptVersion];
   if (!base) throw new AppError('CONFIG', `Unknown prompt version ${opts.promptVersion}`, { status: 500 });
@@ -76,12 +91,13 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
   let t = Date.now();
   const extraction = await generateStructured(provider, {
     system,
-    prompt: buildExtractionPrompt(originalText, { examples: fewShotExamples }),
+    prompt: buildExtractionPrompt(aiText, { examples: fewShotExamples }),
     schema: domain === 'auto' ? AutoLensExtractionSchema : ExtractionSchema,
     signal,
     stage: 'extraction',
   });
   timings.extractionMs = Date.now() - t;
+  extraction.data = unmaskDeep(extraction.data, pii);
   let lens = null;
   if (domain) {
     const fromModel = extraction.data.detectedDomain;
@@ -91,30 +107,45 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
 
   // Stages 2 + 3
   const validated = validateExtraction(extraction.data, originalText, { contradictionGuard: opts.contradictionGuard });
-  const { requirements, contradictions, refMap } = validated;
+  const { refMap } = validated;
+  let { requirements, contradictions } = validated;
+  // With a project type (the website): add the decisions the problem statement says requests leave out
+  // (e.g. what counts as done, as Missing), show always-vague words as Unclear even when the AI folded them
+  // into a Confirmed quote, and show two differing budget figures as a conflict. Nothing is confirmed here.
+  if (domain) {
+    requirements = addVagueWordGuard(addMissingDecisions(requirements, lens?.id), originalText);
+    contradictions = addBudgetConflict(requirements, contradictions, opts.contradictionGuard ? applyContradictionGuard : () => 0);
+  }
   const confirmed = requirements.filter((r) => r.status === 'confirmed');
   const unresolved = requirements.filter((r) => r.status !== 'confirmed').sort((a, b) => compareImpact(a.impact, b.impact));
 
   // Stage 4
   t = Date.now();
   const communication = await generateStructured(provider, {
-    system: COMMUNICATION_SYSTEM,
-    prompt: buildCommunicationPrompt({
-      projectTitle: validated.projectTitle,
-      confirmed,
-      unresolved,
-      contradictions,
-    }),
+    // With a project type (the website), questions are written for the client: plain words, same language.
+    system: domain ? COMMUNICATION_SYSTEM + CLIENT_WORDING_RULES : COMMUNICATION_SYSTEM,
+    prompt: maskText(
+      buildCommunicationPrompt({
+        projectTitle: validated.projectTitle,
+        confirmed,
+        unresolved,
+        contradictions,
+      }),
+      pii,
+    ),
     schema: CommunicationSchema,
     signal,
     stage: 'communication',
   });
   timings.communicationMs = Date.now() - t;
+  communication.data = unmaskDeep(communication.data, pii);
 
   // Stage 5
   const ctx = { requirements, contradictions, refMap };
-  const { questions, warnings: questionWarnings } = validateQuestions(communication.data.questions, ctx);
-  const assumptions = validateAssumptions(communication.data.assumptions, ctx);
+  const validatedQuestions = validateQuestions(communication.data.questions, ctx);
+  const questionWarnings = validatedQuestions.warnings;
+  const questions = domain ? asQuestions(addCurrencyQuestion(validatedQuestions.questions, requirements, originalText)) : validatedQuestions.questions;
+  const assumptions = validateAssumptions(communication.data.assumptions, { ...ctx, originalText });
   const brief = buildBrief({
     projectTitle: validated.projectTitle,
     overview: communication.data.overview,
@@ -148,6 +179,7 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
     checklist,
     questions,
     readiness,
+    riskFlags: findRiskFlags(originalText),
     validation: {
       warnings: [...validated.warnings, ...questionWarnings],
       stats: {
@@ -167,6 +199,9 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
       usage,
     },
   };
+
+  if (pii.length) result.validation.warnings.push(`${pii.length} email address(es) or phone number(s) were masked before the AI call.`);
+  applyHonesty(result);
 
   // Stage 6
   const violations = checkInvariants(result);

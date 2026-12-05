@@ -1,5 +1,6 @@
 import { QUESTION_GROUPS } from '../ai/schemas.js';
 import { maxLevel } from './impact.js';
+import { unnamedTools } from './honesty.js';
 
 const LEVEL_ORDER = { high: 0, medium: 1, low: 2 };
 
@@ -42,6 +43,13 @@ export function validateQuestions(rawQuestions, { requirements, contradictions, 
   for (const r of requirements) if (r.status !== 'confirmed') unresolvedById.set(r.id, r);
   for (const c of contradictions) unresolvedById.set(c.id, c);
   const known = new Set(unresolvedById.keys());
+  // "Build it quickly" with no date anywhere: the deadline is one of the first things to settle,
+  // whatever impact the model gave it. With a confirmed date, the model's rating stands.
+  const hasConfirmedDate = requirements.some((r) => r.status === 'confirmed' && r.category === 'timeline');
+  const isOpenDeadline = (id) => {
+    const r = unresolvedById.get(id);
+    return !hasConfirmedDate && r && (r.field === 'deadline' || r.category === 'timeline');
+  };
 
   const warnings = [];
   const seen = new Set();
@@ -57,7 +65,7 @@ export function validateQuestions(rawQuestions, { requirements, contradictions, 
       continue;
     }
     seen.add(sig);
-    const priority = maxLevel(relatedIds.map((id) => unresolvedById.get(id)?.impact?.level)) ?? 'low';
+    const priority = relatedIds.some(isOpenDeadline) ? 'high' : maxLevel(relatedIds.map((id) => unresolvedById.get(id)?.impact?.level)) ?? 'low';
     const hasContradiction = relatedIds.some((id) => id.startsWith('C'));
     // Deterministic, explainable grouping: critical = contradiction or high impact;
     // otherwise by the category of the first linked item.
@@ -81,7 +89,7 @@ export function validateQuestions(rawQuestions, { requirements, contradictions, 
   };
 }
 
-export function validateAssumptions(rawAssumptions, { requirements, contradictions, refMap }) {
+export function validateAssumptions(rawAssumptions, { requirements, contradictions, refMap, originalText = null }) {
   const known = new Set([
     ...requirements.filter((r) => r.status !== 'confirmed').map((r) => r.id),
     ...contradictions.map((c) => c.id),
@@ -89,6 +97,8 @@ export function validateAssumptions(rawAssumptions, { requirements, contradictio
   return (rawAssumptions ?? [])
     .map((a) => ({ text: clean(a.text), reason: clean(a.reason), relatedIds: resolveIds(a.relatedIds, refMap, known) }))
     .filter((a) => a.text && a.relatedIds.length > 0)
+    // An assumption may propose a decision, but never introduce a platform or tool the client did not name.
+    .filter((a) => originalText == null || unnamedTools(`${a.text} ${a.reason}`, originalText).length === 0)
     .slice(0, 8)
     .map((a, i) => ({ id: `A${i + 1}`, ...a, status: 'requires_approval' }));
 }

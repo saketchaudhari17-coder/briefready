@@ -66,7 +66,14 @@
   const follow = (key, raw) => {
     if (typeof key !== 'string' || !SESSION_KEY.test(key) || typeof raw !== 'string') return;
     try {
-      const lens = JSON.parse(raw)?.result?.lens ?? null;
+      const result = JSON.parse(raw)?.result ?? null;
+      // Share the analysis on screen with council-fixes.js (terms guard card).
+      if (result && result !== window.__brResult && JSON.stringify(result) !== window.__brResultJson) {
+        window.__brResult = result;
+        window.__brResultJson = JSON.stringify(result);
+        window.dispatchEvent(new CustomEvent('br:result', { detail: result }));
+      }
+      const lens = result?.lens ?? null;
       if (JSON.stringify(lens) !== JSON.stringify(shownLens)) {
         shownLens = lens;
         schedule();
@@ -136,7 +143,6 @@
       b.dataset.lens = d.id;
       b.setAttribute('role', 'radio');
       b.textContent = d.label;
-      b.title = d.sample ? 'Fills in a sample request if the box is empty' : 'BriefReady works out the kind of project itself';
       b.addEventListener('click', () => choose(d.id, bar));
       group.appendChild(b);
     }
@@ -152,7 +158,7 @@
     const hint = document.createElement('span');
     hint.className = 'br-lens-hint';
     hint.id = 'br-lens-hint';
-    hint.textContent = 'Adds the checks that matter for this kind of work.';
+    hint.textContent = 'Adds the checks that matter for this kind of work. Picking a type fills in an example if the box is empty.';
     bar.append(label, group, hint);
     paint(bar);
     return bar;

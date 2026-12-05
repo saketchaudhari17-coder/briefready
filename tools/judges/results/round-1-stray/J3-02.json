@@ -1,0 +1,733 @@
+{
+ "case": {
+  "label": "Wedding film",
+  "text": "Edit my wedding film: 5-minute highlight in cinematic style, plus the full ceremony. Footage is 300 GB. Deliver by 20 Feb.",
+  "lens": "video_editor",
+  "confirm": [
+   "5-minute highlight",
+   "20 Feb"
+  ],
+  "vagueSoft": [
+   "cinematic"
+  ]
+ },
+ "status": 200,
+ "ms": 9181,
+ "check": {
+  "fail": [],
+  "warn": [
+   "brief overview states the unclear \"cinematic style\" as if settled"
+  ],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "project type video_editor",
+   "\"5-minute highlight\" confirmed",
+   "\"20 Feb\" confirmed"
+  ],
+  "summary": "4 confirmed · 1 unclear · 4 missing · 5 questions · 9.2 s"
+ },
+ "result": {
+  "id": "3a615c90-cf0c-4e56-8a47-a0b96cf580fd",
+  "createdAt": "2026-12-05T14:18:38.051Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Edit my wedding film: 5-minute highlight in cinematic style, plus the full ceremony. Footage is 300 GB. Deliver by 20 Feb.",
+  "lens": {
+   "requested": "auto",
+   "id": "video_editor",
+   "label": "Video Editing & Post-Production",
+   "briefTitle": "Post-production specification",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Wedding Film Editing Project",
+   "summary": "The client wants a 5-minute cinematic wedding highlight film and the full ceremony edited from 300 GB of footage, with delivery by February 20th.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "5-minute highlight film",
+     "detail": "Edit a 5-minute wedding highlight in “cinematic style” (to be confirmed).",
+     "evidence": [
+      {
+       "quote": "5-minute highlight in cinematic style",
+       "spans": [
+        {
+         "start": 22,
+         "end": 59
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Full ceremony edit",
+     "detail": "Edit the full ceremony alongside the highlight.",
+     "evidence": [
+      {
+       "quote": "plus the full ceremony",
+       "spans": [
+        {
+         "start": 61,
+         "end": 83
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Source footage size",
+     "detail": "The provided source footage is 300 GB.",
+     "evidence": [
+      {
+       "quote": "Footage is 300 GB",
+       "spans": [
+        {
+         "start": 85,
+         "end": 102
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Delivery deadline",
+     "detail": "The project must be delivered by 20 Feb.",
+     "evidence": [
+      {
+       "quote": "Deliver by 20 Feb",
+       "spans": [
+        {
+         "start": 104,
+         "end": 121
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "deliverable",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Cinematic style interpretation",
+     "detail": "The request asks for a cinematic style without defining specific visual or musical preferences.",
+     "evidence": [
+      {
+       "quote": "cinematic style",
+       "spans": [
+        {
+         "start": 44,
+         "end": 59
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify specific stylistic references, color grading preferences, or pacing expectations for the cinematic edit.",
+     "field": "design_direction",
+     "whyItMatters": "Guessing the wrong style requires re-editing the entire 5-minute highlight.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Editing the highlight in the wrong style will require extensive rework before the deadline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget or compensation amount has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the financial compensation for editing the 300 GB of footage.",
+     "field": "budget",
+     "whyItMatters": "Financial terms must be agreed upon before commencing work.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 1
+      },
+      "score": 0.4,
+      "level": "low",
+      "rationale": "Working without an agreed budget creates financial risk and misaligned expectations."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "client_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Source footage delivery method",
+     "detail": "The request does not state how the 300 GB of source footage will be transferred to the editor.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the 300 GB footage will be sent via physical hard drive or cloud storage upload.",
+     "field": "responsibilities",
+     "whyItMatters": "Downloading or shipping 300 GB impacts project setup time and workflow logistics.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Transferring 300 GB of data takes significant time and requires a defined method to avoid delays."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Revision rounds",
+     "detail": "The request does not state how many revision rounds are included.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define the number of included revision rounds for both the highlight and ceremony edits.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Unlimited revisions can jeopardize the February 20th deadline.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 1.8,
+      "level": "medium",
+      "rationale": "Without a cap on revisions, client feedback loops could cause the project to miss the Feb 20 deadline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Music licensing and supply",
+     "detail": "The request does not specify who provides or licenses the music for the wedding film.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the client supplies licensed tracks or if the editor must source and license them.",
+     "field": "asset_owner",
+     "whyItMatters": "Music selection dictates the pacing of a cinematic edit and involves licensing costs.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Changing background music tracks after the edit is complete requires re-syncing cuts and pacing."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R9",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "The cinematic highlight film depends on music selection and licensing.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R4",
+     "to": "R7",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Meeting the delivery deadline depends on receiving the source footage efficiently.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Wedding Film Editing Project",
+    "isWorkingTitle": true
+   },
+   "overview": "This project involves editing a 5-minute wedding highlight film in a “cinematic style” (to be confirmed), along with a full ceremony edit from 300 GB of source footage. The completed videos must be delivered by 20 Feb. Currently, there are a few important details left to clarify.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "5-minute highlight film",
+     "detail": "Edit a 5-minute wedding highlight in “cinematic style” (to be confirmed).",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Full ceremony edit",
+     "detail": "Edit the full ceremony alongside the highlight.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Source footage size",
+     "detail": "The provided source footage is 300 GB.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Delivery deadline",
+     "detail": "The project must be delivered by 20 Feb.",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Source footage size",
+       "detail": "The provided source footage is 300 GB.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "5-minute highlight film",
+       "detail": "Edit a 5-minute wedding highlight in “cinematic style” (to be confirmed).",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R2",
+       "text": "Full ceremony edit",
+       "detail": "Edit the full ceremony alongside the highlight.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [
+      "R5"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Delivery deadline",
+       "detail": "The project must be delivered by 20 Feb.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R5",
+     "kind": "unclear"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the editor will source and license any required music tracks if they are not provided by you.",
+     "reason": "Needed to estimate the cost and time for the final edit.",
+     "relatedIds": [
+      "R9"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume up to two rounds of revisions are included for each video.",
+     "reason": "Needed to plan the editing schedule before the 20 Feb deadline.",
+     "relatedIds": [
+      "R8"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R9",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R4",
+     "to": "R7",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "5-minute highlight film",
+    "detail": "Edit a 5-minute wedding highlight in “cinematic style” (to be confirmed).",
+    "sourceId": "R1",
+    "sourceQuote": "5-minute highlight in cinematic style",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Full ceremony edit",
+    "detail": "Edit the full ceremony alongside the highlight.",
+    "sourceId": "R2",
+    "sourceQuote": "plus the full ceremony",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Could you share a couple of example videos or reference links to show the exact cinematic style, color grading, and pacing you want for the highlight film?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Will you provide the licensed music tracks for the videos, or should the editor source and license them?",
+    "group": "design_content",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "How will the 300 GB of source footage be sent to the editor (for example, via a physical hard drive or a cloud storage link)?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "How many rounds of changes or revisions are included for the highlight and ceremony edits?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What is the total budget allocated for this editing project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 65,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.56,
+     "contribution": 16.8,
+     "explanation": "4 confirmed vs 5 open item(s) (impact-weighted 3.1).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 1,
+     "contribution": 15,
+     "explanation": "1 confirmed vs 0 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 9,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 4,
+    "unclear": 1,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 9177,
+   "timings": {
+    "extractionMs": 6195,
+    "communicationMs": 2981
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2446,
+     "outputTokens": 1804,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1046,
+     "outputTokens": 505,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

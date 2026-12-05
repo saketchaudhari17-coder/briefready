@@ -4,11 +4,11 @@ body { overflow-x: clip; }
 main > section#how { display: none !important; }
 
 .br-engine {
-  --br-gold: #d4af37;
+  --br-gold: var(--color-brass-hi, #e5b869);
   --br-bronze: #a37e36;
   --br-hair: rgba(212, 175, 55, 0.22);
   --br-text: #ededed;
-  --br-muted: #9ca3af;
+  --br-muted: var(--color-muted, #b3a892);
   --br-bg: #0d0d11;
   position: relative;
   width: 100vw;
@@ -140,12 +140,12 @@ main > section#how { display: none !important; }
   letter-spacing: 0.12em;
   min-width: 86px;
 }
-.br-chip.ok { border-color: rgba(16, 185, 129, 0.35); background: rgba(16, 185, 129, 0.08); }
-.br-chip.ok b { color: #10b981; }
-.br-chip.vague { border-color: rgba(245, 158, 11, 0.35); background: rgba(245, 158, 11, 0.08); }
-.br-chip.vague b { color: #f59e0b; }
-.br-chip.miss { border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.08); }
-.br-chip.miss b { color: #ef4444; }
+.br-chip.ok { border-color: rgba(166, 207, 134, 0.4); background: rgba(166, 207, 134, 0.08); }
+.br-chip.ok b { color: var(--color-patina, #a6cf86); }
+.br-chip.vague { border-color: rgba(255, 191, 94, 0.4); background: rgba(255, 191, 94, 0.08); }
+.br-chip.vague b { color: var(--color-amber, #ffbf5e); }
+.br-chip.miss { border-color: rgba(245, 155, 59, 0.4); background: rgba(245, 155, 59, 0.08); }
+.br-chip.miss b { color: var(--color-rust, #f59b3b); }
 
 .br-cta {
   margin-top: 16px;
@@ -192,3 +192,12 @@ main > section#how { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .br-beat, .br-rail span, .br-rail span::after { transition: none; }
 }
+
+/* Screen readers get the four steps as one plain list (the animated cards are hidden from them). */
+.br-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Reduced motion or data saver: no video scrubbing; the four steps are shown as a plain grid. */
+.br-engine.is-static { height: auto; padding: 72px clamp(16px, 5vw, 80px); background: var(--br-bg); }
+.br-engine.is-static .br-sticky { position: static; height: auto; overflow: visible; background: none; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.br-engine.is-static video, .br-engine.is-static .br-vignette, .br-engine.is-static .br-rail, .br-engine.is-static .br-hint { display: none; }
+.br-engine.is-static .br-beat, .br-engine.is-static .br-beat.is-left, .br-engine.is-static .br-beat.is-right { position: static; opacity: 1; transform: none; pointer-events: auto; width: auto; left: auto; right: auto; bottom: auto; }

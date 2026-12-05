@@ -1,0 +1,671 @@
+{
+ "case": {
+  "label": "Leads to Google Sheet",
+  "text": "Need ek landing page for our coaching classes, form se leads Google Sheet mein jaye, ASAP.",
+  "confirm": [
+   "Google Sheet"
+  ],
+  "vague": [
+   "ASAP"
+  ]
+ },
+ "status": 200,
+ "ms": 7472,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "vague \"ASAP\" flagged",
+   "\"Google Sheet\" confirmed"
+  ],
+  "summary": "3 confirmed · 1 unclear · 4 missing · 5 questions · 7.5 s"
+ },
+ "result": {
+  "id": "4e4172ac-9a5f-4054-86b6-43551a17eac4",
+  "createdAt": "2026-12-05T14:10:51.832Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Need ek landing page for our coaching classes, form se leads Google Sheet mein jaye, ASAP.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Coaching Classes Landing Page",
+   "summary": "The client needs a landing page for coaching classes featuring a lead capture form that integrates with Google Sheets, to be delivered as soon as possible.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "page",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Landing page",
+     "detail": "The client explicitly requested a landing page.",
+     "evidence": [
+      {
+       "quote": "ek landing page",
+       "spans": [
+        {
+         "start": 5,
+         "end": 20
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Lead capture form",
+     "detail": "The request specifies a form for gathering leads.",
+     "evidence": [
+      {
+       "quote": "form",
+       "spans": [
+        {
+         "start": 47,
+         "end": 51
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Google Sheet integration",
+     "detail": "Leads submitted through the form must go to Google Sheets.",
+     "evidence": [
+      {
+       "quote": "Google Sheet mein jaye",
+       "spans": [
+        {
+         "start": 61,
+         "end": 83
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Delivery timeline",
+     "detail": "The client requested the project ASAP without a specific target date.",
+     "evidence": [
+      {
+       "quote": "ASAP",
+       "spans": [
+        {
+         "start": 85,
+         "end": 89
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the exact target date or timeframe intended by ASAP.",
+     "field": "deadline",
+     "whyItMatters": "Without a specific deadline, it is impossible to plan resources and schedule the launch.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 0.95,
+      "level": "low",
+      "rationale": "An undefined urgent timeline creates scheduling friction and delivery risk."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership",
+     "detail": "No information is provided on who will supply the text and images for the coaching classes landing page.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Determine whether the client will provide all copy and imagery or if content creation is required.",
+     "field": "content_owner",
+     "whyItMatters": "Without content, design and development of the landing page cannot be completed.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Missing content blocks layout design and delays final completion."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Hosting and domain setup",
+     "detail": "The request does not specify where the landing page will be hosted or who provides the domain name.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm who provides the hosting environment and domain name for publishing the landing page.",
+     "field": "hosting",
+     "whyItMatters": "Deployment requires active hosting and domain configuration.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Knowing the hosting target is essential for proper deployment and configuration."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "design",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Design direction",
+     "detail": "No style, brand guidelines, or visual references are provided for the landing page.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify any branding, color preferences, or reference websites for the design.",
+     "field": "design_direction",
+     "whyItMatters": "Without design direction, visual output might not match the client's expectations, leading to rework.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 1.3,
+      "level": "medium",
+      "rationale": "Guessing the design direction can result in complete visual redesigns."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget or pricing information has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Establish the available budget for designing and developing the landing page.",
+     "field": "budget",
+     "whyItMatters": "Budget constraints define the scope of custom features and design fidelity.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 0.8,
+      "level": "low",
+      "rationale": "Lack of budget information makes it difficult to align on scope depth."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R3",
+     "to": "R6",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Integrating the form with Google Sheets requires a deployed web environment with proper internet connectivity.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Coaching Classes Landing Page",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves building a landing page for coaching classes. It will include a lead capture form to gather leads. Additionally, the submitted leads must be integrated to automatically populate a Google Sheet.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Landing page",
+     "detail": "The client explicitly requested a landing page.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Lead capture form",
+     "detail": "The request specifies a form for gathering leads.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Google Sheet integration",
+     "detail": "Leads submitted through the form must go to Google Sheets.",
+     "sourceIds": [
+      "R3"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Landing page",
+       "detail": "The client explicitly requested a landing page.",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R2",
+       "text": "Lead capture form",
+       "detail": "The request specifies a form for gathering leads.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R5",
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Google Sheet integration",
+       "detail": "Leads submitted through the form must go to Google Sheets.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R6"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Landing page",
+       "detail": "The client explicitly requested a landing page.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R4",
+     "kind": "unclear"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will provide all copy and imagery for the landing page.",
+     "reason": "Required to estimate content integration and layout efforts.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the client will provide the hosting account and domain name.",
+     "reason": "Needed to know where to deploy the completed landing page.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A3",
+     "text": "Assume a standard clean, modern design style without custom advanced animations.",
+     "reason": "Needed to proceed with layout creation in the absence of brand guidelines.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R3",
+     "to": "R6",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Landing page",
+    "detail": "The client explicitly requested a landing page.",
+    "sourceId": "R1",
+    "sourceQuote": "ek landing page",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Lead capture form",
+    "detail": "The request specifies a form for gathering leads.",
+    "sourceId": "R2",
+    "sourceQuote": "form",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Who will provide the hosting environment and domain name for publishing the landing page?",
+    "group": "functional",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Will you be providing all copy and imagery yourself, or do you need content creation assistance?",
+    "group": "design_content",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Do you have specific branding, color preferences, or reference websites for the landing page design?",
+    "group": "design_content",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Could you clarify what target date or timeframe you mean by ASAP?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What is the available budget for designing and developing this landing page?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 44,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.56,
+     "contribution": 16.8,
+     "explanation": "3 confirmed vs 5 open item(s) (impact-weighted 2.4).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "2 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "1 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 8,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 7469,
+   "timings": {
+    "extractionMs": 5057,
+    "communicationMs": 2412
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2242,
+     "outputTokens": 1520,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 866,
+     "outputTokens": 503,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

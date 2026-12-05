@@ -1,0 +1,745 @@
+{
+ "case": {
+  "label": "Launch video, fully specified",
+  "text": "Edit a 90-second product launch video in 16:9 at 4K from 2 hours of footage we upload to Google Drive by 3 March. Use our brand fonts and logo (we provide them). Licensed music from Artlist (our account). Two revision rounds. Deliver MP4 H.264 and a 9:16 cut of 30 seconds by 15 March. Fee $900.",
+  "lens": "video_editor",
+  "minConfirmed": 6,
+  "maxQuestions": 5
+ },
+ "status": 200,
+ "ms": 6536,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "project type video_editor"
+  ],
+  "summary": "10 confirmed · 0 unclear · 0 missing · 0 questions · 6.5 s"
+ },
+ "result": {
+  "id": "522438f1-aba6-4e3d-85e1-1bcb9a32012a",
+  "createdAt": "2026-12-05T14:23:17.427Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Edit a 90-second product launch video in 16:9 at 4K from 2 hours of footage we upload to Google Drive by 3 March. Use our brand fonts and logo (we provide them). Licensed music from Artlist (our account). Two revision rounds. Deliver MP4 H.264 and a 9:16 cut of 30 seconds by 15 March. Fee $900.",
+  "lens": {
+   "requested": "auto",
+   "id": "video_editor",
+   "label": "Video Editing & Post-Production",
+   "briefTitle": "Post-production specification",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Product Launch Video Editing",
+   "summary": "The client wants a 90-second 4K product launch video in 16:9 edited from 2 hours of footage uploaded to Google Drive by 3 March, using provided brand assets and Artlist music, with two revision rounds, delivering an MP4 H.264 file and a 30-second 9:16 vertical cut by 15 March for a fee of $900.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "90-second main video",
+     "detail": "Edit a 90-second product launch video.",
+     "evidence": [
+      {
+       "quote": "Edit a 90-second product launch video",
+       "spans": [
+        {
+         "start": 0,
+         "end": 37
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "30-second vertical cut",
+     "detail": "Deliver a 9:16 cut of 30 seconds.",
+     "evidence": [
+      {
+       "quote": "a 9:16 cut of 30 seconds",
+       "spans": [
+        {
+         "start": 248,
+         "end": 272
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Resolution and aspect ratio",
+     "detail": "Edit in 16:9 at 4K.",
+     "evidence": [
+      {
+       "quote": "in 16:9 at 4K",
+       "spans": [
+        {
+         "start": 38,
+         "end": 51
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "client_responsibility",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Footage upload",
+     "detail": "2 hours of footage uploaded to Google Drive by 3 March.",
+     "evidence": [
+      {
+       "quote": "2 hours of footage we upload to Google Drive by 3 March",
+       "spans": [
+        {
+         "start": 57,
+         "end": 112
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "content",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Brand assets provided",
+     "detail": "Brand fonts and logo provided by the client.",
+     "evidence": [
+      {
+       "quote": "our brand fonts and logo (we provide them)",
+       "spans": [
+        {
+         "start": 118,
+         "end": 160
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "content",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Licensed music source",
+     "detail": "Licensed music from Artlist using the client account.",
+     "evidence": [
+      {
+       "quote": "Licensed music from Artlist (our account)",
+       "spans": [
+        {
+         "start": 162,
+         "end": 203
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "acceptance",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Revision rounds",
+     "detail": "Two revision rounds included.",
+     "evidence": [
+      {
+       "quote": "Two revision rounds",
+       "spans": [
+        {
+         "start": 205,
+         "end": 224
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Video export format",
+     "detail": "Deliver MP4 H.264.",
+     "evidence": [
+      {
+       "quote": "Deliver MP4 H.264",
+       "spans": [
+        {
+         "start": 226,
+         "end": 243
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Final delivery date",
+     "detail": "Deliver by 15 March.",
+     "evidence": [
+      {
+       "quote": "by 15 March",
+       "spans": [
+        {
+         "start": 273,
+         "end": 284
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Project fee",
+     "detail": "Fee $900.",
+     "evidence": [
+      {
+       "quote": "Fee $900",
+       "spans": [
+        {
+         "start": 286,
+         "end": 294
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R4",
+     "basis": "explicit",
+     "evidence": [
+      {
+       "quote": "Edit a 90-second product launch video … from 2 hours of footage we upload to Google Drive by 3 March",
+       "spans": [
+        {
+         "start": 0,
+         "end": 37
+        },
+        {
+         "start": 52,
+         "end": 112
+        }
+       ]
+      }
+     ],
+     "explanation": "Editing the main video depends on the raw footage being uploaded by the client.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Product Launch Video Editing",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves editing a 90-second main product launch video in 4K resolution at 16:9, along with a 30-second vertical cut in 9:16, for a fixed fee of $900. The client will supply two hours of raw footage via Google Drive by 3 March, brand fonts and logo, and licensed music from Artlist using their own account. The final MP4 H.264 files are due by 15 March, with two rounds of revisions included.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "90-second main video",
+     "detail": "Edit a 90-second product launch video.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "30-second vertical cut",
+     "detail": "Deliver a 9:16 cut of 30 seconds.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Resolution and aspect ratio",
+     "detail": "Edit in 16:9 at 4K.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Footage upload",
+     "detail": "2 hours of footage uploaded to Google Drive by 3 March.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Brand assets provided",
+     "detail": "Brand fonts and logo provided by the client.",
+     "sourceIds": [
+      "R5"
+     ]
+    },
+    {
+     "id": "R6",
+     "text": "Licensed music source",
+     "detail": "Licensed music from Artlist using the client account.",
+     "sourceIds": [
+      "R6"
+     ]
+    },
+    {
+     "id": "R7",
+     "text": "Revision rounds",
+     "detail": "Two revision rounds included.",
+     "sourceIds": [
+      "R7"
+     ]
+    },
+    {
+     "id": "R8",
+     "text": "Video export format",
+     "detail": "Deliver MP4 H.264.",
+     "sourceIds": [
+      "R8"
+     ]
+    },
+    {
+     "id": "R9",
+     "text": "Final delivery date",
+     "detail": "Deliver by 15 March.",
+     "sourceIds": [
+      "R9"
+     ]
+    },
+    {
+     "id": "R10",
+     "text": "Project fee",
+     "detail": "Fee $900.",
+     "sourceIds": [
+      "R10"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [
+      {
+       "id": "R5",
+       "text": "Brand assets provided",
+       "detail": "Brand fonts and logo provided by the client.",
+       "sourceIds": [
+        "R5"
+       ]
+      },
+      {
+       "id": "R6",
+       "text": "Licensed music source",
+       "detail": "Licensed music from Artlist using the client account.",
+       "sourceIds": [
+        "R6"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Resolution and aspect ratio",
+       "detail": "Edit in 16:9 at 4K.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "90-second main video",
+       "detail": "Edit a 90-second product launch video.",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R2",
+       "text": "30-second vertical cut",
+       "detail": "Deliver a 9:16 cut of 30 seconds.",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R8",
+       "text": "Video export format",
+       "detail": "Deliver MP4 H.264.",
+       "sourceIds": [
+        "R8"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R10",
+       "text": "Project fee",
+       "detail": "Fee $900.",
+       "sourceIds": [
+        "R10"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R9",
+       "text": "Final delivery date",
+       "detail": "Deliver by 15 March.",
+       "sourceIds": [
+        "R9"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Footage upload",
+       "detail": "2 hours of footage uploaded to Google Drive by 3 March.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [
+      {
+       "id": "R7",
+       "text": "Revision rounds",
+       "detail": "Two revision rounds included.",
+       "sourceIds": [
+        "R7"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    }
+   ],
+   "unresolvedDecisions": [],
+   "assumptions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R4",
+     "basis": "explicit"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "90-second main video",
+    "detail": "Edit a 90-second product launch video.",
+    "sourceId": "R1",
+    "sourceQuote": "Edit a 90-second product launch video",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "30-second vertical cut",
+    "detail": "Deliver a 9:16 cut of 30 seconds.",
+    "sourceId": "R2",
+    "sourceQuote": "a 9:16 cut of 30 seconds",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Video export format",
+    "detail": "Deliver MP4 H.264.",
+    "sourceId": "R8",
+    "sourceQuote": "Deliver MP4 H.264",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [],
+  "readiness": {
+   "score": 100,
+   "band": "ready",
+   "label": "Ready to start",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 1,
+     "contribution": 30,
+     "explanation": "10 confirmed vs 0 open item(s) (impact-weighted 0).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "3 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 1,
+     "contribution": 15,
+     "explanation": "1 confirmed vs 0 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 1,
+     "contribution": 15,
+     "explanation": "1 confirmed vs 0 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 10,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 10,
+    "unclear": 0,
+    "missing": 0,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 6531,
+   "timings": {
+    "extractionMs": 4767,
+    "communicationMs": 1763
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2502,
+     "outputTokens": 1786,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1007,
+     "outputTokens": 133,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

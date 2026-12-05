@@ -1,0 +1,598 @@
+{
+ "case": {
+  "label": "YouTube integration",
+  "text": "We want a YouTube integration video, 60-90 seconds, in your next vlog. Script approval needed before posting. Fee is $500.",
+  "lens": "creator",
+  "confirm": [
+   "60-90 seconds",
+   "Script approval",
+   "$500"
+  ]
+ },
+ "status": 200,
+ "ms": 5418,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "3 questions",
+   "project type creator",
+   "\"60-90 seconds\" confirmed",
+   "\"Script approval\" confirmed",
+   "\"$500\" confirmed"
+  ],
+  "summary": "3 confirmed · 0 unclear · 3 missing · 3 questions · 5.4 s"
+ },
+ "result": {
+  "id": "8991ad47-504f-436e-9fa5-804bf4890719",
+  "createdAt": "2026-12-05T14:00:01.784Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "We want a YouTube integration video, 60-90 seconds, in your next vlog. Script approval needed before posting. Fee is $500.",
+  "lens": {
+   "requested": "auto",
+   "id": "creator",
+   "label": "Creator & Influencer Sponsorship",
+   "briefTitle": "Sponsorship deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "YouTube vlog integration video",
+   "summary": "The client wants a 60 to 90 second YouTube integration video in an upcoming vlog, requiring script approval before posting, for a fee of $500.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "needs_review",
+     "claimedStatus": "confirmed",
+     "title": "YouTube integration video",
+     "detail": "A YouTube integration video in the next vlog.",
+     "evidence": [],
+     "rejectedEvidence": [
+      {
+       "quote": "YouTube integration video, in your next vlog",
+       "reason": "not found in the original request"
+      }
+     ],
+     "clarificationNeeded": "",
+     "field": "other",
+     "whyItMatters": "",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 0,
+       "rework": 0,
+       "deliveryRisk": 0
+      },
+      "score": 0,
+      "level": "low",
+      "rationale": ""
+     },
+     "flags": [
+      "The AI marked this as confirmed, but no exact supporting quote exists in the request. It is NOT confirmed."
+     ]
+    },
+    {
+     "id": "R2",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Video duration",
+     "detail": "The video duration is 60-90 seconds.",
+     "evidence": [
+      {
+       "quote": "60-90 seconds",
+       "spans": [
+        {
+         "start": 37,
+         "end": 50
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "acceptance",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Script approval",
+     "detail": "Script approval needed before posting.",
+     "evidence": [
+      {
+       "quote": "Script approval needed before posting",
+       "spans": [
+        {
+         "start": 71,
+         "end": 108
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Fixed fee",
+     "detail": "The fee is $500.",
+     "evidence": [
+      {
+       "quote": "Fee is $500",
+       "spans": [
+        {
+         "start": 110,
+         "end": 121
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Product delivery date",
+     "detail": "No deadline has been specified for when the product will be delivered to the creator.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify when the product will be delivered to the creator.",
+     "field": "deadline",
+     "whyItMatters": "The creator needs the product on time to write the script and produce the video.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 1.9,
+      "level": "medium",
+      "rationale": "Without knowing when the product arrives, production scheduling is impossible."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Posting date",
+     "detail": "No specific posting date has been stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the required posting date for the vlog.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "A posting date is required to plan the filming and publishing schedule.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Without a target publication date, there is no milestone to manage the project timeline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "constraint",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Usage rights",
+     "detail": "Usage rights such as organic posting only versus paid ads and whitelisting are not specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether usage rights permit organic posting only or also paid ads and whitelisting, and for how long.",
+     "field": "compliance",
+     "whyItMatters": "Usage rights affect the value of the sponsorship and any associated licensing terms.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Unclear usage rights can lead to scope misalignment regarding where and how long the content runs."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R3",
+     "to": "R5",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Script approval depends on receiving the product details or physical product to write the script.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "YouTube vlog integration video",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves producing a YouTube integration video with a duration of 60-90 seconds. The agreed compensation is a fixed fee of $500. Additionally, the script requires formal approval before posting.",
+   "confirmedRequirements": [
+    {
+     "id": "R2",
+     "text": "Video duration",
+     "detail": "The video duration is 60-90 seconds.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Script approval",
+     "detail": "Script approval needed before posting.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Fixed fee",
+     "detail": "The fee is $500.",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Video duration",
+       "detail": "The video duration is 60-90 seconds.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [
+      "R1"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Fixed fee",
+       "detail": "The fee is $500.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [
+      "R7"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Script approval",
+       "detail": "Script approval needed before posting.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R6"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R1",
+     "kind": "needs_review"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the product will be delivered at least two weeks prior to the required posting date to allow sufficient time for video production.",
+     "reason": "Product delivery date is missing, which is necessary to schedule production.",
+     "relatedIds": [
+      "R5",
+      "R6"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the usage rights cover organic posting only on the creator's YouTube channel without paid whitelisting.",
+     "reason": "Usage rights terms were not specified.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R3",
+     "to": "R5",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Video duration",
+    "detail": "The video duration is 60-90 seconds.",
+    "sourceId": "R2",
+    "sourceQuote": "60-90 seconds",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Could you provide more specific details on the content requirements or talking points for the YouTube integration video in the next vlog?",
+    "group": "functional",
+    "relatedIds": [
+     "R1"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is the required posting date for the vlog, and when does the product need to be delivered to the creator?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R5",
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Could you clarify the usage rights for the video, specifically whether they permit organic posting only or also paid ads and whitelisting, and for how long?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 35,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.59,
+     "contribution": 17.7,
+     "explanation": "3 confirmed vs 4 open item(s) (impact-weighted 2.1).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "1 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [
+    "1 item(s) could not be backed by exact evidence and were moved to \"Needs review\"."
+   ],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 1,
+    "evidenceRejected": 1,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 3,
+    "unclear": 0,
+    "missing": 3,
+    "needsReview": 1,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 5414,
+   "timings": {
+    "extractionMs": 3674,
+    "communicationMs": 1740
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2259,
+     "outputTokens": 1316,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 829,
+     "outputTokens": 403,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

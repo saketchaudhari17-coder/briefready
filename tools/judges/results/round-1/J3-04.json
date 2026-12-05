@@ -1,0 +1,684 @@
+{
+ "case": {
+  "label": "Make it pop",
+  "text": "Make our product demo video pop, add some cool music and graphics. Raw clips attached.",
+  "lens": "video_editor",
+  "vague": [
+   "pop"
+  ],
+  "vagueSoft": [
+   "cool"
+  ]
+ },
+ "status": 200,
+ "ms": 9409,
+ "check": {
+  "fail": [
+   "vague \"pop\" NOT flagged as unclear"
+  ],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "project type video_editor"
+  ],
+  "summary": "2 confirmed · 1 unclear · 5 missing · 5 questions · 9.4 s"
+ },
+ "result": {
+  "id": "cfd357f1-db4b-4064-9419-f4a57e5d3952",
+  "createdAt": "2026-12-05T14:00:14.278Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Make our product demo video pop, add some cool music and graphics. Raw clips attached.",
+  "lens": {
+   "requested": "auto",
+   "id": "video_editor",
+   "label": "Video Editing & Post-Production",
+   "briefTitle": "Post-production specification",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Product Demo Video Editing",
+   "summary": "The client wants to edit a product demo video using attached raw clips, including music and graphics to make it pop.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Edit product demo video",
+     "detail": "Make our product demo video pop",
+     "evidence": [
+      {
+       "quote": "product demo video",
+       "spans": [
+        {
+         "start": 9,
+         "end": 27
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "content",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Use raw clips",
+     "detail": "Raw clips attached",
+     "evidence": [
+      {
+       "quote": "Raw clips attached",
+       "spans": [
+        {
+         "start": 67,
+         "end": 85
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "design",
+     "status": "needs_review",
+     "claimedStatus": "unclear",
+     "title": "Add cool graphics",
+     "detail": "add some cool graphics",
+     "evidence": [],
+     "rejectedEvidence": [
+      {
+       "quote": "cool graphics",
+       "reason": "not found in the original request"
+      }
+     ],
+     "clarificationNeeded": "Clarify what specific style, type, or branding of graphics are required.",
+     "field": "design_direction",
+     "whyItMatters": "Without knowing what style of graphics is expected, the editor might produce visuals that do not match the brand.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Guessing the graphical style risks major rework if the client envisioned a completely different aesthetic."
+     },
+     "flags": [
+      "The AI marked this as unclear, but its quoted wording does not exist in the request."
+     ]
+    },
+    {
+     "id": "R4",
+     "category": "deliverable",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Add cool music",
+     "detail": "add some cool music",
+     "evidence": [
+      {
+       "quote": "cool music",
+       "spans": [
+        {
+         "start": 42,
+         "end": 52
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the genre, licensing requirements, or specific track choices for the music.",
+     "field": "asset_owner",
+     "whyItMatters": "Music taste is subjective and licensing issues could cause copyright takedowns if not properly sourced.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 0,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1,
+      "level": "low",
+      "rationale": "Picking the wrong music style requires re-editing the pacing and audio track."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Target aspect ratio and resolution",
+     "detail": "No aspect ratio or resolution has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the output should be horizontal, vertical, or square, and at what resolution.",
+     "field": "platform",
+     "whyItMatters": "The framing and cropping of the raw clips depend entirely on the target platform and aspect ratio.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Editing in the wrong aspect ratio means the entire video must be reframed from scratch."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No deadline has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the required delivery date for the final video.",
+     "field": "deadline",
+     "whyItMatters": "Without a deadline, scheduling and prioritizing the editing work is impossible.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 3
+      },
+      "score": 0.7,
+      "level": "low",
+      "rationale": "An unmanaged timeline can lead to missed product launch dates."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the allocated budget for this video editing project.",
+     "field": "budget",
+     "whyItMatters": "Budget dictates the amount of time and level of polish that can be invested into the edit.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Misaligning on budget expectations can halt the project before completion."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Revision rounds",
+     "detail": "No number of revision rounds has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify how many rounds of revisions are included in the scope.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Unlimited revisions without an agreed limit can cause scope creep.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 0,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 0.8,
+      "level": "low",
+      "rationale": "Unbounded revision requests make it difficult to determine when the project is finished."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Target video length",
+     "detail": "No target runtime for the final video has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the desired duration of the final product demo video.",
+     "field": "scope_size",
+     "whyItMatters": "The pacing, selection of raw clips, and editing structure depend directly on the target runtime.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Cutting a video to an unstated length risks having to cut or pad footage significantly."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R5",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Editing the demo video requires knowing the target aspect ratio.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R9",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Editing the demo video requires knowing the target video length.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Product Demo Video Editing",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves editing a product demo video to make it pop. The client has provided raw clips to be used for this editing task.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Edit product demo video",
+     "detail": "Make our product demo video pop",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Use raw clips",
+     "detail": "Raw clips attached",
+     "sourceIds": [
+      "R2"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Edit product demo video",
+       "detail": "Make our product demo video pop",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Use raw clips",
+       "detail": "Raw clips attached",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [
+      "R3"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R4",
+      "R5",
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R3",
+     "kind": "needs_review"
+    },
+    {
+     "id": "R4",
+     "kind": "unclear"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume a standard 16:9 widescreen aspect ratio at 1080p resolution and a duration of approximately 60 seconds unless specified otherwise.",
+     "reason": "Needed to plan editing timelines and rendering settings without explicit target specifications.",
+     "relatedIds": [
+      "R5",
+      "R9"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume royalty-free background music and standard motion graphics matching the tone of the raw footage will be selected by the editor.",
+     "reason": "Needed to proceed with audio and visual enhancements in the absence of specific brand or music guidelines.",
+     "relatedIds": [
+      "R3",
+      "R4"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R5",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R9",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What is the target aspect ratio, resolution, and desired duration of the final product demo video?",
+    "group": "critical",
+    "relatedIds": [
+     "R5",
+     "R9"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What genre, licensing requirements, or specific track choices do you prefer for the background music?",
+    "group": "functional",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What specific style, type, or branding of graphics should be added to the video?",
+    "group": "design_content",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "How many rounds of revisions are included in the scope of this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What is the required delivery date and allocated budget for this video editing project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6",
+     "R7"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 10,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.34,
+     "contribution": 10.2,
+     "explanation": "2 confirmed vs 7 open item(s) (impact-weighted 3.8).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 3 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [
+    "1 item(s) could not be backed by exact evidence and were moved to \"Needs review\"."
+   ],
+   "stats": {
+    "received": 9,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 1,
+    "evidenceRejected": 1,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 2,
+    "unclear": 1,
+    "missing": 5,
+    "needsReview": 1,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 9407,
+   "timings": {
+    "extractionMs": 5223,
+    "communicationMs": 4183
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2247,
+     "outputTokens": 1780,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 902,
+     "outputTokens": 508,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

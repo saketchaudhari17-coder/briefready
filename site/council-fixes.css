@@ -1,0 +1,128 @@
+/* Review-council fixes (see council-fixes.js and tools/council). Uses the app's own colour tokens. */
+
+/* D9 / U13: faint text was below 4.5:1 contrast on the dark panels. */
+:root { --color-faint: #9d927e; }
+
+/* D4: each status also differs by line style, not only colour (colour-blind users, greyscale print). */
+.mark-confirmed { box-shadow: none; text-decoration: underline solid rgb(166 207 134 / 0.9); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.mark-unclear { box-shadow: 0 0 12px -2px #ffbf5e8c; text-decoration: underline dashed rgb(255 191 94 / 0.95); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.mark-conflict { box-shadow: none; text-decoration: underline wavy rgb(236 90 69 / 0.95); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.mark-needs_review { box-shadow: none; text-decoration: underline dotted rgb(167 176 194 / 0.85); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+@media print {
+  .mark-confirmed { text-decoration-style: solid; }
+  .mark-unclear { text-decoration-style: dashed; }
+  .mark-conflict { text-decoration-style: wavy; }
+}
+
+/* D1: a calmer frame around the workspace once a report is open (less gradient, no sheen). */
+@media screen {
+  html[data-view='report'] article.brass-frame {
+    background: linear-gradient(145deg, #7a5a2e 0%, #4a331a 50%, #6d5029 100%);
+    padding: 3px;
+    box-shadow: 0 0 0 1px #000000a6, 0 30px 60px -40px #000000e6;
+  }
+  html[data-view='report'] article.brass-frame:hover > .glass::after { animation: none; }
+}
+
+/* Header "Guest": plain text, not a brass badge. */
+header span.plaque.br-guest {
+  background: none;
+  box-shadow: none;
+  text-shadow: none;
+  color: var(--color-muted, #b3a892);
+  font-family: inherit;
+  font-variant-caps: normal;
+  letter-spacing: normal;
+  padding: 0 6px;
+}
+
+/* U6: phones see the stage names in a two-column stage bar; D6: the hero bullets give way to the request box. */
+@media (max-width: 639px) {
+  nav[aria-label='Workspace stages'] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  nav[aria-label='Workspace stages'] span[class~='sm:inline'] { display: inline !important; }
+  ul[data-br-hero] { display: none; }
+}
+
+/* U2 / E7: extra copy formats next to Copy Questions. */
+.br-copy-format { font-size: 12.5px; }
+
+/* U3: impact details are folded until asked for. */
+[data-br-impact='folded'] > .grid,
+[data-br-impact='folded'] > .grid + p { display: none; }
+.br-impact-toggle {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12.5px;
+  color: var(--color-muted, #b3a892);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.br-impact-toggle:hover { color: var(--color-parchment, #f1e9da); }
+.br-impact-toggle:focus-visible { outline: 2px solid var(--color-brass-hi, #e5b869); outline-offset: 2px; border-radius: 4px; }
+
+/* U12: hint while the request is under the 20-character minimum. */
+.br-short-hint { margin: 8px 2px 0; font-size: 12.5px; color: var(--color-amber, #ffbf5e); }
+.br-short-hint:not(.is-on) { margin: 0; }
+
+/* E2: terms guard card in Stage 2. */
+.br-terms {
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  border: 1px solid rgb(245 155 59 / 0.4);
+  border-radius: 16px;
+  background: rgb(245 155 59 / 0.06);
+}
+.br-terms-title { margin: 0; font-size: 15px; font-weight: 600; color: var(--color-rust, #f59b3b); }
+.br-terms-intro { margin: 6px 0 0; font-size: 13px; color: var(--color-muted, #b3a892); }
+.br-terms-list { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.br-terms-item { padding-top: 12px; border-top: 1px solid rgb(198 146 62 / 0.18); }
+.br-terms-item:first-child { padding-top: 0; border-top: 0; }
+.br-terms-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 14px; color: var(--color-parchment, #f1e9da); }
+.br-terms-quote { font-style: italic; color: var(--color-amber, #ffbf5e); }
+.br-terms-why { margin: 4px 0 0; font-size: 13px; color: var(--color-muted, #b3a892); }
+.br-terms-reply { margin-top: 6px; font-size: 13px; color: var(--color-parchment, #f1e9da); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.br-terms-reply-label { color: var(--color-muted, #b3a892); }
+.br-terms-copy { font-size: 12.5px; }
+
+/* F4: clear the saved requests from this browser. */
+.br-clear-wrap { padding: 4px 24px 0; }
+.br-clear-history {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12.5px;
+  color: var(--color-muted, #b3a892);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.br-clear-history:hover { color: var(--color-oxblood, #ec5a45); }
+.br-clear-history:focus-visible { outline: 2px solid var(--color-brass-hi, #e5b869); outline-offset: 2px; border-radius: 4px; }
+
+/* D3: printing. Brief fields print in full (a copy of each field's text), and Stage 4's Export PDF prints only the brief. */
+.br-print-copy { display: none; }
+@media print {
+  textarea.field { display: none !important; }
+  .br-print-copy { display: block !important; white-space: pre-wrap; font-size: 11pt; line-height: 1.5; margin: 2px 0 8px; }
+  .br-impact-toggle, .br-copy-format, .br-clear-wrap { display: none !important; }
+  [data-br-impact='folded'] > .grid, [data-br-impact='folded'] > .grid + p { display: none !important; }
+
+  /* Stage 4 Export PDF: council-fixes.js marks the path from <body> to the Stage 4 section; everything else
+     leaves the layout, so the brief starts on page 1 and no blank pages follow. */
+  html[data-print-scope='brief'] [data-br-keep] > :not([data-br-keep], section[aria-labelledby='stage-4-title']) { display: none !important; }
+}
+
+/* D4: the Stage 1 legend swatches are empty boxes, so draw each status's line style inside them too. */
+.mark.inline-block:empty { box-shadow: none; text-decoration: none; position: relative; vertical-align: middle; }
+.mark.inline-block:empty::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 0; border-bottom: 2px solid transparent; }
+.mark-confirmed.inline-block:empty::after { border-bottom-style: solid; border-bottom-color: rgb(166 207 134 / 0.9); }
+.mark-unclear.inline-block:empty::after { border-bottom-style: dashed; border-bottom-color: rgb(255 191 94 / 0.95); }
+.mark-needs_review.inline-block:empty::after { border-bottom-style: dotted; border-bottom-color: rgb(167 176 194 / 0.85); }
+.mark-conflict.inline-block:empty::after {
+  bottom: -5px; height: 4px; border: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='4'%3E%3Cpath d='M0 3 Q1.5 0 3 2 T6 1' fill='none' stroke='%23ec5a45' stroke-width='1.2'/%3E%3C/svg%3E") repeat-x;
+}

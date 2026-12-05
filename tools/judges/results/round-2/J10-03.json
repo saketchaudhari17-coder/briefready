@@ -1,0 +1,832 @@
+{
+ "case": {
+  "label": "App's own yoga example",
+  "text": "Hi! We run a yoga studio in Pune. Build us a modern website quickly with a login system and a professional design. We have a 20 day deadline and ₹2,00,000 budget. Members should be able to book classes. Make it look premium, like the big fitness brands.",
+  "vague": [
+   "modern",
+   "premium"
+  ],
+  "confirm": [
+   "login system",
+   "20 day deadline",
+   "₹2,00,000"
+  ],
+  "askSoft": [
+   "content_owner"
+  ]
+ },
+ "status": 200,
+ "ms": 9721,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "6 questions",
+   "vague \"modern\" flagged",
+   "vague \"premium\" flagged",
+   "\"login system\" confirmed",
+   "\"20 day deadline\" confirmed",
+   "\"₹2,00,000\" confirmed"
+  ],
+  "summary": "4 confirmed · 3 unclear · 4 missing · 6 questions · 9.7 s"
+ },
+ "result": {
+  "id": "42961b54-b7e8-4711-9bd2-b09bc918d974",
+  "createdAt": "2026-12-05T14:23:29.121Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Hi! We run a yoga studio in Pune. Build us a modern website quickly with a login system and a professional design. We have a 20 day deadline and ₹2,00,000 budget. Members should be able to book classes. Make it look premium, like the big fitness brands.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Yoga Studio Website Development",
+   "summary": "A yoga studio in Pune requests a website with member booking functionality and a 20 day deadline with a ₹2,00,000 budget.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "20 day deadline",
+     "detail": "The project must be completed with a 20 day deadline.",
+     "evidence": [
+      {
+       "quote": "20 day deadline",
+       "spans": [
+        {
+         "start": 125,
+         "end": 140
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "₹2,00,000 budget",
+     "detail": "The project has a budget of ₹2,00,000.",
+     "evidence": [
+      {
+       "quote": "₹2,00,000 budget",
+       "spans": [
+        {
+         "start": 145,
+         "end": 161
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Member class booking",
+     "detail": "Members should be able to book classes.",
+     "evidence": [
+      {
+       "quote": "Members should be able to book classes",
+       "spans": [
+        {
+         "start": 163,
+         "end": 201
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Login system",
+     "detail": "The website requires a login system.",
+     "evidence": [
+      {
+       "quote": "login system",
+       "spans": [
+        {
+         "start": 75,
+         "end": 87
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Modern design",
+     "detail": "The client requested a modern website.",
+     "evidence": [
+      {
+       "quote": "modern",
+       "spans": [
+        {
+         "start": 45,
+         "end": 51
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify what specific modern design elements, layouts, or stylistic choices are expected.",
+     "field": "design_direction",
+     "whyItMatters": "Without specific design preferences, the delivered visual style may not align with client expectations.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 0.9,
+      "level": "low",
+      "rationale": "Guessing the design direction can lead to extensive rework of the frontend UI."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Quick delivery expectation",
+     "detail": "The client wants the website built quickly.",
+     "evidence": [
+      {
+       "quote": "quickly",
+       "spans": [
+        {
+         "start": 60,
+         "end": 67
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm if there are any specific milestone dates prior to the 20-day deadline.",
+     "field": "deadline",
+     "whyItMatters": "Ambiguity around speed expectations can misalign sprint planning within the tight 20-day window.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 0,
+       "rework": 0,
+       "deliveryRisk": 1
+      },
+      "score": 0.15,
+      "level": "low",
+      "rationale": "Unclear pace expectations can threaten the strict timeline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Professional and premium design",
+     "detail": "The client wants a professional design that looks premium like the big fitness brands.",
+     "evidence": [
+      {
+       "quote": "professional design",
+       "spans": [
+        {
+         "start": 94,
+         "end": 113
+        }
+       ]
+      },
+      {
+       "quote": "premium, like the big fitness brands",
+       "spans": [
+        {
+         "start": 216,
+         "end": 252
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define what specific fitness brand references or visual attributes constitute 'professional and premium'.",
+     "field": "design_direction",
+     "whyItMatters": "Subjective terms like professional and premium leave UI/UX open to misinterpretation.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 0.9,
+      "level": "low",
+      "rationale": "Misinterpreting premium branding will require redesigning public-facing pages."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "page",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number of pages or screens",
+     "detail": "The request does not specify the total number of pages or screens needed.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the exact pages required (e.g. Home, Classes, Schedule, About, Contact, Member Dashboard).",
+     "field": "scope_size",
+     "whyItMatters": "Building without a defined page count makes it impossible to accurately estimate effort for a 20-day delivery.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 3,
+       "rework": 2,
+       "deliveryRisk": 3
+      },
+      "score": 2.4,
+      "level": "high",
+      "rationale": "Scope uncertainty is the highest risk to completing the project within 20 days."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership and supply",
+     "detail": "It is not specified who will provide text, photos, and studio information.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the client or the development team will supply text content, class descriptions, and imagery.",
+     "field": "content_owner",
+     "whyItMatters": "Waiting for content can block page development and delay the 20-day schedule.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Content delays directly threaten the tight project timeline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Tech stack specification",
+     "detail": "No preferred programming languages, frameworks, or content management systems are mentioned.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify if any particular tech stack, CMS, or framework must be used.",
+     "field": "tech_stack",
+     "whyItMatters": "Choosing the wrong technology could hinder meeting the login and booking requirements within the timeline.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.5,
+      "level": "medium",
+      "rationale": "A mismatched tech stack could complicate implementation of the member booking system."
+     },
+     "flags": []
+    },
+    {
+     "id": "R11",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R3",
+     "to": "R4",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Booking classes requires a login system to identify members.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R3",
+     "to": "R8",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Class booking functionality depends on knowing the scope and screen layout of the booking flow.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Yoga Studio Website Development",
+    "isWorkingTitle": true
+   },
+   "overview": "This project is for developing a yoga studio website within a 20-day deadline and a budget of ₹2,00,000. The confirmed features include a member login system and member class booking. Beyond these specific items, further project details are not yet confirmed.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "20 day deadline",
+     "detail": "The project must be completed with a 20 day deadline.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "₹2,00,000 budget",
+     "detail": "The project has a budget of ₹2,00,000.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Member class booking",
+     "detail": "Members should be able to book classes.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Login system",
+     "detail": "The website requires a login system.",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Member class booking",
+       "detail": "Members should be able to book classes.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R8"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R5",
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Login system",
+       "detail": "The website requires a login system.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [
+      "R10"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R2",
+       "text": "₹2,00,000 budget",
+       "detail": "The project has a budget of ₹2,00,000.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R1",
+       "text": "20 day deadline",
+       "detail": "The project must be completed with a 20 day deadline.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [
+      "R6"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R11"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R11",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "unclear"
+    },
+    {
+     "id": "R7",
+     "kind": "unclear"
+    },
+    {
+     "id": "R6",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the website will include a standard set of pages: Home, Classes, Schedule, About, Contact, and a Member Dashboard.",
+     "reason": "Needed to estimate effort and build structure since the exact page count is not specified.",
+     "relatedIds": [
+      "R8"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the client will supply all text content, class details, and images for the website.",
+     "reason": "Needed to know if content creation is part of the development work.",
+     "relatedIds": [
+      "R9"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R3",
+     "to": "R4",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R3",
+     "to": "R8",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Member class booking",
+    "detail": "Members should be able to book classes.",
+    "sourceId": "R3",
+    "sourceQuote": "Members should be able to book classes",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Which specific pages do you want on the website, such as a Home page, Schedule, About, or Member Dashboard?",
+    "group": "critical",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Do you have any specific tools, programming languages, or platforms that must be used for the website?",
+    "group": "functional",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Are you providing all text, class descriptions, and images, or should the development team create them?",
+    "group": "design_content",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Could you share 2 or 3 reference websites that represent the modern and premium design style you are looking for?",
+    "group": "design_content",
+    "relatedIds": [
+     "R5",
+     "R7"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What has to be true for you to consider this project finished, and who will approve the final work?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R11"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "Are there any specific check-in dates or milestone deadlines before the final 20-day completion date?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 43,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.52,
+     "contribution": 15.6,
+     "explanation": "4 confirmed vs 7 open item(s) (impact-weighted 3.7).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "A timeline is stated but 1 timeline question(s) remain.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "1 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "1 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 10,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 4,
+    "unclear": 3,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 9713,
+   "timings": {
+    "extractionMs": 5717,
+    "communicationMs": 3995
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2476,
+     "outputTokens": 2014,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1132,
+     "outputTokens": 587,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

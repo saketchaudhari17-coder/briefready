@@ -1,0 +1,691 @@
+{
+  "panels": [
+    {
+      "id": "design",
+      "name": "Design",
+      "focus": "Looks right on first visit, stays clear while working",
+      "seats": [
+        {
+          "seat": 1,
+          "name": "Lena Iyer",
+          "role": "Art director (chair)",
+          "chair": true
+        },
+        {
+          "seat": 2,
+          "name": "Mateo Adeyemi",
+          "role": "Visual designer",
+          "chair": false
+        },
+        {
+          "seat": 3,
+          "name": "Zara Mehta",
+          "role": "Typographer",
+          "chair": false
+        },
+        {
+          "seat": 4,
+          "name": "Lukas Mensah",
+          "role": "Design-systems lead",
+          "chair": false
+        },
+        {
+          "seat": 5,
+          "name": "Leila Joshi",
+          "role": "Motion designer",
+          "chair": false
+        },
+        {
+          "seat": 6,
+          "name": "Diego Rao",
+          "role": "Brand designer",
+          "chair": false
+        },
+        {
+          "seat": 7,
+          "name": "Sofia Brandt",
+          "role": "Colour and contrast specialist",
+          "chair": false
+        },
+        {
+          "seat": 8,
+          "name": "Tariq Qureshi",
+          "role": "Landing-page designer",
+          "chair": false
+        },
+        {
+          "seat": 9,
+          "name": "Ananya Tanaka",
+          "role": "Information architect",
+          "chair": false
+        },
+        {
+          "seat": 10,
+          "name": "Kwame Nair",
+          "role": "3D and illustration artist",
+          "chair": false
+        },
+        {
+          "seat": 11,
+          "name": "Noor Osei",
+          "role": "Dark-UI specialist",
+          "chair": false
+        },
+        {
+          "seat": 12,
+          "name": "Aarav Haddad",
+          "role": "Mobile UI designer",
+          "chair": false
+        },
+        {
+          "seat": 13,
+          "name": "Amara Sato",
+          "role": "Layout and grid specialist",
+          "chair": false
+        },
+        {
+          "seat": 14,
+          "name": "Wei Costa",
+          "role": "Iconographer",
+          "chair": false
+        },
+        {
+          "seat": 15,
+          "name": "Chloe Kapoor",
+          "role": "Data-visualisation designer",
+          "chair": false
+        },
+        {
+          "seat": 16,
+          "name": "Rohan Ferreira",
+          "role": "Accessibility designer",
+          "chair": false
+        },
+        {
+          "seat": 17,
+          "name": "Tara Okafor",
+          "role": "Design critic",
+          "chair": false
+        },
+        {
+          "seat": 18,
+          "name": "Kofi Chen",
+          "role": "Interaction designer",
+          "chair": false
+        },
+        {
+          "seat": 19,
+          "name": "Priya Petrov",
+          "role": "Front-end designer (CSS)",
+          "chair": false
+        },
+        {
+          "seat": 20,
+          "name": "Arjun Moreau",
+          "role": "Print and export designer",
+          "chair": false
+        }
+      ]
+    },
+    {
+      "id": "functionality",
+      "name": "Functionality",
+      "focus": "Every control works, end to end, on every path",
+      "seats": [
+        {
+          "seat": 21,
+          "name": "Yara Kowalski",
+          "role": "QA lead (chair)",
+          "chair": true
+        },
+        {
+          "seat": 22,
+          "name": "Sami Larsen",
+          "role": "React engineer",
+          "chair": false
+        },
+        {
+          "seat": 23,
+          "name": "Asha Novak",
+          "role": "Node and Express engineer",
+          "chair": false
+        },
+        {
+          "seat": 24,
+          "name": "Hiro Varga",
+          "role": "API contract reviewer",
+          "chair": false
+        },
+        {
+          "seat": 25,
+          "name": "Nadia Weber",
+          "role": "Reliability engineer",
+          "chair": false
+        },
+        {
+          "seat": 26,
+          "name": "Felix Silva",
+          "role": "Performance engineer",
+          "chair": false
+        },
+        {
+          "seat": 27,
+          "name": "Ishita Holm",
+          "role": "Security engineer",
+          "chair": false
+        },
+        {
+          "seat": 28,
+          "name": "Vikram Lindqvist",
+          "role": "Firebase auth specialist",
+          "chair": false
+        },
+        {
+          "seat": 29,
+          "name": "Freya Duarte",
+          "role": "Browser-compatibility tester",
+          "chair": false
+        },
+        {
+          "seat": 30,
+          "name": "Ravi Banerjee",
+          "role": "Storage and state engineer",
+          "chair": false
+        },
+        {
+          "seat": 31,
+          "name": "Elif Iyer",
+          "role": "Error-handling reviewer",
+          "chair": false
+        },
+        {
+          "seat": 32,
+          "name": "Omar Adeyemi",
+          "role": "Test-automation engineer",
+          "chair": false
+        },
+        {
+          "seat": 33,
+          "name": "Mina Mehta",
+          "role": "Vercel deployment engineer",
+          "chair": false
+        },
+        {
+          "seat": 34,
+          "name": "Emil Mensah",
+          "role": "LLM integration engineer",
+          "chair": false
+        },
+        {
+          "seat": 35,
+          "name": "Meera Joshi",
+          "role": "Offline and resilience engineer",
+          "chair": false
+        },
+        {
+          "seat": 36,
+          "name": "Jonas Rao",
+          "role": "Privacy engineer",
+          "chair": false
+        },
+        {
+          "seat": 37,
+          "name": "Ines Brandt",
+          "role": "Input-validation specialist",
+          "chair": false
+        },
+        {
+          "seat": 38,
+          "name": "Dev Qureshi",
+          "role": "Export and clipboard specialist",
+          "chair": false
+        },
+        {
+          "seat": 39,
+          "name": "Clara Tanaka",
+          "role": "Internationalisation engineer",
+          "chair": false
+        },
+        {
+          "seat": 40,
+          "name": "Kenji Nair",
+          "role": "Code reviewer",
+          "chair": false
+        }
+      ]
+    },
+    {
+      "id": "accuracy",
+      "name": "Accuracy vs the brief",
+      "focus": "Does exactly what the problem statement asks, never invents facts",
+      "seats": [
+        {
+          "seat": 41,
+          "name": "Lena Osei",
+          "role": "Requirements engineer (chair)",
+          "chair": true
+        },
+        {
+          "seat": 42,
+          "name": "Mateo Haddad",
+          "role": "Business analyst",
+          "chair": false
+        },
+        {
+          "seat": 43,
+          "name": "Zara Sato",
+          "role": "NLP researcher",
+          "chair": false
+        },
+        {
+          "seat": 44,
+          "name": "Lukas Costa",
+          "role": "LLM evaluation scientist",
+          "chair": false
+        },
+        {
+          "seat": 45,
+          "name": "Leila Kapoor",
+          "role": "Hallucination researcher",
+          "chair": false
+        },
+        {
+          "seat": 46,
+          "name": "Diego Ferreira",
+          "role": "Freelance web developer",
+          "chair": false
+        },
+        {
+          "seat": 47,
+          "name": "Sofia Okafor",
+          "role": "Agency project manager",
+          "chair": false
+        },
+        {
+          "seat": 48,
+          "name": "Tariq Chen",
+          "role": "Contracts and SOW specialist",
+          "chair": false
+        },
+        {
+          "seat": 49,
+          "name": "Ananya Petrov",
+          "role": "Procurement analyst",
+          "chair": false
+        },
+        {
+          "seat": 50,
+          "name": "Kwame Moreau",
+          "role": "Linguist (vague language)",
+          "chair": false
+        },
+        {
+          "seat": 51,
+          "name": "Noor Kowalski",
+          "role": "Hinglish and code-mixing researcher",
+          "chair": false
+        },
+        {
+          "seat": 52,
+          "name": "Aarav Larsen",
+          "role": "Product manager",
+          "chair": false
+        },
+        {
+          "seat": 53,
+          "name": "Amara Novak",
+          "role": "Hackathon judge",
+          "chair": false
+        },
+        {
+          "seat": 54,
+          "name": "Wei Varga",
+          "role": "Technical writer",
+          "chair": false
+        },
+        {
+          "seat": 55,
+          "name": "Chloe Weber",
+          "role": "Acceptance-criteria tester",
+          "chair": false
+        },
+        {
+          "seat": 56,
+          "name": "Rohan Silva",
+          "role": "Data annotator",
+          "chair": false
+        },
+        {
+          "seat": 57,
+          "name": "Tara Holm",
+          "role": "Prompt engineer",
+          "chair": false
+        },
+        {
+          "seat": 58,
+          "name": "Kofi Lindqvist",
+          "role": "Statistician",
+          "chair": false
+        },
+        {
+          "seat": 59,
+          "name": "Priya Duarte",
+          "role": "Client-services lead",
+          "chair": false
+        },
+        {
+          "seat": 60,
+          "name": "Arjun Banerjee",
+          "role": "Scope-creep coach",
+          "chair": false
+        }
+      ]
+    },
+    {
+      "id": "usability",
+      "name": "User-friendliness",
+      "focus": "A first-time user finishes the job without help",
+      "seats": [
+        {
+          "seat": 61,
+          "name": "Yara Iyer",
+          "role": "UX researcher (chair)",
+          "chair": true
+        },
+        {
+          "seat": 62,
+          "name": "Sami Adeyemi",
+          "role": "Usability tester",
+          "chair": false
+        },
+        {
+          "seat": 63,
+          "name": "Asha Mehta",
+          "role": "Accessibility auditor (WCAG 2.2)",
+          "chair": false
+        },
+        {
+          "seat": 64,
+          "name": "Hiro Mensah",
+          "role": "Screen-reader user",
+          "chair": false
+        },
+        {
+          "seat": 65,
+          "name": "Nadia Joshi",
+          "role": "Keyboard-only user",
+          "chair": false
+        },
+        {
+          "seat": 66,
+          "name": "Felix Rao",
+          "role": "Cognitive-load specialist",
+          "chair": false
+        },
+        {
+          "seat": 67,
+          "name": "Ishita Brandt",
+          "role": "Onboarding designer",
+          "chair": false
+        },
+        {
+          "seat": 68,
+          "name": "Vikram Qureshi",
+          "role": "Plain-language content designer",
+          "chair": false
+        },
+        {
+          "seat": 69,
+          "name": "Freya Tanaka",
+          "role": "Mobile-first UX designer",
+          "chair": false
+        },
+        {
+          "seat": 70,
+          "name": "Ravi Nair",
+          "role": "Non-native English user",
+          "chair": false
+        },
+        {
+          "seat": 71,
+          "name": "Elif Osei",
+          "role": "First-time freelancer",
+          "chair": false
+        },
+        {
+          "seat": 72,
+          "name": "Omar Haddad",
+          "role": "Small-business owner",
+          "chair": false
+        },
+        {
+          "seat": 73,
+          "name": "Mina Sato",
+          "role": "Senior user",
+          "chair": false
+        },
+        {
+          "seat": 74,
+          "name": "Emil Costa",
+          "role": "Time-pressed agency PM",
+          "chair": false
+        },
+        {
+          "seat": 75,
+          "name": "Meera Kapoor",
+          "role": "Customer-support lead",
+          "chair": false
+        },
+        {
+          "seat": 76,
+          "name": "Jonas Ferreira",
+          "role": "Funnel analyst",
+          "chair": false
+        },
+        {
+          "seat": 77,
+          "name": "Ines Okafor",
+          "role": "Error-message writer",
+          "chair": false
+        },
+        {
+          "seat": 78,
+          "name": "Dev Chen",
+          "role": "Navigation specialist",
+          "chair": false
+        },
+        {
+          "seat": 79,
+          "name": "Clara Petrov",
+          "role": "Form-design specialist",
+          "chair": false
+        },
+        {
+          "seat": 80,
+          "name": "Kenji Moreau",
+          "role": "Service designer",
+          "chair": false
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "Where we do better",
+      "focus": "What we already do better, and what unique thing to add",
+      "seats": [
+        {
+          "seat": 81,
+          "name": "Lena Kowalski",
+          "role": "Product strategist (chair)",
+          "chair": true
+        },
+        {
+          "seat": 82,
+          "name": "Mateo Larsen",
+          "role": "Competitive analyst",
+          "chair": false
+        },
+        {
+          "seat": 83,
+          "name": "Zara Novak",
+          "role": "Innovation lead",
+          "chair": false
+        },
+        {
+          "seat": 84,
+          "name": "Lukas Varga",
+          "role": "Startup founder",
+          "chair": false
+        },
+        {
+          "seat": 85,
+          "name": "Leila Weber",
+          "role": "Early-stage investor",
+          "chair": false
+        },
+        {
+          "seat": 86,
+          "name": "Diego Silva",
+          "role": "Hackathon veteran",
+          "chair": false
+        },
+        {
+          "seat": 87,
+          "name": "Sofia Holm",
+          "role": "Growth marketer",
+          "chair": false
+        },
+        {
+          "seat": 88,
+          "name": "Tariq Lindqvist",
+          "role": "Freelancer community lead",
+          "chair": false
+        },
+        {
+          "seat": 89,
+          "name": "Ananya Duarte",
+          "role": "Creator-economy expert",
+          "chair": false
+        },
+        {
+          "seat": 90,
+          "name": "Kwame Banerjee",
+          "role": "Post-production lead",
+          "chair": false
+        },
+        {
+          "seat": 91,
+          "name": "Noor Iyer",
+          "role": "Brand strategist",
+          "chair": false
+        },
+        {
+          "seat": 92,
+          "name": "Aarav Adeyemi",
+          "role": "AI product manager",
+          "chair": false
+        },
+        {
+          "seat": 93,
+          "name": "Amara Mehta",
+          "role": "Pricing strategist",
+          "chair": false
+        },
+        {
+          "seat": 94,
+          "name": "Wei Mensah",
+          "role": "Developer advocate",
+          "chair": false
+        },
+        {
+          "seat": 95,
+          "name": "Chloe Joshi",
+          "role": "Trust and safety lead",
+          "chair": false
+        },
+        {
+          "seat": 96,
+          "name": "Rohan Rao",
+          "role": "Evaluation scientist",
+          "chair": false
+        },
+        {
+          "seat": 97,
+          "name": "Tara Brandt",
+          "role": "Solutions architect",
+          "chair": false
+        },
+        {
+          "seat": 98,
+          "name": "Kofi Qureshi",
+          "role": "Design-thinking facilitator",
+          "chair": false
+        },
+        {
+          "seat": 99,
+          "name": "Priya Tanaka",
+          "role": "Customer-success lead",
+          "chair": false
+        },
+        {
+          "seat": 100,
+          "name": "Arjun Nair",
+          "role": "Roadmap planner",
+          "chair": false
+        }
+      ]
+    }
+  ],
+  "judges": [
+    {
+      "id": "J1",
+      "name": "Web freelancer",
+      "persona": "Freelance web developer who gets short, vague website requests on WhatsApp"
+    },
+    {
+      "id": "J2",
+      "name": "Creator",
+      "persona": "Instagram creator who gets brand sponsorship DMs"
+    },
+    {
+      "id": "J3",
+      "name": "Video editor",
+      "persona": "Video editor who gets post-production requests with raw footage"
+    },
+    {
+      "id": "J4",
+      "name": "Brand designer",
+      "persona": "Designer who gets logo, identity and pitch-deck requests"
+    },
+    {
+      "id": "J5",
+      "name": "Agency PM",
+      "persona": "Agency project manager with long emails, many features and contradictions"
+    },
+    {
+      "id": "J6",
+      "name": "Hinglish client",
+      "persona": "Small Indian business writing in Hinglish and mixed English"
+    },
+    {
+      "id": "J7",
+      "name": "Security tester",
+      "persona": "Tries prompt injection, HTML and script payloads, personal data"
+    },
+    {
+      "id": "J8",
+      "name": "Edge-case tester",
+      "persona": "Empty, too short, too long, emoji-only and not-a-project inputs"
+    },
+    {
+      "id": "J9",
+      "name": "Precise client",
+      "persona": "Fully specified requests: few questions, most items confirmed"
+    },
+    {
+      "id": "J10",
+      "name": "Hackathon judge",
+      "persona": "Checks the problem statement's own examples and rules"
+    }
+  ]
+}

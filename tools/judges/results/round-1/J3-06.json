@@ -1,0 +1,739 @@
+{
+ "case": {
+  "label": "Corporate, around 3 min",
+  "text": "Need a corporate video for our annual meeting, professional, around 3 minutes, using our stock footage and logo. Two rounds of revisions.",
+  "lens": "video_editor",
+  "vague": [
+   "professional"
+  ],
+  "confirm": [
+   "Two rounds of revisions"
+  ]
+ },
+ "status": 200,
+ "ms": 7953,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "6 questions",
+   "project type video_editor",
+   "vague \"professional\" flagged",
+   "\"Two rounds of revisions\" confirmed"
+  ],
+  "summary": "4 confirmed · 1 unclear · 5 missing · 6 questions · 8.0 s"
+ },
+ "result": {
+  "id": "6d6e5363-6879-4dd2-b18c-dbaf94663941",
+  "createdAt": "2026-12-05T14:04:05.036Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Need a corporate video for our annual meeting, professional, around 3 minutes, using our stock footage and logo. Two rounds of revisions.",
+  "lens": {
+   "requested": "auto",
+   "id": "video_editor",
+   "label": "Video Editing & Post-Production",
+   "briefTitle": "Post-production specification",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Corporate Video Post-Production",
+   "summary": "The client requests a corporate video for an annual meeting that is professional and around 3 minutes long, using their stock footage and logo with two rounds of revisions included.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Corporate video for annual meeting",
+     "detail": "Need a corporate video for our annual meeting",
+     "evidence": [
+      {
+       "quote": "Need a corporate video for our annual meeting",
+       "spans": [
+        {
+         "start": 0,
+         "end": 45
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Professional video style",
+     "detail": "The video should be professional.",
+     "evidence": [
+      {
+       "quote": "professional",
+       "spans": [
+        {
+         "start": 47,
+         "end": 59
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify what specific visual style, pacing, and tone are expected for a professional corporate video.",
+     "field": "design_direction",
+     "whyItMatters": "Without a clear style direction, the editor's first cut may miss the client's expectations for a professional look.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Misinterpreting the professional tone can lead to extensive rework during revision rounds."
+     },
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Video duration of approximately 3 minutes",
+     "detail": "around 3 minutes",
+     "evidence": [
+      {
+       "quote": "around 3 minutes",
+       "spans": [
+        {
+         "start": 61,
+         "end": 77
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "client_responsibility",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Provide stock footage and logo",
+     "detail": "using our stock footage and logo",
+     "evidence": [
+      {
+       "quote": "using our stock footage and logo",
+       "spans": [
+        {
+         "start": 79,
+         "end": 111
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "acceptance",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Two rounds of revisions",
+     "detail": "Two rounds of revisions.",
+     "evidence": [
+      {
+       "quote": "Two rounds of revisions",
+       "spans": [
+        {
+         "start": 113,
+         "end": 136
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Deadline",
+     "detail": "No deadline has been specified for the project.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the date when the final video must be delivered.",
+     "field": "deadline",
+     "whyItMatters": "A deadline is required to schedule editing work and ensure completion before the annual meeting.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 3
+      },
+      "score": 0.7,
+      "level": "low",
+      "rationale": "Without a target date, it is impossible to plan the production schedule or guarantee delivery for the meeting."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Budget",
+     "detail": "No budget has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the financial budget allocated for this video editing project.",
+     "field": "budget",
+     "whyItMatters": "Knowing the budget helps align the scope of post-production work and resource allocation.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Lack of a budget makes it difficult to determine whether the requested scope and revisions fit within financial expectations."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Aspect ratio and resolution",
+     "detail": "No aspect ratio or resolution has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the target aspect ratio and resolution for the final video output.",
+     "field": "platform",
+     "whyItMatters": "The display format for the annual meeting venue dictates the correct aspect ratio and resolution to prevent cropping or scaling issues.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Editing in the wrong aspect ratio requires re-framing all footage."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Music licensing",
+     "detail": "No information regarding background music or licensing has been provided.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify who supplies and licenses the background music for the video.",
+     "field": "asset_owner",
+     "whyItMatters": "Music selection and licensing rights are necessary to legally and creatively complete the video edit.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 0,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.5,
+      "level": "medium",
+      "rationale": "Adding music late in the edit or dealing with licensing issues can delay final delivery."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "client_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Source footage delivery method",
+     "detail": "No method for transferring the stock footage and logo has been stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify how the client will deliver the stock footage and logo files.",
+     "field": "responsibilities",
+     "whyItMatters": "An efficient file transfer method is needed to begin the editing work without delays.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.9,
+      "level": "low",
+      "rationale": "Unclear transfer methods can delay project kick-off."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R6",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "The corporate video production depends on having a set deadline to ensure it is finished before the annual meeting.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Corporate Video Post-Production",
+    "isWorkingTitle": true
+   },
+   "overview": "The project requires creating a corporate video for an annual meeting, with a duration of approximately 3 minutes. The client will provide stock footage and a logo, and the project includes two rounds of revisions. No other specifications, design details, deadlines, or budgets are currently confirmed.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Corporate video for annual meeting",
+     "detail": "Need a corporate video for our annual meeting",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Video duration of approximately 3 minutes",
+     "detail": "around 3 minutes",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Provide stock footage and logo",
+     "detail": "using our stock footage and logo",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Two rounds of revisions",
+     "detail": "Two rounds of revisions.",
+     "sourceIds": [
+      "R5"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Corporate video for annual meeting",
+       "detail": "Need a corporate video for our annual meeting",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R2",
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Video duration of approximately 3 minutes",
+       "detail": "around 3 minutes",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R8"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Provide stock footage and logo",
+       "detail": "using our stock footage and logo",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [
+      "R10"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [
+      {
+       "id": "R5",
+       "text": "Two rounds of revisions",
+       "detail": "Two rounds of revisions.",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R2",
+     "kind": "unclear"
+    },
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the final video should be delivered in standard 1080p Full HD at a 16:9 aspect ratio.",
+     "reason": "Required to begin editing and rendering the project without a specified target format.",
+     "relatedIds": [
+      "R8"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the client will provide royalty-free background music or cover the licensing costs.",
+     "reason": "Needed to determine whether the editor needs to source and purchase licensed music tracks.",
+     "relatedIds": [
+      "R9"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A3",
+     "text": "Assume a standard cloud storage link (such as Google Drive or Dropbox) will be used to transfer the source files.",
+     "reason": "Necessary for planning the file ingestion workflow.",
+     "relatedIds": [
+      "R10"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R6",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Video duration of approximately 3 minutes",
+    "detail": "around 3 minutes",
+    "sourceId": "R3",
+    "sourceQuote": "around 3 minutes",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What target aspect ratio and resolution do you require for the final video output?",
+    "group": "critical",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Could you clarify what specific visual style, pacing, and tone are expected for the video?",
+    "group": "design_content",
+    "relatedIds": [
+     "R2"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Who will supply and license the background music for the video?",
+    "group": "design_content",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Could you specify the date when the final video must be delivered?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What is the financial budget allocated for this video editing project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "How will you deliver the stock footage and logo files to us?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 32,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.56,
+     "contribution": 16.8,
+     "explanation": "4 confirmed vs 6 open item(s) (impact-weighted 3.1).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "1 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0.33,
+     "contribution": 4.95,
+     "explanation": "1 confirmed vs 2 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 10,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 4,
+    "unclear": 1,
+    "missing": 5,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 7951,
+   "timings": {
+    "extractionMs": 5388,
+    "communicationMs": 2560
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2248,
+     "outputTokens": 1886,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 921,
+     "outputTokens": 545,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

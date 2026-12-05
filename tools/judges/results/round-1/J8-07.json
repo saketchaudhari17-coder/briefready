@@ -1,0 +1,25 @@
+{
+ "case": {
+  "label": "Unknown project type",
+  "text": "Fix the leaking tap in our office kitchen please.",
+  "domain": "plumbing",
+  "status": 400
+ },
+ "status": 400,
+ "ms": 5,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 400",
+   "clear error: \"Field \"domain\" must be one of: auto, web_dev, creator, video_editor, designer.\""
+  ]
+ },
+ "result": {
+  "error": {
+   "code": "INVALID_INPUT",
+   "message": "Field \"domain\" must be one of: auto, web_dev, creator, video_editor, designer.",
+   "retryable": false
+  }
+ }
+}

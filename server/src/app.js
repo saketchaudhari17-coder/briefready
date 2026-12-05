@@ -10,12 +10,15 @@ export function createApp() {
   const app = express();
 
   app.disable('x-powered-by');
+  // On Vercel the request arrives through Vercel's proxy: take the user's IP from X-Forwarded-For so the
+  // rate limit counts each user separately. Locally only loopback proxies are trusted (no spoofing).
+  app.set('trust proxy', process.env.VERCEL ? true : 'loopback');
   app.use(
     cors((req, cb) => {
       const origin = req.get('origin');
       // Allow non-browser requests (no Origin), this server's own page, and listed origins.
       if (!origin || isSameOrigin(req) || config.clientOrigins.includes(origin)) {
-        return cb(null, { origin: true, allowedHeaders: ['Content-Type', 'x-api-key'] });
+        return cb(null, { origin: true, allowedHeaders: ['Content-Type', 'x-api-key', 'Authorization'] });
       }
       return cb(new Error('Origin not allowed by CORS'));
     }),

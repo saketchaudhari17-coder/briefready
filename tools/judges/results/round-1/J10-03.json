@@ -1,0 +1,891 @@
+{
+ "case": {
+  "label": "App's own yoga example",
+  "text": "Hi! We run a yoga studio in Pune. Build us a modern website quickly with a login system and a professional design. We have a 20 day deadline and ₹2,00,000 budget. Members should be able to book classes. Make it look premium, like the big fitness brands.",
+  "vague": [
+   "modern",
+   "premium"
+  ],
+  "confirm": [
+   "login system",
+   "20 day deadline",
+   "₹2,00,000"
+  ],
+  "askSoft": [
+   "content_owner"
+  ]
+ },
+ "status": 200,
+ "ms": 9863,
+ "check": {
+  "fail": [],
+  "warn": [
+   "assumption names React, which the client never mentioned",
+   "content_owner not asked"
+  ],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "6 questions",
+   "vague \"modern\" flagged",
+   "vague \"premium\" flagged",
+   "\"login system\" confirmed",
+   "\"20 day deadline\" confirmed",
+   "\"₹2,00,000\" confirmed"
+  ],
+  "summary": "5 confirmed · 4 unclear · 4 missing · 6 questions · 9.9 s"
+ },
+ "result": {
+  "id": "aeed5bf7-e3e0-4f64-ab04-2c91969e0379",
+  "createdAt": "2026-12-05T13:59:47.850Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Hi! We run a yoga studio in Pune. Build us a modern website quickly with a login system and a professional design. We have a 20 day deadline and ₹2,00,000 budget. Members should be able to book classes. Make it look premium, like the big fitness brands.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Yoga Studio Website",
+   "summary": "A yoga studio in Pune requests a website built within a 20-day deadline and a budget of ₹2,00,000. The site needs a login system, class booking functionality, and a modern, professional, premium design resembling major fitness brands.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Build a yoga studio website",
+     "detail": "The client wants a website built for their yoga studio located in Pune.",
+     "evidence": [
+      {
+       "quote": "Build us a modern website",
+       "spans": [
+        {
+         "start": 34,
+         "end": 59
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Login system",
+     "detail": "The website must include a login system.",
+     "evidence": [
+      {
+       "quote": "login system",
+       "spans": [
+        {
+         "start": 75,
+         "end": 87
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "20 day deadline",
+     "detail": "The project has a strict 20-day deadline.",
+     "evidence": [
+      {
+       "quote": "20 day deadline",
+       "spans": [
+        {
+         "start": 125,
+         "end": 140
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "₹2,00,000 budget",
+     "detail": "The client has allocated a budget of ₹2,00,000.",
+     "evidence": [
+      {
+       "quote": "₹2,00,000 budget",
+       "spans": [
+        {
+         "start": 145,
+         "end": 161
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Member class booking",
+     "detail": "Members must be able to book classes through the platform.",
+     "evidence": [
+      {
+       "quote": "Members should be able to book classes",
+       "spans": [
+        {
+         "start": 163,
+         "end": 201
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Modern design",
+     "detail": "The client requested a modern website.",
+     "evidence": [
+      {
+       "quote": "modern",
+       "spans": [
+        {
+         "start": 45,
+         "end": 51
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify what specific design elements or layouts are expected for the modern aesthetic.",
+     "field": "design_direction",
+     "whyItMatters": "Without specific visual direction, the design may not match the client's subjective expectations of modern.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Misunderstanding the modern design direction can lead to costly and time-consuming UI revisions close to the deadline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Quickly",
+     "detail": "The client wants the website built quickly.",
+     "evidence": [
+      {
+       "quote": "quickly",
+       "spans": [
+        {
+         "start": 60,
+         "end": 67
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm if there are intermediate milestones in addition to the 20-day final deadline.",
+     "field": "deadline",
+     "whyItMatters": "Ambiguity around speed expectations can misalign phased deliveries against the 20-day limit.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 0.65,
+      "level": "low",
+      "rationale": "Unclear milestone pacing can cause bottlenecks during the tight 20-day schedule."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Professional design",
+     "detail": "The client wants a professional design.",
+     "evidence": [
+      {
+       "quote": "professional design",
+       "spans": [
+        {
+         "start": 94,
+         "end": 113
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify what constitutes professional styling for this brand.",
+     "field": "design_direction",
+     "whyItMatters": "Vague quality standards make it difficult to satisfy the client's final aesthetic approval.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 0.9,
+      "level": "low",
+      "rationale": "A subjective professional standard risks layout rejection during final review."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Premium look like big fitness brands",
+     "detail": "The site should look premium, like the big fitness brands.",
+     "evidence": [
+      {
+       "quote": "Make it look premium, like the big fitness brands",
+       "spans": [
+        {
+         "start": 203,
+         "end": 252
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Identify specific reference websites or exact visual guidelines of fitness brands to emulate.",
+     "field": "design_direction",
+     "whyItMatters": "Comparing to broad categories leaves too much room for interpretation regarding branding and UI complexity.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Attempting to guess the exact brand benchmarks without examples risks extensive design rework."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "page",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number of pages or screens",
+     "detail": "No specific page count or screen inventory has been provided.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Provide the exact number and list of pages or screens required for the website.",
+     "field": "scope_size",
+     "whyItMatters": "The total page count directly determines the workload required to meet the 20-day deadline.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 2,
+       "deliveryRisk": 3
+      },
+      "score": 2.75,
+      "level": "high",
+      "rationale": "Without knowing the page count, estimating whether the scope fits within 20 days is impossible."
+     },
+     "flags": []
+    },
+    {
+     "id": "R11",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Tech stack or platform",
+     "detail": "No specific technology stack or development platform has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State if there is a preferred tech stack, CMS, or framework to use.",
+     "field": "tech_stack",
+     "whyItMatters": "Choosing the wrong technology can stall development and impede meeting the rapid 20-day delivery window.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.65,
+      "level": "high",
+      "rationale": "Selecting an unapproved or inefficient tech stack late in the project will threaten the 20-day timeline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R12",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Hosting and domain provider",
+     "detail": "It is not specified who provides and configures the hosting and domain.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify who will purchase, configure, and pay for hosting and domain services.",
+     "field": "hosting",
+     "whyItMatters": "Deployment environment decisions must be made early to ensure the site can go live smoothly.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Unassigned hosting responsibilities can delay deployment at the end of the 20-day schedule."
+     },
+     "flags": []
+    },
+    {
+     "id": "R13",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Authentication mechanism",
+     "detail": "The login system requirements or methods are not specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify how users should authenticate (e.g., email/password, social logins, OTP).",
+     "field": "authentication",
+     "whyItMatters": "Different authentication methods carry varying implementation complexities that impact the short development window.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Building the wrong authentication flow will require rework and risk missing the delivery date."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R5",
+     "to": "R2",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Class booking requires members to be logged into their accounts to execute bookings.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Yoga Studio Website",
+    "isWorkingTitle": true
+   },
+   "overview": "The client wants a website built for their yoga studio located in Pune with a budget of ₹2,00,000 and a strict 20-day deadline. The platform must include a login system and member class booking functionality.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Build a yoga studio website",
+     "detail": "The client wants a website built for their yoga studio located in Pune.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Login system",
+     "detail": "The website must include a login system.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "20 day deadline",
+     "detail": "The project has a strict 20-day deadline.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "₹2,00,000 budget",
+     "detail": "The client has allocated a budget of ₹2,00,000.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Member class booking",
+     "detail": "Members must be able to book classes through the platform.",
+     "sourceIds": [
+      "R5"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Build a yoga studio website",
+       "detail": "The client wants a website built for their yoga studio located in Pune.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Login system",
+       "detail": "The website must include a login system.",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Member class booking",
+       "detail": "Members must be able to book classes through the platform.",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [
+      "R10"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R6",
+      "R7",
+      "R8",
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R11",
+      "R12",
+      "R13"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R10"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R4",
+       "text": "₹2,00,000 budget",
+       "detail": "The client has allocated a budget of ₹2,00,000.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R3",
+       "text": "20 day deadline",
+       "detail": "The project has a strict 20-day deadline.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R11",
+     "kind": "missing"
+    },
+    {
+     "id": "R13",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "unclear"
+    },
+    {
+     "id": "R9",
+     "kind": "unclear"
+    },
+    {
+     "id": "R12",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "unclear"
+    },
+    {
+     "id": "R7",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume a standard tech stack such as React and Node.js with a relational database will be used unless specified otherwise.",
+     "reason": "Required to begin development without a specified tech stack or platform.",
+     "relatedIds": [
+      "R11"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume standard email and password authentication will be implemented for the login system.",
+     "reason": "Needed to start building the login system without specific authentication mechanism details.",
+     "relatedIds": [
+      "R13"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A3",
+     "text": "Assume the client will provide their own hosting and domain accounts, and developers will deploy to them.",
+     "reason": "Required to plan the deployment phase since hosting and domain responsibilities are unspecified.",
+     "relatedIds": [
+      "R12"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R5",
+     "to": "R2",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Login system",
+    "detail": "The website must include a login system.",
+    "sourceId": "R2",
+    "sourceQuote": "login system",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Member class booking",
+    "detail": "Members must be able to book classes through the platform.",
+    "sourceId": "R5",
+    "sourceQuote": "Members should be able to book classes",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Could you provide the exact number and list of pages or screens required for the website?",
+    "group": "critical",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Is there a preferred tech stack, CMS, or framework to use for this project?",
+    "group": "critical",
+    "relatedIds": [
+     "R11"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "How should users authenticate, such as via email/password, social logins, or OTP?",
+    "group": "critical",
+    "relatedIds": [
+     "R13"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Who will purchase, configure, and pay for hosting and domain services?",
+    "group": "functional",
+    "relatedIds": [
+     "R12"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Could you identify specific reference websites or exact visual guidelines of fitness brands to emulate for the modern and professional design?",
+    "group": "design_content",
+    "relatedIds": [
+     "R6",
+     "R9",
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "Are there any intermediate milestones or review dates in addition to the 20-day final deadline?",
+    "group": "design_content",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 38,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.48,
+     "contribution": 14.4,
+     "explanation": "5 confirmed vs 8 open item(s) (impact-weighted 5.4).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "A timeline is stated but 1 timeline question(s) remain.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 3 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 13,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 5,
+    "unclear": 4,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 9861,
+   "timings": {
+    "extractionMs": 6576,
+    "communicationMs": 3284
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2287,
+     "outputTokens": 2521,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1053,
+     "outputTokens": 568,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

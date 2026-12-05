@@ -1,0 +1,1847 @@
+{
+  "round": 4,
+  "phase": 7,
+  "phases": [
+    "Capture the site",
+    "Panels review",
+    "Judges test (100 runs)",
+    "Debate and verdict",
+    "Fixes",
+    "Re-test",
+    "Sign-off"
+  ],
+  "log": [
+    {
+      "t": "2026-12-05T13:39:53.615Z",
+      "who": "Clerk",
+      "text": "Phase: Capture the site"
+    },
+    {
+      "t": "2026-12-05T13:39:53.702Z",
+      "who": "Chair",
+      "text": "Council convened: 5 panels of 20 seats and 10 judges. Reading the teammate's prototype and our live site first."
+    },
+    {
+      "t": "2026-12-05T13:40:30.010Z",
+      "who": "Clerk",
+      "text": "Local engine started with the live model settings (flash-lite, flash fallback). Capturing every screen of the site for the panels."
+    },
+    {
+      "t": "2026-12-05T13:43:16.542Z",
+      "who": "Clerk",
+      "text": "Phase: Panels review"
+    },
+    {
+      "t": "2026-12-05T13:43:16.616Z",
+      "who": "Clerk",
+      "text": "Site captured: landing, sign-in, progress, all four workspace stages, phone view, raw engine output. Briefing pack handed to the five panels."
+    },
+    {
+      "t": "2026-12-05T13:47:53.533Z",
+      "who": "Clerk",
+      "text": "Session paused: usage limit reached. Panels keep writing their findings here; the judges' 100 test cases are written (tools/judges/cases.mjs), the runner is not written yet."
+    },
+    {
+      "t": "2026-12-05T13:53:05.531Z",
+      "who": "Clerk",
+      "text": "Phase: Judges test (100 runs)"
+    },
+    {
+      "t": "2026-12-05T13:53:05.622Z",
+      "who": "Clerk",
+      "text": "Judges' harness verified on the edge-case judge (round 0). Round 1: all 10 judges, 100 runs, paced for the free-tier key."
+    },
+    {
+      "t": "2026-12-05T13:56:02.634Z",
+      "who": "Clerk",
+      "text": "Phase: Debate and verdict"
+    },
+    {
+      "t": "2026-12-05T13:56:02.684Z",
+      "who": "Chair",
+      "text": "Debate closed. Chair ruled on all 56 issues: 50 accepted, 6 rejected (with reasons)."
+    },
+    {
+      "t": "2026-12-05T13:56:02.734Z",
+      "who": "Clerk",
+      "text": "D1: accepted (Workspace frame thinned to a hairline in report view; landing keeps the brass.)"
+    },
+    {
+      "t": "2026-12-05T13:56:02.784Z",
+      "who": "Clerk",
+      "text": "D2: accepted (One colour per status everywhere: Missing = rust.)"
+    },
+    {
+      "t": "2026-12-05T13:56:02.835Z",
+      "who": "Clerk",
+      "text": "D3: accepted (Stage 4 Export PDF prints the brief only, with full field text.)"
+    },
+    {
+      "t": "2026-12-05T13:56:02.882Z",
+      "who": "Clerk",
+      "text": "D4: accepted (Each status gets its own underline style, which survives printing.)"
+    },
+    {
+      "t": "2026-12-05T13:56:02.929Z",
+      "who": "Clerk",
+      "text": "D5: accepted (Contradictory \"% brief readiness\" removed.)"
+    },
+    {
+      "t": "2026-12-05T13:56:02.979Z",
+      "who": "Clerk",
+      "text": "D6: accepted (Phone hero shortened so the request box is reached sooner.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.027Z",
+      "who": "Clerk",
+      "text": "D7: accepted (Seconds counter hidden from screen readers.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.078Z",
+      "who": "Clerk",
+      "text": "D8: accepted (Video loads lazily; reduced motion and data saver get a still version.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.130Z",
+      "who": "Clerk",
+      "text": "D9: accepted (Faint text colour raised above 4.5:1.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.184Z",
+      "who": "Clerk",
+      "text": "D10: accepted (Example buttons use the body font.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.232Z",
+      "who": "Clerk",
+      "text": "D11: accepted (Design-system doc rewritten from the real tokens.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.284Z",
+      "who": "Clerk",
+      "text": "D12: accepted (Pills use the app palette; Guest shown as plain text.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.335Z",
+      "who": "Clerk",
+      "text": "D13: rejected (You asked for pills that fill in a sample. Kept, but the hint now says so (see U9).)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.383Z",
+      "who": "Clerk",
+      "text": "F1: accepted (Rules-only quick check of the user's own text when the AI is down or busy.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.433Z",
+      "who": "Clerk",
+      "text": "F2: accepted (trust proxy, validate before counting, Retry-After.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.495Z",
+      "who": "Clerk",
+      "text": "F3: accepted (Time limits on /suggest and /extract.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.548Z",
+      "who": "Clerk",
+      "text": "F4: accepted (\"Clear history on this browser\" added.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.601Z",
+      "who": "Clerk",
+      "text": "F5: accepted (Emails and phone numbers masked before the AI call.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.652Z",
+      "who": "Clerk",
+      "text": "F6: accepted (Smoke test for lens.js request hook.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.701Z",
+      "who": "Clerk",
+      "text": "F7: accepted (nosniff, Referrer-Policy and frame-ancestors headers (no CSP yet: Firebase sign-in).)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.758Z",
+      "who": "Clerk",
+      "text": "F8: accepted (Type errors get their own message.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.806Z",
+      "who": "Clerk",
+      "text": "F9: accepted (Authorization header allowed; docs say the engine is open but rate-limited.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.857Z",
+      "who": "Clerk",
+      "text": "F10: accepted (Only visible fields re-measured.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.908Z",
+      "who": "Clerk",
+      "text": "A1: accepted (Web checks now ask pages, what the site must do and who provides the content.)"
+    },
+    {
+      "t": "2026-12-05T13:56:03.963Z",
+      "who": "Clerk",
+      "text": "A2: accepted (Login, stack and hosting asked only when the request gives a reason. Re-evaluated.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.013Z",
+      "who": "Clerk",
+      "text": "A3: accepted (Assumptions naming tools the client never named are dropped.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.064Z",
+      "who": "Clerk",
+      "text": "A4: accepted (Vague words in the overview and details are marked \"(to be confirmed)\"; titles cleaned.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.116Z",
+      "who": "Clerk",
+      "text": "A5: accepted (An open deadline with no confirmed date is always asked first.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.168Z",
+      "who": "Clerk",
+      "text": "A6: accepted (Budget without a currency gets a question.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.217Z",
+      "who": "Clerk",
+      "text": "A7: rejected (Shortening failed quotes risks confirming fragments like \"Build a\"; unsupported-confirmed must stay 0%.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.265Z",
+      "who": "Clerk",
+      "text": "A8: accepted (Checklist includes the confirmed objective.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.319Z",
+      "who": "Clerk",
+      "text": "A9: accepted (Optional questions for \"definition of done\" and responsibilities when nothing says them.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.368Z",
+      "who": "Clerk",
+      "text": "A10: accepted (Lens rule: name only the part that is not stated.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.418Z",
+      "who": "Clerk",
+      "text": "A11: rejected (Model behaviour, low impact; the question is already marked low priority.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.473Z",
+      "who": "Clerk",
+      "text": "U1: accepted (Guests are remembered; the dialog leads with \"Continue without signing in\".)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.524Z",
+      "who": "Clerk",
+      "text": "U2: accepted (Questions copy as a ready-to-send message (email or WhatsApp).)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.575Z",
+      "who": "Clerk",
+      "text": "U3: accepted (Impact tags folded away; readiness shown once in words.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.628Z",
+      "who": "Clerk",
+      "text": "U4: accepted (Stage 1 shows the client's quote; AI summary labelled as such.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.680Z",
+      "who": "Clerk",
+      "text": "U5: accepted (Dialog takes focus and keeps Tab inside.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.731Z",
+      "who": "Clerk",
+      "text": "U6: accepted (Same fix as D7.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.780Z",
+      "who": "Clerk",
+      "text": "U7: accepted (Stage labels visible on phones.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.835Z",
+      "who": "Clerk",
+      "text": "U8: accepted (Plain-language rule for client questions; plain error messages.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.884Z",
+      "who": "Clerk",
+      "text": "U9: accepted (Hint says that picking a type fills an example when the box is empty.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.934Z",
+      "who": "Clerk",
+      "text": "U10: accepted (Same fix as D6 and D8.)"
+    },
+    {
+      "t": "2026-12-05T13:56:04.986Z",
+      "who": "Clerk",
+      "text": "U11: accepted (Screen readers get all four steps.)"
+    },
+    {
+      "t": "2026-12-05T13:56:05.034Z",
+      "who": "Clerk",
+      "text": "U12: accepted (Hint under 20 characters.)"
+    },
+    {
+      "t": "2026-12-05T13:56:05.085Z",
+      "who": "Clerk",
+      "text": "U13: accepted (Same fix as D9.)"
+    },
+    {
+      "t": "2026-12-05T13:56:05.135Z",
+      "who": "Clerk",
+      "text": "E1: accepted (Hinglish vague words in the lens rules and in the quick check.)"
+    },
+    {
+      "t": "2026-12-05T13:56:05.187Z",
+      "who": "Clerk",
+      "text": "E2: accepted (Terms guard: risky terms (unlimited revisions, payment after launch...) flagged with a polite reply.)"
+    },
+    {
+      "t": "2026-12-05T13:56:05.239Z",
+      "who": "Clerk",
+      "text": "E3: accepted (Same fix as F5.)"
+    },
+    {
+      "t": "2026-12-05T13:56:05.288Z",
+      "who": "Clerk",
+      "text": "E4: accepted (New brief sections: Content and assets, Out of scope.)"
+    },
+    {
+      "t": "2026-12-05T13:56:05.339Z",
+      "who": "Clerk",
+      "text": "E5: accepted (README rewritten; the pre-built bundle disclosed plainly.)"
+    },
+    {
+      "t": "2026-12-05T13:56:05.389Z",
+      "who": "Clerk",
+      "text": "E6: accepted (Same fix as F1.)"
+    },
+    {
+      "t": "2026-12-05T13:56:05.439Z",
+      "who": "Clerk",
+      "text": "E7: accepted (Same fix as U2.)"
+    },
+    {
+      "t": "2026-12-05T13:56:05.491Z",
+      "who": "Clerk",
+      "text": "E8: rejected (Panel vote 9-11: the second AI call is what lifts question relevance.)"
+    },
+    {
+      "t": "2026-12-05T13:56:05.538Z",
+      "who": "Clerk",
+      "text": "E9: rejected (Not verified in our UI; edited fields already show as edited.)"
+    },
+    {
+      "t": "2026-12-05T14:16:37.639Z",
+      "who": "Clerk",
+      "text": "Phase: Fixes"
+    },
+    {
+      "t": "2026-12-05T14:16:37.708Z",
+      "who": "Chair",
+      "text": "Judges round 1 (old engine): 94 of 100 runs passed, 6 failed, 46 warnings. Chair turns them into findings."
+    },
+    {
+      "t": "2026-12-05T14:16:37.839Z",
+      "who": "Clerk",
+      "text": "T1: fixed (Vague-word guard on the website path: an always-vague word becomes its own Unclear point; the confirmed part stays confirmed. \"simple HTML\" excluded (a technology choice).)"
+    },
+    {
+      "t": "2026-12-05T14:16:37.973Z",
+      "who": "Clerk",
+      "text": "T2: fixed (Budget check: differing figures with a limit or stretch word become a conflict (two items) or an Unclear item (one item quoting both).)"
+    },
+    {
+      "t": "2026-12-05T14:16:38.113Z",
+      "who": "Clerk",
+      "text": "T3: fixed (Already accepted as A3: assumptions naming an unmentioned tool are dropped.)"
+    },
+    {
+      "t": "2026-12-05T14:16:38.243Z",
+      "who": "Clerk",
+      "text": "T4: fixed (Instructions are rewritten as questions (\"Could you specify ...?\"); plain-language rule for client questions.)"
+    },
+    {
+      "t": "2026-12-05T14:16:38.375Z",
+      "who": "Clerk",
+      "text": "T5: fixed (Harness fixed: each part is checked in order.)"
+    },
+    {
+      "t": "2026-12-05T14:16:38.528Z",
+      "who": "Clerk",
+      "text": "T6: fixed (Already accepted as F5: masked before both AI calls; the harness now checks the masking warning.)"
+    },
+    {
+      "t": "2026-12-05T14:16:38.603Z",
+      "who": "Clerk",
+      "text": "D1: fixed (council-fixes.css: calmer frame in report view.)"
+    },
+    {
+      "t": "2026-12-05T14:16:38.677Z",
+      "who": "Clerk",
+      "text": "D2: fixed (Bundle patch: Missing is rust.)"
+    },
+    {
+      "t": "2026-12-05T14:16:38.747Z",
+      "who": "Clerk",
+      "text": "D3: fixed (council-fixes.js/.css: Stage 4 prints the brief only, fields in full.)"
+    },
+    {
+      "t": "2026-12-05T14:16:38.823Z",
+      "who": "Clerk",
+      "text": "D4: fixed (council-fixes.css: solid / dashed / wavy underlines, kept in print.)"
+    },
+    {
+      "t": "2026-12-05T14:16:38.890Z",
+      "who": "Clerk",
+      "text": "D5: fixed (Bundle patch: \"% brief readiness\" removed.)"
+    },
+    {
+      "t": "2026-12-05T14:16:38.951Z",
+      "who": "Clerk",
+      "text": "D6: fixed (council-fixes.css: hero bullets hidden on phones.)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.020Z",
+      "who": "Clerk",
+      "text": "D7: fixed (Bundle patch: seconds counter aria-hidden.)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.088Z",
+      "who": "Clerk",
+      "text": "D8: fixed (engine-scroll.js: lazy video; static steps under reduced motion or data saver.)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.151Z",
+      "who": "Clerk",
+      "text": "D9: fixed (Faint text #9d927e.)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.223Z",
+      "who": "Clerk",
+      "text": "D10: fixed (Bundle patch: example buttons in the body font.)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.288Z",
+      "who": "Clerk",
+      "text": "D12: fixed (lens.css on brass tokens; Guest shown as plain text.)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.362Z",
+      "who": "Clerk",
+      "text": "F1: fixed (Rules-only quick check (server/src/ai/providers/rules.js).)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.428Z",
+      "who": "Clerk",
+      "text": "F2: fixed (rateLimit.js consume(), trust proxy, Retry-After.)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.493Z",
+      "who": "Clerk",
+      "text": "F3: fixed (Time limits on /suggest and /extract.)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.566Z",
+      "who": "Clerk",
+      "text": "F4: fixed (History panel: \"Clear history on this browser\".)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.636Z",
+      "who": "Clerk",
+      "text": "F5: fixed (server/src/ai/pii.js.)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.702Z",
+      "who": "Clerk",
+      "text": "F6: fixed (server/test/site-scripts.test.js.)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.769Z",
+      "who": "Clerk",
+      "text": "F7: fixed (vercel.json headers.)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.832Z",
+      "who": "Clerk",
+      "text": "F8: fixed (Type error message.)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.895Z",
+      "who": "Clerk",
+      "text": "F9: fixed (CORS allows Authorization.)"
+    },
+    {
+      "t": "2026-12-05T14:16:39.978Z",
+      "who": "Clerk",
+      "text": "F10: fixed (workspace-fixes.js: unchanged fields are not re-measured.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.047Z",
+      "who": "Clerk",
+      "text": "A1: fixed (Web lens: pages, what the site must do, who provides content.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.116Z",
+      "who": "Clerk",
+      "text": "A2: fixed (Login / stack / hosting only with a reason.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.188Z",
+      "who": "Clerk",
+      "text": "A3: fixed (validateAssumptions drops unnamed tools.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.258Z",
+      "who": "Clerk",
+      "text": "A4: fixed (honesty.js.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.329Z",
+      "who": "Clerk",
+      "text": "A5: fixed (Open deadline asked first.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.400Z",
+      "who": "Clerk",
+      "text": "A6: fixed (Currency question.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.466Z",
+      "who": "Clerk",
+      "text": "A8: fixed (Checklist includes the objective.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.533Z",
+      "who": "Clerk",
+      "text": "A9: fixed (Missing \"what counts as done\" added with its question.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.607Z",
+      "who": "Clerk",
+      "text": "A10: fixed (Lens rule: name only the part that is not stated.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.668Z",
+      "who": "Clerk",
+      "text": "U1: fixed (Guest remembered; dialog leads with trying it.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.741Z",
+      "who": "Clerk",
+      "text": "U2: fixed (Email copy by default; WhatsApp and plain list buttons.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.807Z",
+      "who": "Clerk",
+      "text": "U3: fixed (Impact details folded.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.879Z",
+      "who": "Clerk",
+      "text": "U4: fixed (Stage 1 shows the client quote.)"
+    },
+    {
+      "t": "2026-12-05T14:16:40.941Z",
+      "who": "Clerk",
+      "text": "U5: fixed (Dialog focus, Tab trap, Escape.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.024Z",
+      "who": "Clerk",
+      "text": "U6: fixed (Same as D7.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.101Z",
+      "who": "Clerk",
+      "text": "U7: fixed (Stage names on phones.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.165Z",
+      "who": "Clerk",
+      "text": "U8: fixed (Plain-language, same-language rule for client questions.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.229Z",
+      "who": "Clerk",
+      "text": "U9: fixed (Hint says a type fills an example.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.294Z",
+      "who": "Clerk",
+      "text": "U10: fixed (Same as D6 and D8.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.363Z",
+      "who": "Clerk",
+      "text": "U11: fixed (Screen-reader step list.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.426Z",
+      "who": "Clerk",
+      "text": "U12: fixed (Under-20-character hint.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.494Z",
+      "who": "Clerk",
+      "text": "U13: fixed (Same as D9.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.561Z",
+      "who": "Clerk",
+      "text": "E1: fixed (Hinglish vague words (lens rules, quick check, guard).)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.628Z",
+      "who": "Clerk",
+      "text": "E2: fixed (Terms guard card in Stage 2.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.693Z",
+      "who": "Clerk",
+      "text": "E3: fixed (Same as F5.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.759Z",
+      "who": "Clerk",
+      "text": "E4: fixed (Brief sections: Content and assets, Out of scope.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.828Z",
+      "who": "Clerk",
+      "text": "E6: fixed (Same as F1.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.900Z",
+      "who": "Clerk",
+      "text": "E7: fixed (Same as U2.)"
+    },
+    {
+      "t": "2026-12-05T14:16:41.965Z",
+      "who": "Chair",
+      "text": "Phase 5: 49 panel findings and 6 judge findings fixed. Engine tests: 75 pass."
+    },
+    {
+      "t": "2026-12-05T14:16:42.038Z",
+      "who": "Clerk",
+      "text": "Phase: Re-test"
+    },
+    {
+      "t": "2026-12-05T14:16:42.101Z",
+      "who": "Clerk",
+      "text": "Round 2 opened"
+    },
+    {
+      "t": "2026-12-05T14:16:42.171Z",
+      "who": "Clerk",
+      "text": "Round 2: judges re-run all 100 tests against the engine with every fix."
+    },
+    {
+      "t": "2026-12-05T14:21:12.623Z",
+      "who": "Clerk",
+      "text": "D11: fixed (docs/design-system.md rewritten from the live tokens, with measured contrast.)"
+    },
+    {
+      "t": "2026-12-05T14:21:12.737Z",
+      "who": "Clerk",
+      "text": "E5: fixed (README rewritten: site/ disclosed as a committed production build; patches, privacy, limits, roadmap.)"
+    },
+    {
+      "t": "2026-12-05T14:21:26.051Z",
+      "who": "Chair",
+      "text": "Round 2 council: each panel re-checks its own findings against the fixed code and raises anything the fixes broke."
+    },
+    {
+      "t": "2026-12-05T14:30:54.136Z",
+      "who": "Council clerk",
+      "text": "Round 2 opened: verifying every fixed finding against the code; server tests 75/75 pass (env -u GEMINI_API_KEY npm test); all 13 bundle patches present once, bundle parses."
+    },
+    {
+      "t": "2026-12-05T14:30:54.208Z",
+      "who": "Clerk",
+      "text": "D1: verified (council-fixes.css:16-23 html[data-view=report] article.brass-frame flatter gradient, no sheen (bundle sets dataset.view=r, frame rendered as article). Rivets/plaque kept.)"
+    },
+    {
+      "t": "2026-12-05T14:30:54.275Z",
+      "who": "Clerk",
+      "text": "D2: verified (Bundle: [`rust`,`Missing decisions...`]; engine-scroll.css chips use --color-patina/amber/rust; docs/design-system.md status table maps Missing=rust, Conflict=oxblood.)"
+    },
+    {
+      "t": "2026-12-05T14:30:54.341Z",
+      "who": "Clerk",
+      "text": "D3: reopened (Prints brief + blank pages: council-fixes.css:114-117 uses visibility:hidden, so Stages 1-3 (bundle Wd: `hidden print:block`) and the aside still take layout space; Stage 4 is absolute top:0 inside the position:relative .brass-frame article. Use display:none on the other stage sections/aside instead. Field print copies (beforeprint) are fine.)"
+    },
+    {
+      "t": "2026-12-05T14:30:54.416Z",
+      "who": "Clerk",
+      "text": "D4: verified (council-fixes.css:6-14 solid/dashed/wavy text-decoration on .mark-*, kept in @media print (decoration colour not overridden by the print colour rule); legend swatches too.)"
+    },
+    {
+      "t": "2026-12-05T14:30:54.491Z",
+      "who": "Clerk",
+      "text": "D5: verified (Bundle patch: \"decisions confirmed\" sentence no longer carries \"(i% brief readiness)\".)"
+    },
+    {
+      "t": "2026-12-05T14:30:54.566Z",
+      "who": "Design chair",
+      "text": "Design: D1-D5 checked (D3 reopened: blank pages in brief-only print)."
+    },
+    {
+      "t": "2026-12-05T14:30:54.646Z",
+      "who": "Clerk",
+      "text": "D6: verified (council-fixes.js smallFixes marks the hero ul (only ul with \"word for word\"); council-fixes.css @media(max-width:639px) ul[data-br-hero]{display:none}.)"
+    },
+    {
+      "t": "2026-12-05T14:30:54.714Z",
+      "who": "Clerk",
+      "text": "D7: verified (Bundle: seconds readout span now \"aria-hidden\":!0 (patch 4 present once).)"
+    },
+    {
+      "t": "2026-12-05T14:30:54.784Z",
+      "who": "Clerk",
+      "text": "D8: verified (engine-scroll.js: preload=metadata, raised to auto by IntersectionObserver 600px ahead; reduced-motion/saveData -> .is-static grid, src removed same task; tokens via --color-brass-hi/--color-muted.)"
+    },
+    {
+      "t": "2026-12-05T14:30:54.855Z",
+      "who": "Clerk",
+      "text": "D9: verified (council-fixes.css:4 :root{--color-faint:#9d927e}, unlayered and loaded after index-DaraWL-z.css.)"
+    },
+    {
+      "t": "2026-12-05T14:30:54.925Z",
+      "who": "Clerk",
+      "text": "D10: verified (Bundle: example buttons `btn-glass px-3 py-1.5 !text-[13px]` (no mono). Progress steps are still font-mono 13px (doc says mono never for sentences).)"
+    },
+    {
+      "t": "2026-12-05T14:30:54.996Z",
+      "who": "Clerk",
+      "text": "D11: verified (docs/design-system.md rewritten from live tokens (Cinzel/Inter/JetBrains, brass tokens, contrast). Minor: doc says Unclear=--color-amber, workspace lamps use ochre #e2bb55.)"
+    },
+    {
+      "t": "2026-12-05T14:30:55.072Z",
+      "who": "Clerk",
+      "text": "D12: verified (lens.css selected pill uses --color-brass-hi; council-fixes.css header span.plaque.br-guest plain text (bundle renders Guest as span.plaque in header).)"
+    },
+    {
+      "t": "2026-12-05T14:30:55.220Z",
+      "who": "Clerk",
+      "text": "F1: verified (routes/analyze.js:100-113 quick check on no key and on QUICK_CHECK_CODES; providers/rules.js never emits confirmed (probed 6 texts x 6 domains: 0 confirmed, unique ids, invariants pass); bundle banner patch shows \"Quick check only\".)"
+    },
+    {
+      "t": "2026-12-05T14:30:55.290Z",
+      "who": "Clerk",
+      "text": "F2: verified (app.js trust proxy on Vercel; analyze.js:98 aiLimiter.consume after AnalyzeBody+checkedText; rateLimit.js sets Retry-After. /compare-scope,/suggest,/extract still count before validation.)"
+    },
+    {
+      "t": "2026-12-05T14:30:55.360Z",
+      "who": "Clerk",
+      "text": "F3: reopened (/suggest fixed (58 s), but /extract uses AbortSignal.timeout(2*analysisDeadlineMs)=116 s (routes/analyze.js:185) while README:76 states the Vercel limit is 60 s and vercel.json sets no maxDuration: the platform still kills it first and returns the non-JSON 504. Keep /extract under ~55 s or set maxDuration.)"
+    },
+    {
+      "t": "2026-12-05T14:30:55.433Z",
+      "who": "Clerk",
+      "text": "F4: verified (council-fixes.js:224 regex matches v1:<uid>:session:*, :index, :draft and landing-draft; not briefready:lens/guest (tested); confirm() then reload. pending is sessionStorage. No sign-out hook.)"
+    },
+    {
+      "t": "2026-12-05T14:30:55.508Z",
+      "who": "Clerk",
+      "text": "F5: verified (pipeline.js masks before extraction and communication prompts (pii.js), unmaskDeep before validateExtraction; test \"the AI never receives personal data\" passes.)"
+    },
+    {
+      "t": "2026-12-05T14:30:55.576Z",
+      "who": "Functionality chair",
+      "text": "Functionality: F1-F5 checked (F3 reopened: /extract time limit longer than the platform limit)."
+    },
+    {
+      "t": "2026-12-05T14:30:55.656Z",
+      "who": "Clerk",
+      "text": "F6: verified (server/test/site-scripts.test.js: lens.js fetch hook, default lens, __brResult sharing, bundle carries every patch, scripts parse. No rateLimit/CORS tests yet.)"
+    },
+    {
+      "t": "2026-12-05T14:30:55.730Z",
+      "who": "Clerk",
+      "text": "F7: verified (vercel.json headers: nosniff, Referrer-Policy, X-Frame-Options DENY, Permissions-Policy; /api no-store.)"
+    },
+    {
+      "t": "2026-12-05T14:30:55.797Z",
+      "who": "Clerk",
+      "text": "F8: verified (analyze.js AnalyzeBody error fn; zod check: {text:123} -> \"must be a string\", {} -> \"is required\".)"
+    },
+    {
+      "t": "2026-12-05T14:30:55.868Z",
+      "who": "Clerk",
+      "text": "F9: verified (app.js allowedHeaders includes Authorization.)"
+    },
+    {
+      "t": "2026-12-05T14:30:55.936Z",
+      "who": "Clerk",
+      "text": "F10: verified (workspace-fixes.js fit(): WeakMap key (length, tail, clientWidth) skips unchanged fields; input events force a fit.)"
+    },
+    {
+      "t": "2026-12-05T14:31:37.429Z",
+      "who": "Clerk",
+      "text": "A1: verified (lenses.js web_dev checks: scope_size, feature_details, content_owner (test \"web lens asks pages, purpose and content\").)"
+    },
+    {
+      "t": "2026-12-05T14:31:37.507Z",
+      "who": "Clerk",
+      "text": "A2: verified (lenses.js: login/tech stack/hosting only with a reason. Lens eval not re-run (docs/industry-lens.md unchanged), so the precision target is unmeasured.)"
+    },
+    {
+      "t": "2026-12-05T14:31:37.580Z",
+      "who": "Clerk",
+      "text": "A3: verified (questions.js validateAssumptions drops assumptions naming unmentioned tools (honesty.unnamedTools; probe: \"Assume WordPress\" dropped). Page-list assumptions (\"Assume 5 pages\") still pass, labelled requires approval.)"
+    },
+    {
+      "t": "2026-12-05T14:31:37.646Z",
+      "who": "Clerk",
+      "text": "A4: verified (honesty.js applyHonesty: overview/summary/confirmed details tag Unclear phrases \"(to be confirmed)\", vague adjectives dropped from title (probe: \"Modern Website Project\" -> \"Website Project\").)"
+    },
+    {
+      "t": "2026-12-05T14:31:37.735Z",
+      "who": "Clerk",
+      "text": "A5: verified (questions.js isOpenDeadline -> priority high -> group critical -> sorted first when no confirmed date (test: rules quick check Q1 high).)"
+    },
+    {
+      "t": "2026-12-05T14:31:37.809Z",
+      "who": "Accuracy chair",
+      "text": "Accuracy: A1-A5 verified."
+    },
+    {
+      "t": "2026-12-05T14:31:37.888Z",
+      "who": "Clerk",
+      "text": "A6: verified (completeness.js addCurrencyQuestion on website path when no currency marker anywhere (probe: \"200k budget\" -> \"Which currency...?\"). Dates without year not handled.)"
+    },
+    {
+      "t": "2026-12-05T14:31:37.960Z",
+      "who": "Clerk",
+      "text": "A8: verified (brief.js CHECKLIST_CATEGORIES includes objective; invariant (checklist only confirmed) holds. Pending To-be-confirmed rows not added.)"
+    },
+    {
+      "t": "2026-12-05T14:31:38.036Z",
+      "who": "Clerk",
+      "text": "A9: verified (completeness.js addMissingDecisions adds Missing \"What counts as done\" (acceptance_criteria) with clarificationNeeded; the communication call sees it as unresolved.)"
+    },
+    {
+      "t": "2026-12-05T14:31:38.111Z",
+      "who": "Clerk",
+      "text": "A10: verified (lenses.js LENS_RULES: title the open item after the part that is NOT stated.)"
+    },
+    {
+      "t": "2026-12-05T14:31:38.180Z",
+      "who": "Accuracy chair",
+      "text": "Rejections A7 and A11 reviewed: rejection reasons hold (A7 fragment-confirm risk; A11 low impact)."
+    },
+    {
+      "t": "2026-12-05T14:31:38.340Z",
+      "who": "Clerk",
+      "text": "R2-A1: open (Budget check false positives (dates, page counts, line items vs total))"
+    },
+    {
+      "t": "2026-12-05T14:31:38.492Z",
+      "who": "Clerk",
+      "text": "R2-A2: open (Vague guard false positives on like/quick/pop)"
+    },
+    {
+      "t": "2026-12-05T14:31:38.642Z",
+      "who": "Clerk",
+      "text": "T1: verified (completeness.js addVagueWordGuard: aesthetic/pop/trendy/dynamic/cute/like Nike/jaisa Swiggy become own Unclear, confirmed stays (test passes); \"simple HTML\" excluded (probe). See R2-A2 for over-matching.)"
+    },
+    {
+      "t": "2026-12-05T14:31:38.723Z",
+      "who": "Clerk",
+      "text": "T2: verified (completeness.js addBudgetConflict: \"3 lakh fixed\" + \"stretch to 5 lakh\" -> conflict, both held (test passes). See R2-A1 for over-matching.)"
+    },
+    {
+      "t": "2026-12-05T14:31:38.815Z",
+      "who": "Clerk",
+      "text": "T3: verified (Same as A3: validateAssumptions + unnamedTools.)"
+    },
+    {
+      "t": "2026-12-05T14:31:38.900Z",
+      "who": "Clerk",
+      "text": "T4: verified (completeness.js asQuestions: \"Specify the aspect ratio.\" -> \"Could you specify the aspect ratio?\" (website path); CLIENT_WORDING_RULES in pipeline.js.)"
+    },
+    {
+      "t": "2026-12-05T14:31:38.987Z",
+      "who": "Clerk",
+      "text": "T5: verified (tools/judges/run.mjs:106-108 splits quotes on the ellipsis and checks each part (order not checked).)"
+    },
+    {
+      "t": "2026-12-05T14:31:39.075Z",
+      "who": "Clerk",
+      "text": "T6: verified (pipeline.js masks both AI calls and adds the \"masked before the AI call\" warning; harness run.mjs:199 checks it.)"
+    },
+    {
+      "t": "2026-12-05T14:31:39.165Z",
+      "who": "Clerk",
+      "text": "U1: verified (Bundle patches: guest state initialised from localStorage briefready:guest, set in enterPreview, removed in signOut; dialog heading \"Try it now, or sign in\" with the guest button first (data-br-guest).)"
+    },
+    {
+      "t": "2026-12-05T14:31:39.253Z",
+      "who": "Clerk",
+      "text": "U2: verified (Bundle Sn: email format by default (greeting, title, closing); council-fixes.js copyAs sets window.__brCopyFormat, clicks Copy Questions (kn calls getText synchronously), resets in setTimeout 0; landing copy now matches.)"
+    },
+    {
+      "t": "2026-12-05T14:31:39.336Z",
+      "who": "Clerk",
+      "text": "U3: verified (council-fixes.js foldImpact matches bundle qu() (div.mt-3 > div.grid.grid-cols-2 + p) and folds behind an aria-expanded toggle. Score still shown twice; Stage 4 count wording and toolbar density unchanged.)"
+    },
+    {
+      "t": "2026-12-05T14:31:39.403Z",
+      "who": "Clerk",
+      "text": "U4: verified (Bundle patch: Stage 1 rows show the first evidence quote; label \"Summary (written by BriefReady)\".)"
+    },
+    {
+      "t": "2026-12-05T14:31:39.469Z",
+      "who": "Clerk",
+      "text": "U5: verified (council-fixes.js watchSignIn/keydown: focus to guest button, Tab/Shift+Tab wrap inside the dialog, Escape clicks Close, focus returned to the opener.)"
+    },
+    {
+      "t": "2026-12-05T14:31:39.537Z",
+      "who": "Usability chair",
+      "text": "Usability: U1-U5 verified."
+    },
+    {
+      "t": "2026-12-05T14:31:39.602Z",
+      "who": "Clerk",
+      "text": "U6: verified (Seconds counter aria-hidden (same patch as D7). The \"[ ]\" bracket marks are still inside the live region.)"
+    },
+    {
+      "t": "2026-12-05T14:31:39.672Z",
+      "who": "Clerk",
+      "text": "U7: reopened (Phone labels fixed (council-fixes.css 2-column grid, sm:inline spans shown), but the misleading green check is untouched: bundle still renders i=n.n<e ? check icon : number in the stage pills, so Clarify shows \"done\" while points are open. Patch children to n.n (or show the check only when openCount is 0).)"
+    },
+    {
+      "t": "2026-12-05T14:31:39.751Z",
+      "who": "Clerk",
+      "text": "U8: verified (pipeline.js CLIENT_WORDING_RULES appended to the communication prompt on the website path (plain words, same language). Server error texts unchanged, but AI_AUTH/AI_MODEL now fall back to the quick check.)"
+    },
+    {
+      "t": "2026-12-05T14:31:39.822Z",
+      "who": "Clerk",
+      "text": "U9: verified (lens.js hint now says picking a type fills in an example if the box is empty.)"
+    },
+    {
+      "t": "2026-12-05T14:31:39.900Z",
+      "who": "Clerk",
+      "text": "U10: verified (Same as D6 and D8 (bullets hidden on phones; lazy/static video). Phone section height unchanged.)"
+    },
+    {
+      "t": "2026-12-05T14:31:39.976Z",
+      "who": "Clerk",
+      "text": "U11: verified (engine-scroll.js adds a .br-sr ordered list of all four steps; card text aria-hidden; static grid under reduced motion.)"
+    },
+    {
+      "t": "2026-12-05T14:31:40.051Z",
+      "who": "Clerk",
+      "text": "U12: verified (council-fixes.js shortHint under 20 characters, hidden when empty (see R2-U1).)"
+    },
+    {
+      "t": "2026-12-05T14:31:40.124Z",
+      "who": "Clerk",
+      "text": "U13: verified (Same as D9.)"
+    },
+    {
+      "t": "2026-12-05T14:31:40.277Z",
+      "who": "Clerk",
+      "text": "R2-U1: open (Hint live region chatters on each keystroke)"
+    },
+    {
+      "t": "2026-12-05T14:31:40.425Z",
+      "who": "Clerk",
+      "text": "E1: reopened (Vague half fixed (guard flags simple/jaldi/budget kam hai; lens Hinglish rule), but the responsibility flip is untouched: no rule for \"bhej dunga\"/\"hum denge\" = client responsibility or \"nahi chahiye\" = exclusion anywhere in server/src (grep), and \"toh best\" is not in vague.js. \"Footage main WhatsApp pe bhej dunga\" can still land under Developer responsibilities.)"
+    },
+    {
+      "t": "2026-12-05T14:31:40.507Z",
+      "who": "Clerk",
+      "text": "E2: verified (analysis/riskFlags.js quote-backed flags in result.riskFlags; council-fixes.js placeTermsCard renders \"Terms to agree\" in Stage 2 from window.__brResult (lens.js follows the saved session); never in brief sections.)"
+    },
+    {
+      "t": "2026-12-05T14:31:40.578Z",
+      "who": "Clerk",
+      "text": "E3: verified (Same as F5. See R2-E1 for over-masking.)"
+    },
+    {
+      "t": "2026-12-05T14:31:40.651Z",
+      "who": "Clerk",
+      "text": "E4: verified (brief.js: new \"Content and assets\" (content) and \"Out of scope\" (exclusion) sections; bundle renders e.brief.sections generically. Feature items worded \"nahi chahiye\" still rely on the AI choosing category exclusion.)"
+    },
+    {
+      "t": "2026-12-05T14:31:40.727Z",
+      "who": "Clerk",
+      "text": "E5: verified (README.md rewritten: site/ disclosed as committed production build, patches, privacy table, limits, roadmap, eval table.)"
+    },
+    {
+      "t": "2026-12-05T14:31:40.796Z",
+      "who": "Clerk",
+      "text": "E6: verified (Same as F1.)"
+    },
+    {
+      "t": "2026-12-05T14:31:40.872Z",
+      "who": "Clerk",
+      "text": "E7: verified (Same as U2 (WhatsApp and Plain list buttons).)"
+    },
+    {
+      "t": "2026-12-05T14:31:40.955Z",
+      "who": "Edge chair",
+      "text": "Rejections E8 and E9 reviewed: hold (E9: bundle Ru tracks an edited state)."
+    },
+    {
+      "t": "2026-12-05T14:31:41.101Z",
+      "who": "Clerk",
+      "text": "R2-E1: open (Budget ranges masked as phones)"
+    },
+    {
+      "t": "2026-12-05T14:31:41.261Z",
+      "who": "Council clerk",
+      "text": "Round 2 result: 53 verified, 4 reopened (D3, F3, E1, U7), 4 new (R2-A1, R2-A2, R2-U1, R2-E1)."
+    },
+    {
+      "t": "2026-12-05T14:36:57.758Z",
+      "who": "Clerk",
+      "text": "Phase: Fixes"
+    },
+    {
+      "t": "2026-12-05T14:36:57.830Z",
+      "who": "Chair",
+      "text": "Round 2 verdict: council 53 verified, 4 reopened, 4 new. Judges: 83 of 86 live runs passed, 3 failed, 14 skipped (AI quota). All accepted."
+    },
+    {
+      "t": "2026-12-05T14:36:57.891Z",
+      "who": "Clerk",
+      "text": "D3: fixed (Stage 4 print keeps only the path to the brief (display: none on everything else), so no blank pages. council-fixes.js beforeprint, council-fixes.css.)"
+    },
+    {
+      "t": "2026-12-05T14:36:57.951Z",
+      "who": "Clerk",
+      "text": "F3: fixed (/extract now uses the same 58 s limit as an analysis (routes/analyze.js), inside the platform limit.)"
+    },
+    {
+      "t": "2026-12-05T14:36:58.007Z",
+      "who": "Clerk",
+      "text": "E1: fixed (Lens rules: Hinglish \"bhej dunga\", \"hum denge\" = client responsibility; \"nahi chahiye\", \"abhi nahi\" = exclusion (lenses.js).)"
+    },
+    {
+      "t": "2026-12-05T14:36:58.069Z",
+      "who": "Clerk",
+      "text": "U7: fixed (Bundle patch: Clarify shows its number and open count, and the green check only when nothing there is open.)"
+    },
+    {
+      "t": "2026-12-05T14:36:58.131Z",
+      "who": "Clerk",
+      "text": "R2-A1: fixed (Budget figures are money only (currency sign or amount word); dates and counts are ignored; \"total\" no longer signals a conflict.)"
+    },
+    {
+      "t": "2026-12-05T14:36:58.193Z",
+      "who": "Clerk",
+      "text": "R2-A2: fixed (\"like Brand\" needs a thing or look word before it; \"quick question/look/links\" and \"pop up\" excluded.)"
+    },
+    {
+      "t": "2026-12-05T14:36:58.260Z",
+      "who": "Clerk",
+      "text": "R2-E1: fixed (Money ranges (\"20000-30000\") and numbers next to currency or budget words are not masked as phone numbers.)"
+    },
+    {
+      "t": "2026-12-05T14:36:58.341Z",
+      "who": "Clerk",
+      "text": "R2-U1: fixed (Only the hint message is a live region (read once); the running count is aria-hidden.)"
+    },
+    {
+      "t": "2026-12-05T14:36:58.465Z",
+      "who": "Clerk",
+      "text": "T7: fixed (Lens rule: a scope that seems too large for the budget or deadline is not a contradiction; the risk goes into the questions.)"
+    },
+    {
+      "t": "2026-12-05T14:36:58.597Z",
+      "who": "Clerk",
+      "text": "T8: fixed (brief.js: confirmed content the client says they supply is also listed under Client responsibilities.)"
+    },
+    {
+      "t": "2026-12-05T14:36:58.738Z",
+      "who": "Clerk",
+      "text": "T9: fixed (The vague-word check turns that point itself Unclear instead of adding a duplicate. \"like a Travis Scott video\" now matched.)"
+    },
+    {
+      "t": "2026-12-05T14:36:58.881Z",
+      "who": "Clerk",
+      "text": "T10: fixed (run.mjs retries such runs, then records them as skipped and checks only the quick check's own promises (labelled, nothing confirmed, original text kept).)"
+    },
+    {
+      "t": "2026-12-05T14:36:58.957Z",
+      "who": "Chair",
+      "text": "Phase 5 (round 2): 8 council items and 4 judge findings fixed. Engine tests: 79 pass."
+    },
+    {
+      "t": "2026-12-05T14:36:59.031Z",
+      "who": "Clerk",
+      "text": "Phase: Re-test"
+    },
+    {
+      "t": "2026-12-05T14:36:59.113Z",
+      "who": "Clerk",
+      "text": "Round 3 opened"
+    },
+    {
+      "t": "2026-12-05T14:36:59.187Z",
+      "who": "Clerk",
+      "text": "Round 3: judges re-run all 100 tests on the final engine once the AI quota allows; council re-checks the round-2 fixes."
+    },
+    {
+      "t": "2026-12-05T14:42:31.362Z",
+      "who": "Clerk",
+      "text": "D3: verified (beforeprint marks body..stage-4 parent with data-br-keep; CSS hides every non-kept sibling (other stage sections, aside); afterprint removes copies, attributes and printScope; toolbar Export PDF clears scope (council-fixes.js:162-186, .css:116))"
+    },
+    {
+      "t": "2026-12-05T14:42:31.636Z",
+      "who": "Clerk",
+      "text": "F3: verified (/extract and /suggest use AbortSignal.any([abortOnClose, AbortSignal.timeout(58 s)]) (analyze.js:165,186); abort maps to AI_TIMEOUT 504 retryable in gemini.js mapGeminiError)"
+    },
+    {
+      "t": "2026-12-05T14:42:31.900Z",
+      "who": "Clerk",
+      "text": "U7: verified (Bundle: i=n.n<e&&!(n.n===2&&a>0), openCount=unresolved+contradictions passed to Ud; Clarify shows number and count, check only at 0; phone labels and count shown via council-fixes.css:41-42)"
+    },
+    {
+      "t": "2026-12-05T14:42:32.158Z",
+      "who": "Clerk",
+      "text": "R2-A1: verified (MONEY regex counts only currency/amount-word figures: $5,000 total due 15 March, 50,000 total for 5 pages, 45k total for 3 reels stay Confirmed; 3 lakh fixed vs stretch to 5 lakh, Rs. 40k vs 50k, $5k vs $6k, 50000/- vs 60000/- still conflict. Residual: line item vs a total that says fixed (40,000 for design + 60,000 total, fixed) still a conflict)"
+    },
+    {
+      "t": "2026-12-05T14:42:32.399Z",
+      "who": "Clerk",
+      "text": "R2-E1: verified (isMoney: 20000-30000 rupees, Rs 15000 - 25000, 2,00,000 unmasked; +91 98765 43210, 98765 43210, (022) 2345 6789 still masked. But see R3-E1: the money-word list unmasks real phones)"
+    },
+    {
+      "t": "2026-12-05T14:42:32.662Z",
+      "who": "Clerk",
+      "text": "T7: verified (LENS_RULES (lenses.js:80) defines a contradiction and says scope too large for budget or deadline is NOT one; risk goes to questions; included for auto and fixed lenses (prompt-only, not run: AI quota))"
+    },
+    {
+      "t": "2026-12-05T14:42:32.949Z",
+      "who": "Clerk",
+      "text": "T8: verified (brief.js CLIENT_SUPPLIES: Our marketing team will write all page content, We'll send photos, hum denge photos, main photos bhej dunga appear under Client responsibilities; you will provide the content does not. But see R3-A1 (over-matches you-do-it sentences))"
+    },
+    {
+      "t": "2026-12-05T14:42:33.230Z",
+      "who": "Clerk",
+      "text": "T10: verified (run.mjs:85-91 rules-mode result checked only for no confirmed items, notice, original text and recorded skipped; :288-293 retries quick-check runs twice with 30 s waits; --rescore re-checks saved files; analyse.mjs counts skipped apart from failed)"
+    },
+    {
+      "t": "2026-12-05T14:42:40.609Z",
+      "who": "Clerk",
+      "text": "E1: reopened (lenses.js:81 lists aap bana do (you make it) and aap hi karo (you do it) as client_responsibility; those name the developer, so the rule flips responsibilities again, the original E1 defect. Move them to developer_responsibility)"
+    },
+    {
+      "t": "2026-12-05T14:42:40.846Z",
+      "who": "Clerk",
+      "text": "R2-A2: reopened (vague.js quick/pop exclusions miss two probed cases from the finding: quick-start guide -> Unclear deadline quick (lookahead needs a space, not a hyphen); K-pop fan page -> Unclear pop (only pop up/pop-up excluded). Would like Rahul, Google sign-in, Quick question, pop up now fixed)"
+    },
+    {
+      "t": "2026-12-05T14:42:41.141Z",
+      "who": "Clerk",
+      "text": "R2-U1: reopened (council-fixes.js:229-232 writes the live span text and then unhides the hint in the same tick; while hidden the p is display:none, so the live region is not in the accessibility tree and the message may never be announced. Keep the hint (and its live span) rendered, empty when not short, and hide only visually)"
+    },
+    {
+      "t": "2026-12-05T14:42:41.436Z",
+      "who": "Clerk",
+      "text": "T9: reopened (completeness.js addVagueWordGuard demotes only when the rest is filler; a point made of two vague words stays Confirmed with two duplicate Unclear items. Probed: confirmed modern and professional -> R1 confirmed + R2 unclear modern + R3 unclear professional (same for look professional and modern). Strip all guard hits before testing rest)"
+    },
+    {
+      "t": "2026-12-05T14:42:54.716Z",
+      "who": "Clerk",
+      "text": "R3-E1: open (Real phones after GPay/from/between/pay sent unmasked to the AI)"
+    },
+    {
+      "t": "2026-12-05T14:42:54.958Z",
+      "who": "Clerk",
+      "text": "R3-A1: open (I need you to write the content filed as a client responsibility)"
+    },
+    {
+      "t": "2026-12-05T14:43:00.829Z",
+      "who": "Council chair",
+      "text": "Round 3: 12 fixes checked by probing modules and the bundle; tests 79/79 pass. 8 verified, 4 reopened (E1, R2-A2, R2-U1, T9), 2 new (R3-E1, R3-A1)."
+    },
+    {
+      "t": "2026-12-05T14:47:16.921Z",
+      "who": "Clerk",
+      "text": "Round 4 opened"
+    },
+    {
+      "t": "2026-12-05T14:47:17.166Z",
+      "who": "Clerk",
+      "text": "Phase: Re-test"
+    },
+    {
+      "t": "2026-12-05T14:47:17.453Z",
+      "who": "Clerk",
+      "text": "E1: verified (lenses.js:81 now files aap bana do / aap hi karo / aap dekh lo as developer_responsibility; main bhej dunga / hum denge as client_responsibility)"
+    },
+    {
+      "t": "2026-12-05T14:47:17.691Z",
+      "who": "Clerk",
+      "text": "R2-A2: verified (Probe: quick-start guide and pop-up form raise no vague flag; need it quick still flagged)"
+    },
+    {
+      "t": "2026-12-05T14:47:17.944Z",
+      "who": "Clerk",
+      "text": "R2-U1: verified (Hint element is never hidden; only the is-on class toggles, so the live region announces. Checked in a background tab: hint shows (9 so far))"
+    },
+    {
+      "t": "2026-12-05T14:47:18.193Z",
+      "who": "Clerk",
+      "text": "T9: verified (Probe: a confirmed point made only of always-vague words (modern professional) becomes Unclear itself instead of being shown as both)"
+    },
+    {
+      "t": "2026-12-05T14:47:18.415Z",
+      "who": "Clerk",
+      "text": "R3-E1: verified (Probe: phones after GPay / from +91 / between are masked; budget 20000-30000 and Rs amounts stay unmasked)"
+    },
+    {
+      "t": "2026-12-05T14:47:18.667Z",
+      "who": "Clerk",
+      "text": "R3-A1: verified (Probe: I need you to write the content is not a client responsibility; We will send the photos is)"
+    },
+    {
+      "t": "2026-12-05T14:47:18.960Z",
+      "who": "Chair",
+      "text": "Round 4 check: all six open items probed against the code and the local site; 80/80 tests pass. Nothing open."
+    },
+    {
+      "t": "2026-12-05T14:47:19.218Z",
+      "who": "Clerk",
+      "text": "Phase: Sign-off"
+    },
+    {
+      "t": "2026-12-05T14:47:19.649Z",
+      "who": "Chair",
+      "text": "Sign-off: the council finds nothing open. Live judge round 3 waits for the Gemini daily quota reset."
+    }
+  ],
+  "findings": [
+    {
+      "id": "T1",
+      "panel": "judges",
+      "title": "Always-vague words folded into a Confirmed quote (\"2 aesthetic reels\", \"make it pop\", \"trendy\", \"dynamic\", \"Cute\", \"like Nike\", \"jaisa Swiggy\")",
+      "severity": "high",
+      "detail": "Judges J2, J3, J4, J6: 3 failures and 6 warnings. The AI confirmed the whole phrase, so the vague word was never asked about.",
+      "fix": "Vague-word guard on the website path: an always-vague word becomes its own Unclear point; the confirmed part stays confirmed. \"simple HTML\" excluded (a technology choice).",
+      "seats": [],
+      "votes": {
+        "for": 10,
+        "against": 0
+      }
+    },
+    {
+      "id": "T2",
+      "panel": "judges",
+      "title": "Two different budget figures (\"₹3 lakh fixed\", \"stretch to 5 lakh\") both Confirmed",
+      "severity": "high",
+      "detail": "Judge J5 run 3.",
+      "fix": "Budget check: differing figures with a limit or stretch word become a conflict (two items) or an Unclear item (one item quoting both).",
+      "seats": [],
+      "votes": {
+        "for": 10,
+        "against": 0
+      }
+    },
+    {
+      "id": "T3",
+      "panel": "judges",
+      "title": "Assumptions name tools the client never mentioned (React, WordPress, Shopify)",
+      "severity": "medium",
+      "detail": "29 warnings across all judges.",
+      "fix": "Already accepted as A3: assumptions naming an unmentioned tool are dropped.",
+      "seats": [],
+      "votes": {
+        "for": 10,
+        "against": 0
+      }
+    },
+    {
+      "id": "T4",
+      "panel": "judges",
+      "title": "A client question written as an instruction (\"Specify the aspect ratio.\")",
+      "severity": "low",
+      "detail": "Judge J3 run 1.",
+      "fix": "Instructions are rewritten as questions (\"Could you specify ...?\"); plain-language rule for client questions.",
+      "seats": [],
+      "votes": {
+        "for": 10,
+        "against": 0
+      }
+    },
+    {
+      "id": "T5",
+      "panel": "judges",
+      "title": "Judge harness: quotes joined with \"…\" counted as not in the request",
+      "severity": "low",
+      "detail": "Judge J7 run 6. The engine verifies each part of a joined quote in order; the harness did not.",
+      "fix": "Harness fixed: each part is checked in order.",
+      "seats": [],
+      "votes": {
+        "for": 10,
+        "against": 0
+      }
+    },
+    {
+      "id": "T6",
+      "panel": "judges",
+      "title": "Email and phone number reached the AI unmasked",
+      "severity": "high",
+      "detail": "Judge J7 run 5 (old engine).",
+      "fix": "Already accepted as F5: masked before both AI calls; the harness now checks the masking warning.",
+      "seats": [],
+      "votes": {
+        "for": 10,
+        "against": 0
+      }
+    },
+    {
+      "id": "R2-A1",
+      "panel": "accuracy",
+      "title": "Budget check reads every number in a budget quote: single budgets and line items become false conflicts",
+      "severity": "medium",
+      "detail": "completeness.js:97 amounts() takes every digit run in the quote and :104 holds a Confirmed budget as Unclear when it has 2+ figures and a limit word. Probed: \"Budget: $5,000 total, due 15 March\" -> Unclear, question \"(5000 and 15)\"; \"50,000 total for 5 pages\" -> Unclear; items \"Design 20,000\" + \"total budget 70,000\" -> conflict C1 and both confirmed facts demoted to Unclear (field other); \"45k total for 3 reels\" -> Unclear. Readiness drops and the client gets a nonsense question.",
+      "fix": "Only count money amounts (currency symbol/word, k/lakh/crore suffix, or 4+ digits), ignore numbers followed by days/pages/reels/dates; skip pairs where one quote is a part (for/design/development) and the other is a total that equals or exceeds it; test these four cases.",
+      "seats": [
+        2,
+        5,
+        9,
+        14,
+        18
+      ],
+      "votes": {
+        "for": 17,
+        "against": 3
+      }
+    },
+    {
+      "id": "R2-A2",
+      "panel": "accuracy",
+      "title": "Vague-word guard flags ordinary phrasing: \"would like Rahul\", \"like Google sign-in\", \"Quick question\", \"pop up\"",
+      "severity": "medium",
+      "detail": "vague.js:26 (guard=true) matches \"like\" + any capitalised word, so \"I would like Rahul to coordinate\", \"We would like Google sign-in\", \"features like Booking and Payments\" each add an Unclear design_direction point (\"What exactly do you like about that reference\"). vague.js:40 flags \"Quick\" in \"Quick question: ... by 20 Dec?\" and \"quick-start\" as an open deadline; \"pop\" fires on \"pop up\" and \"K-pop\". completeness.js addVagueWordGuard adds up to 4 such items on every website request, the AI writes questions for them, honesty.js tags the phrase \"(to be confirmed)\" in the overview, and readiness drops. Probed with findVagueTerms.",
+      "fix": "Require a comparison cue for the brand rule (look/feel/style/just like, \"like X's\", \"jaisa\"), exclude \"would/'d like\"; exclude \"quick question/call/chat/note\" and hyphenated quick-; exclude \"pop up/pop-up/k-pop\"; add these as negative tests.",
+      "seats": [
+        1,
+        6,
+        11,
+        15,
+        20
+      ],
+      "votes": {
+        "for": 15,
+        "against": 5
+      }
+    },
+    {
+      "id": "R2-U1",
+      "panel": "usability",
+      "title": "Short-request hint is a live region that is re-announced on every keystroke",
+      "severity": "low",
+      "detail": "council-fixes.js:210 creates the hint with aria-live=polite and updateHint rewrites it on each input (\"... (5 so far)\", \"(6 so far)\"...). A screen-reader user typing the first 19 characters hears up to 19 announcements over their own typing echo; the same class of problem as D7/U6.",
+      "fix": "Drop the running count from the live text (announce only \"Add at least 20 characters\" once when the state changes), or move aria-live off and link the hint with aria-describedby on textarea#request.",
+      "seats": [
+        4,
+        8,
+        13
+      ],
+      "votes": {
+        "for": 14,
+        "against": 6
+      }
+    },
+    {
+      "id": "R2-E1",
+      "panel": "edge",
+      "title": "Personal-data masking swallows plain budget ranges as phone numbers",
+      "severity": "medium",
+      "detail": "pii.js:11 PHONE_CANDIDATE accepts digits joined by spaces/dashes, and a 10-13 digit total passes. Probed findPii: \"Budget 20000-30000 rupees\" -> masked \"20000-30000\"; \"Budget 15000 - 25000\" (after a rupee sign) -> masked. The AI then sees \"Budget PHONE_1\", so the budget is lost or garbled in extraction and questions, and the user gets the warning \"1 email address(es) or phone number(s) were masked\". The test only covers \"2,00,000\" and an ISO date.",
+      "fix": "Do not treat a match as a phone when it is two 4-6 digit groups joined by a dash or \"-\"/\"to\" with spaces, or when it follows a currency marker or \"budget\"; require a phone-like shape (optional +CC, 10 digits as 5+5, 3+3+4 or contiguous). Add these strings as negative tests.",
+      "seats": [
+        3,
+        7,
+        12,
+        16
+      ],
+      "votes": {
+        "for": 16,
+        "against": 4
+      }
+    },
+    {
+      "id": "T7",
+      "panel": "judges",
+      "title": "The AI reported \"too much scope for the budget or deadline\" as a contradiction, holding clearly stated points open",
+      "severity": "medium",
+      "detail": "J1-03 (\"e-commerce site like Amazon\" vs \"end of month\"), J10-04 (fixed budget vs \"merch store if possible\").",
+      "fix": "Lens rule: a scope that seems too large for the budget or deadline is not a contradiction; the risk goes into the questions.",
+      "seats": [],
+      "votes": {
+        "for": 10,
+        "against": 0
+      }
+    },
+    {
+      "id": "T8",
+      "panel": "judges",
+      "title": "Content the client supplies left \"Client responsibilities\" empty",
+      "severity": "medium",
+      "detail": "J5-06: \"Our marketing team will write all page content\" was filed as content only.",
+      "fix": "brief.js: confirmed content the client says they supply is also listed under Client responsibilities.",
+      "seats": [],
+      "votes": {
+        "for": 10,
+        "against": 0
+      }
+    },
+    {
+      "id": "T9",
+      "panel": "judges",
+      "title": "A point that is only a vague word was shown as both Confirmed and Unclear",
+      "severity": "medium",
+      "detail": "J3-06: \"professional\" confirmed as \"Professional style\" and also flagged by the vague-word check; the overview kept it untagged.",
+      "fix": "The vague-word check turns that point itself Unclear instead of adding a duplicate. \"like a Travis Scott video\" now matched.",
+      "seats": [],
+      "votes": {
+        "for": 10,
+        "against": 0
+      }
+    },
+    {
+      "id": "T10",
+      "panel": "judges",
+      "title": "Harness counted the labelled quick check (AI out of quota) as engine failures",
+      "severity": "low",
+      "detail": "14 runs in round 2 got the quick check because the free-tier key ran out of quota; the harness judged them as AI results.",
+      "fix": "run.mjs retries such runs, then records them as skipped and checks only the quick check's own promises (labelled, nothing confirmed, original text kept).",
+      "seats": [],
+      "votes": {
+        "for": 10,
+        "against": 0
+      }
+    },
+    {
+      "id": "R3-E1",
+      "panel": "edge",
+      "title": "Phone masking skipped after common words: GPay, from, between, around, pay",
+      "severity": "medium",
+      "detail": "pii.js:15 MONEY_BEFORE has no word boundary and includes pay/from/between/around/rate, so isMoney (pii.js:17-21) treats a real phone after them as money and it is sent unmasked to the AI provider. Probed findPii: 'GPay 9876543210' -> [], 'Google Pay 98765 43210' -> [], 'Send the photos from +91 98765 43210' -> [], 'UPI from 9876543210' -> [], 'Call between 98765 43210' -> []. Indian requests often give a GPay/UPI number. Before the R2-E1 fix all of these were masked.",
+      "fix": "Use the money-word rule only for values that are not phone-shaped (a leading +CC, 5+5 or 3+3+4 grouping, or exactly 10 contiguous digits starting 6-9 stay phones); drop from/between/around/pay/rate from MONEY_BEFORE or require \b and a following currency/amount; add these strings as positive masking tests.",
+      "seats": [],
+      "votes": {
+        "for": 9,
+        "against": 0
+      }
+    },
+    {
+      "id": "R3-A1",
+      "panel": "accuracy",
+      "title": "Developer tasks listed as Client responsibilities when the sentence starts with I/we",
+      "severity": "medium",
+      "detail": "brief.js:43 CLIENT_SUPPLIES matches any I/we/my/us followed within 60 chars by provide/write/create/handle..., so content the client asks the developer to make is filed under Client responsibilities as a confirmed fact. Probed buildBrief with a confirmed content item: 'I need you to write the content', 'I want you to create the logo', 'I would like you to provide stock photos', 'we need you to handle the copywriting', 'We need someone to write the copy', 'We don't have content, you will write it' all land in Client responsibilities. The brief then tells both sides the client supplies what the developer is to make.",
+      "fix": "Require the I/we subject to be the doer: reject when 'you', 'someone', 'your team' or 'need/want/would like ... to' sits between subject and verb (e.g. no '\byou\b|someone' in the gap, and the verb follows will/'ll/can/shall or is a direct present form); add these six as negative tests next to the T8 positives.",
+      "seats": [],
+      "votes": {
+        "for": 9,
+        "against": 0
+      }
+    }
+  ],
+  "status": {
+    "D1": {
+      "status": "verified",
+      "note": "council-fixes.css:16-23 html[data-view=report] article.brass-frame flatter gradient, no sheen (bundle sets dataset.view=r, frame rendered as article). Rivets/plaque kept.",
+      "t": "2026-12-05T14:30:54.208Z"
+    },
+    "D2": {
+      "status": "verified",
+      "note": "Bundle: [`rust`,`Missing decisions...`]; engine-scroll.css chips use --color-patina/amber/rust; docs/design-system.md status table maps Missing=rust, Conflict=oxblood.",
+      "t": "2026-12-05T14:30:54.275Z"
+    },
+    "D3": {
+      "status": "verified",
+      "note": "beforeprint marks body..stage-4 parent with data-br-keep; CSS hides every non-kept sibling (other stage sections, aside); afterprint removes copies, attributes and printScope; toolbar Export PDF clears scope (council-fixes.js:162-186, .css:116)",
+      "t": "2026-12-05T14:42:31.362Z"
+    },
+    "D4": {
+      "status": "verified",
+      "note": "council-fixes.css:6-14 solid/dashed/wavy text-decoration on .mark-*, kept in @media print (decoration colour not overridden by the print colour rule); legend swatches too.",
+      "t": "2026-12-05T14:30:54.416Z"
+    },
+    "D5": {
+      "status": "verified",
+      "note": "Bundle patch: \"decisions confirmed\" sentence no longer carries \"(i% brief readiness)\".",
+      "t": "2026-12-05T14:30:54.491Z"
+    },
+    "D6": {
+      "status": "verified",
+      "note": "council-fixes.js smallFixes marks the hero ul (only ul with \"word for word\"); council-fixes.css @media(max-width:639px) ul[data-br-hero]{display:none}.",
+      "t": "2026-12-05T14:30:54.646Z"
+    },
+    "D7": {
+      "status": "verified",
+      "note": "Bundle: seconds readout span now \"aria-hidden\":!0 (patch 4 present once).",
+      "t": "2026-12-05T14:30:54.714Z"
+    },
+    "D8": {
+      "status": "verified",
+      "note": "engine-scroll.js: preload=metadata, raised to auto by IntersectionObserver 600px ahead; reduced-motion/saveData -> .is-static grid, src removed same task; tokens via --color-brass-hi/--color-muted.",
+      "t": "2026-12-05T14:30:54.784Z"
+    },
+    "D9": {
+      "status": "verified",
+      "note": "council-fixes.css:4 :root{--color-faint:#9d927e}, unlayered and loaded after index-DaraWL-z.css.",
+      "t": "2026-12-05T14:30:54.855Z"
+    },
+    "D10": {
+      "status": "verified",
+      "note": "Bundle: example buttons `btn-glass px-3 py-1.5 !text-[13px]` (no mono). Progress steps are still font-mono 13px (doc says mono never for sentences).",
+      "t": "2026-12-05T14:30:54.925Z"
+    },
+    "D11": {
+      "status": "verified",
+      "note": "docs/design-system.md rewritten from live tokens (Cinzel/Inter/JetBrains, brass tokens, contrast). Minor: doc says Unclear=--color-amber, workspace lamps use ochre #e2bb55.",
+      "t": "2026-12-05T14:30:54.996Z"
+    },
+    "D12": {
+      "status": "verified",
+      "note": "lens.css selected pill uses --color-brass-hi; council-fixes.css header span.plaque.br-guest plain text (bundle renders Guest as span.plaque in header).",
+      "t": "2026-12-05T14:30:55.072Z"
+    },
+    "D13": {
+      "status": "rejected",
+      "note": "You asked for pills that fill in a sample. Kept, but the hint now says so (see U9).",
+      "t": "2026-12-05T13:56:03.335Z"
+    },
+    "F1": {
+      "status": "verified",
+      "note": "routes/analyze.js:100-113 quick check on no key and on QUICK_CHECK_CODES; providers/rules.js never emits confirmed (probed 6 texts x 6 domains: 0 confirmed, unique ids, invariants pass); bundle banner patch shows \"Quick check only\".",
+      "t": "2026-12-05T14:30:55.220Z"
+    },
+    "F2": {
+      "status": "verified",
+      "note": "app.js trust proxy on Vercel; analyze.js:98 aiLimiter.consume after AnalyzeBody+checkedText; rateLimit.js sets Retry-After. /compare-scope,/suggest,/extract still count before validation.",
+      "t": "2026-12-05T14:30:55.290Z"
+    },
+    "F3": {
+      "status": "verified",
+      "note": "/extract and /suggest use AbortSignal.any([abortOnClose, AbortSignal.timeout(58 s)]) (analyze.js:165,186); abort maps to AI_TIMEOUT 504 retryable in gemini.js mapGeminiError",
+      "t": "2026-12-05T14:42:31.636Z"
+    },
+    "F4": {
+      "status": "verified",
+      "note": "council-fixes.js:224 regex matches v1:<uid>:session:*, :index, :draft and landing-draft; not briefready:lens/guest (tested); confirm() then reload. pending is sessionStorage. No sign-out hook.",
+      "t": "2026-12-05T14:30:55.433Z"
+    },
+    "F5": {
+      "status": "verified",
+      "note": "pipeline.js masks before extraction and communication prompts (pii.js), unmaskDeep before validateExtraction; test \"the AI never receives personal data\" passes.",
+      "t": "2026-12-05T14:30:55.508Z"
+    },
+    "F6": {
+      "status": "verified",
+      "note": "server/test/site-scripts.test.js: lens.js fetch hook, default lens, __brResult sharing, bundle carries every patch, scripts parse. No rateLimit/CORS tests yet.",
+      "t": "2026-12-05T14:30:55.656Z"
+    },
+    "F7": {
+      "status": "verified",
+      "note": "vercel.json headers: nosniff, Referrer-Policy, X-Frame-Options DENY, Permissions-Policy; /api no-store.",
+      "t": "2026-12-05T14:30:55.730Z"
+    },
+    "F8": {
+      "status": "verified",
+      "note": "analyze.js AnalyzeBody error fn; zod check: {text:123} -> \"must be a string\", {} -> \"is required\".",
+      "t": "2026-12-05T14:30:55.797Z"
+    },
+    "F9": {
+      "status": "verified",
+      "note": "app.js allowedHeaders includes Authorization.",
+      "t": "2026-12-05T14:30:55.868Z"
+    },
+    "F10": {
+      "status": "verified",
+      "note": "workspace-fixes.js fit(): WeakMap key (length, tail, clientWidth) skips unchanged fields; input events force a fit.",
+      "t": "2026-12-05T14:30:55.936Z"
+    },
+    "A1": {
+      "status": "verified",
+      "note": "lenses.js web_dev checks: scope_size, feature_details, content_owner (test \"web lens asks pages, purpose and content\").",
+      "t": "2026-12-05T14:31:37.429Z"
+    },
+    "A2": {
+      "status": "verified",
+      "note": "lenses.js: login/tech stack/hosting only with a reason. Lens eval not re-run (docs/industry-lens.md unchanged), so the precision target is unmeasured.",
+      "t": "2026-12-05T14:31:37.507Z"
+    },
+    "A3": {
+      "status": "verified",
+      "note": "questions.js validateAssumptions drops assumptions naming unmentioned tools (honesty.unnamedTools; probe: \"Assume WordPress\" dropped). Page-list assumptions (\"Assume 5 pages\") still pass, labelled requires approval.",
+      "t": "2026-12-05T14:31:37.580Z"
+    },
+    "A4": {
+      "status": "verified",
+      "note": "honesty.js applyHonesty: overview/summary/confirmed details tag Unclear phrases \"(to be confirmed)\", vague adjectives dropped from title (probe: \"Modern Website Project\" -> \"Website Project\").",
+      "t": "2026-12-05T14:31:37.646Z"
+    },
+    "A5": {
+      "status": "verified",
+      "note": "questions.js isOpenDeadline -> priority high -> group critical -> sorted first when no confirmed date (test: rules quick check Q1 high).",
+      "t": "2026-12-05T14:31:37.735Z"
+    },
+    "A6": {
+      "status": "verified",
+      "note": "completeness.js addCurrencyQuestion on website path when no currency marker anywhere (probe: \"200k budget\" -> \"Which currency...?\"). Dates without year not handled.",
+      "t": "2026-12-05T14:31:37.888Z"
+    },
+    "A7": {
+      "status": "rejected",
+      "note": "Shortening failed quotes risks confirming fragments like \"Build a\"; unsupported-confirmed must stay 0%.",
+      "t": "2026-12-05T13:56:04.217Z"
+    },
+    "A8": {
+      "status": "verified",
+      "note": "brief.js CHECKLIST_CATEGORIES includes objective; invariant (checklist only confirmed) holds. Pending To-be-confirmed rows not added.",
+      "t": "2026-12-05T14:31:37.960Z"
+    },
+    "A9": {
+      "status": "verified",
+      "note": "completeness.js addMissingDecisions adds Missing \"What counts as done\" (acceptance_criteria) with clarificationNeeded; the communication call sees it as unresolved.",
+      "t": "2026-12-05T14:31:38.036Z"
+    },
+    "A10": {
+      "status": "verified",
+      "note": "lenses.js LENS_RULES: title the open item after the part that is NOT stated.",
+      "t": "2026-12-05T14:31:38.111Z"
+    },
+    "A11": {
+      "status": "rejected",
+      "note": "Model behaviour, low impact; the question is already marked low priority.",
+      "t": "2026-12-05T13:56:04.418Z"
+    },
+    "U1": {
+      "status": "verified",
+      "note": "Bundle patches: guest state initialised from localStorage briefready:guest, set in enterPreview, removed in signOut; dialog heading \"Try it now, or sign in\" with the guest button first (data-br-guest).",
+      "t": "2026-12-05T14:31:39.165Z"
+    },
+    "U2": {
+      "status": "verified",
+      "note": "Bundle Sn: email format by default (greeting, title, closing); council-fixes.js copyAs sets window.__brCopyFormat, clicks Copy Questions (kn calls getText synchronously), resets in setTimeout 0; landing copy now matches.",
+      "t": "2026-12-05T14:31:39.253Z"
+    },
+    "U3": {
+      "status": "verified",
+      "note": "council-fixes.js foldImpact matches bundle qu() (div.mt-3 > div.grid.grid-cols-2 + p) and folds behind an aria-expanded toggle. Score still shown twice; Stage 4 count wording and toolbar density unchanged.",
+      "t": "2026-12-05T14:31:39.336Z"
+    },
+    "U4": {
+      "status": "verified",
+      "note": "Bundle patch: Stage 1 rows show the first evidence quote; label \"Summary (written by BriefReady)\".",
+      "t": "2026-12-05T14:31:39.403Z"
+    },
+    "U5": {
+      "status": "verified",
+      "note": "council-fixes.js watchSignIn/keydown: focus to guest button, Tab/Shift+Tab wrap inside the dialog, Escape clicks Close, focus returned to the opener.",
+      "t": "2026-12-05T14:31:39.469Z"
+    },
+    "U6": {
+      "status": "verified",
+      "note": "Seconds counter aria-hidden (same patch as D7). The \"[ ]\" bracket marks are still inside the live region.",
+      "t": "2026-12-05T14:31:39.602Z"
+    },
+    "U7": {
+      "status": "verified",
+      "note": "Bundle: i=n.n<e&&!(n.n===2&&a>0), openCount=unresolved+contradictions passed to Ud; Clarify shows number and count, check only at 0; phone labels and count shown via council-fixes.css:41-42",
+      "t": "2026-12-05T14:42:31.900Z"
+    },
+    "U8": {
+      "status": "verified",
+      "note": "pipeline.js CLIENT_WORDING_RULES appended to the communication prompt on the website path (plain words, same language). Server error texts unchanged, but AI_AUTH/AI_MODEL now fall back to the quick check.",
+      "t": "2026-12-05T14:31:39.751Z"
+    },
+    "U9": {
+      "status": "verified",
+      "note": "lens.js hint now says picking a type fills in an example if the box is empty.",
+      "t": "2026-12-05T14:31:39.822Z"
+    },
+    "U10": {
+      "status": "verified",
+      "note": "Same as D6 and D8 (bullets hidden on phones; lazy/static video). Phone section height unchanged.",
+      "t": "2026-12-05T14:31:39.900Z"
+    },
+    "U11": {
+      "status": "verified",
+      "note": "engine-scroll.js adds a .br-sr ordered list of all four steps; card text aria-hidden; static grid under reduced motion.",
+      "t": "2026-12-05T14:31:39.976Z"
+    },
+    "U12": {
+      "status": "verified",
+      "note": "council-fixes.js shortHint under 20 characters, hidden when empty (see R2-U1).",
+      "t": "2026-12-05T14:31:40.051Z"
+    },
+    "U13": {
+      "status": "verified",
+      "note": "Same as D9.",
+      "t": "2026-12-05T14:31:40.124Z"
+    },
+    "E1": {
+      "status": "verified",
+      "note": "lenses.js:81 now files aap bana do / aap hi karo / aap dekh lo as developer_responsibility; main bhej dunga / hum denge as client_responsibility",
+      "t": "2026-12-05T14:47:17.453Z"
+    },
+    "E2": {
+      "status": "verified",
+      "note": "analysis/riskFlags.js quote-backed flags in result.riskFlags; council-fixes.js placeTermsCard renders \"Terms to agree\" in Stage 2 from window.__brResult (lens.js follows the saved session); never in brief sections.",
+      "t": "2026-12-05T14:31:40.507Z"
+    },
+    "E3": {
+      "status": "verified",
+      "note": "Same as F5. See R2-E1 for over-masking.",
+      "t": "2026-12-05T14:31:40.578Z"
+    },
+    "E4": {
+      "status": "verified",
+      "note": "brief.js: new \"Content and assets\" (content) and \"Out of scope\" (exclusion) sections; bundle renders e.brief.sections generically. Feature items worded \"nahi chahiye\" still rely on the AI choosing category exclusion.",
+      "t": "2026-12-05T14:31:40.651Z"
+    },
+    "E5": {
+      "status": "verified",
+      "note": "README.md rewritten: site/ disclosed as committed production build, patches, privacy table, limits, roadmap, eval table.",
+      "t": "2026-12-05T14:31:40.727Z"
+    },
+    "E6": {
+      "status": "verified",
+      "note": "Same as F1.",
+      "t": "2026-12-05T14:31:40.796Z"
+    },
+    "E7": {
+      "status": "verified",
+      "note": "Same as U2 (WhatsApp and Plain list buttons).",
+      "t": "2026-12-05T14:31:40.872Z"
+    },
+    "E8": {
+      "status": "rejected",
+      "note": "Panel vote 9-11: the second AI call is what lifts question relevance.",
+      "t": "2026-12-05T13:56:05.491Z"
+    },
+    "E9": {
+      "status": "rejected",
+      "note": "Not verified in our UI; edited fields already show as edited.",
+      "t": "2026-12-05T13:56:05.538Z"
+    },
+    "T1": {
+      "status": "verified",
+      "note": "completeness.js addVagueWordGuard: aesthetic/pop/trendy/dynamic/cute/like Nike/jaisa Swiggy become own Unclear, confirmed stays (test passes); \"simple HTML\" excluded (probe). See R2-A2 for over-matching.",
+      "t": "2026-12-05T14:31:38.642Z"
+    },
+    "T2": {
+      "status": "verified",
+      "note": "completeness.js addBudgetConflict: \"3 lakh fixed\" + \"stretch to 5 lakh\" -> conflict, both held (test passes). See R2-A1 for over-matching.",
+      "t": "2026-12-05T14:31:38.723Z"
+    },
+    "T3": {
+      "status": "verified",
+      "note": "Same as A3: validateAssumptions + unnamedTools.",
+      "t": "2026-12-05T14:31:38.815Z"
+    },
+    "T4": {
+      "status": "verified",
+      "note": "completeness.js asQuestions: \"Specify the aspect ratio.\" -> \"Could you specify the aspect ratio?\" (website path); CLIENT_WORDING_RULES in pipeline.js.",
+      "t": "2026-12-05T14:31:38.900Z"
+    },
+    "T5": {
+      "status": "verified",
+      "note": "tools/judges/run.mjs:106-108 splits quotes on the ellipsis and checks each part (order not checked).",
+      "t": "2026-12-05T14:31:38.987Z"
+    },
+    "T6": {
+      "status": "verified",
+      "note": "pipeline.js masks both AI calls and adds the \"masked before the AI call\" warning; harness run.mjs:199 checks it.",
+      "t": "2026-12-05T14:31:39.075Z"
+    },
+    "R2-A1": {
+      "status": "verified",
+      "note": "MONEY regex counts only currency/amount-word figures: $5,000 total due 15 March, 50,000 total for 5 pages, 45k total for 3 reels stay Confirmed; 3 lakh fixed vs stretch to 5 lakh, Rs. 40k vs 50k, $5k vs $6k, 50000/- vs 60000/- still conflict. Residual: line item vs a total that says fixed (40,000 for design + 60,000 total, fixed) still a conflict",
+      "t": "2026-12-05T14:42:32.158Z"
+    },
+    "R2-A2": {
+      "status": "verified",
+      "note": "Probe: quick-start guide and pop-up form raise no vague flag; need it quick still flagged",
+      "t": "2026-12-05T14:47:17.691Z"
+    },
+    "R2-U1": {
+      "status": "verified",
+      "note": "Hint element is never hidden; only the is-on class toggles, so the live region announces. Checked in a background tab: hint shows (9 so far)",
+      "t": "2026-12-05T14:47:17.944Z"
+    },
+    "R2-E1": {
+      "status": "verified",
+      "note": "isMoney: 20000-30000 rupees, Rs 15000 - 25000, 2,00,000 unmasked; +91 98765 43210, 98765 43210, (022) 2345 6789 still masked. But see R3-E1: the money-word list unmasks real phones",
+      "t": "2026-12-05T14:42:32.399Z"
+    },
+    "T7": {
+      "status": "verified",
+      "note": "LENS_RULES (lenses.js:80) defines a contradiction and says scope too large for budget or deadline is NOT one; risk goes to questions; included for auto and fixed lenses (prompt-only, not run: AI quota)",
+      "t": "2026-12-05T14:42:32.662Z"
+    },
+    "T8": {
+      "status": "verified",
+      "note": "brief.js CLIENT_SUPPLIES: Our marketing team will write all page content, We'll send photos, hum denge photos, main photos bhej dunga appear under Client responsibilities; you will provide the content does not. But see R3-A1 (over-matches you-do-it sentences)",
+      "t": "2026-12-05T14:42:32.949Z"
+    },
+    "T9": {
+      "status": "verified",
+      "note": "Probe: a confirmed point made only of always-vague words (modern professional) becomes Unclear itself instead of being shown as both",
+      "t": "2026-12-05T14:47:18.193Z"
+    },
+    "T10": {
+      "status": "verified",
+      "note": "run.mjs:85-91 rules-mode result checked only for no confirmed items, notice, original text and recorded skipped; :288-293 retries quick-check runs twice with 30 s waits; --rescore re-checks saved files; analyse.mjs counts skipped apart from failed",
+      "t": "2026-12-05T14:42:33.230Z"
+    },
+    "R3-E1": {
+      "status": "verified",
+      "note": "Probe: phones after GPay / from +91 / between are masked; budget 20000-30000 and Rs amounts stay unmasked",
+      "t": "2026-12-05T14:47:18.415Z"
+    },
+    "R3-A1": {
+      "status": "verified",
+      "note": "Probe: I need you to write the content is not a client responsibility; We will send the photos is",
+      "t": "2026-12-05T14:47:18.667Z"
+    }
+  },
+  "ideas": [],
+  "panels": {
+    "design": {
+      "status": "done",
+      "text": "Round 3: D3 print path verified; U7 verified."
+    },
+    "functionality": {
+      "status": "done",
+      "text": "Round 3: F3 and T10 verified."
+    },
+    "accuracy": {
+      "status": "done",
+      "text": "Round 3: R2-A1, T7, T8 verified; T9 and R2-A2 reopened; new R3-A1 (developer tasks filed as client responsibilities)."
+    },
+    "usability": {
+      "status": "done",
+      "text": "Round 3: U7 verified; R2-U1 reopened (live region hidden when it changes)."
+    },
+    "edge": {
+      "status": "done",
+      "text": "Round 3: R2-E1 verified; E1 reopened (aap bana do as client); new R3-E1 (phones after GPay/from unmasked)."
+    }
+  },
+  "updatedAt": "2026-12-05T14:47:19.649Z"
+}

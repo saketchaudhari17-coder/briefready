@@ -1,0 +1,503 @@
+{
+ "panel": "usability",
+ "status": "done",
+ "current": "Review complete: 13 findings (3 high, 7 medium, 3 low), 5 ideas, 8 strengths; votes recorded with dissent.",
+ "activity": [
+  {
+   "t": "2026-12-05T13:44:30.478Z",
+   "seat": 61,
+   "text": "Read the council briefing and the brief we are judged against; set the panel goal: a first-time freelancer finishes paste, understand, send questions, edit and copy without help."
+  },
+  {
+   "t": "2026-12-05T13:44:48.934Z",
+   "seat": 62,
+   "text": "Walked the six captured screenshots as a first-time user: landing hero, request box, sign-in dialog, progress, workspace top, 375 px landing."
+  },
+  {
+   "t": "2026-12-05T13:44:48.935Z",
+   "seat": 67,
+   "text": "Landing at 800x600: the Review request button sits at the bottom edge (y~590), below three example chips and the file-drop panel; the primary action is not fully visible on first load."
+  },
+  {
+   "t": "2026-12-05T13:44:48.935Z",
+   "seat": 69,
+   "text": "Phone landing (375 px): hero, sub-copy and three bullets fill the first screen; the request textarea is not visible until the user scrolls past ~900 px."
+  },
+  {
+   "t": "2026-12-05T13:44:48.935Z",
+   "seat": 71,
+   "text": "Sign-in dialog opens on the first Review request, titled 'Sign in'; the guest route is a small text link under a big Google button. As a first-timer I read it as a wall."
+  },
+  {
+   "t": "2026-12-05T13:44:48.935Z",
+   "seat": 74,
+   "text": "Workspace top: about 11 controls (New Request, Readiness, Copy Brief, Share, Listen, speed, volume, Edit request, Re-analyse, Copy full report, Export PDF) appear before any result content."
+  },
+  {
+   "t": "2026-12-05T13:45:12.390Z",
+   "seat": 63,
+   "text": "lens.js: Project-type pills are a proper role=radiogroup with aria-labelledby/aria-describedby, roving tabindex and arrow keys; focus-visible outline #fcd34d. Good pattern."
+  },
+  {
+   "t": "2026-12-05T13:45:12.391Z",
+   "seat": 79,
+   "text": "lens.js choose(): picking a project type on an empty box silently fills a sample request (e.g. the skincare reels text). The only warning is a title tooltip, invisible on touch and to most screen readers."
+  },
+  {
+   "t": "2026-12-05T13:45:12.391Z",
+   "seat": 64,
+   "text": "engine-scroll.js: the four 'how it works' cards are toggled with inert, so only the card for the current scroll position is in the accessibility tree; a screen-reader user who does not scroll hears Step 1 only."
+  },
+  {
+   "t": "2026-12-05T13:45:12.391Z",
+   "seat": 69,
+   "text": "engine-scroll: 9.1 MB engine_scrub.mp4 with preload='auto' and a 420vh (360vh on phones) scroll section between the hero and Examples; heavy on mobile data and long to scroll past."
+  },
+  {
+   "t": "2026-12-05T13:45:12.391Z",
+   "seat": 63,
+   "text": "Reduced motion: workspace-fixes respects prefers-reduced-motion for stage scrolling; engine-scroll only removes CSS transitions and keeps the scroll-scrubbed video moving."
+  },
+  {
+   "t": "2026-12-05T13:47:07.928Z",
+   "seat": 65,
+   "text": "Sign-in dialog (function bu): role=dialog aria-modal=true and Escape closes it, but there is no focus move or focus trap; the other modal in the bundle does call ref.focus(). Keyboard focus stays on the page behind."
+  },
+  {
+   "t": "2026-12-05T13:47:07.929Z",
+   "seat": 80,
+   "text": "Guest mode is React state only (bl: useState(!1) for preview, never written to storage), so from the code a guest should meet the sign-in dialog again after every reload or new visit."
+  },
+  {
+   "t": "2026-12-05T13:47:07.929Z",
+   "seat": 75,
+   "text": "Copy flows: 7 copy actions (project in short, most important first, Copy Questions, confirmed deliverables, Copy Brief, Copy full report, Share). On browsers without Web Share, Share does the same as Copy Brief."
+  },
+  {
+   "t": "2026-12-05T13:47:07.929Z",
+   "seat": 71,
+   "text": "Copy Brief (yn) outputs the brief only; questions are not included, although the landing story says 'copy the brief and the prioritised client questions in one click'."
+  },
+  {
+   "t": "2026-12-05T13:47:07.929Z",
+   "seat": 72,
+   "text": "Copy Questions (Sn) gives a bare numbered list: no greeting, no project name, no closing line. The 'To: The client · Re: ...' header shown on screen is not copied."
+  },
+  {
+   "t": "2026-12-05T13:47:07.929Z",
+   "seat": 77,
+   "text": "Sign-in error map shows developer text to end users: 'This site’s address is not authorised in Firebase. Add it under Authentication → Settings → Authorised domains.' and 'Add the VITE_FIREBASE_* values'."
+  },
+  {
+   "t": "2026-12-05T13:51:54.712Z",
+   "seat": 64,
+   "text": "Progress screen (md): the whole card is role=status aria-live=polite and contains the elapsed-seconds counter, so screen readers can re-announce every tick; step marks are read as '[✓]' / '[•]' brackets."
+  },
+  {
+   "t": "2026-12-05T13:51:54.713Z",
+   "seat": 78,
+   "text": "Stage bar (nav 'Workspace stages'): labels are 'hidden sm:inline', so on phones the four pills show only 1–4, and the Clarify count badge is hidden too. Earlier stages turn into a green check just because you moved past them, even with 7 points still open."
+  },
+  {
+   "t": "2026-12-05T13:51:54.713Z",
+   "seat": 79,
+   "text": "Review request is disabled under 20 characters with no message saying why (only the 'Too long' case has text); Ctrl+Enter silently does nothing."
+  },
+  {
+   "t": "2026-12-05T13:51:54.713Z",
+   "seat": 77,
+   "text": "Engine error messages are passed straight to the alert: 'The Gemini API key was rejected. Check GEMINI_API_KEY on the server.', 'The analysis failed internal consistency checks and was not returned.', 'The AI provider stopped early (…)'."
+  },
+  {
+   "t": "2026-12-05T13:51:54.713Z",
+   "seat": 61,
+   "text": "Compared with the teammate prototype: its questions copy adds a greeting and closing in Formal / Friendly / Hinglish tones and a WhatsApp format (shared/export.js formatQuestions)."
+  },
+  {
+   "t": "2026-12-05T13:52:59.528Z",
+   "seat": 70,
+   "text": "Engine call 1 (Hinglish 'Bhai ek website bana do jaldi, simple sa design…'): extraction works well, quotes 'jaldi' and 'simple sa design chahiye' as Unclear. Questions come back only in English with jargon ('wireframes', 'authentication systems', 'admin panels')."
+  },
+  {
+   "t": "2026-12-05T13:52:59.529Z",
+   "seat": 68,
+   "text": "Stage 1 'Already clear' (Kd) prints the AI detail, not the client's quote: 'Login system: Members should be able to log into the system.' The request never says that. 'In the client’s own terms:' is followed by the AI summary, not the client's words."
+  },
+  {
+   "t": "2026-12-05T13:52:59.529Z",
+   "seat": 66,
+   "text": "Counted the readiness number three times on one screen (toolbar 39/100, '39% brief readiness', Stage 1 card) and the same open items listed in Stage 1, Stage 2, Stage 4 and the open-decisions list; Stage 4 says '11 values still to be confirmed' while Stage 2 shows 7."
+  },
+  {
+   "t": "2026-12-05T13:52:59.529Z",
+   "seat": 73,
+   "text": "Contrast (computed): --color-faint #857b6a is 4.65:1 on the page background but an estimated 3.7–4.0:1 on the brass plates (#221c16–#2a2420, estimated from the screenshots, not measured) at 12–13 px."
+  },
+  {
+   "t": "2026-12-05T13:54:20.989Z",
+   "seat": 61,
+   "text": "Chair opened the debate on 13 draft findings, most important first: sign-in wall, copy and send flow, workspace overload."
+  },
+  {
+   "t": "2026-12-05T13:54:20.990Z",
+   "seat": 75,
+   "text": "Argued against U1: sign-in gives history across devices and costs one click; proposed offering sign-in after the first result instead."
+  },
+  {
+   "t": "2026-12-05T13:54:20.990Z",
+   "seat": 63,
+   "text": "Argued against U3: the score breakdown and impact tags are the transparency story judges reward; asked for folding, not deleting."
+  },
+  {
+   "t": "2026-12-05T13:54:20.990Z",
+   "seat": 74,
+   "text": "Argued against U2: agencies paste raw questions into their own templates; agreed to a 'Plain list' toggle as a compromise."
+  },
+  {
+   "t": "2026-12-05T13:54:25.706Z",
+   "seat": 67,
+   "text": "Against U10: the 3D engine room is the team's originality piece; accepted lighter loading on phones but not removal."
+  },
+  {
+   "t": "2026-12-05T13:54:25.707Z",
+   "seat": 61,
+   "text": "Closed the debate. Top priority for Round 2: let guests start without the sign-in wall (U1) and make the questions copy as a ready-to-send message (U2)."
+  }
+ ],
+ "findings": [
+  {
+   "id": "U1",
+   "title": "Sign-in wall on the first review, and again on every visit for guests",
+   "severity": "high",
+   "seats": [
+    61,
+    62,
+    67,
+    71,
+    72,
+    74,
+    76,
+    80
+   ],
+   "votes": {
+    "for": 17,
+    "against": 3
+   },
+   "detail": "Pressing \"Review request\" the first time opens a dialog titled \"Sign in\" (screenshot x6ky6n). The guest route, \"Continue without signing in\", is a small quiet text button with a lab-flask icon under a large Google button. In the bundle, guest mode is React state only: in bl(), `[r,i]=(0,v.useState)(!1)` and `enterPreview:()=>yl&&i(!0)` never write to storage. So, judging from the code (not tested in a browser), a guest meets the dialog again after every reload or new visit, and History saved under the guest id is hidden behind it.",
+   "for": "This is the first thing a new user meets after pressing the main button. The judges score \"core workflow runs end to end\" and \"usability\", and the task needs no accounts. One extra modal at the moment of intent is the largest drop-off point in the funnel.",
+   "against": "Seat 75 (support lead): sign-in gives history across devices, and the team shipped it as a planned improvement; the dialog costs one click. Seat 80: wants sign-in offered after the first result, not removed.",
+   "fix": "Bundle string patches in site/assets/index-Dt7X07D1.js (each string is unique, checked): (1) `[r,i]=(0,v.useState)(!1);(0,v.useEffect)(()=>ml(` -> `[r,i]=(0,v.useState)(()=>{try{return localStorage.getItem(`briefready:guest`)===`1`}catch{return!1}});(0,v.useEffect)(()=>ml(`; (2) `enterPreview:()=>yl&&i(!0)` -> `enterPreview:()=>{try{localStorage.setItem(`briefready:guest`,`1`)}catch{}yl&&i(!0)}` (and clear that key in signOut); (3) the dialog heading `children:`Sign in`` -> `children:`Save your reviews? (optional)``, and give the guest button the same btn-glass full-width style, placed first. Better still: start guests automatically and offer Google sign-in as a banner after the first result.",
+   "where": "Sign-in dialog (function bu / provider bl in the bundle)"
+  },
+  {
+   "id": "U2",
+   "title": "Questions cannot be copied as a ready-to-send message, and Copy Brief leaves them out",
+   "severity": "high",
+   "seats": [
+    71,
+    72,
+    74,
+    75,
+    70,
+    80
+   ],
+   "votes": {
+    "for": 18,
+    "against": 2
+   },
+   "detail": "Copy Questions (Sn) gives only \"1. … 2. …\" with no greeting, project name or closing. The \"To: The client · Re: Yoga Studio Website Development\" header shown on screen is not copied. Copy Brief (yn) ends at \"Assumptions requiring approval\", so the questions are not included, although the landing story (engine-scroll.js BEATS[3]) promises \"copy the brief and the prioritised client questions in one click\". There are 7 copy actions in total (project in short, most important first, Copy Questions, confirmed deliverables, Copy Brief, Copy full report, Share). Share falls back to the same text as Copy Brief when Web Share is unavailable, so the user cannot tell which one to send.",
+   "for": "Sending the questions is the whole point for a freelancer. A bare list pasted into WhatsApp or email reads as rude, and the user has to write the message themselves. The teammate prototype already wraps questions with a greeting and closing in Formal, Friendly or Hinglish tones, with a WhatsApp format (shared/export.js formatQuestions).",
+   "against": "Seat 66: a greeting is easy to type and canned text can sound robotic. Seat 74: agencies paste the questions into their own templates and want the raw list.",
+   "fix": "Patch Sn in the bundle so the copied text reads \"Hi,\\n\\nThanks for the details on <brief title>. Before I start, could you confirm a few points?\\n\\n1. …\\n\\nOnce I have these I will send the final scope and timeline.\" Add a small \"Plain list\" toggle for agencies. Either add the selected questions to yn() under \"Questions for the client\", or change the landing copy in site/engine-scroll.js BEATS[3].body to match what the button really copies. Rename the toolbar \"Share\" to \"Share brief\" so it is clearly not a share link.",
+   "where": "Stage 2 \"Questions to send the client\", toolbar, Stage 4"
+  },
+  {
+   "id": "U3",
+   "title": "Workspace overload: one score shown three times, the same items listed in four places, 11 controls before content",
+   "severity": "high",
+   "seats": [
+    66,
+    61,
+    71,
+    73,
+    74,
+    78
+   ],
+   "votes": {
+    "for": 14,
+    "against": 6
+   },
+   "detail": "Workspace top (screenshot akfop4): New Request, Readiness Score, Copy Brief, Share, Listen to the brief with speed and volume, Edit request, Re-analyse, Copy full report and Export PDF all come before the title text. The readiness number appears 3 times (\"Readiness Score: 39/100 (Not ready)\", \"5 of 12 decisions confirmed (39% brief readiness)\", Stage 1 \"Readiness 39/100\"). The same open items appear in Stage 1 \"Still to settle\", the Stage 2 Unclear and Missing lists, \"Most important first\", Stage 4 \"Still to confirm\" and \"Open decisions\". Each Unclear item carries category, impact level, a quote, \"To clarify\", \"why it matters\", four impact tags (Core functionality / Blocks other work / Rework if guessed wrong / Timeline and budget risk) and a risk sentence. Counts disagree: Stage 4 says \"11 values still to be confirmed\" while Stage 2 shows 7. The meta line names the model (\"gemini-3.5-flash-lite\") and a Ref code that the user cannot act on.",
+   "for": "A first-time freelancer has to work out which of three numbers and four lists matters. Cognitive load is the main reason people give up partway through the four stages. Cutting repetition is cheap and makes the next step obvious.",
+   "against": "Seats 63, 64, 72, 75, 76, 77: the score breakdown and impact tags are the product's transparency story (judges reward \"no assumptions as facts\"). Each stage is designed to stand alone, so some repetition is deliberate, and screen-reader users benefit from it.",
+   "fix": "Add a small injected stylesheet and script (e.g. site/declutter.js and .css, loaded from index.html): keep the readiness score once, in the progress line, and hide the toolbar gauge (Jd) under 1024 px. Fold the four impact tags and the risk sentence into a closed <details> \"Why this matters\". Move Listen, speed and volume, Re-analyse and Export PDF into a \"More\" menu. Change the Stage 4 count wording to \"11 brief fields still say To be confirmed (7 open decisions)\". Hide the model name behind the Ref chip's tooltip.",
+   "where": "Workspace toolbar, Stage 1, Stage 2, Stage 4"
+  },
+  {
+   "id": "U4",
+   "title": "\"Already clear\" shows AI wording and \"In the client’s own terms\" is an AI summary",
+   "severity": "medium",
+   "seats": [
+    68,
+    61,
+    71,
+    64
+   ],
+   "votes": {
+    "for": 16,
+    "against": 4
+   },
+   "detail": "Stage 1 Kd() prints title plus e.detail, which is AI-written, e.g. \"Login system: Members should be able to log into the system.\" (screens.md line 64). The request only says \"with a login system\". The same text goes into the Stage 4 brief and Copy Brief (\"Functional requirements: Login system — Members should be able to log into the system.\"). The Stage 1 line \"In the client’s own terms:\" is followed by o.analysis.summary, an AI summary. Stage 3 does show the real quotes, so the data exists.",
+   "for": "The product promise is \"Confirmed points quote the client word for word\". A user who reads Stage 1 first will take the AI paraphrase as the client's words and may forward it. This is the \"assumption as fact\" problem the brief warns about, created by the UI.",
+   "against": "Seats 66, 74, 76, 79: a short paraphrase reads better than fragments of a quote, and Stage 3 and the highlights already give the evidence. This is mainly the accuracy panel's area.",
+   "fix": "Bundle patch in Kd: replace `e.detail&&e.detail!==e.title&&(0,x.jsxs)(`span`,{className:`text-muted`,children:[`: `,e.detail]})` with code that shows `“${e.evidence[0].quote}”` when evidence exists and falls back to detail. Change the label `In the client’s own terms: ` to `Summary (written by BriefReady): `.",
+   "where": "Stage 1, Stage 4 brief rows"
+  },
+  {
+   "id": "U5",
+   "title": "Sign-in dialog does not take keyboard or screen-reader focus",
+   "severity": "medium",
+   "seats": [
+    63,
+    64,
+    65
+   ],
+   "votes": {
+    "for": 19,
+    "against": 1
+   },
+   "detail": "The dialog has role=dialog, aria-modal=true and aria-label \"Sign in\", and Escape closes it, but bu() has no focus call. Focus stays on the Review button or textarea behind the overlay, and Tab walks the page underneath. The other modal in the bundle (voice answers) does call ref.focus(), so the pattern exists. After the dialog closes, focus is not returned.",
+   "for": "WCAG 2.4.3 Focus Order and 2.1.2. A keyboard user presses Ctrl+Enter and nothing visible gets focus. A screen-reader user may not hear that a dialog opened at all.",
+   "against": "Seat 62: if U1 is fixed by removing the dialog for guests, this matters much less.",
+   "fix": "In site/workspace-fixes.js (or a new a11y.js), watch for `[role=\"dialog\"][aria-label=\"Sign in\"]`. When it appears, remember document.activeElement, focus the \"Continue without signing in\" button, keep Tab and Shift+Tab inside the dialog, and on removal focus the remembered element again.",
+   "where": "Sign-in dialog"
+  },
+  {
+   "id": "U6",
+   "title": "Progress screen floods screen readers: a live region with a ticking seconds counter",
+   "severity": "medium",
+   "seats": [
+    64,
+    63
+   ],
+   "votes": {
+    "for": 18,
+    "against": 2
+   },
+   "detail": "In md(), the whole progress card is role=status aria-live=polite and contains `Math.floor(a),\" s\"` (the elapsed timer) plus the six steps with \"[✓]\" / \"[•]\" bracket marks. Every tick and every step change happens inside the live region, so screen readers can announce \"3 s, 4 s…\" and read the brackets literally. Not tested with a real screen reader; behaviour varies by reader.",
+   "for": "This lasts 8–45 seconds on every review, and the audio noise hides the one useful message (\"Review complete\").",
+   "against": "Seat 62: NVDA and JAWS often merge polite updates, so the real impact may be smaller than it looks in the code.",
+   "fix": "Bundle patch: `className:`readout ml-1 !py-0.5 text-[12px]`` -> add `\"aria-hidden\":`true`,` to that span. Wrap the `[`,…,`]` bracket span with aria-hidden and add sr-only \"done\", \"in progress\" or \"waiting\" text. Move role=status from the card to just the h2 (\"Reviewing the request\" / \"Review complete\").",
+   "where": "Progress screen"
+  },
+  {
+   "id": "U7",
+   "title": "Phone stage bar shows bare numbers, and a passed stage gets a green \"done\" check",
+   "severity": "medium",
+   "seats": [
+    69,
+    78,
+    71,
+    73
+   ],
+   "votes": {
+    "for": 16,
+    "against": 4
+   },
+   "detail": "In the \"Workspace stages\" nav, labels use `hidden min-w-0 truncate text-[13.5px] font-medium sm:inline` and the Clarify count uses `hidden sm:inline`, so under 640 px the four pills show only 1–4. Even at 480 px the label is cut to \"Scope & id…\" (screenshot akfop4). Earlier stages show a check icon (`i=n.n<e`) just because the user moved past them, so Clarify looks done while 7 points are still open.",
+   "for": "On a phone the user cannot tell what stage 3 is, and the green check tells them clarification is finished when it is not.",
+   "against": "Seat 69: four labelled pills will not fit in one row at 375 px. Seat 66: the stage headings already name the stage. Seats 74 and 80 are fine with numbers.",
+   "fix": "Bundle patches: `grid grid-cols-4 gap-1.5 sm:gap-2` -> `grid grid-cols-2 gap-1.5 sm:grid-cols-4 sm:gap-2`; `hidden min-w-0 truncate text-[13.5px] font-medium sm:inline` -> `min-w-0 truncate text-[12.5px] font-medium sm:text-[13.5px]`; show the number instead of the check (`children:i?(0,x.jsx)(we,…):n.n` -> `children:n.n`), or show the check on Clarify only when the open count is 0.",
+   "where": "Workspace stage bar (mobile)"
+  },
+  {
+   "id": "U8",
+   "title": "Client questions and error messages use developer jargon",
+   "severity": "medium",
+   "seats": [
+    68,
+    70,
+    77,
+    72,
+    75
+   ],
+   "votes": {
+    "for": 15,
+    "against": 5
+   },
+   "detail": "Questions to the client: \"Does the website require user login, registration, or role-based access control?\", \"What are your preferred technologies, frameworks, or CMS…\" (sample-result.json). The Hinglish test call gave English-only questions with \"wireframes\", \"authentication systems\" and \"admin panels\", sent to a client who wrote \"Bhai ek website bana do jaldi\". Errors shown to users come straight from the server: \"The Gemini API key was rejected. Check GEMINI_API_KEY on the server.\", \"The analysis failed internal consistency checks and was not returned.\", \"The AI provider stopped early (…)\". The sign-in error map has \"Add it under Authentication → Settings → Authorised domains\", and the dialog can show \"Add the VITE_FIREBASE_* values\". The readiness explanation reads \"(impact-weighted 4.2)\".",
+   "for": "The questions are meant to be pasted to a non-technical client, so jargon makes the freelancer look unprofessional or forces a rewrite. The errors give the user no action they can take.",
+   "against": "Seats 61, 74, 76: some users are developers, and the questions are also a checklist for them. Changing the communication prompt means re-running the 120-request eval (the no-domain prompt must stay byte-identical).",
+   "fix": "Errors: in the bundle alerts (`children:d.message` / `s.message`), map codes to plain text: AI_AUTH, AI_MODEL and CONFIG -> \"BriefReady is having a problem on our side. Your text is still here; please try again later.\" VALIDATION_FAILED -> \"We could not check this review against your text, so we did not show it. Try again.\" AI_BLOCKED -> \"The AI would not read this request. Remove anything sensitive and try again.\" Questions: add a rule to the lens-specific communication prompt (the website always sends a domain, so the eval baseline is not affected): \"Write each question for a non-technical client in everyday words; no jargon such as CMS, framework, authentication, wireframe.\" Re-run the lens eval.",
+   "where": "Stage 2 questions; error alerts; sign-in dialog; readiness explanation"
+  },
+  {
+   "id": "U9",
+   "title": "Picking a project type silently fills a sample request",
+   "severity": "medium",
+   "seats": [
+    79,
+    62,
+    65,
+    71
+   ],
+   "votes": {
+    "for": 13,
+    "against": 7
+   },
+   "detail": "lens.js choose(): when the box is empty (or holds a sample), clicking a pill fills a sample, e.g. \"Loved your feed! Can you post 2 aesthetic reels…\". With arrow keys in the radiogroup, each arrow press swaps the box text. The only warning is the title tooltip \"Fills in a sample request if the box is empty\", which touch users and most screen readers never get. The visible hint says \"Adds the checks that matter for this kind of work.\"",
+   "for": "A user who picks their project type before pasting (the natural top-to-bottom order) gets someone else's request in the box and may review it by mistake. That mixes a setting with a demo shortcut.",
+   "against": "Seven seats: it is a quick demo for judges, it only fires on an empty or sample box, and there are already three example buttons, so the risk is small.",
+   "fix": "site/lens.js: stop filling in choose() (the example buttons already give samples), or fill only on mouse click, not on arrow keys. If filling stays, put it in the visible hint: \"Adds the checks for this kind of work. On an empty box it also loads a sample request.\"",
+   "where": "Landing request box (site/lens.js)"
+  },
+  {
+   "id": "U10",
+   "title": "Phone landing: request box below the fold, a 9 MB video and a 360vh scroll section",
+   "severity": "medium",
+   "seats": [
+    69,
+    76,
+    73
+   ],
+   "votes": {
+    "for": 14,
+    "against": 6
+   },
+   "detail": "At 375 px (screenshot wd10q2) the first screen is hero, sub-copy and bullets; the textarea starts after about 900 px. engine_scrub.mp4 is 9,133,744 bytes with video.preload = \"auto\". The engine-room section is 420vh (360vh on phones) between the hero and Examples. Even at 800x600 desktop, the Review request button sits at the bottom edge (screenshot zlj493).",
+   "for": "Freelancers often open a client's WhatsApp request on the phone. A 9 MB download on mobile data and a long scroll-scrub stand between them and the Examples and Accuracy sections.",
+   "against": "Six seats: the 3D section is the team's originality piece, judges review on desktop, and the request box is still near the top.",
+   "fix": "site/engine-scroll.js: set `video.preload = \"metadata\"`, and on `matchMedia(\"(max-width:720px)\")`, `navigator.connection?.saveData` or prefers-reduced-motion, skip the video and render the four beats as a static list. Reduce the phone height to about 200vh. In CSS, on narrow screens move the request panel above the bullets (order) or add an \"Paste a request ↓\" jump link in the hero.",
+   "where": "Landing (site/engine-scroll.js, engine-scroll.css)"
+  },
+  {
+   "id": "U11",
+   "title": "\"How it works\" cards are hidden from screen readers and still move under reduced motion",
+   "severity": "low",
+   "seats": [
+    64,
+    63
+   ],
+   "votes": {
+    "for": 16,
+    "against": 4
+   },
+   "detail": "engine-scroll.js paint() sets `inert` on every beat except the one for the current scroll position, so a screen-reader user who does not scroll hears only \"Step 1 · Paste\". The rail and hint are aria-hidden. Under prefers-reduced-motion only CSS transitions are removed; the scroll-scrubbed video still moves.",
+   "for": "Steps 2–4 hold the core trust message (\"No quote, no confirmation\"). WCAG 2.3.3 asks that motion triggered by interaction can be turned off.",
+   "against": "The same text exists in the Accuracy section, so screen-reader users still get the message.",
+   "fix": "In engine-scroll.js add a visually-hidden <ol> with all four beats (title and body) inside the section, and set aria-hidden on the visual cards instead of inert. Under reduced motion, show the static list and pause the video on a single frame.",
+   "where": "Landing engine room"
+  },
+  {
+   "id": "U12",
+   "title": "Review button disabled with no reason under 20 characters",
+   "severity": "low",
+   "seats": [
+    79,
+    77,
+    62
+   ],
+   "votes": {
+    "for": 17,
+    "against": 3
+   },
+   "detail": "_u(): `h=f.text.trim().length<u` (u=20) disables \"Review request\" and Ctrl+Enter does nothing, but only the too-long case gets a message (\"Too long: remove a file or shorten the text.\"). Typing \"Build a website\" (15 characters) gives a dead button and no explanation.",
+   "for": "A silent disabled button is a classic form-design failure, and short one-line requests are exactly the vague requests this product is for.",
+   "against": "Most real requests are longer than 20 characters, and the counter turns from amber to green.",
+   "fix": "Bundle patch next to the \"Too long\" span: add `h&&p>0&&(0,x.jsx)(`span`,{className:`text-[12.5px] text-amber`,children:`Add a little more detail (at least ${u} characters).`})`.",
+   "where": "Landing request box"
+  },
+  {
+   "id": "U13",
+   "title": "Small \"faint\" text may fall below 4.5:1 contrast on brass plates",
+   "severity": "low",
+   "seats": [
+    63,
+    73
+   ],
+   "votes": {
+    "for": 15,
+    "against": 5
+   },
+   "detail": "--color-faint #857b6a is 4.65:1 on the page background #0d0d11 (computed), but an estimated 3.7–4.0:1 on the plate interiors (about #221c16–#2a2420). It is used for 12–13 px text: the sign-in privacy note \"Requests are analysed by Google Gemini…\", \"and 2 more.\", footer and file hints. The plate colours were estimated from the screenshots, not measured.",
+   "for": "The privacy note and the overflow hints are exactly the small text a senior user needs to read.",
+   "against": "The plate colour is estimated, so this is unconfirmed until it is measured in the browser.",
+   "fix": "Override in an injected stylesheet: `:root{--color-faint:#9d927e}` (about 5:1 on #2a2420). Measure the real plate colour with devtools first.",
+   "where": "Global CSS token"
+  }
+ ],
+ "ideas": [
+  {
+   "title": "\"Send to client\" composer",
+   "detail": "One panel at the end of Stage 2: tone (Formal / Friendly / Hinglish), format (Email / WhatsApp), greeting and closing, and a Copy button. Reuse the teammate prototype's formatQuestions idea.",
+   "seats": [
+    72,
+    70,
+    75,
+    80
+   ]
+  },
+  {
+   "title": "Questions in the client's language",
+   "detail": "Extraction already handles Hinglish (\"jaldi\", \"simple sa\"). Offer \"Write questions in the same language as the request\" so the freelancer can reply the way the client wrote.",
+   "seats": [
+    70,
+    68
+   ]
+  },
+  {
+   "title": "Single \"What do I do next?\" bar",
+   "detail": "A sticky one-line prompt per stage: \"1. Read what is clear → 2. Copy 5 questions and send them → 3. Paste the reply → 4. Copy the brief\". Replace the 4 bare pills on phones.",
+   "seats": [
+    67,
+    78,
+    71
+   ]
+  },
+  {
+   "title": "Simple / detailed view switch",
+   "detail": "Simple view hides impact tags, the score breakdown, dependencies and assumptions until asked; detailed view keeps today's layout for agencies.",
+   "seats": [
+    66,
+    74
+   ]
+  },
+  {
+   "title": "Five-person hallway test before Round 2",
+   "detail": "Give five freelancers the yoga example with no help and time paste-to-sent-questions. Record where they stall. This also counts as the user-testing evidence the Round 2 rules ask for.",
+   "seats": [
+    61,
+    62,
+    76
+   ]
+  }
+ ],
+ "strengths": [
+  "Clear promise on the landing page in plain words; three realistic one-click examples.",
+  "The Project type pills are a correct ARIA radiogroup (role=radio, aria-checked, roving tabindex, arrow keys, visible focus ring) with reduced-motion support.",
+  "Copy buttons have a clipboard fallback (execCommand), say \"Copied\" or \"Copy failed\", and use aria-live.",
+  "Stage changes scroll to the stage heading and respect prefers-reduced-motion (workspace-fixes.js); a global reduced-motion rule shortens animations.",
+  "Progress screen sets expectations (\"Usually takes 15 to 45 seconds\"), has Cancel, and warns after 60 s.",
+  "Editable brief rows have aria-labels and labelled remove buttons; TO BE CONFIRMED placeholders are explicit.",
+  "Hinglish input is understood: the engine quoted \"jaldi\" and \"simple sa design chahiye\" as Unclear and confirmed \"Logo aur photos hum baad mein bhejenge\".",
+  "Plain-language rewrite of most UI copy (stage intros such as \"These points need the client’s answer before work starts\")."
+ ],
+ "dissent": [
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  69,
+  72,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80
+ ]
+}

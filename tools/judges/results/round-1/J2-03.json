@@ -1,0 +1,644 @@
+{
+ "case": {
+  "label": "Exposure payment",
+  "text": "Collab? We'd love some content for our new sneaker drop, something viral and fun. Can pay in exposure + shoes.",
+  "lens": "creator",
+  "vague": [
+   "viral"
+  ],
+  "vagueSoft": [
+   "fun"
+  ]
+ },
+ "status": 200,
+ "ms": 32147,
+ "check": {
+  "fail": [],
+  "warn": [
+   "assumption names Instagram, which the client never mentioned",
+   "assumption names TikTok, which the client never mentioned"
+  ],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "project type creator",
+   "vague \"viral\" flagged"
+  ],
+  "summary": "2 confirmed · 2 unclear · 3 missing · 5 questions · 32.1 s"
+ },
+ "result": {
+  "id": "a8b46792-ce1c-492e-a29e-1fb8ae43121d",
+  "createdAt": "2026-12-05T13:58:21.332Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "originalText": "Collab? We'd love some content for our new sneaker drop, something viral and fun. Can pay in exposure + shoes.",
+  "lens": {
+   "requested": "auto",
+   "id": "creator",
+   "label": "Creator & Influencer Sponsorship",
+   "briefTitle": "Sponsorship deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Sneaker Drop Content Creation",
+   "summary": "The client is seeking content creation to promote their upcoming sneaker drop. They requested viral and fun content, with compensation offered in the form of exposure and shoes.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Content creation for sneaker drop",
+     "detail": "The client wants content created to promote a new sneaker drop.",
+     "evidence": [
+      {
+       "quote": "content for our new sneaker drop",
+       "spans": [
+        {
+         "start": 23,
+         "end": 55
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "content",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Deliverables and content format",
+     "detail": "The client requests 'some content' without defining the specific number of deliverables, video or photo formats, or publishing platforms.",
+     "evidence": [
+      {
+       "quote": "some content",
+       "spans": [
+        {
+         "start": 18,
+         "end": 30
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the exact number of deliverables, required video/photo formats, platform targets, and post length.",
+     "field": "scope_size",
+     "whyItMatters": "The exact scope of deliverables determines production time, technical effort, and value.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.6,
+      "level": "high",
+      "rationale": "Without knowing deliverable types and counts, scope cannot be estimated or executed."
+     },
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Creative direction and style",
+     "detail": "The client requests content that is 'something viral and fun', which is subjective and lacks concrete brand guidelines.",
+     "evidence": [
+      {
+       "quote": "something viral and fun",
+       "spans": [
+        {
+         "start": 57,
+         "end": 80
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify specific creative tone, branding rules, message angles, and key product features to highlight.",
+     "field": "design_direction",
+     "whyItMatters": "Subjective goals like 'viral' cannot be guaranteed without clear creative parameters.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Unclear style guidelines risk content rejection and costly reshoots."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Offered compensation",
+     "detail": "The client states that compensation will be provided as exposure and free shoes.",
+     "evidence": [
+      {
+       "quote": "pay in exposure + shoes",
+       "spans": [
+        {
+         "start": 86,
+         "end": 109
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "other",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Usage rights and licensing",
+     "detail": "The request does not specify content usage rights, licensing duration, or permissions for paid ads or whitelisting.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether content is for organic posting on creator accounts only, or if the brand requires usage rights for paid ads and website promotion.",
+     "field": "compliance",
+     "whyItMatters": "Usage and ad rights significantly affect the scope and value of creator content deals.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Undefined licensing terms can lead to legal issues or uncompensated content exploitation."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Product shipping and launch schedule",
+     "detail": "No dates are provided for when the product will arrive or when content must be delivered and posted.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the product delivery timeline and final content submission/posting deadline relative to the sneaker drop date.",
+     "field": "deadline",
+     "whyItMatters": "Content production must align with product arrival and campaign launch dates.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 3,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 2.15,
+      "level": "high",
+      "rationale": "Without agreed deadlines, content may miss the sneaker release date entirely."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Review and approval procedure",
+     "detail": "The request does not mention whether concepts, scripts, or drafts require client sign-off before posting.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm if concept scripts or preview edits need pre-approval before public posting.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Pre-approval expectations prevent post-publication disputes or take-down requests.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Missing review steps increase the risk of content misalignment upon release."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R1",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Deliverable counts and formats depend on defining the sneaker drop promotion objective.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R5",
+     "to": "R2",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Licensing and usage rights depend on the defined deliverable formats and publishing channels.",
+     "flags": []
+    },
+    {
+     "id": "D3",
+     "from": "R7",
+     "to": "R3",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Content approval criteria depend on agreeing on creative direction and brand requirements.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Sneaker Drop Content Creation",
+    "isWorkingTitle": true
+   },
+   "overview": "This project involves content creation to promote an upcoming sneaker drop. Compensation for the work will be provided in the form of exposure and free shoes. Because few details are confirmed, the exact deliverables, schedules, and usage rights remain to be established.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Content creation for sneaker drop",
+     "detail": "The client wants content created to promote a new sneaker drop.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Offered compensation",
+     "detail": "The client states that compensation will be provided as exposure and free shoes.",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Content creation for sneaker drop",
+       "detail": "The client wants content created to promote a new sneaker drop.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R2",
+      "R3"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Offered compensation",
+       "detail": "The client states that compensation will be provided as exposure and free shoes.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R2",
+     "kind": "unclear"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the deliverables consist of 1 short-form video (e.g. Instagram Reel or TikTok) and 3 high-resolution photos.",
+     "reason": "Deliverable counts and formats are currently unspecified.",
+     "relatedIds": [
+      "R2"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume product shipping will occur at least 14 days prior to the sneaker drop date to allow adequate time for creation and review.",
+     "reason": "Product delivery timeline and submission deadlines are missing.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A3",
+     "text": "Assume usage rights are limited to organic posting on creator channels, with basic re-sharing rights on brand social accounts.",
+     "reason": "Licensing terms and paid usage requirements are unconfirmed.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R1",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R5",
+     "to": "R2",
+     "basis": "inferred"
+    },
+    {
+     "id": "D3",
+     "from": "R7",
+     "to": "R3",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What exact deliverables are required (such as video counts, photo counts, and post lengths), and which social media platforms should they be tailored for?",
+    "group": "critical",
+    "relatedIds": [
+     "R2"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "When will the sneakers be delivered to the creator, and what are the specific content submission and posting deadlines relative to the drop date?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Could you share your brand guidelines, preferred creative tone, key product features to emphasize, or reference accounts that capture the target visual style?",
+    "group": "critical",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Will the generated content be used exclusively for organic posting on creator accounts, or does the brand require usage rights for paid ads and commercial platforms?",
+    "group": "functional",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What is the expected approval workflow, and will concept scripts or draft edits require pre-approval before public posting?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 17,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.32,
+     "contribution": 9.6,
+     "explanation": "2 confirmed vs 5 open item(s) (impact-weighted 4.2).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 2,
+    "unclear": 2,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 32144,
+   "timings": {
+    "extractionMs": 23029,
+    "communicationMs": 9115
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2250,
+     "outputTokens": 1603,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash"
+    },
+    {
+     "inputTokens": 895,
+     "outputTokens": 407,
+     "stage": "communication",
+     "model": "gemini-3.5-flash"
+    }
+   ]
+  }
+ }
+}

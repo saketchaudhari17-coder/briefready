@@ -1,0 +1,662 @@
+{
+ "case": {
+  "label": "UGC per video",
+  "text": "We need 5 UGC videos for our skincare ads, raw footage only, no posting on your account. ₹4,000 per video. Deliver in 2 weeks.",
+  "lensSoft": "creator",
+  "confirm": [
+   "5 UGC videos",
+   "₹4,000 per video",
+   "2 weeks"
+  ]
+ },
+ "status": 200,
+ "ms": 6054,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "3 questions",
+   "\"5 UGC videos\" confirmed",
+   "\"₹4,000 per video\" confirmed",
+   "\"2 weeks\" confirmed"
+  ],
+  "summary": "6 confirmed · 0 unclear · 3 missing · 3 questions · 6.1 s"
+ },
+ "result": {
+  "id": "cc1f0a8b-cb32-4e3d-b363-3fd292ec4799",
+  "createdAt": "2026-12-05T14:06:37.009Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "We need 5 UGC videos for our skincare ads, raw footage only, no posting on your account. ₹4,000 per video. Deliver in 2 weeks.",
+  "lens": {
+   "requested": "auto",
+   "id": "creator",
+   "label": "Creator & Influencer Sponsorship",
+   "briefTitle": "Sponsorship deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Skincare UGC raw video production",
+   "summary": "The client requires 5 UGC videos for skincare ads providing raw footage only without posting on the creator's account, with a rate of 4000 rupees per video and a 2 week delivery timeframe.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "5 UGC videos",
+     "detail": "The request asks for 5 UGC videos.",
+     "evidence": [
+      {
+       "quote": "5 UGC videos",
+       "spans": [
+        {
+         "start": 8,
+         "end": 20
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "other",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Skincare ads",
+     "detail": "The videos are intended for skincare ads.",
+     "evidence": [
+      {
+       "quote": "skincare ads",
+       "spans": [
+        {
+         "start": 29,
+         "end": 41
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Raw footage only",
+     "detail": "The deliverables must be raw footage only.",
+     "evidence": [
+      {
+       "quote": "raw footage only",
+       "spans": [
+        {
+         "start": 43,
+         "end": 59
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "exclusion",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "No posting on account",
+     "detail": "There is no posting on the creator's account.",
+     "evidence": [
+      {
+       "quote": "no posting on your account",
+       "spans": [
+        {
+         "start": 61,
+         "end": 87
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Payment rate per video",
+     "detail": "The payment is 4,000 rupees per video.",
+     "evidence": [
+      {
+       "quote": "₹4,000 per video",
+       "spans": [
+        {
+         "start": 89,
+         "end": 105
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Delivery in 2 weeks",
+     "detail": "The videos must be delivered in 2 weeks.",
+     "evidence": [
+      {
+       "quote": "Deliver in 2 weeks",
+       "spans": [
+        {
+         "start": 107,
+         "end": 125
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Video length and type specifications",
+     "detail": "No video length, aspect ratio, or specific format requirements are stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the target length, resolution, and aspect ratio for the deliverables.",
+     "field": "scope_size",
+     "whyItMatters": "Without knowing the video length and platform specs, recording and asset planning cannot be accurately estimated.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Guessing the video length and format risks shooting unusable content and causing extensive re-recording."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "dependency",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Product delivery schedule",
+     "detail": "No information is given on when the skincare products will be delivered to the creator.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the date when the skincare products will reach the creator so shooting can be planned.",
+     "field": "deadline",
+     "whyItMatters": "The creator cannot film skincare ads without having the physical product in hand.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 2.25,
+      "level": "high",
+      "rationale": "A delayed product shipment directly threatens the two-week delivery timeline."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Script or concept approval process",
+     "detail": "The request does not state whether scripts or concepts need approval before filming.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify if the client requires script or concept approval prior to filming the raw footage.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Proceeding without an agreed script or concept risks creative mismatch and extensive reshoots.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Filming without approval could lead to complete rejection of the raw footage."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Skincare UGC raw video production",
+    "isWorkingTitle": true
+   },
+   "overview": "The project requires the production of 5 raw UGC videos for skincare ads, with delivery expected within two weeks and a payment rate of 4,000 rupees per video. The scope explicitly excludes posting on the creator's account. Several crucial details regarding specifications, product delivery, and approvals remain unspecified.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "5 UGC videos",
+     "detail": "The request asks for 5 UGC videos.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Skincare ads",
+     "detail": "The videos are intended for skincare ads.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Raw footage only",
+     "detail": "The deliverables must be raw footage only.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "No posting on account",
+     "detail": "There is no posting on the creator's account.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Payment rate per video",
+     "detail": "The payment is 4,000 rupees per video.",
+     "sourceIds": [
+      "R5"
+     ]
+    },
+    {
+     "id": "R6",
+     "text": "Delivery in 2 weeks",
+     "detail": "The videos must be delivered in 2 weeks.",
+     "sourceIds": [
+      "R6"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "5 UGC videos",
+       "detail": "The request asks for 5 UGC videos.",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "Raw footage only",
+       "detail": "The deliverables must be raw footage only.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R7"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R4",
+       "text": "No posting on account",
+       "detail": "There is no posting on the creator's account.",
+       "sourceIds": [
+        "R4"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Payment rate per video",
+       "detail": "The payment is 4,000 rupees per video.",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R6",
+       "text": "Delivery in 2 weeks",
+       "detail": "The videos must be delivered in 2 weeks.",
+       "sourceIds": [
+        "R6"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the creator will film based on general brand guidelines without a pre-approved script unless requested.",
+     "reason": "Needed because the script and concept approval process is currently unspecified.",
+     "relatedIds": [
+      "R9"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume standard 9:16 vertical aspect ratio and 1080p resolution for mobile-first skincare ads.",
+     "reason": "Needed to plan shooting specifications in the absence of explicit requirements.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "5 UGC videos",
+    "detail": "The request asks for 5 UGC videos.",
+    "sourceId": "R1",
+    "sourceQuote": "5 UGC videos",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Raw footage only",
+    "detail": "The deliverables must be raw footage only.",
+    "sourceId": "R3",
+    "sourceQuote": "raw footage only",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What is the expected product delivery date to ensure the creator receives the skincare products in time to meet the 2-week deadline?",
+    "group": "critical",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Do you require scripts or concepts to be submitted for your approval before the creator begins filming?",
+    "group": "critical",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What are the exact target length, resolution, and aspect ratio required for the raw video deliverables?",
+    "group": "functional",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 44,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.7,
+     "contribution": 21,
+     "explanation": "6 confirmed vs 3 open item(s) (impact-weighted 2.6).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "A timeline is stated but 1 timeline question(s) remain.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 9,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 6,
+    "unclear": 0,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 6049,
+   "timings": {
+    "extractionMs": 4160,
+    "communicationMs": 1889
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2259,
+     "outputTokens": 1587,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 895,
+     "outputTokens": 397,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

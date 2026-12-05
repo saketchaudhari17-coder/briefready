@@ -1,0 +1,598 @@
+{
+ "case": {
+  "label": "Like Nike, cheap and quick",
+  "text": "Make me a logo like Nike but for my sports academy. Cheap and quick.",
+  "lens": "designer",
+  "vague": [
+   "quick"
+  ],
+  "vagueSoft": [
+   "like Nike",
+   "Cheap"
+  ]
+ },
+ "status": 200,
+ "ms": 7275,
+ "check": {
+  "fail": [],
+  "warn": [
+   "vague \"like Nike\" not flagged"
+  ],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "project type designer",
+   "vague \"quick\" flagged"
+  ],
+  "summary": "1 confirmed · 2 unclear · 3 missing · 5 questions · 7.3 s"
+ },
+ "result": {
+  "id": "a9be47dc-1f29-4869-bcdf-85d66b745502",
+  "createdAt": "2026-12-05T14:10:34.618Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Make me a logo like Nike but for my sports academy. Cheap and quick.",
+  "lens": {
+   "requested": "auto",
+   "id": "designer",
+   "label": "Brand & Graphic Design",
+   "briefTitle": "Brand & design deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Sports Academy Logo Design",
+   "summary": "The client wants a cheap and quick logo for their sports academy, styled similarly to Nike.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "needs_review",
+     "claimedStatus": "confirmed",
+     "title": "Create a sports academy logo",
+     "detail": "The client requests a logo for their sports academy.",
+     "evidence": [],
+     "rejectedEvidence": [
+      {
+       "quote": "logo for my sports academy",
+       "reason": "not found in the original request"
+      }
+     ],
+     "clarificationNeeded": "",
+     "field": "other",
+     "whyItMatters": "",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 0,
+       "rework": 0,
+       "deliveryRisk": 0
+      },
+      "score": 0,
+      "level": "low",
+      "rationale": ""
+     },
+     "flags": [
+      "The AI marked this as confirmed, but no exact supporting quote exists in the request. It is NOT confirmed."
+     ]
+    },
+    {
+     "id": "R2",
+     "category": "design",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Nike-style inspiration",
+     "detail": "The client wants the logo to be like Nike.",
+     "evidence": [
+      {
+       "quote": "like Nike",
+       "spans": [
+        {
+         "start": 15,
+         "end": 24
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "budget",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Inexpensive budget",
+     "detail": "The client states the project should be cheap.",
+     "evidence": [
+      {
+       "quote": "Cheap",
+       "spans": [
+        {
+         "start": 52,
+         "end": 57
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the exact budget range or maximum spending limit.",
+     "field": "budget",
+     "whyItMatters": "Without a specific budget figure, it is impossible to know if the client's expectation aligns with professional design rates.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Misunderstanding what 'cheap' means can lead to scope disputes or project cancellation."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Fast turnaround",
+     "detail": "The client states the project should be quick.",
+     "evidence": [
+      {
+       "quote": "quick",
+       "spans": [
+        {
+         "start": 62,
+         "end": 67
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the exact target delivery date or timeframe.",
+     "field": "deadline",
+     "whyItMatters": "A vague timeframe makes it impossible to plan the design schedule and manage delivery expectations.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.05,
+      "level": "low",
+      "rationale": "Without a clear deadline, prioritizing tasks and scheduling revision rounds is risky."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Deliverable file formats",
+     "detail": "No specific file formats have been specified for the logo.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify which file formats are required (e.g., vector .SVG, .AI, raster .PNG).",
+     "field": "feature_details",
+     "whyItMatters": "Different uses require different file formats, and failing to provide the right ones will block the client's ability to use the logo.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.1,
+      "level": "high",
+      "rationale": "Delivering the wrong formats requires creating and exporting new assets from scratch."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "design",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Platform usage and colour space",
+     "detail": "No mention of whether the logo is for print, digital, or both, nor the required colour space.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the logo will be used for print, digital, or both, and the required colour space.",
+     "field": "platform",
+     "whyItMatters": "Colour management and asset setup depend heavily on whether the logo is intended for print or digital media.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Designing in RGB for print or CMYK for digital will result in incorrect colour reproduction."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Concepts and revision rounds",
+     "detail": "No information is provided on how many initial design concepts or revision rounds are included.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the number of initial design concepts and revision rounds included in the scope.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Unbounded revisions can cause scope creep, especially on a fast and inexpensive project.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 1.8,
+      "level": "medium",
+      "rationale": "Without a limit on revisions, the project timeline and profitability can be severely compromised."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Sports Academy Logo Design",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves designing a logo for a sports academy. The design draws inspiration from Nike-style branding. Beyond this, specific deliverables, technical usage requirements, budget limits, timelines, and revision rounds remain to be defined.",
+   "confirmedRequirements": [
+    {
+     "id": "R2",
+     "text": "Nike-style inspiration",
+     "detail": "The client wants the logo to be like Nike.",
+     "sourceIds": [
+      "R2"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [
+      "R1"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Nike-style inspiration",
+       "detail": "The client wants the logo to be like Nike.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [
+      "R6"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R3"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
+    },
+    {
+     "id": "R4",
+     "kind": "unclear"
+    },
+    {
+     "id": "R1",
+     "kind": "needs_review"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the final deliverables will include standard vector and raster formats (.AI, .SVG, and high-resolution .PNG).",
+     "reason": "Needed to estimate production effort without specified file formats.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the project includes 2 initial concepts and up to 3 revision rounds.",
+     "reason": "Needed to define scope and prevent unbounded design iterations.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A3",
+     "text": "Assume the logo will be used across both digital and print media, requiring both RGB and CMYK colour formats.",
+     "reason": "Needed to plan asset export specifications.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Could you specify which file formats you need for the final logo (such as vector .SVG, .AI, or raster .PNG)?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Will the logo be used primarily for print, digital platforms, or both, and do you have specific colour space requirements?",
+    "group": "design_content",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "How many initial design concepts and how many rounds of revisions should be included in the project scope?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What is your exact budget range or maximum spending limit for this logo design project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What is your target delivery date or exact timeframe for completion?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 7,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.23,
+     "contribution": 6.9,
+     "explanation": "1 confirmed vs 6 open item(s) (impact-weighted 3.4).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [
+    "1 item(s) could not be backed by exact evidence and were moved to \"Needs review\"."
+   ],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 1,
+    "evidenceRejected": 1,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 1,
+    "unclear": 2,
+    "missing": 3,
+    "needsReview": 1,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 7272,
+   "timings": {
+    "extractionMs": 4310,
+    "communicationMs": 2961
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2242,
+     "outputTokens": 1367,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 872,
+     "outputTokens": 505,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

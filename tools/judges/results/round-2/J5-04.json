@@ -1,0 +1,891 @@
+{
+ "case": {
+  "label": "Long detailed email",
+  "text": "Hi team,\n\nFollowing our call, here is what we need for the Greenleaf Organics relaunch.\n\n1. Shop: 120 products imported from our current Shopify CSV, with variants (size, weight).\n2. Subscriptions: monthly veggie boxes, customers can pause or skip a week.\n3. Delivery slots by pincode, Pune only for now.\n4. Payments: Razorpay, plus cash on delivery for orders under ₹1,500.\n5. Admin: our ops team needs a daily packing list export (CSV).\n6. Blog: we will write 2 posts a month ourselves.\n\nWe would like it to feel fresh and earthy. Launch before Holi if possible. Budget is ₹6,00,000 including the first 3 months of support.\n\nThanks,\nMeera",
+  "confirm": [
+   "120 products",
+   "Razorpay",
+   "₹6,00,000"
+  ],
+  "vagueSoft": [
+   "fresh and earthy"
+  ],
+  "maxQuestions": 10
+ },
+ "status": 200,
+ "ms": 12690,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "\"120 products\" confirmed",
+   "\"Razorpay\" confirmed",
+   "\"₹6,00,000\" confirmed"
+  ],
+  "summary": "7 confirmed · 2 unclear · 3 missing · 5 questions · 12.7 s"
+ },
+ "result": {
+  "id": "6a40f96a-62b5-439a-bf3f-a4090730bb12",
+  "createdAt": "2026-12-05T14:24:15.861Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Hi team,\n\nFollowing our call, here is what we need for the Greenleaf Organics relaunch.\n\n1. Shop: 120 products imported from our current Shopify CSV, with variants (size, weight).\n2. Subscriptions: monthly veggie boxes, customers can pause or skip a week.\n3. Delivery slots by pincode, Pune only for now.\n4. Payments: Razorpay, plus cash on delivery for orders under ₹1,500.\n5. Admin: our ops team needs a daily packing list export (CSV).\n6. Blog: we will write 2 posts a month ourselves.\n\nWe would like it to feel fresh and earthy. Launch before Holi if possible. Budget is ₹6,00,000 including the first 3 months of support.\n\nThanks,\nMeera",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Greenleaf Organics Relaunch",
+   "summary": "Meera outlines requirements for the Greenleaf Organics relaunch including Shopify product import, veggie box subscriptions, pincode delivery for Pune, Razorpay and COD payments, an admin packing list export, and a blog, targeting a launch before Holi with a budget of ₹6,00,000.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Shopify Product Import",
+     "detail": "120 products imported from our current Shopify CSV, with variants (size, weight).",
+     "evidence": [
+      {
+       "quote": "120 products imported from our current Shopify CSV, with variants (size, weight)",
+       "spans": [
+        {
+         "start": 98,
+         "end": 178
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Subscription Management",
+     "detail": "Monthly veggie boxes, customers can pause or skip a week.",
+     "evidence": [
+      {
+       "quote": "monthly veggie boxes, customers can pause or skip a week",
+       "spans": [
+        {
+         "start": 198,
+         "end": 254
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Pincode Delivery Slots",
+     "detail": "Delivery slots by pincode, Pune only for now.",
+     "evidence": [
+      {
+       "quote": "Delivery slots by pincode, Pune only for now",
+       "spans": [
+        {
+         "start": 259,
+         "end": 303
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Payment Gateways and COD",
+     "detail": "Payments: Razorpay, plus cash on delivery for orders under ₹1,500.",
+     "evidence": [
+      {
+       "quote": "Razorpay, plus cash on delivery for orders under ₹1,500",
+       "spans": [
+        {
+         "start": 318,
+         "end": 373
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Admin Packing List Export",
+     "detail": "our ops team needs a daily packing list export (CSV).",
+     "evidence": [
+      {
+       "quote": "our ops team needs a daily packing list export (CSV)",
+       "spans": [
+        {
+         "start": 385,
+         "end": 437
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "content",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Blog Content Ownership",
+     "detail": "we will write 2 posts a month ourselves.",
+     "evidence": [
+      {
+       "quote": "we will write 2 posts a month ourselves",
+       "spans": [
+        {
+         "start": 448,
+         "end": 487
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Fresh and Earthy Feel",
+     "detail": "We would like it to feel fresh and earthy.",
+     "evidence": [
+      {
+       "quote": "fresh and earthy",
+       "spans": [
+        {
+         "start": 515,
+         "end": 531
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define specific visual guidelines, colour palette, or branding elements for the fresh and earthy feel.",
+     "field": "design_direction",
+     "whyItMatters": "Vague aesthetic preferences can lead to misaligned visual design and multiple rounds of styling rework.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Without a clear design direction, front-end implementation may require significant rework to match client expectations."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Launch Before Holi",
+     "detail": "Launch before Holi if possible.",
+     "evidence": [
+      {
+       "quote": "before Holi if possible",
+       "spans": [
+        {
+         "start": 540,
+         "end": 563
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm the exact calendar date for Holi or establish a fixed firm deadline date.",
+     "field": "deadline",
+     "whyItMatters": "Holi falls on a varying date each year, and conditional wording 'if possible' makes the hard stop date ambiguous.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.05,
+      "level": "low",
+      "rationale": "An imprecise target date makes milestone planning and sprint scheduling difficult."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Budget and Support Allocation",
+     "detail": "Budget is ₹6,00,000 including the first 3 months of support.",
+     "evidence": [
+      {
+       "quote": "Budget is ₹6,00,000 including the first 3 months of support",
+       "spans": [
+        {
+         "start": 565,
+         "end": 624
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Hosting Provider and Infrastructure",
+     "detail": "No hosting provider or server infrastructure has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify where the application should be hosted and who will provision or manage the hosting accounts.",
+     "field": "hosting",
+     "whyItMatters": "Deployment architecture, server configuration, and ongoing hosting costs depend directly on this decision.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Choosing the wrong hosting environment late in the project can require infrastructure migration and deployment rework."
+     },
+     "flags": []
+    },
+    {
+     "id": "R11",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Technology Stack",
+     "detail": "No specific technology stack or framework has been requested.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm whether a specific e-commerce platform, CMS, or custom development stack should be used.",
+     "field": "tech_stack",
+     "whyItMatters": "The choice of technology stack determines development speed, team skill requirements, and system capabilities.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.65,
+      "level": "high",
+      "rationale": "The tech stack impacts every single development task and cannot be changed easily once coding begins."
+     },
+     "flags": []
+    },
+    {
+     "id": "R12",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R11",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Importing products from a Shopify CSV requires a target e-commerce platform or custom database schema.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R2",
+     "to": "R11",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Implementing veggie box subscriptions with pause or skip logic requires a chosen tech stack or subscription module.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Greenleaf Organics Relaunch",
+    "isWorkingTitle": true
+   },
+   "overview": "The Greenleaf Organics Relaunch project has a confirmed budget of ₹6,00,000 including three months of support. The confirmed features include importing 120 products from a Shopify CSV with variants, monthly subscription management allowing pauses or skips, pincode delivery slots restricted to Pune, Razorpay payment gateway and cash on delivery for orders under ₹1,500, and a daily packing list export for the ops team. Additionally, the client will write two blog posts per month.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Shopify Product Import",
+     "detail": "120 products imported from our current Shopify CSV, with variants (size, weight).",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Subscription Management",
+     "detail": "Monthly veggie boxes, customers can pause or skip a week.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Pincode Delivery Slots",
+     "detail": "Delivery slots by pincode, Pune only for now.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Payment Gateways and COD",
+     "detail": "Payments: Razorpay, plus cash on delivery for orders under ₹1,500.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Admin Packing List Export",
+     "detail": "our ops team needs a daily packing list export (CSV).",
+     "sourceIds": [
+      "R5"
+     ]
+    },
+    {
+     "id": "R6",
+     "text": "Blog Content Ownership",
+     "detail": "we will write 2 posts a month ourselves.",
+     "sourceIds": [
+      "R6"
+     ]
+    },
+    {
+     "id": "R9",
+     "text": "Budget and Support Allocation",
+     "detail": "Budget is ₹6,00,000 including the first 3 months of support.",
+     "sourceIds": [
+      "R9"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Shopify Product Import",
+       "detail": "120 products imported from our current Shopify CSV, with variants (size, weight).",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R2",
+       "text": "Subscription Management",
+       "detail": "Monthly veggie boxes, customers can pause or skip a week.",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "Pincode Delivery Slots",
+       "detail": "Delivery slots by pincode, Pune only for now.",
+       "sourceIds": [
+        "R3"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "Payment Gateways and COD",
+       "detail": "Payments: Razorpay, plus cash on delivery for orders under ₹1,500.",
+       "sourceIds": [
+        "R4"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Admin Packing List Export",
+       "detail": "our ops team needs a daily packing list export (CSV).",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [
+      {
+       "id": "R6",
+       "text": "Blog Content Ownership",
+       "detail": "we will write 2 posts a month ourselves.",
+       "sourceIds": [
+        "R6"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R10",
+      "R11"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R9",
+       "text": "Budget and Support Allocation",
+       "detail": "Budget is ₹6,00,000 including the first 3 months of support.",
+       "sourceIds": [
+        "R9"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R12"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R11",
+     "kind": "missing"
+    },
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R12",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "unclear"
+    },
+    {
+     "id": "R8",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the project will be built on Shopify since product import is specified from a Shopify CSV.",
+     "reason": "Needed to select the correct development tools and plugins.",
+     "relatedIds": [
+      "R11"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume hosting will be set up on Shopify's managed cloud infrastructure.",
+     "reason": "Needed to plan server setup and deployment.",
+     "relatedIds": [
+      "R10"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R11",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R2",
+     "to": "R11",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Shopify Product Import",
+    "detail": "120 products imported from our current Shopify CSV, with variants (size, weight).",
+    "sourceId": "R1",
+    "sourceQuote": "120 products imported from our current Shopify CSV, with variants (size, weight)",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Subscription Management",
+    "detail": "Monthly veggie boxes, customers can pause or skip a week.",
+    "sourceId": "R2",
+    "sourceQuote": "monthly veggie boxes, customers can pause or skip a week",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Pincode Delivery Slots",
+    "detail": "Delivery slots by pincode, Pune only for now.",
+    "sourceId": "R3",
+    "sourceQuote": "Delivery slots by pincode, Pune only for now",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T4",
+    "description": "Payment Gateways and COD",
+    "detail": "Payments: Razorpay, plus cash on delivery for orders under ₹1,500.",
+    "sourceId": "R4",
+    "sourceQuote": "Razorpay, plus cash on delivery for orders under ₹1,500",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T5",
+    "description": "Admin Packing List Export",
+    "detail": "our ops team needs a daily packing list export (CSV).",
+    "sourceId": "R5",
+    "sourceQuote": "our ops team needs a daily packing list export (CSV)",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Should we use Shopify or another platform for this project?",
+    "group": "critical",
+    "relatedIds": [
+     "R11"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is your exact target launch date?",
+    "group": "critical",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Where would you like the website to be hosted, and who will manage the hosting account?",
+    "group": "functional",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Could you share 2-3 reference websites that represent the fresh and earthy feel you want?",
+    "group": "design_content",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What tests must pass for you to consider the project finished, and who will sign off on it?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R12"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 41,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.69,
+     "contribution": 20.7,
+     "explanation": "7 confirmed vs 5 open item(s) (impact-weighted 3.1).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "5 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 11,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 7,
+    "unclear": 2,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 12683,
+   "timings": {
+    "extractionMs": 9712,
+    "communicationMs": 2924
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2583,
+     "outputTokens": 2194,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1154,
+     "outputTokens": 521,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

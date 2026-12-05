@@ -1,0 +1,481 @@
+{
+ "panel": "edge",
+ "status": "done",
+ "current": "Review complete: 9 findings, 9 ideas, top 3 to build now are the terms guard, the Hinglish/brief-section fixes and PII masking with WhatsApp copy.",
+ "activity": [
+  {
+   "t": "2026-12-05T13:44:25.643Z",
+   "seat": 81,
+   "text": "Opened the session: read the briefing pack rules (own panel file only, no browser, max 2 engine calls) and the judging criteria in CLAUDE.md."
+  },
+  {
+   "t": "2026-12-05T13:44:58.509Z",
+   "seat": 82,
+   "text": "Read prototype README and DEBATE.md: prototype is 'V2 + ported parts of our main' (injection boundary, prompt v3, contradiction guard, model fallback, our 120-request eval). It already borrowed our strongest engine pieces."
+  },
+  {
+   "t": "2026-12-05T13:44:58.509Z",
+   "seat": 86,
+   "text": "Flagged the prototype's sharpest attack on us (DEBATE.md Round 1): our client/src is a placeholder and the UI is a minified bundle, which a judge can read as 'no reviewable source' under Round 2 repo requirements."
+  },
+  {
+   "t": "2026-12-05T13:44:58.509Z",
+   "seat": 95,
+   "text": "Read proto shared/pii.js: masks emails and phone numbers to [EMAIL_1]/[PHONE_1] before the Gemini call, with guards for ISO dates and rupee ranges, then restores locally before quote verification."
+  },
+  {
+   "t": "2026-12-05T13:44:58.509Z",
+   "seat": 93,
+   "text": "Read proto shared/redFlags.js: 11 regex rules (unlimited revisions, pay after launch, 'baad mein payment', 'bas thoda sa change', free sample, exposure, full app) each with a copyable polite counter-reply."
+  },
+  {
+   "t": "2026-12-05T13:44:58.509Z",
+   "seat": 88,
+   "text": "Read proto shared/export.js: Markdown and WhatsApp (*bold*) export plus Friendly/Formal/Hinglish question tones; Hinglish only translates 16 fixed template questions, AI questions fall back to English."
+  },
+  {
+   "t": "2026-12-05T13:44:58.509Z",
+   "seat": 89,
+   "text": "Read proto shared/insights.js: expectation-gap cards ('Possible readings, not facts') for 19 vague terms incl. jaldi and 'like <Brand>', a clarity score with itemised deductions, a Mon-Sat deadline check with Indian holidays."
+  },
+  {
+   "t": "2026-12-05T13:45:44.409Z",
+   "seat": 97,
+   "text": "Read our server/src/ai/pipeline.js: two model calls, evidence verification, impact scoring, assumptions validated against IDs, and a final invariants gate that fails the request rather than return a misleading brief. Proto has no equivalent invariants gate."
+  },
+  {
+   "t": "2026-12-05T13:45:44.409Z",
+   "seat": 96,
+   "text": "Compared eval numbers on the same 120-request gold set: ours (no lens) F1 94.9%, 0% unsupported confirmed, question relevance 79%; proto F1 91.7% mean of 3 runs, 1.5% unsupported, relevance 66.3%. Caveat: the website always sends a lens and lens-auto scores F1 92.8%, relevance 55.3% (docs/industry-lens.md)."
+  },
+  {
+   "t": "2026-12-05T13:45:44.409Z",
+   "seat": 95,
+   "text": "Compared quote verification: ours tolerates only case/whitespace/typographic quotes (server/src/validate/evidence.js); proto's tier 3 accepts a fuzzy bigram-Dice >= 0.90 match. Ours is stricter on 'no quote, no confirmation'."
+  },
+  {
+   "t": "2026-12-05T13:45:44.409Z",
+   "seat": 94,
+   "text": "Grepped our bundle site/assets/index-Dt7X07D1.js: 0 hits for WhatsApp, Markdown, Hinglish, 'edited by you'; it does have navigator.share, speechSynthesis (Listen), SpeechRecognition (dictation) and /compare-scope."
+  },
+  {
+   "t": "2026-12-05T13:45:44.409Z",
+   "seat": 100,
+   "text": "Read our README.md: it still says Phase 4 'Core screens: Next', server 'deploys to Render', client is 'React + Vite' while client/src is a placeholder. Proto README is current, with a security table and known limitations."
+  },
+  {
+   "t": "2026-12-05T13:45:44.409Z",
+   "seat": 90,
+   "text": "Checked the canonical example in screens.md: our 'Build a modern website quickly with 200k budget' run asks pages/login/tech stack/hosting but not what the site must do, who supplies content, or what done means; '200k' has no currency. Those are the exact gaps CLAUDE.md names."
+  },
+  {
+   "t": "2026-12-05T13:47:20.876Z",
+   "seat": 88,
+   "text": "Engine call 1 (Hinglish cafe reel, auto lens -> video_editor, 7.7 s): 'Unlimited revisions chahiye' came back CONFIRMED and was placed in the brief's Definition of done with no warning to the freelancer. Proto's redFlags.js would flag it with a counter-reply."
+  },
+  {
+   "t": "2026-12-05T13:47:20.876Z",
+   "seat": 95,
+   "text": "Engine call 1: the phone number '98765 43210' was sent to Gemini, confirmed as 'Call contact provided' and repeated in the brief overview. Proto's pii.js would have masked it before the AI call."
+  },
+  {
+   "t": "2026-12-05T13:47:20.876Z",
+   "seat": 89,
+   "text": "Engine call 1: 'Footage main WhatsApp pe bhej dunga' (client will send footage) was categorised developer_responsibility and lands under Developer responsibilities in the brief, although its own detail says 'The client will send the footage'. A Hinglish comprehension slip that becomes a wrong fact in the brief."
+  },
+  {
+   "t": "2026-12-05T13:47:20.876Z",
+   "seat": 98,
+   "text": "Engine call 2 (Hinglish boutique site, web lens, 7.0 s): 'ek simple website' confirmed with no vague flag, 'Next week tak live ho jaye toh best' confirmed as a deadline, 'Budget kam hai, around 15k' confirmed with no currency, 'Bas thoda sa change baad mein hoga' only unclear, no scope-creep warning."
+  },
+  {
+   "t": "2026-12-05T13:47:20.876Z",
+   "seat": 97,
+   "text": "Traced engine call 2's brief: 'Client provides content and photos' (category content) sits under Design requirements while Client responsibilities reads TO BE CONFIRMED. Cause is deterministic: server/src/analysis/brief.js BRIEF_SECTIONS maps 'content' to the design section. Proto's shared/brief.js has a dedicated contentOwner field fed by content + responsibility."
+  },
+  {
+   "t": "2026-12-05T13:47:20.876Z",
+   "seat": 82,
+   "text": "Checked proto coverage honestly: 'achha sa' exists only as an example in its prompt (server/src/services/geminiService.js:33), not in the deterministic list; jaldi, ekdum, 'hum denge', 'nahi chahiye' are real regex rules (shared/rules.js lines 22-23, 499-560). Hinglish is unmeasured in both: the 120-request gold set has no Hinglish requests."
+  },
+  {
+   "t": "2026-12-05T13:47:38.943Z",
+   "seat": 90,
+   "text": "Input comparison: ours accepts PDFs, slide decks, images, audio voice notes and video (up to 3 MB) plus dictation, 20,000 chars (screens.md, health endpoint). Proto is text only, 5,000 chars (server/src/schemas/briefSchema.js:11), no file input or SpeechRecognition in client/src."
+  },
+  {
+   "t": "2026-12-05T13:47:38.943Z",
+   "seat": 99,
+   "text": "Follow-up loop: ours has POST /compare-scope (server/src/ai/scope.js) that classifies the client's reply as new/modified/removed/resolves, every change 'pending' until the user decides. Proto has no reply comparison at all; its DEBATE.md lists scope compare as a roadmap item."
+  },
+  {
+   "t": "2026-12-05T13:47:38.943Z",
+   "seat": 87,
+   "text": "Export and share: ours has Copy brief, Copy full report, Export PDF, Share (navigator.share), Listen (speechSynthesis), History. Proto has Markdown/WhatsApp copy in 3 tones but no PDF, share link, history or audio."
+  },
+  {
+   "t": "2026-12-05T13:47:38.943Z",
+   "seat": 84,
+   "text": "Sign-in: ours has working Google sign-in plus guest mode (commit 6cdbba8, firebase-config.js). Proto's docx says 'Google sign-in isn't active yet' and the login page 'doesn't protect anything'."
+  },
+  {
+   "t": "2026-12-05T13:47:38.943Z",
+   "seat": 92,
+   "text": "Resilience: proto falls back to a rules-only review of the user's own text when the server is down or rate-limited (client/src/api/analyze.js lines 4-7, 80-95). Ours returns an error or, without a key, a labelled sample; with a shared free-tier key a judge can hit quota mid-demo and get nothing."
+  },
+  {
+   "t": "2026-12-05T13:47:38.943Z",
+   "seat": 83,
+   "text": "Lens coverage: ours has a Creator sponsorship lens (usage rights, deliverable counts) that proto has no template for; proto has deterministic templates for website, mobile-app, logo, video, content-writing that always guarantee the core missing decisions (content owner, pages, deadline)."
+  },
+  {
+   "t": "2026-12-05T13:48:25.455Z",
+   "seat": 96,
+   "text": "Checked eval safety of PII masking: validation.jsonl and test.jsonl contain 0 email/10-digit-phone strings (train 1), so masking leaves the evaluated validation prompts byte-identical."
+  },
+  {
+   "t": "2026-12-05T13:48:25.455Z",
+   "seat": 81,
+   "text": "Chair tabled 9 findings and 9 ideas. Rule for the debate: every idea must keep 'no quote, no confirmation' and must not move anything into the brief that the client did not say."
+  },
+  {
+   "t": "2026-12-05T13:52:18.804Z",
+   "seat": 96,
+   "text": "Voted against E1 as written: insisted the vague-word guard only ADD an unclear sibling (never remove a confirmed item) and be gated to the lens path, then re-measured. Amendment accepted into the fix."
+  },
+  {
+   "t": "2026-12-05T13:52:18.804Z",
+   "seat": 95,
+   "text": "Argued in the E2 debate that counter-replies must be labelled 'your terms, not the client's' and never enter brief sections; panel agreed unanimously on that constraint."
+  },
+  {
+   "t": "2026-12-05T13:52:18.804Z",
+   "seat": 92,
+   "text": "Dissented on E3 severity: masking text while images/audio still go to Gemini unmasked is partial; asked that docs say so. Recorded in the finding."
+  },
+  {
+   "t": "2026-12-05T13:52:18.804Z",
+   "seat": 84,
+   "text": "Lost the E8 vote 9-11: argued latency matters in demos; majority kept the two-call design because it buys 79% vs 66.3% question relevance."
+  },
+  {
+   "t": "2026-12-05T13:52:18.804Z",
+   "seat": 89,
+   "text": "Proposed the Diwali/festival date resolver after both Hinglish test requests used festival or relative dates ('Diwali se pehle', 'next week')."
+  },
+  {
+   "t": "2026-12-05T13:52:18.804Z",
+   "seat": 99,
+   "text": "Proposed 'answer-to-brief': when the pasted client reply resolves a question, the brief value cites the reply quote, building on our existing /compare-scope 'resolves' class that proto lacks."
+  },
+  {
+   "t": "2026-12-05T13:52:18.804Z",
+   "seat": 100,
+   "text": "Ranked ideas by value/effort; top 3 to build now: terms guard (I1), Hinglish safety net + brief section fix (I2), PII masking + WhatsApp copy (I3)."
+  },
+  {
+   "t": "2026-12-05T13:52:18.804Z",
+   "seat": 81,
+   "text": "Chair closed the session. Net verdict: our engine, follow-up loop and inputs are clearly ahead; the prototype is ahead on Indian-market specifics (Hinglish, payment terms, PII, WhatsApp) and on documentation honesty."
+  }
+ ],
+ "findings": [
+  {
+   "id": "E1",
+   "title": "Hinglish requests: vague words confirmed as facts and responsibilities flipped",
+   "detail": "Engine call 2: 'ek simple website' confirmed (no unclear), 'Next week tak live ho jaye toh best' confirmed as a deadline, 'Budget kam hai, around 15k' confirmed with no currency. Engine call 1: 'Footage main WhatsApp pe bhej dunga' categorised developer_responsibility and placed under Developer responsibilities. Our only Hinglish handling is a language field (server/src/ai/extract.js:48). Proto has deterministic Hinglish rules (shared/rules.js:22-23 jaldi/ekdum, 499-560 'hum denge', 'nahi chahiye'). Neither codebase measures Hinglish: the 120-request gold set has none.",
+   "severity": "high",
+   "seats": [
+    88,
+    89,
+    82,
+    98,
+    96
+   ],
+   "votes": {
+    "for": 17,
+    "against": 3
+   },
+   "for": "Indian clients are a named target user; a vague word confirmed as fact breaks the core promise, not a cosmetic issue.",
+   "against": "(Seat 96) Two calls is n=2; the English validation shows 0% unsupported confirmed. Fix with a measured Hinglish slice, not a lexicon that may also downgrade valid English constraints like 'simple HTML'.",
+   "fix": "1) server/src/validate/vagueGuard.js: after validateExtraction, for confirmed items whose evidence quote contains a lexicon term (simple, best, jaldi, ekdum, achha sa, toh best, around, kam, soon, asap...) add an unclear sibling item with the same quote (never upgrade, never remove). Gate it on domain !== null so the no-lens evaluated path stays byte-identical. 2) In lenses.js add 3 Hinglish lines to the lens block (hum denge / bhej dunga = client responsibility; nahi chahiye = exclusion; toh best = preference, unclear). 3) server/eval: add a 15-20 request Hinglish slice to train/validation and report it.",
+   "where": "server/src/validate/, server/src/ai/lenses.js, server/eval/dataset"
+  },
+  {
+   "id": "E2",
+   "title": "No warning on risky commercial terms (unlimited revisions, pay later, free work, scope creep)",
+   "detail": "Engine call 1: 'Unlimited revisions chahiye' came back confirmed and sits in the brief's Definition of done; 'payment baad mein karenge after it goes viral' only got a neutral question. Proto: shared/redFlags.js, 11 English/Hinglish rules, each with exact offsets and a copyable polite counter-reply.",
+   "severity": "high",
+   "seats": [
+    93,
+    88,
+    89,
+    90,
+    99
+   ],
+   "votes": {
+    "for": 18,
+    "against": 2
+   },
+   "for": "Freelancers and creators lose most money on revisions and payment terms; this is the most practical thing the tool can tell them before replying.",
+   "against": "(Seats 81, 95) A canned counter-reply ('50% advance') is our advice, not the client's words; if it leaks into the brief it is exactly an assumption presented as a fact.",
+   "fix": "server/src/analysis/riskFlags.js: deterministic regex rules over originalText returning {phrase,start,end,label,risk,suggestedReply} (quote verified by construction); add result.riskFlags in pipeline.js after stage 5 (no prompt change). site/risk-flags.js: a 'Terms to discuss' card in Stage 2 with the quote highlighted and the reply marked 'Suggested wording - your terms, not the client's'. Never written into brief sections.",
+   "where": "server/src/analysis/, server/src/ai/pipeline.js, site/"
+  },
+  {
+   "id": "E3",
+   "title": "Phone numbers and emails go to the AI and into the brief",
+   "detail": "Engine call 1: '98765 43210' was sent to Gemini, confirmed as 'Call contact provided' and repeated in the brief overview. Proto masks emails/phones before the AI call and restores them locally (shared/pii.js, maskPII/unmaskToken).",
+   "severity": "high",
+   "seats": [
+    95,
+    97,
+    96
+   ],
+   "votes": {
+    "for": 16,
+    "against": 4
+   },
+   "for": "Responsible-design and privacy are judged in Round 3; masking is cheap and the sign-in dialog already promises care with the request text.",
+   "against": "(Seats 92, 94) Uploaded images, audio and PDFs go to Gemini unmasked anyway, so text masking is only partial; it must not be advertised as full protection.",
+   "fix": "server/src/ai/pii.js (port the ISO-date and rupee-range guards); in pipeline.js mask before buildExtractionPrompt, unmask evidence quotes before validateExtraction so offsets refer to the original text. Validation set has 0 PII strings, so the evaluated prompt is unchanged. State the image/audio limit in the privacy notes.",
+   "where": "server/src/ai/pipeline.js, new server/src/ai/pii.js"
+  },
+  {
+   "id": "E4",
+   "title": "Brief puts confirmed facts in the wrong section and shows TO BE CONFIRMED where the client did answer",
+   "detail": "server/src/analysis/brief.js BRIEF_SECTIONS maps category 'content' to Design requirements; engine call 2 put 'Client provides content and photos' there while Client responsibilities read TO BE CONFIRMED. 'Login nahi chahiye' landed as a feature under Functional requirements instead of out of scope. Proto's shared/brief.js has dedicated Content owner and Out of scope fields.",
+   "severity": "medium",
+   "seats": [
+    97,
+    98,
+    100
+   ],
+   "votes": {
+    "for": 15,
+    "against": 5
+   },
+   "for": "A brief that says 'Client responsibilities: TO BE CONFIRMED' right after the client said 'we will provide content' looks broken to a judge in the first minute.",
+   "against": "(Seat 96) Re-mapping sections is not measured by the eval; content about style (tone of copy) does belong near design.",
+   "fix": "brief.js: add a 'Content and assets' section (categories content, plus client_responsibility items whose field is content_owner/asset_owner) and an 'Out of scope' section (exclusion); feature items whose title starts with No/Not or whose quote contains 'nahi chahiye'/'don't need' route to Out of scope. Unit tests in server/test.",
+   "where": "server/src/analysis/brief.js"
+  },
+  {
+   "id": "E5",
+   "title": "UI has no reviewable source and the README is out of date",
+   "detail": "client/src is a placeholder; the UI is the minified site/assets/index-Dt7X07D1.js patched by scripts. README.md still says Phase 4 'Core screens: Next', 'server deploys to Render'. Proto DEBATE.md Round 1 makes this exact argument. Proto README is current with a security table and known limitations.",
+   "severity": "high",
+   "seats": [
+    86,
+    100,
+    94,
+    85
+   ],
+   "votes": {
+    "for": 17,
+    "against": 3
+   },
+   "for": "Round 2 asks for a judge-accessible repository and an architecture explanation; Round 3 gives 15 points to documentation. A stale README costs points with zero engineering risk to fix.",
+   "against": "(Seat 84) Rewriting the UI from source now is out of scope for the build window; the honest fix is disclosure, not a rebuild.",
+   "fix": "Rewrite README.md: real architecture (site/ bundle + injected scripts + server/), where the bundle came from (disclose truthfully), security/privacy table, known limitations, roadmap, eval table incl. lens numbers. If the bundle's source exists anywhere, commit it; otherwise say so plainly.",
+   "where": "README.md, docs/"
+  },
+  {
+   "id": "E6",
+   "title": "Nothing works when the shared free-tier AI key is busy or out of quota",
+   "detail": "Ours: AI_TIMEOUT 504 after 60 s or an error (server/src/ai/pipeline.js:52-62); with no key a labelled sample. Proto: rules-only review of the user's own text in the browser when the server is down or rate-limited (client/src/api/analyze.js lines 4-7, 80-95).",
+   "severity": "medium",
+   "seats": [
+    92,
+    86,
+    97
+   ],
+   "votes": {
+    "for": 14,
+    "against": 6
+   },
+   "for": "Judges share the key; 'core workflow runs end to end' is 30 points and a failed demo scores zero on it.",
+   "against": "(Seats 96, 81) Proto's rules-only scores extraction F1 35.4%; a weak fallback shown as a result can mislead more than an honest error.",
+   "fix": "server/src/analysis/quickCheck.js: on AI failure return mode 'rules_only' with only deterministic output: vague terms and risk flags with offsets (unclear), lens checklist as missing decisions, no confirmed items, brief all TO BE CONFIRMED, banner 'AI unavailable: quick check only'. Reuse E1/E2 lexicons.",
+   "where": "server/src/routes/analyze.js, new server/src/analysis/quickCheck.js"
+  },
+  {
+   "id": "E7",
+   "title": "No WhatsApp-ready copy and no reply in the client's language",
+   "detail": "Bundle has 0 occurrences of WhatsApp/Markdown/Hinglish; copy is plain text. Proto shared/export.js: Markdown and WhatsApp (*bold*) formats, Friendly/Formal/Hinglish tones (Hinglish covers only 16 fixed template questions).",
+   "severity": "medium",
+   "seats": [
+    88,
+    87,
+    89
+   ],
+   "votes": {
+    "for": 15,
+    "against": 5
+   },
+   "for": "Indian freelancers send questions on WhatsApp; a correctly formatted, polite message is the last step of the workflow.",
+   "against": "(Seat 92) Proto's Hinglish tone silently falls back to English for AI questions; doing it properly needs a model step and translated questions are no longer verifiable phrasing.",
+   "fix": "site/whatsapp-copy.js: 'Copy for WhatsApp' next to Copy Questions/Copy brief, converting headings to *bold*, numbered questions, greeting/closing in Friendly or Formal. Hinglish later via the communication call only when domain is set and extraction.language is Hinglish.",
+   "where": "site/"
+  },
+  {
+   "id": "E8",
+   "title": "Latency: two calls, 7-45 s, against proto's claimed 2.5-4 s",
+   "detail": "Our two Hinglish calls took 7.7 s and 7.0 s; screens.md yoga example ~25 s; progress screen says 15-45 s. Proto docx claims 2.5-4 s with one call (not independently measured here).",
+   "severity": "low",
+   "seats": [
+    84,
+    86
+   ],
+   "votes": {
+    "for": 9,
+    "against": 11
+   },
+   "for": "A judge waiting 25 s feels it.",
+   "against": "(Majority) The second call is why our question relevance is 79% vs 66.3%; speed is not worth losing measured quality, and today's runs were 7-8 s.",
+   "fix": "Keep two calls. Return stage-1 results early is hard with the bundle; instead show the confirmed/unclear list on the progress screen as soon as extraction ends (needs streaming), roadmap only.",
+   "where": "roadmap"
+  },
+  {
+   "id": "E9",
+   "title": "Edited brief text is not marked as the user's own words",
+   "detail": "Our bundle tracks edits (briefEdits with onEdit/onReset) but 0 matches for 'edited by you'; whether a visible marker exists was not confirmed. Proto BriefPanel.jsx:165-172 shows 'edited by you' and 'added by you, not from the client's request'.",
+   "severity": "low",
+   "seats": [
+    95,
+    81
+   ],
+   "votes": {
+    "for": 12,
+    "against": 8
+   },
+   "for": "Once copied, a user's guess looks like the client's requirement; a marker keeps the no-assumptions rule after editing.",
+   "against": "(Seat 98) The user owns the brief; labels on every edit clutter it. Not verified in the UI, so severity low.",
+   "fix": "site/workspace-fixes.js: add an 'Edited by you' tag to modified fields and append '(added by the freelancer)' to those lines in Copy brief output.",
+   "where": "site/workspace-fixes.js"
+  }
+ ],
+ "ideas": [
+  {
+   "title": "Terms guard: risky-terms card with polite replies (English + Hinglish)",
+   "detail": "For freelancers, creators, editors: flags 'unlimited revisions', 'pay after launch / after it goes viral', 'baad mein payment', 'free sample', 'for exposure', 'bas thoda sa change' with the exact quote highlighted and a copyable reply labelled as the user's own terms. Proto has the rules but shows them in a separate insights tab; ours would sit in Stage 2 next to the questions and feed one optional question ('How many revision rounds are included?'). Build: server/src/analysis/riskFlags.js + result.riskFlags + site/risk-flags.js.",
+   "seats": [
+    93,
+    88,
+    89,
+    99
+   ],
+   "value": "high",
+   "effort": "small"
+  },
+  {
+   "title": "Hinglish safety net with a measured Hinglish eval slice",
+   "detail": "Deterministic guard that adds an unclear item for any confirmed quote containing a vague term (simple, best, jaldi, ekdum, achha sa, toh best, around, kam), Hinglish role hints in the lens block, and 15-20 Hinglish gold requests in server/eval. Nobody, including the prototype, has a measured Hinglish number; 'measured on Hinglish' is a claim no competitor can make. Lens path only, so the no-lens prompt stays byte-identical.",
+   "seats": [
+    88,
+    96,
+    82,
+    98
+   ],
+   "value": "high",
+   "effort": "medium"
+  },
+  {
+   "title": "Brief sections that match how clients talk: Content & assets, Out of scope",
+   "detail": "Fix brief.js mapping so 'we will provide content' fills a Content and assets / Client responsibilities line, and 'X nahi chahiye' / 'we don't need X' lands in Out of scope. Small, deterministic, removes the most visible 'TO BE CONFIRMED though answered' error.",
+   "seats": [
+    97,
+    98
+   ],
+   "value": "high",
+   "effort": "small"
+  },
+  {
+   "title": "PII masking before the AI call, with an honest privacy note",
+   "detail": "Mask emails/phones to [EMAIL_1]/[PHONE_1] before extraction, restore before evidence verification; brief shows contact details only if the user adds them. Note in the sign-in dialog and docs that attached images/audio are not masked. Build: server/src/ai/pii.js + pipeline.js.",
+   "seats": [
+    95,
+    97
+   ],
+   "value": "medium",
+   "effort": "small"
+  },
+  {
+   "title": "Copy for WhatsApp (and later, in the client's language)",
+   "detail": "One button that formats the selected questions as a WhatsApp message (*bold* headings, numbered list, Friendly or Formal greeting). Later: Hinglish wording from the communication call when extraction.language is Hinglish, lens path only. Build: site/whatsapp-copy.js.",
+   "seats": [
+    88,
+    87,
+    89
+   ],
+   "value": "medium",
+   "effort": "small"
+  },
+  {
+   "title": "Festival and relative-date resolver (Diwali, Holi, 'next week', 'month end')",
+   "detail": "For Indian clients: when an unclear timeline quote names a festival or relative date, show 'Diwali 2027 falls on <date from a fixed table>; confirm this is the deadline?' as a question, never as a confirmed date. Pairs with a working-days count against the confirmed checklist (proto's deadline check needs a confirmed exact date, so it says nothing for 'Diwali se pehle'). Build: server/src/analysis/dates.js + small table, output as a question suggestion.",
+   "seats": [
+    89,
+    93,
+    100
+   ],
+   "value": "medium",
+   "effort": "small"
+  },
+  {
+   "title": "Answer-to-brief: client replies fill the brief with quoted evidence",
+   "detail": "We already classify a pasted reply as new/modified/removed/resolves (server/src/ai/scope.js), pending until the user decides. Extend: when the user accepts a 'resolves', the brief field fills with the reply quote and a 'from client's reply, <date>' badge, and readiness shows before/after (e.g. 31 to 68). Proto has no reply loop at all; this is the strongest unique workflow for agencies. Needs a check of what the bundle already does with accepted changes before building.",
+   "seats": [
+    99,
+    81,
+    83,
+    98
+   ],
+   "value": "high",
+   "effort": "medium"
+  },
+  {
+   "title": "Quick check when the AI is unavailable",
+   "detail": "On AI failure, return a clearly labelled rules-only result: vague terms and risk flags with offsets (unclear only), lens checklist as missing decisions, zero confirmed items, brief all TO BE CONFIRMED. Never confirms anything, so it cannot break the no-assumptions rule; protects the 30-point 'core workflow' demo on a shared free-tier key.",
+   "seats": [
+    92,
+    86,
+    97
+   ],
+   "value": "medium",
+   "effort": "medium"
+  },
+  {
+   "title": "Voice-note-first intake for WhatsApp clients",
+   "detail": "We already accept audio voice notes (Gemini reads them). Make the transcript the 'original request' shown in Stage 1 so every quote is verified against visible text, and promote 'Drop the client's voice note' on the landing page. Proto is text-only. Needs verification of how the bundle currently quotes from audio before claiming it.",
+   "seats": [
+    90,
+    87,
+    89
+   ],
+   "value": "medium",
+   "effort": "medium"
+  }
+ ],
+ "strengths": [
+  "Measured engine quality on the same 120-request gold set: our no-lens engine F1 94.9%, 0% unsupported confirmed, question relevance 79%, 3.5 questions/request (README.md, server/eval/README.md) vs proto 91.7% mean F1, 1.5% unsupported, 66.3% relevance, 5.4 questions (proto DEBATE.md). Caveat: the website's auto lens scores 92.8% F1 and 55.3% relevance (docs/industry-lens.md).",
+  "Stricter evidence: our quote check tolerates only case/whitespace/typographic marks (server/src/validate/evidence.js); proto's tier 3 accepts a fuzzy bigram-Dice >= 0.90 match (proto README), which can confirm text that is not exactly there.",
+  "A final invariants gate fails the request rather than return a misleading brief (server/src/validate/invariants.js, pipeline.js stage 6); proto has no equivalent.",
+  "Client-reply loop: POST /compare-scope classifies the reply as new/modified/removed/resolves, all pending until the user decides (server/src/ai/scope.js); proto has none.",
+  "Richer intake: PDFs, slides, images, audio voice notes, video and dictation, 20,000 chars (screens.md); proto is text only, 5,000 chars (proto server/src/schemas/briefSchema.js:11).",
+  "Impact scoring, explicit vs inferred dependencies and 'assumptions requiring approval' linked to unresolved IDs (server/src/analysis/impact.js, questions.js); engine call 1 produced labelled A1/A2 assumptions with status requires_approval.",
+  "Creator sponsorship lens and auto domain detection in the same model call (server/src/ai/lenses.js); engine call 1 detected video_editor correctly for a Hinglish reel request.",
+  "Working Google sign-in plus guest mode, History, Share, PDF export, Listen to the brief (bundle has navigator.share, speechSynthesis); proto's docx says its Google sign-in is not active and the login page protects nothing.",
+  "Live deployed product that a judge can use end to end in ~7-8 s on today's runs."
+ ],
+ "dissent": [
+  96,
+  92,
+  84,
+  98,
+  81,
+  95,
+  94,
+  86
+ ]
+}

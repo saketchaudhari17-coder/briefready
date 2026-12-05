@@ -1,0 +1,735 @@
+{
+ "case": {
+  "label": "Logo, fully specified",
+  "text": "Design a logo for 'Kiran Ayurveda': 3 initial concepts, 2 revision rounds, final files in AI, SVG, PNG (transparent) and PDF, plus a one-page usage guide. Colours: deep green and gold. Deliver by 20 Jan. Fee ₹18,000.",
+  "lens": "designer",
+  "minConfirmed": 5,
+  "maxQuestions": 5
+ },
+ "status": 200,
+ "ms": 7196,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "2 questions",
+   "project type designer"
+  ],
+  "summary": "8 confirmed · 0 unclear · 2 missing · 2 questions · 7.2 s"
+ },
+ "result": {
+  "id": "38d8dab9-b645-4f64-a572-43a213b01116",
+  "createdAt": "2026-12-05T14:24:40.203Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Design a logo for 'Kiran Ayurveda': 3 initial concepts, 2 revision rounds, final files in AI, SVG, PNG (transparent) and PDF, plus a one-page usage guide. Colours: deep green and gold. Deliver by 20 Jan. Fee ₹18,000.",
+  "lens": {
+   "requested": "auto",
+   "id": "designer",
+   "label": "Brand & Graphic Design",
+   "briefTitle": "Brand & design deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Kiran Ayurveda Brand Logo Design",
+   "summary": "Design a logo for 'Kiran Ayurveda' featuring deep green and gold colours, including 3 initial concepts, 2 revision rounds, final files in AI, SVG, PNG (transparent) and PDF, and a one-page usage guide, with delivery by 20 Jan for a fee of ₹18,000.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Design a logo",
+     "detail": "Design a logo for 'Kiran Ayurveda'.",
+     "evidence": [
+      {
+       "quote": "Design a logo for 'Kiran Ayurveda",
+       "spans": [
+        {
+         "start": 0,
+         "end": 33
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "acceptance",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "3 initial concepts",
+     "detail": "Provide 3 initial concepts.",
+     "evidence": [
+      {
+       "quote": "3 initial concepts",
+       "spans": [
+        {
+         "start": 36,
+         "end": 54
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "acceptance",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "2 revision rounds",
+     "detail": "Include 2 revision rounds.",
+     "evidence": [
+      {
+       "quote": "2 revision rounds",
+       "spans": [
+        {
+         "start": 56,
+         "end": 73
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Final file formats",
+     "detail": "Final files in AI, SVG, PNG (transparent) and PDF.",
+     "evidence": [
+      {
+       "quote": "final files in AI, SVG, PNG (transparent) and PDF",
+       "spans": [
+        {
+         "start": 75,
+         "end": 124
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "One-page usage guide",
+     "detail": "Provide a one-page usage guide.",
+     "evidence": [
+      {
+       "quote": "plus a one-page usage guide",
+       "spans": [
+        {
+         "start": 126,
+         "end": 153
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "design",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Colours specified",
+     "detail": "Colours: deep green and gold.",
+     "evidence": [
+      {
+       "quote": "Colours: deep green and gold",
+       "spans": [
+        {
+         "start": 155,
+         "end": 183
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Deadline",
+     "detail": "Deliver by 20 Jan.",
+     "evidence": [
+      {
+       "quote": "Deliver by 20 Jan",
+       "spans": [
+        {
+         "start": 185,
+         "end": 202
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Fee",
+     "detail": "Fee ₹18,000.",
+     "evidence": [
+      {
+       "quote": "Fee ₹18,000",
+       "spans": [
+        {
+         "start": 204,
+         "end": 215
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "design",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Platform colour space",
+     "detail": "No colour space (CMYK or RGB) has been specified for print or digital use.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the logo is intended for print (CMYK) or digital (RGB) use.",
+     "field": "platform",
+     "whyItMatters": "Colour representation differs significantly between screens and printed materials, affecting final visual output.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Knowing the intended medium prevents incorrect colour profiles that require rework before final delivery."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Font licensing",
+     "detail": "No font licensing responsibility or specific commercial font requirements have been stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the client will provide font licenses or if free/open-source fonts must be used.",
+     "field": "compliance",
+     "whyItMatters": "Using commercial fonts without proper licensing can create legal issues for the client upon final delivery.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 0,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1,
+      "level": "low",
+      "rationale": "Commercial typography must be correctly licensed to avoid legal liabilities and last-minute font substitutions."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Kiran Ayurveda Brand Logo Design",
+    "isWorkingTitle": true
+   },
+   "overview": "This project involves designing a logo for 'Kiran Ayurveda' featuring deep green and gold colours. The deliverables include three initial concepts, two revision rounds, final files in AI, SVG, transparent PNG, and PDF formats, and a one-page usage guide. The project has a fixed fee of ₹18,000 and must be delivered by 20 Jan.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Design a logo",
+     "detail": "Design a logo for 'Kiran Ayurveda'.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "3 initial concepts",
+     "detail": "Provide 3 initial concepts.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "2 revision rounds",
+     "detail": "Include 2 revision rounds.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Final file formats",
+     "detail": "Final files in AI, SVG, PNG (transparent) and PDF.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "One-page usage guide",
+     "detail": "Provide a one-page usage guide.",
+     "sourceIds": [
+      "R5"
+     ]
+    },
+    {
+     "id": "R6",
+     "text": "Colours specified",
+     "detail": "Colours: deep green and gold.",
+     "sourceIds": [
+      "R6"
+     ]
+    },
+    {
+     "id": "R7",
+     "text": "Deadline",
+     "detail": "Deliver by 20 Jan.",
+     "sourceIds": [
+      "R7"
+     ]
+    },
+    {
+     "id": "R8",
+     "text": "Fee",
+     "detail": "Fee ₹18,000.",
+     "sourceIds": [
+      "R8"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Design a logo",
+       "detail": "Design a logo for 'Kiran Ayurveda'.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [
+      {
+       "id": "R6",
+       "text": "Colours specified",
+       "detail": "Colours: deep green and gold.",
+       "sourceIds": [
+        "R6"
+       ]
+      }
+     ],
+     "pending": [
+      "R9"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R10"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Final file formats",
+       "detail": "Final files in AI, SVG, PNG (transparent) and PDF.",
+       "sourceIds": [
+        "R4"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "One-page usage guide",
+       "detail": "Provide a one-page usage guide.",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R8",
+       "text": "Fee",
+       "detail": "Fee ₹18,000.",
+       "sourceIds": [
+        "R8"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R7",
+       "text": "Deadline",
+       "detail": "Deliver by 20 Jan.",
+       "sourceIds": [
+        "R7"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [
+      {
+       "id": "R2",
+       "text": "3 initial concepts",
+       "detail": "Provide 3 initial concepts.",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "2 revision rounds",
+       "detail": "Include 2 revision rounds.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R10",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the final logo will be designed using digital RGB colour space unless specified otherwise for print.",
+     "reason": "Needed to set up the design working files correctly.",
+     "relatedIds": [
+      "R9"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume free or open-source fonts will be used for the logo and usage guide.",
+     "reason": "Needed to avoid purchasing commercial font licenses.",
+     "relatedIds": [
+      "R10"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Design a logo",
+    "detail": "Design a logo for 'Kiran Ayurveda'.",
+    "sourceId": "R1",
+    "sourceQuote": "Design a logo for 'Kiran Ayurveda",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Final file formats",
+    "detail": "Final files in AI, SVG, PNG (transparent) and PDF.",
+    "sourceId": "R4",
+    "sourceQuote": "final files in AI, SVG, PNG (transparent) and PDF",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "One-page usage guide",
+    "detail": "Provide a one-page usage guide.",
+    "sourceId": "R5",
+    "sourceQuote": "plus a one-page usage guide",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Can we use free or open-source fonts, or will you provide specific font licenses for the design?",
+    "group": "functional",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Will the logo be used primarily for print materials (requiring CMYK colours) or digital screens (requiring RGB colours)?",
+    "group": "design_content",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 67,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.9,
+     "contribution": 27,
+     "explanation": "8 confirmed vs 2 open item(s) (impact-weighted 0.9).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "2 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 10,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 8,
+    "unclear": 0,
+    "missing": 2,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 7194,
+   "timings": {
+    "extractionMs": 5355,
+    "communicationMs": 1833
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2473,
+     "outputTokens": 1724,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1013,
+     "outputTokens": 324,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

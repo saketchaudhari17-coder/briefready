@@ -15,11 +15,18 @@ export const LENSES = {
   web_dev: {
     label: 'Web & App Development',
     briefTitle: 'Final developer-ready brief',
+    // The decisions the problem statement names for a vague website request: how many pages, what the
+    // site must do, who provides the content. Login, tech stack and hosting are asked only with a reason
+    // (prompt v3 drops them as generic otherwise; the first web lens asked them every time and lost
+    // 28 points of missing-field precision, see docs/industry-lens.md).
     checks: [
       ['Number of pages or screens', 'scope_size'],
-      ['Login / authentication: whether users sign in, and how', 'authentication'],
-      ['Tech stack or platform the client expects or already uses', 'tech_stack'],
-      ['Hosting and domain: who provides and pays for them', 'hosting'],
+      ['What the site or app must do: its main features and what visitors can do on it', 'feature_details'],
+      ['Who provides the content: page text, photos, logo', 'content_owner'],
+      [
+        'Login, tech stack, hosting: ONLY when the request gives a reason (members or accounts, an existing site or system, a named platform); otherwise report none of them',
+        'authentication / tech_stack / hosting',
+      ],
     ],
   },
   creator: {
@@ -66,7 +73,12 @@ const LENS_RULES = `How to apply the lens checks:
 - If the request does not mention it, report it as missing with an empty evidence array. A lens check is never confirmed on the strength of industry norms.
 - These checks count as decisions this request makes necessary (they are not generic checklist items). Use the field shown.
 - Never name a platform, tool, format or brand in a title or detail (e.g. Instagram, TikTok, YouTube, Figma) unless the request names it; if it matters and is not named, it is a missing decision.
-- Do not duplicate an item you already report for the same decision.`;
+- When part of a check is stated (e.g. "3 reels" but no length), title the open item after the part that is NOT stated only.
+- Do not duplicate an item you already report for the same decision.
+
+Hindi and Hinglish wording is common. Judge it like English: "jaldi", "jitna jaldi ho sake", "kal tak" (when no date is fixed) are like "quickly"/"ASAP"; "achha sa", "mast", "badhiya", "ekdum", "thoda premium", "filmy", "simple sa" are vague design or scope words; "budget kam hai" is a vague budget. These are unclear, never confirmed, and the evidence is the exact Hinglish words.
+A contradiction is two statements in the request that cannot both be true (two different deadlines, "no login" and "members log in"). A scope that seems too large for the budget or the deadline is NOT a contradiction and must not be reported as one: each statement stays as stated (confirmed when clear), and the risk goes into the questions (for example a missing decision about which features come first).
+Hinglish also says who does what. "main bhej dunga", "hum denge", "hum bhejenge", "hamari taraf se" mean the client provides something: category client_responsibility. "aap bana do", "aap hi karo", "aap dekh lo" mean the developer does it: category developer_responsibility. Both are confirmed with the exact words (who is stated, even when the item itself is vague). "nahi chahiye", "mat karna", "zaroorat nahi", "abhi nahi" exclude something: category exclusion, confirmed with the exact words, and never a deliverable or a checklist item.`;
 
 /** Extra system-prompt block for a lens; '' when no lens is requested (evaluated prompt unchanged). */
 export function lensPromptBlock(domain) {

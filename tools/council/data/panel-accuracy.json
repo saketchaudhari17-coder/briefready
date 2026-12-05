@@ -1,0 +1,470 @@
+{
+ "panel": "accuracy",
+ "status": "done",
+ "current": "Review complete: 11 findings, 4 ideas, scorecard 4 met / 5 partly.",
+ "activity": [
+  {
+   "t": "2026-12-05T13:44:29.594Z",
+   "seat": 41,
+   "text": "Opened the review; read the council briefing and the problem statement's Suggested Product Capabilities and Expected Outcome as the checklist."
+  },
+  {
+   "t": "2026-12-05T13:45:05.951Z",
+   "seat": 57,
+   "text": "Read server/src/ai/prompts.js: v3 MISSING rule tells the model NOT to add generic hosting/tech_stack/asset_owner items and dropped the v2 'always check content and asset ownership' line."
+  },
+  {
+   "t": "2026-12-05T13:45:05.951Z",
+   "seat": 57,
+   "text": "Read server/src/ai/lenses.js: the web lens forces page count, login, tech stack and hosting and says they 'count as decisions this request makes necessary' - the opposite of the v3 rule; content_owner is not among its checks."
+  },
+  {
+   "t": "2026-12-05T13:45:05.951Z",
+   "seat": 46,
+   "text": "Ran the canonical example through sample-result.json ('Build a modern website quickly with 200k budget'): pages asked, 'modern' and 'quickly' flagged, but no item for who provides the content or what the site must do."
+  },
+  {
+   "t": "2026-12-05T13:45:05.951Z",
+   "seat": 44,
+   "text": "Read docs/industry-lens.md eval table: with the auto lens, missing-field precision drops 74.7% -> 46.7% and question relevance 79.0% -> 55.3%; content_owner crowded out on 6 requests (gold agrees on 5)."
+  },
+  {
+   "t": "2026-12-05T13:45:51.378Z",
+   "seat": 45,
+   "text": "Checked server/src/validate/invariants.js and validateExtraction.js: invariants cover evidence, checklist and brief sections, but nothing checks the model-written overview, assumption text or confirmed titles/details for vague words."
+  },
+  {
+   "t": "2026-12-05T13:45:51.378Z",
+   "seat": 44,
+   "text": "Read server/eval/README.md: the assumption-trap metric only scans confirmed titles/details, so the overview and assumptions (shown in the copied brief) are never evaluated."
+  },
+  {
+   "t": "2026-12-05T13:45:51.378Z",
+   "seat": 51,
+   "text": "Compared with the teammate prototype (shared/rules.js): it has a deterministic vague-term list incl. Hinglish 'jaldi' and a currency-aware budget pattern; the engine here has no such layer."
+  },
+  {
+   "t": "2026-12-05T13:46:25.080Z",
+   "seat": 46,
+   "text": "Engine call 1 'Build a modern website quickly' (auto -> web_dev, 6.4 s): 0 confirmed; 'Build a website' moved to Needs review because the model quoted 'Build a website', which is not contiguous in the request."
+  },
+  {
+   "t": "2026-12-05T13:46:25.080Z",
+   "seat": 45,
+   "text": "Same run: assumptions read 'Assume a standard 5-page informational website structure (Home, About, Services, Contact, Blog)' and 'built using WordPress' - neither pages nor WordPress appear in the request."
+  },
+  {
+   "t": "2026-12-05T13:46:25.080Z",
+   "seat": 47,
+   "text": "Same run: missing list = pages, login, tech stack, hosting (all four web-lens checks). Not listed: who provides the content, what the site must do, and budget, although prompt v3 says 'Include deadline and budget when they are not stated'."
+  },
+  {
+   "t": "2026-12-05T13:46:25.080Z",
+   "seat": 52,
+   "text": "Same run: question order puts login (high) and tech stack (high) ahead of the deadline question, which comes last (Q6) even though 'quickly' is one of the four canonical gaps."
+  },
+  {
+   "t": "2026-12-05T13:46:25.080Z",
+   "seat": 54,
+   "text": "Same run: working title 'Build a Modern Website' carries the flagged vague word 'modern' into the brief title."
+  },
+  {
+   "t": "2026-12-05T13:48:35.787Z",
+   "seat": 51,
+   "text": "Engine call 2 (Hinglish creator request, auto -> creator, 7.6 s): 'ekdum aesthetic vibe' and 'Thoda jaldi chahiye' flagged unclear; 'Product hum courier kar denge' (client) and 'script aap likh do' (creator) confirmed into the right responsibility sections."
+  },
+  {
+   "t": "2026-12-05T13:48:35.787Z",
+   "seat": 49,
+   "text": "Same run: 'Payment 15k per reel' confirmed and placed in Constraints with no currency; earlier '200k budget' likewise. No currency check exists anywhere in server/src."
+  },
+  {
+   "t": "2026-12-05T13:48:35.787Z",
+   "seat": 58,
+   "text": "Same run: deadline question Q6 (impact 1.9) sorts after Q4 (1.25) and Q5 (1.4) - questions.js:72-77 sorts by group before impact, so timeline questions always land last."
+  },
+  {
+   "t": "2026-12-05T13:48:35.787Z",
+   "seat": 43,
+   "text": "Same run: missing item titled 'Number and Length of Deliverables' although '3 reels' is confirmed - the lens check text leaks into the title."
+  },
+  {
+   "t": "2026-12-05T13:48:35.787Z",
+   "seat": 55,
+   "text": "Checked brief.js:24: checklist only takes feature/page/deliverable categories, so 'Build a website' (objective) never appears; canonical runs return checklist [] with no To-be-confirmed rows."
+  },
+  {
+   "t": "2026-12-05T13:48:35.787Z",
+   "seat": 48,
+   "text": "Checked sample-result.json: Definition of done and Client responsibilities read TO BE CONFIRMED with pending [] and no question that would resolve them."
+  },
+  {
+   "t": "2026-12-05T13:48:35.787Z",
+   "seat": 50,
+   "text": "Read screens.md: yoga overview says 'building a modern website ... with a professional design'; Stage 1 confirmed row reads 'Build us a modern website quickly with a login system and a professional design.' - vague words inside confirmed/brief text."
+  },
+  {
+   "t": "2026-12-05T13:53:00.808Z",
+   "seat": 41,
+   "text": "Chair drafted 11 findings from the evidence and opened the debate; scorecard: 4 met, 5 partly, 0 not met."
+  },
+  {
+   "t": "2026-12-05T13:53:00.809Z",
+   "seat": 57,
+   "text": "Dissented on A1: adding lens checks re-inflates missing items; accepted if content/purpose replace hosting/tech stack rather than add to them."
+  },
+  {
+   "t": "2026-12-05T13:53:00.809Z",
+   "seat": 48,
+   "text": "Argued against A2: hosting and stack are real SOW cost lines; agreed they should not outrank content and deadline."
+  },
+  {
+   "t": "2026-12-05T13:53:00.809Z",
+   "seat": 46,
+   "text": "Dissented on A3: assumptions are labelled requires-approval; agreed WordPress/page lists should not appear without the client naming them."
+  },
+  {
+   "t": "2026-12-05T13:53:00.809Z",
+   "seat": 44,
+   "text": "Dissented on A7 and A9: strict verifier and v3 precision gains are measured wins; any quote repair must keep unsupported-confirmed at 0%."
+  },
+  {
+   "t": "2026-12-05T13:53:00.809Z",
+   "seat": 59,
+   "text": "Dissented on A4: the client used the word modern; agreed the overview must not present it as a spec."
+  },
+  {
+   "t": "2026-12-05T13:53:03.788Z",
+   "seat": 53,
+   "text": "As hackathon judge: the canonical example is what judges type first; A1, A4 and A3 are the most visible risks to the 30-point core-workflow criterion."
+  },
+  {
+   "t": "2026-12-05T13:53:03.789Z",
+   "seat": 41,
+   "text": "Chair closed the review: votes recorded, dissent listed, fixes kept within the briefing constraints (no-lens prompt untouched; lens changes need a re-run of the lens eval)."
+  }
+ ],
+ "findings": [
+  {
+   "id": "A1",
+   "title": "Canonical example: 'who provides the content' and 'what the site must do' are never asked",
+   "severity": "high",
+   "seats": [
+    41,
+    46,
+    47,
+    59,
+    53
+   ],
+   "votes": {
+    "for": 18,
+    "against": 2
+   },
+   "detail": "The problem statement's own example lists four gaps. Live run 'Build a modern website quickly' (domain auto -> web_dev): missing = pages, login, tech stack, hosting. No content_owner item, no purpose/feature item, no budget item (prompt v3 line 185 says 'Include deadline and budget when they are not stated'). sample-result.json ('...with 200k budget') and the yoga example (screens.md:97) also have nothing on content. lenses.js:15-23 web_dev checks contain no content_owner check; prompt v3 (prompts.js:183-188) removed v2's 'Always check ... content and asset ownership'. docs/industry-lens.md: content_owner crowded out on 6 validation requests, gold agrees on 5.",
+   "for": "This is the exact example judges will type; missing half of it is visible within seconds, and content ownership is the gap most likely to delay a small website.",
+   "against": "Seat 57 (prompt engineer): every check added to the lens re-inflates the missing list; v3 earned its +29 pt precision by removing generic checks.",
+   "fix": "server/src/ai/lenses.js web_dev.checks: add ['Content: who supplies the text, photos and other material', 'content_owner'] and ['What the site must let visitors do (its main purpose and features)', 'feature_details']; swap them in for the generic hosting/tech-stack checks (see A2) so the list does not grow. Re-run `eval/run.js --config v3-lens-auto-flash-lite --split validation` and compare with v3-flash-lite. No-lens prompt untouched.",
+   "where": "server/src/ai/lenses.js; Stage 2 Missing list"
+  },
+  {
+   "id": "A2",
+   "title": "Web lens contradicts prompt v3 and pushes generic login / tech-stack / hosting gaps to the top",
+   "severity": "high",
+   "seats": [
+    44,
+    57,
+    58,
+    46,
+    52
+   ],
+   "votes": {
+    "for": 16,
+    "against": 4
+   },
+   "detail": "prompts.js:187 tells the model 'Do NOT add generic checklist items (... hosting, tech_stack ...)'; lenses.js:67 then says the lens checks 'count as decisions this request makes necessary (they are not generic checklist items)'. Result on the canonical run: 'Login or authentication' high 2.6 and 'Tech stack or platform' high 2.5 become Q2 and Q3 under 'Resolve first' for a request with no hint of accounts. Eval (docs/industry-lens.md:59-61): missing-field precision 74.7% -> 46.7%, question relevance 79.0% -> 55.3%; tech_stack added on 12 requests, gold 0. The website always sends a lens, so users get the un-evaluated, weaker configuration.",
+   "for": "The product ships a configuration its own eval shows is 28 points less precise on missing decisions; generic questions push the request-specific ones down.",
+   "against": "Seats 48 and 49 (contracts, procurement): hosting and stack are real cost lines a SOW must settle, and the gold labels follow v3's policy, so the eval penalises them by construction.",
+   "fix": "Implement the doc's own Option: in lenses.js give web_dev a conditional rule appended only for that lens, e.g. 'Ask about login, tech stack and hosting only when the request mentions accounts/members, an existing site or system, or names a platform; otherwise skip them.' Optionally cap lens-only missing items at medium impact in validateExtraction so they cannot occupy 'Resolve first'. Re-run the lens eval; target missing-field precision >= 70% and question relevance >= 75%.",
+   "where": "server/src/ai/lenses.js:62-69; questions in Stage 2"
+  },
+  {
+   "id": "A3",
+   "title": "Assumptions name tools and scope the client never mentioned",
+   "severity": "high",
+   "seats": [
+    45,
+    48,
+    41,
+    55
+   ],
+   "votes": {
+    "for": 17,
+    "against": 3
+   },
+   "detail": "Live canonical run assumptions: 'Assume a standard 5-page informational website structure (Home, About, Services, Contact, Blog)' and 'Assume the project will be built using WordPress'. Yoga example (screens.md:86): 'a standard modern tech stack such as React or WordPress'. These print in the Stage 4 brief and in Copy brief (bundle function yn: 'Assumptions requiring approval'). The no-brand rule exists only in LENS_RULES for extraction (lenses.js:68); COMMUNICATION_SYSTEM (prompts.js:80) has none, and validateAssumptions (questions.js:84-94) only checks relatedIds.",
+   "for": "The brief is meant to hold no invented facts; a page list and a CMS in the client-facing brief anchor the conversation on guesses the client never made.",
+   "against": "Seat 46 (freelance developer): they are clearly labelled 'requires approval' and a freelancer needs a working default to quote at all.",
+   "fix": "Code-only (prompts stay byte-identical): pass originalText into validateAssumptions (questions.js) and drop or rewrite any assumption that names a platform/tool from a small list (WordPress, React, Next.js, Shopify, Wix, Webflow, Squarespace, Firebase, AWS, Figma, Instagram, TikTok, YouTube...) or a concrete page list/count that does not appear in the request; record a validation warning. Add an eval scan of assumption text to score.js.",
+   "where": "server/src/analysis/questions.js:84; Stage 2 + Stage 4 assumptions"
+  },
+  {
+   "id": "A4",
+   "title": "Overview, title and confirmed details restate the flagged vague words as facts",
+   "severity": "high",
+   "seats": [
+    50,
+    41,
+    54,
+    45,
+    55
+   ],
+   "votes": {
+    "for": 15,
+    "against": 5
+   },
+   "detail": "Yoga overview (screens.md:60/115): 'building a modern website for a yoga studio with a professional design' while 'modern' and 'professional design' are listed Unclear. Stage 1 confirmed row (screens.md:63): 'Build a website: Build us a modern website quickly with a login system and a professional design.' Confirmed evidence 'Build us a modern website' overlaps the unclear quote 'modern', breaking v3's 'One quote supports ONE status' (prompts.js:177), which no code enforces (validateExtraction.js has no overlap check). Titles: 'Modern Website Project' (sample-result.json), 'Build a Modern Website' (live run). invariants.js checks sections but not overview/title.",
+   "for": "The communication prompt itself says the overview uses ONLY confirmed items; the leak puts unresolved wording in the first paragraph a developer reads.",
+   "against": "Seat 59 (client services): it is the client's own word; a summary without it reads sterile, and the Unclear list already flags it.",
+   "fix": "Code-only: (1) validateExtraction.js: if a confirmed item's evidence span overlaps an unclear item's span, trim the confirmed quote to the non-overlapping noun phrase (e.g. 'website') or drop the overlap and set detail to the verified quote. (2) pipeline.js after Stage 4: if the overview or projectTitle contains any unclear item's evidence phrase (word-boundary, case-insensitive), rebuild the overview deterministically from confirmed titles and strip the word from the title; add a matching check to invariants.js.",
+   "where": "server/src/validate/validateExtraction.js; server/src/ai/pipeline.js; Stage 1 + Stage 4 overview"
+  },
+  {
+   "id": "A5",
+   "title": "Questions are sorted by topic before importance, so the deadline question always comes last",
+   "severity": "medium",
+   "seats": [
+    52,
+    58,
+    47,
+    59
+   ],
+   "votes": {
+    "for": 16,
+    "against": 4
+   },
+   "detail": "questions.js:72-77 sorts by QUESTION_GROUPS index (critical, functional, design_content, timeline_responsibilities) before priority. Hinglish run: Q6 deadline (impact 1.9) after Q4 usage rights (1.25) and Q5 aesthetic (1.4). Canonical run and sample-result: deadline question Q6 of 6 ('low' in the sample: 'Build quickly' scored 1.05 because impact.js weights functional 0.35 and deliveryRisk 0.15). 'Quickly' is one of the four canonical gaps.",
+   "for": "The capability says 'prioritised'; the copied list's order is what the client reads first.",
+   "against": "Seat 54 (technical writer): grouping by topic makes the client email easier to answer, and all questions are sent anyway.",
+   "fix": "questions.js: keep group as a tag but order by priority, then by max impact score of the related items, then group as tie-break (or order groups by their top question's score). In validateExtraction/impact: floor unresolved deadline/budget items at medium when no confirmed date/budget exists. Re-score question relevance (unchanged by ordering).",
+   "where": "server/src/analysis/questions.js:72; Stage 2 questions"
+  },
+  {
+   "id": "A6",
+   "title": "Amounts and dates are confirmed without currency or year",
+   "severity": "medium",
+   "seats": [
+    49,
+    48,
+    42,
+    56
+   ],
+   "votes": {
+    "for": 14,
+    "against": 6
+   },
+   "detail": "'200k budget' (sample-result R2) and 'Payment 15k per reel' (live Hinglish run R5) confirmed and placed under Constraints with no currency and no question; 'launch 20 Dec ko hai' becomes 'December 20' with no year and no note whether it is the posting deadline or the product launch. grep of server/src finds no currency handling. The teammate prototype has CURRENCY_PREFIX_RE and lakh/crore patterns (shared/rules.js:328-332).",
+   "for": "A budget is the number most likely to be quoted back in a contract; 200k INR and 200k USD are different projects.",
+   "against": "Seat 42 (business analyst): for an India-first tool 'k' means rupees in practice; extra currency questions add noise.",
+   "fix": "validateExtraction.js post-step (code-only): for a confirmed budget item whose evidence has digits but no currency marker (₹|Rs|INR|\\$|USD|€|£|lakh|crore), add a missing item 'Budget currency' (field budget, medium impact) so a question is generated; keep the amount confirmed. Optionally flag 'per unit vs total' when evidence contains 'per'.",
+   "where": "server/src/validate/validateExtraction.js; Constraints section"
+  },
+  {
+   "id": "A7",
+   "title": "Canonical run ends with 0 confirmed: the core 'website' request drops to Needs review",
+   "severity": "medium",
+   "seats": [
+    46,
+    53,
+    41
+   ],
+   "votes": {
+    "for": 12,
+    "against": 8
+   },
+   "detail": "Live run: model claimed confirmed 'Build a website' with quote 'Build a website', rejected as 'not found in the original request' (request says 'Build a modern website quickly'). Result: confirmed 0, readiness 0, objectives section TBC, while the overview says 'The client has requested to build a website'. In the earlier sample run the model quoted 'website' and it passed, so this varies run to run.",
+   "for": "A judge typing the canonical example sees nothing confirmed, which reads as broken rather than strict.",
+   "against": "Seats 44, 45, 55, 58 and 57: refusing a non-verbatim quote is the product's core guarantee; a Needs-review item is the honest outcome and repairs risk weakening the verifier.",
+   "fix": "validateExtraction.js: when a confirmed quote is not found, try the longest contiguous word run of the claimed quote that is an exact substring of the request and contains a content word (here 'website'); accept only that exact substring, add flag 'quote shortened by the verifier'. Re-run verifier-eval and the validation split; unsupported-confirmed must stay 0%.",
+   "where": "server/src/validate/validateExtraction.js:83-100"
+  },
+  {
+   "id": "A8",
+   "title": "Checklist leaves out the core deliverable and never shows To-be-confirmed rows",
+   "severity": "medium",
+   "seats": [
+    55,
+    47,
+    41
+   ],
+   "votes": {
+    "for": 15,
+    "against": 5
+   },
+   "detail": "brief.js:24 CHECKLIST_CATEGORIES = feature, page, deliverable; 'Build a website' is category objective so it is never a checklist item. sample-result checklist [] and live canonical checklist []; yoga Stage 3 shows '0 / 2 complete: Login system, Member class booking' without the website itself (screens.md:106). The problem statement asks for a checklist with unresolved fields marked To be confirmed; pending pages/features are not shown there.",
+   "for": "An empty checklist for the headline example looks like a missing feature.",
+   "against": "Seat 60 (scope-creep coach): an empty checklist honestly says nothing is buildable yet; padding it invites scope creep.",
+   "fix": "brief.js: return a separate `checklistPending` built from unresolved feature/page/deliverable items (label + 'TO BE CONFIRMED'), and treat a confirmed objective whose evidence names an artefact (website/app/reel/logo) as a checklist item; render pending rows untickable via site/workspace-fixes.js. Keep the invariant that tickable rows are confirmed.",
+   "where": "server/src/analysis/brief.js:24,71; Stage 3"
+  },
+  {
+   "id": "A9",
+   "title": "Definition of done and client responsibilities read TO BE CONFIRMED with no question to resolve them",
+   "severity": "medium",
+   "seats": [
+    48,
+    55,
+    47
+   ],
+   "votes": {
+    "for": 13,
+    "against": 7
+   },
+   "detail": "sample-result.json: definitionOfDone and clientResponsibilities have pending [] and no question; yoga brief (screens.md:123) the same. The problem statement names the definition of done as a typical gap. Prompt v3 suppresses acceptance_criteria unless the request makes it relevant (prompts.js:187), so the brief shows a placeholder with no route to fill it.",
+   "for": "A TBC field nobody asks about stays TBC forever; the brief promises the client will confirm it.",
+   "against": "Seat 44 (LLM evaluation): v3 dropped acceptance_criteria for a 45% -> 75% precision gain and gold rarely lists it.",
+   "fix": "No prompt change: brief.js marks sections with no items and no pending as 'not_discussed'; the site (workspace-fixes.js) offers one optional, unselected-by-default question per such section, e.g. 'What will you check before signing the work off as finished?' and 'Which materials (text, photos, logins) will you provide?'.",
+   "where": "server/src/analysis/brief.js; Stage 4"
+  },
+  {
+   "id": "A10",
+   "title": "Lens check text leaks into missing-item titles even when part is stated",
+   "severity": "low",
+   "seats": [
+    43,
+    56
+   ],
+   "votes": {
+    "for": 14,
+    "against": 6
+   },
+   "detail": "Hinglish run: missing R8 titled 'Number and Length of Deliverables' while R1 'Three Reels' ('3 reels') is confirmed; the detail only concerns length. Mirrors creator check text in lenses.js:30.",
+   "for": "A missing title that contradicts a confirmed fact undermines trust in the status labels.",
+   "against": "Seat 57: detail text is correct; the title is cosmetic.",
+   "fix": "lenses.js: split the creator check into number/type and length, and add to LENS_RULES: 'If part of a check is stated, title the missing item only by the part that is not stated.' Lens path only; spot-check creator samples.",
+   "where": "server/src/ai/lenses.js:30"
+  },
+  {
+   "id": "A11",
+   "title": "'quickly' stays a separate unclear item even when a 20-day deadline is given",
+   "severity": "low",
+   "seats": [
+    50,
+    47
+   ],
+   "votes": {
+    "for": 11,
+    "against": 9
+   },
+   "detail": "Yoga: 'Quick delivery timeframe' unclear next to confirmed '20 day deadline' (screens.md:70, 90), producing Q5 about staged milestones, although prompts.js:36 says 'ASAP / quickly -> unclear unless a date is also given'.",
+   "for": "Follows the engine's own rule and shortens the question list.",
+   "against": "Seat 59: 'quickly' with a 20-day cap may mean 'earlier if possible'; asking is legitimate.",
+   "fix": "Code-only: when a confirmed timeline item exists, lower an unclear timeline item whose quote is a pure speed word (quickly|asap|fast|soon|jaldi) to low impact and make its question unselected by default.",
+   "where": "server/src/validate/validateExtraction.js; Stage 2"
+  }
+ ],
+ "ideas": [
+  {
+   "title": "Canonical-gap coverage strip",
+   "detail": "Always show four checks for any build request - scope size, what it must do, who supplies content, deadline - as asked/answered, so the problem statement's example is visibly covered.",
+   "seats": [
+    41,
+    52,
+    53
+   ]
+  },
+  {
+   "title": "Deterministic vague-term safety net (English + Hinglish)",
+   "detail": "A small word list (modern, simple, ASAP, quickly, premium, jaldi, ekdum, thoda, mast) used only as a cross-check: any listed word found in a confirmed title/detail, overview or title raises a validation warning. Complements the contextual LLM judgement; idea taken from the teammate prototype's rules.js.",
+   "seats": [
+    50,
+    51
+   ]
+  },
+  {
+   "title": "Measure the free text",
+   "detail": "Extend eval/score.js trap scan to overview, projectTitle and assumptions, and add creator/video/design and Hinglish gold requests so the lenses are evaluated, not only the web lens's cost.",
+   "seats": [
+    44,
+    58,
+    56
+   ]
+  },
+  {
+   "title": "Evidence in the copied brief",
+   "detail": "Copy brief (bundle yn) prints only titles; append the client's quote to each confirmed line so the brief stays traceable when pasted into a contract.",
+   "seats": [
+    48,
+    54
+   ]
+  }
+ ],
+ "strengths": [
+  "Exact-quote verification is real and strict: the live canonical run refused a non-verbatim quote rather than confirming it; verifier 636/636 gold quotes found, 2486/2486 paraphrases rejected.",
+  "Brief sections and checklist are built in code from confirmed items only and enforced by invariants.js; unresolved sections show TO BE CONFIRMED.",
+  "Hinglish creator request handled well in 7.6 s: creator lens auto-detected, 'ekdum aesthetic vibe' and 'Thoda jaldi chahiye' flagged, client vs creator responsibilities extracted into the right sections, readiness 58.",
+  "Vague words in the canonical example ('modern', 'quickly') are flagged with quotes and concrete clarification questions (reference sites, target date).",
+  "Assumptions are kept separate and labelled 'requires approval'; contradictions are never auto-resolved.",
+  "Honest evaluation: train/validation/test split, ablations, and the lens's own precision cost disclosed in docs/industry-lens.md."
+ ],
+ "scorecard": [
+  {
+   "capability": "Accept one pasted project request as the core input and display its original wording alongside the review.",
+   "verdict": "met",
+   "evidence": "Stage 1 shows 'Original request - The client's words' with tappable highlights (screens.md:77); engine returns originalText verbatim."
+  },
+  {
+   "capability": "Extract explicit deliverables, features, constraints, dates and responsibilities when they are stated.",
+   "verdict": "met",
+   "evidence": "Hinglish run: '3 reels', 'Payment 15k per reel', 'launch 20 Dec ko hai', 'Product hum courier kar denge' (client) and 'script aap likh do' (creator) all confirmed with exact quotes into the right brief sections. Caveats: amounts kept without currency, dates without year (A6); canonical run lost 'website' to Needs review (A7)."
+  },
+  {
+   "capability": "Label each point as Confirmed, Unclear or Missing; cite the relevant phrase for confirmed and unclear items.",
+   "verdict": "met",
+   "evidence": "Every confirmed/unclear item carries a verified quote with spans; unverifiable claims become Needs review (seen live: 'Build a website' rejected). Verifier: 636/636 gold quotes found, 2486/2486 paraphrases rejected. Gap: a confirmed quote may overlap an unclear one ('Build us a modern website' vs 'modern'), see A4."
+  },
+  {
+   "capability": "Flag vague terms such as 'modern', 'simple' or 'ASAP' and identify important decisions that the request does not settle.",
+   "verdict": "partly",
+   "evidence": "Vague terms flagged well ('modern', 'quickly', 'ekdum aesthetic vibe', 'Thoda jaldi chahiye'). Missing decisions are skewed by the web lens to page count/login/tech stack/hosting; content owner, site purpose and (once) budget were never raised for the canonical example (A1, A2)."
+  },
+  {
+   "capability": "Generate an editable brief and checklist using only confirmed details; mark unresolved fields as To be confirmed.",
+   "verdict": "partly",
+   "evidence": "Brief sections are built in code from confirmed items only and enforced by invariants.js; TO BE CONFIRMED placeholders shown. But model-written overview/title carry vague words ('modern website ... professional design', 'Build a Modern Website'), assumptions naming WordPress sit in the brief, and the checklist is empty for the canonical example with no TBC rows (A3, A4, A8)."
+  },
+  {
+   "capability": "Suggest a short, prioritised list of questions the user can copy and send to the client.",
+   "verdict": "partly",
+   "evidence": "5-6 concrete, copyable questions with selection. Ordering is group-first (questions.js:72-77): the deadline question is last in all three runs even when it outranks earlier ones (1.9 vs 1.25/1.4); tech stack and login are asked as 'high' for a request that never mentions accounts (A2, A5)."
+  },
+  {
+   "capability": "Users must be able to edit and copy the result. No integrations are required.",
+   "verdict": "met",
+   "evidence": "Stage 4 fields editable with autosave; Copy brief, Copy Questions, Copy full report, Export PDF (screens.md:52, 98, 113)."
+  },
+  {
+   "capability": "Canonical example: 'Build a modern website quickly' - how many pages, what the site must do, who provides the content, what 'quickly' means.",
+   "verdict": "partly",
+   "evidence": "Live run (6.4 s): pages = missing (Q1), 'quickly' = unclear (Q6, last). Not raised: what the site must do, who provides the content. Budget also not listed as missing despite prompt v3 'Include deadline and budget when they are not stated'. 0 confirmed items, readiness 0."
+  },
+  {
+   "capability": "Expected outcome: show what is confirmed and what needs the client's answer without presenting assumptions as facts.",
+   "verdict": "partly",
+   "evidence": "Status layer is sound and assumptions are labelled 'requires approval', but unvalidated LLM text (overview, title, assumptions) restates vague words and invents tools/page lists ('built using WordPress', '5-page ... Home, About, Services, Contact, Blog'); no invariant or eval metric covers that text (eval README: trap metric scans confirmed titles/details only)."
+  }
+ ],
+ "dissent": [
+  42,
+  44,
+  45,
+  46,
+  48,
+  49,
+  54,
+  55,
+  57,
+  58,
+  59,
+  60
+ ]
+}

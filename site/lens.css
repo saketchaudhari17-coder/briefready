@@ -13,7 +13,7 @@
 .br-lens-hint {
   flex-basis: 100%;
   font-size: 12.5px;
-  color: #9a8a70;
+  color: var(--color-muted, #b3a892);
 }
 .br-lens-pills {
   display: flex;
@@ -24,7 +24,7 @@
   font-size: 13px;
   line-height: 16px;
   border-radius: 9999px;
-  border: 1px solid rgb(245 158 11 / 0.2);
+  border: 1px solid rgb(198 146 62 / 0.3);
   background: rgb(0 0 0 / 0.4);
   color: #d8ccb6;
   padding: 6px 12px;
@@ -32,17 +32,17 @@
   transition: border-color 0.15s, background-color 0.15s, color 0.15s, box-shadow 0.15s;
 }
 .br-lens-pill:hover {
-  border-color: rgb(245 158 11 / 0.5);
+  border-color: rgb(198 146 62 / 0.65);
   color: #f1e9da;
 }
 .br-lens-pill[aria-checked='true'] {
-  border-color: #fbbf24;
-  background: rgb(245 158 11 / 0.1);
-  color: #fcd34d;
-  box-shadow: 0 0 12px rgb(251 191 36 / 0.25), inset 0 0 8px rgb(251 191 36 / 0.08);
+  border-color: var(--color-brass-hi, #e5b869);
+  background: rgb(198 146 62 / 0.14);
+  color: var(--color-brass-hi, #e5b869);
+  box-shadow: 0 0 12px rgb(229 184 105 / 0.22), inset 0 0 8px rgb(229 184 105 / 0.08);
 }
 .br-lens-pill:focus-visible {
-  outline: 2px solid #fcd34d;
+  outline: 2px solid var(--color-brass-hi, #e5b869);
   outline-offset: 2px;
 }
 .br-lens-badge {

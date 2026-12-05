@@ -1,0 +1,635 @@
+{
+ "case": {
+  "label": "YouTube retainer, fully specified",
+  "text": "Edit 4 YouTube videos per month, 10-12 minutes each, from our raw footage on Dropbox; include captions, chapter markers and a thumbnail; 48-hour turnaround per video; $250 per video.",
+  "lens": "video_editor",
+  "minConfirmed": 5,
+  "maxQuestions": 5
+ },
+ "status": 200,
+ "ms": 9421,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "3 questions",
+   "project type video_editor"
+  ],
+  "summary": "5 confirmed · 0 unclear · 3 missing · 3 questions · 9.4 s"
+ },
+ "result": {
+  "id": "3b402bf4-bb1c-40f6-8d2c-001977476fa5",
+  "createdAt": "2026-12-05T14:11:21.116Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Edit 4 YouTube videos per month, 10-12 minutes each, from our raw footage on Dropbox; include captions, chapter markers and a thumbnail; 48-hour turnaround per video; $250 per video.",
+  "lens": {
+   "requested": "auto",
+   "id": "video_editor",
+   "label": "Video Editing & Post-Production",
+   "briefTitle": "Post-production specification",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Monthly YouTube Video Editing",
+   "summary": "Edit four 10-12 minute YouTube videos per month from raw footage provided on Dropbox, including captions, chapter markers, and a thumbnail, with a 48-hour turnaround per video at a rate of $250 per video.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Edit four YouTube videos per month",
+     "detail": "Edit 4 YouTube videos per month, 10-12 minutes each",
+     "evidence": [
+      {
+       "quote": "Edit 4 YouTube videos per month, 10-12 minutes each",
+       "spans": [
+        {
+         "start": 0,
+         "end": 51
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "client_responsibility",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Provide raw footage on Dropbox",
+     "detail": "from our raw footage on Dropbox",
+     "evidence": [
+      {
+       "quote": "from our raw footage on Dropbox",
+       "spans": [
+        {
+         "start": 53,
+         "end": 84
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Include captions, chapter markers and thumbnail",
+     "detail": "include captions, chapter markers and a thumbnail",
+     "evidence": [
+      {
+       "quote": "include captions, chapter markers and a thumbnail",
+       "spans": [
+        {
+         "start": 86,
+         "end": 135
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "48-hour turnaround per video",
+     "detail": "48-hour turnaround per video",
+     "evidence": [
+      {
+       "quote": "48-hour turnaround per video",
+       "spans": [
+        {
+         "start": 137,
+         "end": 165
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "$250 per video compensation",
+     "detail": "$250 per video",
+     "evidence": [
+      {
+       "quote": "$250 per video",
+       "spans": [
+        {
+         "start": 167,
+         "end": 181
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Revision rounds",
+     "detail": "No number of revision rounds included has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify how many revision rounds are included per video.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Knowing the number of revision rounds prevents scope creep and ensures the 48-hour turnaround is manageable.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.15,
+      "level": "high",
+      "rationale": "Without agreed revision limits, endless changes could break the 48-hour turnaround and the per-video budget."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Aspect ratio and resolution",
+     "detail": "No aspect ratio and resolution have been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the required aspect ratio and resolution for the final videos.",
+     "field": "platform",
+     "whyItMatters": "Editing dimensions must be known before starting production to avoid re-framing work.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 0,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.1,
+      "level": "high",
+      "rationale": "Guessing the wrong aspect ratio would require re-editing the entire video, violating the 48-hour turnaround."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "design",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Music licensing",
+     "detail": "No music supply or licensing details have been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify who supplies and licenses music for the edits.",
+     "field": "asset_owner",
+     "whyItMatters": "Background music impacts editing style and copyright compliance on the platform.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 0,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1,
+      "level": "low",
+      "rationale": "Using unlicensed music or lacking tracks can delay delivery and cause copyright issues."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Monthly YouTube Video Editing",
+    "isWorkingTitle": true
+   },
+   "overview": "This project involves editing four YouTube videos per month, each 10 to 12 minutes in length, based on raw footage provided by the client via Dropbox. The deliverables include the video edits along with captions, chapter markers, and a thumbnail. The agreement specifies a 48-hour turnaround time per video and a compensation rate of $250 per video.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Edit four YouTube videos per month",
+     "detail": "Edit 4 YouTube videos per month, 10-12 minutes each",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Provide raw footage on Dropbox",
+     "detail": "from our raw footage on Dropbox",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Include captions, chapter markers and thumbnail",
+     "detail": "include captions, chapter markers and a thumbnail",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "48-hour turnaround per video",
+     "detail": "48-hour turnaround per video",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "$250 per video compensation",
+     "detail": "$250 per video",
+     "sourceIds": [
+      "R5"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Include captions, chapter markers and thumbnail",
+       "detail": "include captions, chapter markers and a thumbnail",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Edit four YouTube videos per month",
+       "detail": "Edit 4 YouTube videos per month, 10-12 minutes each",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R5",
+       "text": "$250 per video compensation",
+       "detail": "$250 per video",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R4",
+       "text": "48-hour turnaround per video",
+       "detail": "48-hour turnaround per video",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Provide raw footage on Dropbox",
+       "detail": "from our raw footage on Dropbox",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the project includes a maximum of two revision rounds per video before incurring additional fees.",
+     "reason": "A limit must be set to manage timeline and effort under the 48-hour turnaround constraint.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume final videos should be delivered in 1080p resolution at a standard 16:9 aspect ratio.",
+     "reason": "Standard YouTube specifications are needed to proceed with editing in the absence of explicit requirements.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A3",
+     "text": "Assume the client will provide all necessary music tracks or license-free sources along with the raw footage.",
+     "reason": "Music licensing responsibilities are undefined in the confirmed requirements.",
+     "relatedIds": [
+      "R8"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Edit four YouTube videos per month",
+    "detail": "Edit 4 YouTube videos per month, 10-12 minutes each",
+    "sourceId": "R1",
+    "sourceQuote": "Edit 4 YouTube videos per month, 10-12 minutes each",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Include captions, chapter markers and thumbnail",
+    "detail": "include captions, chapter markers and a thumbnail",
+    "sourceId": "R3",
+    "sourceQuote": "include captions, chapter markers and a thumbnail",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "How many revision rounds are included per video?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What are the required aspect ratio and resolution for the final exported videos?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Who is responsible for supplying and licensing background music for the videos?",
+    "group": "design_content",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 68,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.68,
+     "contribution": 20.4,
+     "explanation": "5 confirmed vs 3 open item(s) (impact-weighted 2.3).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "2 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "1 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 8,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 5,
+    "unclear": 0,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 9414,
+   "timings": {
+    "extractionMs": 5822,
+    "communicationMs": 3592
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2272,
+     "outputTokens": 1455,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 857,
+     "outputTokens": 473,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

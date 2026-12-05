@@ -1,0 +1,754 @@
+{
+ "case": {
+  "label": "Real estate quick",
+  "text": "Quick website for my real estate agency, should have property listings with search and filters, and a contact form. Budget flexible.",
+  "vague": [
+   "Quick"
+  ],
+  "vagueSoft": [
+   "Budget flexible"
+  ],
+  "confirm": [
+   "property listings"
+  ]
+ },
+ "status": 200,
+ "ms": 9667,
+ "check": {
+  "fail": [],
+  "warn": [
+   "assumption names WordPress, which the client never mentioned"
+  ],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "6 questions",
+   "vague \"Quick\" flagged",
+   "\"property listings\" confirmed"
+  ],
+  "summary": "3 confirmed · 2 unclear · 5 missing · 6 questions · 9.7 s"
+ },
+ "result": {
+  "id": "51de6ff5-9d08-4fa8-a10c-80f1aa819ba2",
+  "createdAt": "2026-12-05T14:10:10.314Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Quick website for my real estate agency, should have property listings with search and filters, and a contact form. Budget flexible.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Real Estate Agency Website",
+   "summary": "The client wants a quick website for their real estate agency featuring property listings with search and filters, and a contact form, with a flexible budget.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Build real estate agency website",
+     "detail": "The client wants a website for their real estate agency.",
+     "evidence": [
+      {
+       "quote": "website for my real estate agency",
+       "spans": [
+        {
+         "start": 6,
+         "end": 39
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Property listings with search and filters",
+     "detail": "The website should have property listings with search and filters.",
+     "evidence": [
+      {
+       "quote": "property listings with search and filters",
+       "spans": [
+        {
+         "start": 53,
+         "end": 94
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Contact form",
+     "detail": "The website should include a contact form.",
+     "evidence": [
+      {
+       "quote": "a contact form",
+       "spans": [
+        {
+         "start": 100,
+         "end": 114
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Quick delivery timeline",
+     "detail": "The client requested a quick website but did not specify a deadline date.",
+     "evidence": [
+      {
+       "quote": "Quick website",
+       "spans": [
+        {
+         "start": 0,
+         "end": 13
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the exact target launch date or timeframe for \"quick\".",
+     "field": "deadline",
+     "whyItMatters": "Without a specific target date, it is impossible to plan resourcing or manage delivery expectations.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 0.8,
+      "level": "low",
+      "rationale": "An ambiguous timeline makes milestone planning difficult and risks misalignment on completion."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "budget",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Flexible budget amount",
+     "detail": "The client states the budget is flexible without providing any numerical range or cap.",
+     "evidence": [
+      {
+       "quote": "Budget flexible",
+       "spans": [
+        {
+         "start": 116,
+         "end": 131
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify a numeric budget range or maximum spending limit.",
+     "field": "budget",
+     "whyItMatters": "Knowing the financial boundary is necessary to determine the appropriate scope and architectural complexity.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.05,
+      "level": "low",
+      "rationale": "A flexible budget without limits can lead to scope creep and misaligned expectations on cost."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership and supply",
+     "detail": "No decision is stated regarding who will provide property data, images, and text content.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Determine whether the client will provide all property listings, text, and images or if content creation is required from the developer.",
+     "field": "content_owner",
+     "whyItMatters": "Delivering the site depends entirely on having property data and content available to populate the search and filters.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Missing content delays site population and prevents thorough testing of search and filter features."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number of pages or screens",
+     "detail": "The request does not specify how many pages or distinct screens the site will contain.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define the required page count and structural layout of the website.",
+     "field": "scope_size",
+     "whyItMatters": "Scope size determines the development effort and layout design required for the site.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "An undefined page count makes estimating effort and scheduling deliverables difficult."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Authentication and user roles",
+     "detail": "It is not specified whether agents or administrators need a login system to manage property listings.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify if an authentication system and administrative role are needed to add and edit property listings.",
+     "field": "authentication",
+     "whyItMatters": "Building an admin CMS versus managing listings via code requires fundamentally different technical architecture.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 3,
+      "level": "high",
+      "rationale": "Whether agents need to log in to manage properties completely changes the database and backend architecture."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Tech stack or platform",
+     "detail": "No specific technology stack or platform preference has been stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify any required frameworks, CMS platforms, or technical constraints.",
+     "field": "tech_stack",
+     "whyItMatters": "The choice of technology stack affects development speed, maintenance, and hosting requirements.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.5,
+      "level": "medium",
+      "rationale": "Choosing the wrong tech stack without client alignment can require a complete rewrite."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Hosting and domain provider",
+     "detail": "The request does not mention who will provide and configure hosting and domain services.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify who is responsible for purchasing and managing the domain and hosting environment.",
+     "field": "hosting",
+     "whyItMatters": "Deployment and environment setup cannot be finalized without knowing where and how the site will be hosted.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Deployment logistics and server configuration depend on knowing who manages hosting."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R6",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Property listings require source content to display within the search and filter system.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R2",
+     "to": "R8",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Implementing property listings depends on whether listings are managed statically or via an authenticated CMS.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Real Estate Agency Website",
+    "isWorkingTitle": true
+   },
+   "overview": "The client wants to build a real estate agency website featuring property listings equipped with search and filters, alongside a contact form. Beyond these core points, specific project requirements such as technical infrastructure, content creation, and design details remain largely undefined.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Build real estate agency website",
+     "detail": "The client wants a website for their real estate agency.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Property listings with search and filters",
+     "detail": "The website should have property listings with search and filters.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Contact form",
+     "detail": "The website should include a contact form.",
+     "sourceIds": [
+      "R3"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Build real estate agency website",
+       "detail": "The client wants a website for their real estate agency.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Property listings with search and filters",
+       "detail": "The website should have property listings with search and filters.",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "Contact form",
+       "detail": "The website should include a contact form.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R7",
+      "R8",
+      "R9",
+      "R10"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "unclear"
+    },
+    {
+     "id": "R4",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will supply all initial property listings, text, and images.",
+     "reason": "Without confirmed content ownership, work cannot begin on populating the listings or designing layout components dependent on media.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the developer will select a standard content management system (such as WordPress or a modern headless CMS) to support the property listings and search functionality.",
+     "reason": "No technical stack or platform was specified.",
+     "relatedIds": [
+      "R9"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R6",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R2",
+     "to": "R8",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Property listings with search and filters",
+    "detail": "The website should have property listings with search and filters.",
+    "sourceId": "R2",
+    "sourceQuote": "property listings with search and filters",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Contact form",
+    "detail": "The website should include a contact form.",
+    "sourceId": "R3",
+    "sourceQuote": "a contact form",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Will you need an authentication system and an administrative dashboard to manage property listings, or will listings be managed directly through the code or a pre-built CMS?",
+    "group": "critical",
+    "relatedIds": [
+     "R8",
+     "R9"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Will you provide all property listings, text, and images yourself, or do you need assistance with content creation and copywriting?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Could you outline the required page count and basic structural layout for the website (e.g., Home, Listings, About Us, Contact)?",
+    "group": "functional",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Who will be responsible for purchasing and managing the domain name and hosting environment?",
+    "group": "functional",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What is your target launch date or timeframe for the \"quick\" delivery?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "Do you have a specific numeric budget range or maximum spending limit for this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 26,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.41,
+     "contribution": 12.3,
+     "explanation": "3 confirmed vs 7 open item(s) (impact-weighted 4.4).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 4 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 10,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 3,
+    "unclear": 2,
+    "missing": 5,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 9664,
+   "timings": {
+    "extractionMs": 6095,
+    "communicationMs": 3569
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2248,
+     "outputTokens": 2023,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 955,
+     "outputTokens": 577,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

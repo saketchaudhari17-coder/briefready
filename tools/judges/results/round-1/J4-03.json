@@ -1,0 +1,804 @@
+{
+ "case": {
+  "label": "Fintech identity",
+  "text": "Full brand identity for a fintech: logo, colour palette, typography, brand guidelines PDF. 3 concepts, 2 revision rounds. ₹80,000.",
+  "lens": "designer",
+  "confirm": [
+   "3 concepts",
+   "2 revision rounds",
+   "₹80,000"
+  ]
+ },
+ "status": 200,
+ "ms": 7916,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "4 questions",
+   "project type designer",
+   "\"3 concepts\" confirmed",
+   "\"2 revision rounds\" confirmed",
+   "\"₹80,000\" confirmed"
+  ],
+  "summary": "8 confirmed · 0 unclear · 4 missing · 4 questions · 7.9 s"
+ },
+ "result": {
+  "id": "a8a67a3d-0169-446d-a9b7-3a6e9100fca0",
+  "createdAt": "2026-12-05T13:58:55.042Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Full brand identity for a fintech: logo, colour palette, typography, brand guidelines PDF. 3 concepts, 2 revision rounds. ₹80,000.",
+  "lens": {
+   "requested": "auto",
+   "id": "designer",
+   "label": "Brand & Graphic Design",
+   "briefTitle": "Brand & design deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Fintech Brand Identity Project",
+   "summary": "The client requests a full brand identity for a fintech including a logo, colour palette, typography, and a brand guidelines PDF. The project includes 3 initial concepts and 2 revision rounds for a fixed budget of ₹80,000.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Full brand identity",
+     "detail": "Full brand identity for a fintech",
+     "evidence": [
+      {
+       "quote": "Full brand identity for a fintech",
+       "spans": [
+        {
+         "start": 0,
+         "end": 33
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Logo deliverable",
+     "detail": "logo",
+     "evidence": [
+      {
+       "quote": "logo",
+       "spans": [
+        {
+         "start": 35,
+         "end": 39
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "design",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Colour palette",
+     "detail": "colour palette",
+     "evidence": [
+      {
+       "quote": "colour palette",
+       "spans": [
+        {
+         "start": 41,
+         "end": 55
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "design",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Typography",
+     "detail": "typography",
+     "evidence": [
+      {
+       "quote": "typography",
+       "spans": [
+        {
+         "start": 57,
+         "end": 67
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Brand guidelines PDF",
+     "detail": "brand guidelines PDF",
+     "evidence": [
+      {
+       "quote": "brand guidelines PDF",
+       "spans": [
+        {
+         "start": 69,
+         "end": 89
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "acceptance",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "3 concepts",
+     "detail": "3 concepts",
+     "evidence": [
+      {
+       "quote": "3 concepts",
+       "spans": [
+        {
+         "start": 91,
+         "end": 101
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "acceptance",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "2 revision rounds",
+     "detail": "2 revision rounds",
+     "evidence": [
+      {
+       "quote": "2 revision rounds",
+       "spans": [
+        {
+         "start": 103,
+         "end": 120
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Project budget",
+     "detail": "₹80,000",
+     "evidence": [
+      {
+       "quote": "₹80,000",
+       "spans": [
+        {
+         "start": 122,
+         "end": 129
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No deadline has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify a target deadline for the project completion.",
+     "field": "deadline",
+     "whyItMatters": "Without a deadline, scheduling and resource allocation cannot be managed effectively.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Lack of a deadline makes it difficult to manage timeline expectations."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Deliverable file formats",
+     "detail": "The request does not specify the required file formats (such as vector or raster) for the deliverables.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the required file formats for the logo and brand assets.",
+     "field": "feature_details",
+     "whyItMatters": "Knowing the required file formats is essential for preparing the final deliverables correctly for print and digital use.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.6,
+      "level": "medium",
+      "rationale": "Delivering incorrect file formats would require extra work to recreate assets."
+     },
+     "flags": []
+    },
+    {
+     "id": "R11",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Platform usage and colour space",
+     "detail": "The request does not state whether the brand identity is for print, digital, or both, nor the colour space.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify if the brand assets are intended for print use, digital use, or both, and the required colour space.",
+     "field": "platform",
+     "whyItMatters": "Colour space and platform requirements dictate how colour palettes and typography must be set up.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.6,
+      "level": "medium",
+      "rationale": "Designing in the wrong colour space or format will cause issues when applied to print or screens."
+     },
+     "flags": []
+    },
+    {
+     "id": "R12",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Font licensing",
+     "detail": "The request does not mention who buys or supplies the font licences.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify who is responsible for purchasing and licensing the selected typography.",
+     "field": "compliance",
+     "whyItMatters": "Font licensing costs and responsibilities must be clear to avoid legal and budget issues.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 1,
+      "level": "low",
+      "rationale": "Unclear font licensing responsibilities can lead to unexpected expenses or legal exposure."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Fintech Brand Identity Project",
+    "isWorkingTitle": true
+   },
+   "overview": "This project involves creating a full brand identity for a fintech company, including a logo, colour palette, typography, and a brand guidelines PDF. The workflow includes presenting 3 initial concepts and allowing for 2 revision rounds. The established project budget is ₹80,000.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Full brand identity",
+     "detail": "Full brand identity for a fintech",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Logo deliverable",
+     "detail": "logo",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Colour palette",
+     "detail": "colour palette",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Typography",
+     "detail": "typography",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Brand guidelines PDF",
+     "detail": "brand guidelines PDF",
+     "sourceIds": [
+      "R5"
+     ]
+    },
+    {
+     "id": "R6",
+     "text": "3 concepts",
+     "detail": "3 concepts",
+     "sourceIds": [
+      "R6"
+     ]
+    },
+    {
+     "id": "R7",
+     "text": "2 revision rounds",
+     "detail": "2 revision rounds",
+     "sourceIds": [
+      "R7"
+     ]
+    },
+    {
+     "id": "R8",
+     "text": "Project budget",
+     "detail": "₹80,000",
+     "sourceIds": [
+      "R8"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Full brand identity",
+       "detail": "Full brand identity for a fintech",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Colour palette",
+       "detail": "colour palette",
+       "sourceIds": [
+        "R3"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "Typography",
+       "detail": "typography",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [
+      "R12"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R10",
+      "R11"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Logo deliverable",
+       "detail": "logo",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Brand guidelines PDF",
+       "detail": "brand guidelines PDF",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R8",
+       "text": "Project budget",
+       "detail": "₹80,000",
+       "sourceIds": [
+        "R8"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [
+      {
+       "id": "R6",
+       "text": "3 concepts",
+       "detail": "3 concepts",
+       "sourceIds": [
+        "R6"
+       ]
+      },
+      {
+       "id": "R7",
+       "text": "2 revision rounds",
+       "detail": "2 revision rounds",
+       "sourceIds": [
+        "R7"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R11",
+     "kind": "missing"
+    },
+    {
+     "id": "R12",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume standard vector and raster formats (such as AI, EPS, SVG, PNG, and JPEG) will be required for the final deliverables.",
+     "reason": "Necessary to ensure proper asset handover without specific file format requirements stated.",
+     "relatedIds": [
+      "R10"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the brand identity needs to support both digital and print applications (RGB and CMYK).",
+     "reason": "Needed to establish color mode specifications for the brand guidelines and logo files.",
+     "relatedIds": [
+      "R11"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A3",
+     "text": "Assume the client will purchase any commercial font licenses if proprietary typography is chosen.",
+     "reason": "Required to clarify licensing responsibilities for typography delivery.",
+     "relatedIds": [
+      "R12"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Logo deliverable",
+    "detail": "logo",
+    "sourceId": "R2",
+    "sourceQuote": "logo",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Brand guidelines PDF",
+    "detail": "brand guidelines PDF",
+    "sourceId": "R5",
+    "sourceQuote": "brand guidelines PDF",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What are the required file formats for the final logo and brand assets?",
+    "group": "functional",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Are the brand assets intended for digital use, print use, or both, and what colour spaces are required?",
+    "group": "functional",
+    "relatedIds": [
+     "R11"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Who will be responsible for purchasing and licensing the selected typography?",
+    "group": "design_content",
+    "relatedIds": [
+     "R12"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What is the target deadline for completing this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 38,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.82,
+     "contribution": 24.6,
+     "explanation": "8 confirmed vs 4 open item(s) (impact-weighted 1.8).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 12,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 8,
+    "unclear": 0,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 7912,
+   "timings": {
+    "extractionMs": 5805,
+    "communicationMs": 2107
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2261,
+     "outputTokens": 2005,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 905,
+     "outputTokens": 502,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

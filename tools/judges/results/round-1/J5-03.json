@@ -1,0 +1,723 @@
+{
+ "case": {
+  "label": "Two budgets",
+  "text": "Budget is ₹3 lakh fixed. We can stretch to 5 lakh if needed. We need a booking website for our hotel with room photos and online payment.",
+  "conflict": [
+   "₹3 lakh fixed",
+   "5 lakh"
+  ]
+ },
+ "status": 200,
+ "ms": 7786,
+ "check": {
+  "fail": [
+   "\"₹3 lakh fixed\" and \"5 lakh\" both Confirmed with no contradiction shown"
+  ],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "4 questions"
+  ],
+  "summary": "5 confirmed · 0 unclear · 5 missing · 4 questions · 7.8 s"
+ },
+ "result": {
+  "id": "6b588096-1623-4a37-8a2a-77ca431686b8",
+  "createdAt": "2026-12-05T13:59:03.418Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Budget is ₹3 lakh fixed. We can stretch to 5 lakh if needed. We need a booking website for our hotel with room photos and online payment.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Hotel Booking Website",
+   "summary": "The client wants a hotel booking website featuring room photos and online payment, with a fixed budget of ₹3 lakh that can stretch to 5 lakh.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Fixed budget of ₹3 lakh",
+     "detail": "Budget is ₹3 lakh fixed.",
+     "evidence": [
+      {
+       "quote": "Budget is ₹3 lakh fixed",
+       "spans": [
+        {
+         "start": 0,
+         "end": 23
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Flexible budget stretch",
+     "detail": "We can stretch to 5 lakh if needed.",
+     "evidence": [
+      {
+       "quote": "We can stretch to 5 lakh if needed",
+       "spans": [
+        {
+         "start": 25,
+         "end": 59
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Hotel booking website",
+     "detail": "We need a booking website for our hotel",
+     "evidence": [
+      {
+       "quote": "We need a booking website for our hotel",
+       "spans": [
+        {
+         "start": 61,
+         "end": 100
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Room photos",
+     "detail": "room photos",
+     "evidence": [
+      {
+       "quote": "room photos",
+       "spans": [
+        {
+         "start": 106,
+         "end": 117
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Online payment",
+     "detail": "online payment",
+     "evidence": [
+      {
+       "quote": "online payment",
+       "spans": [
+        {
+         "start": 122,
+         "end": 136
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Deadline",
+     "detail": "No deadline has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify a target delivery date or timeframe for the project.",
+     "field": "deadline",
+     "whyItMatters": "Without a deadline, it is impossible to plan development milestones or ensure timely delivery.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Without a deadline, resource planning and scheduling become difficult."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Hosting and domain",
+     "detail": "No hosting provider or domain arrangements have been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify who provides and pays for web hosting and domain registration.",
+     "field": "hosting",
+     "whyItMatters": "Deployment requires knowing where the site will be hosted and who manages the domain.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 1,
+      "level": "low",
+      "rationale": "Deployment cannot be finalized without knowing the hosting environment."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Tech stack",
+     "detail": "No specific technology stack or platform has been requested.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify if there are preferred technologies, frameworks, or content management systems.",
+     "field": "tech_stack",
+     "whyItMatters": "The technical stack determines architecture, development speed, and maintenance requirements.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.5,
+      "level": "medium",
+      "rationale": "Choosing the wrong stack could require rebuilding features."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Asset owner for room photos",
+     "detail": "It is not specified who provides the room photos.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the client will provide all room photos or if photography services are needed.",
+     "field": "asset_owner",
+     "whyItMatters": "Design and layout work cannot be completed without knowing the source of visual assets.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 1,
+      "level": "low",
+      "rationale": "Lack of visual assets can stall page design and population."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "feature",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Payment gateway provider",
+     "detail": "Specific payment gateway provider is not mentioned.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify which payment gateway provider should be integrated for online payments.",
+     "field": "payment_provider",
+     "whyItMatters": "Integration requires specific API credentials and documentation from the chosen payment provider.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Online payment functionality depends directly on integrating a specific gateway."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R5",
+     "to": "R10",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Online payment feature requires selecting and integrating a payment gateway provider.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R4",
+     "to": "R9",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Displaying room photos requires sourcing those image assets from an owner.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Hotel Booking Website",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves building a hotel booking website featuring room photos and online payment capabilities. The stated budget is fixed at ₹3 lakh, though there is also a mention that it can stretch to 5 lakh if needed.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Fixed budget of ₹3 lakh",
+     "detail": "Budget is ₹3 lakh fixed.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Flexible budget stretch",
+     "detail": "We can stretch to 5 lakh if needed.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Hotel booking website",
+     "detail": "We need a booking website for our hotel",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Room photos",
+     "detail": "room photos",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Online payment",
+     "detail": "online payment",
+     "sourceIds": [
+      "R5"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Hotel booking website",
+       "detail": "We need a booking website for our hotel",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Room photos",
+       "detail": "room photos",
+       "sourceIds": [
+        "R4"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Online payment",
+       "detail": "online payment",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [
+      "R10"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R7",
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Fixed budget of ₹3 lakh",
+       "detail": "Budget is ₹3 lakh fixed.",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R2",
+       "text": "Flexible budget stretch",
+       "detail": "We can stretch to 5 lakh if needed.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will supply all final room photos.",
+     "reason": "The requirement mentions room photos without stating who will create or provide them.",
+     "relatedIds": [
+      "R9"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R5",
+     "to": "R10",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R4",
+     "to": "R9",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Room photos",
+    "detail": "room photos",
+    "sourceId": "R4",
+    "sourceQuote": "room photos",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Online payment",
+    "detail": "online payment",
+    "sourceId": "R5",
+    "sourceQuote": "online payment",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Which payment gateway provider would you like integrated for the online payment feature?",
+    "group": "critical",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Do you have any preferred technologies, frameworks, or content management systems for building the website?",
+    "group": "functional",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Who will provide and pay for the web hosting and domain registration, and what is your target delivery date for the project?",
+    "group": "functional",
+    "relatedIds": [
+     "R7",
+     "R6"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Will your team provide all the room photos, or do you expect photography services to be included?",
+    "group": "design_content",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 34,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.67,
+     "contribution": 20.1,
+     "explanation": "5 confirmed vs 5 open item(s) (impact-weighted 2.5).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 3 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [
+    "Dropped a question not linked to any unresolved item: \"Could you clarify which budget applies to this project: the fixed ₹3 lakh or the\""
+   ],
+   "stats": {
+    "received": 10,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 5,
+    "unclear": 0,
+    "missing": 5,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 7782,
+   "timings": {
+    "extractionMs": 5574,
+    "communicationMs": 2207
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2261,
+     "outputTokens": 1826,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 894,
+     "outputTokens": 503,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

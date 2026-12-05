@@ -1,0 +1,648 @@
+{
+ "case": {
+  "label": "Large RFP",
+  "text": "Section 1: The booking module must support 2 user roles and export data as CSV. Section 2: The payments module must support 3 user roles and export data as CSV. Section 3: The reports module must support 4 user roles and export data as CSV. Section 4: The admin module must support 5 user roles and export data as CSV. Section 5: The search module must support 6 user roles and export data as CSV. Section 6: The profile module must support 7 user roles and export data as CSV. Section 7: The booking module must support 8 user roles and export data as CSV. Section 8: The payments module must support 9 user roles and export data as CSV. Section 9: The reports module must support 10 user roles and export data as CSV. Section 10: The admin module must support 11 user roles and export data as CSV. Section 11: The search module must support 12 user roles and export data as CSV. Section 12: The profile module must support 13 user roles and export data as CSV. Section 13: The booking module must support 14 user roles and export data as CSV. Section 14: The payments module must support 15 user roles and export data as CSV. Section 15: The reports module must support 16 user roles and export data as CSV. Section 16: The admin module must support 17 user roles and export data as CSV. Section 17: The search module must support 18 user roles and export data as CSV. Section 18: The profile module must support 19 user roles and export data as CSV. Section 19: The booking module must support 20 user roles and export data as CSV. Section 20: The payments module must support 21 user roles and export data as CSV. Section 21: The reports module must support 22 user roles and export data as CSV. Section 22: The admin module must support 23 user roles and export data as CSV. Section 23: The search module must support 24 user roles and export data as CSV. Section 24: The profile module must support 25 user roles and export data as CSV. Section 25: The booking module must support 26 user roles and export data as CSV. Section 26: The payments module must support 27 user roles and export data as CSV. Section 27: The reports module must support 28 user roles and export data as CSV. Section 28: The admin module must support 29 user roles and export data as CSV. Section 29: The search module must support 30 user roles and export data as CSV. Section 30: The profile module must support 31 user roles and export data as CSV. Budget is ₹12,00,000 and the go-live date is 30 June 2027.",
+  "confirm": [
+   "₹12,00,000",
+   "30 June 2027"
+  ]
+ },
+ "status": 200,
+ "ms": 10294,
+ "check": {
+  "fail": [],
+  "warn": [
+   "assumption names AWS, which the client never mentioned"
+  ],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "4 questions",
+   "\"₹12,00,000\" confirmed",
+   "\"30 June 2027\" confirmed"
+  ],
+  "summary": "3 confirmed · 1 unclear · 2 missing · 4 questions · 10.3 s"
+ },
+ "result": {
+  "id": "f75d1335-beea-4516-aa21-44df7d71a6e4",
+  "createdAt": "2026-12-05T14:11:11.672Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Section 1: The booking module must support 2 user roles and export data as CSV. Section 2: The payments module must support 3 user roles and export data as CSV. Section 3: The reports module must support 4 user roles and export data as CSV. Section 4: The admin module must support 5 user roles and export data as CSV. Section 5: The search module must support 6 user roles and export data as CSV. Section 6: The profile module must support 7 user roles and export data as CSV. Section 7: The booking module must support 8 user roles and export data as CSV. Section 8: The payments module must support 9 user roles and export data as CSV. Section 9: The reports module must support 10 user roles and export data as CSV. Section 10: The admin module must support 11 user roles and export data as CSV. Section 11: The search module must support 12 user roles and export data as CSV. Section 12: The profile module must support 13 user roles and export data as CSV. Section 13: The booking module must support 14 user roles and export data as CSV. Section 14: The payments module must support 15 user roles and export data as CSV. Section 15: The reports module must support 16 user roles and export data as CSV. Section 16: The admin module must support 17 user roles and export data as CSV. Section 17: The search module must support 18 user roles and export data as CSV. Section 18: The profile module must support 19 user roles and export data as CSV. Section 19: The booking module must support 20 user roles and export data as CSV. Section 20: The payments module must support 21 user roles and export data as CSV. Section 21: The reports module must support 22 user roles and export data as CSV. Section 22: The admin module must support 23 user roles and export data as CSV. Section 23: The search module must support 24 user roles and export data as CSV. Section 24: The profile module must support 25 user roles and export data as CSV. Section 25: The booking module must support 26 user roles and export data as CSV. Section 26: The payments module must support 27 user roles and export data as CSV. Section 27: The reports module must support 28 user roles and export data as CSV. Section 28: The admin module must support 29 user roles and export data as CSV. Section 29: The search module must support 30 user roles and export data as CSV. Section 30: The profile module must support 31 user roles and export data as CSV. Budget is ₹12,00,000 and the go-live date is 30 June 2027.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Multi-Module Web Application",
+   "summary": "The client requests a multi-module system featuring booking, payments, reports, admin, search, and profile modules with varying user roles and CSV export functionality, operating with a budget of ₹12,00,000 and a go-live date of 30 June 2027.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "feature",
+     "status": "unclear",
+     "claimedStatus": "confirmed",
+     "title": "Booking module user roles",
+     "detail": "The booking module must support multiple varying user roles across different sections.",
+     "evidence": [
+      {
+       "quote": "booking module must support 2 user roles",
+       "spans": [
+        {
+         "start": 15,
+         "end": 55
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the exact and final number of user roles required for the booking module.",
+     "field": "other",
+     "whyItMatters": "The request provides conflicting numbers of user roles for the booking module across different sections.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.6,
+      "level": "high",
+      "rationale": "Conflicting role counts prevent accurate permission matrix design and backend implementation."
+     },
+     "flags": [
+      "Stated by the client, but it conflicts with another statement (C1). Held as unclear until the client resolves the conflict."
+     ]
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "CSV data export",
+     "detail": "The system must export data as CSV.",
+     "evidence": [
+      {
+       "quote": "export data as CSV",
+       "spans": [
+        {
+         "start": 60,
+         "end": 78
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Project budget",
+     "detail": "The budget is ₹12,00,000.",
+     "evidence": [
+      {
+       "quote": "Budget is ₹12,00,000",
+       "spans": [
+        {
+         "start": 2433,
+         "end": 2453
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Go-live date",
+     "detail": "The go-live date is 30 June 2027.",
+     "evidence": [
+      {
+       "quote": "go-live date is 30 June 2027",
+       "spans": [
+        {
+         "start": 2462,
+         "end": 2490
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Tech stack specification",
+     "detail": "No technology stack or platform has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the programming languages, frameworks, and infrastructure to be used.",
+     "field": "tech_stack",
+     "whyItMatters": "The choice of technology stack determines development speed, required skills, and architectural feasibility.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.5,
+      "level": "high",
+      "rationale": "Without a defined tech stack, development cannot begin and architectural planning is blocked."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Hosting and deployment",
+     "detail": "Hosting providers and deployment infrastructure have not been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify where the application will be hosted and who covers the hosting costs.",
+     "field": "hosting",
+     "whyItMatters": "Deployment requirements affect environment setup, scaling capabilities, and ongoing operational costs.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Deployment targets must be known to configure production environments correctly before launch."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [
+    {
+     "id": "C1",
+     "status": "open",
+     "statementA": {
+      "quote": "The booking module must support 2 user roles",
+      "spans": [
+       {
+        "start": 11,
+        "end": 55
+       }
+      ],
+      "verified": true
+     },
+     "statementB": {
+      "quote": "The booking module must support 8 user roles",
+      "spans": [
+       {
+        "start": 489,
+        "end": 533
+       }
+      ],
+      "verified": true
+     },
+     "reason": "The request provides conflicting numbers of user roles for the booking module across different sections.",
+     "clarificationNeeded": "Clarify the exact and final number of user roles required for the booking module.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.6,
+      "level": "high",
+      "rationale": "Conflicting role counts prevent accurate permission matrix design and backend implementation."
+     },
+     "resolved": false,
+     "resolutionNote": "",
+     "flags": []
+    },
+    {
+     "id": "C2",
+     "status": "open",
+     "statementA": {
+      "quote": "The payments module must support 3 user roles",
+      "spans": [
+       {
+        "start": 91,
+        "end": 136
+       }
+      ],
+      "verified": true
+     },
+     "statementB": {
+      "quote": "The payments module must support 9 user roles",
+      "spans": [
+       {
+        "start": 569,
+        "end": 614
+       }
+      ],
+      "verified": true
+     },
+     "reason": "The request provides conflicting numbers of user roles for the payments module across different sections.",
+     "clarificationNeeded": "Clarify the exact and final number of user roles required for the payments module.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.6,
+      "level": "high",
+      "rationale": "Conflicting role specifications create ambiguity in authorization logic for financial transactions."
+     },
+     "resolved": false,
+     "resolutionNote": "",
+     "flags": []
+    }
+   ],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Multi-Module Web Application",
+    "isWorkingTitle": true
+   },
+   "overview": "This project is a multi-module web application with a confirmed budget of ₹12,00,000 and a scheduled go-live date of 30 June 2027. The system is required to include a CSV data export feature. Beyond these points, very few specific requirements are currently confirmed, and critical details regarding user roles, tech stack, and hosting remain unresolved.",
+   "confirmedRequirements": [
+    {
+     "id": "R2",
+     "text": "CSV data export",
+     "detail": "The system must export data as CSV.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Project budget",
+     "detail": "The budget is ₹12,00,000.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Go-live date",
+     "detail": "The go-live date is 30 June 2027.",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "CSV data export",
+       "detail": "The system must export data as CSV.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [
+      "R1"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R5",
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Project budget",
+       "detail": "The budget is ₹12,00,000.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Go-live date",
+       "detail": "The go-live date is 30 June 2027.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "C1",
+     "kind": "contradiction"
+    },
+    {
+     "id": "C2",
+     "kind": "contradiction"
+    },
+    {
+     "id": "R1",
+     "kind": "unclear"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the development team can select the programming languages, frameworks, and infrastructure based on standard industry practices.",
+     "reason": "The tech stack specification is currently missing.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the application will be hosted on a cloud provider like AWS or GCP, with hosting costs billed separately or covered directly by the client.",
+     "reason": "Hosting and deployment details are unspecified.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "CSV data export",
+    "detail": "The system must export data as CSV.",
+    "sourceId": "R2",
+    "sourceQuote": "export data as CSV",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Regarding the booking module, one section states it must support 2 user roles while another states 8. Which of these numbers takes priority?",
+    "group": "critical",
+    "relatedIds": [
+     "R1",
+     "C1"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Regarding the payments module, one section states it must support 3 user roles while another states 9. Which of these numbers takes priority?",
+    "group": "critical",
+    "relatedIds": [
+     "C2"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What programming languages, frameworks, and infrastructure do you prefer for the tech stack?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Where should the application be hosted, and who will cover the ongoing hosting costs?",
+    "group": "functional",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 30,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.54,
+     "contribution": 16.2,
+     "explanation": "3 confirmed vs 3 open item(s) (impact-weighted 2.6).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "1 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 2,
+     "points": -16,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 6,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 1,
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 2,
+    "needsReview": 0,
+    "contradictions": 2
+   }
+  },
+  "meta": {
+   "durationMs": 10287,
+   "timings": {
+    "extractionMs": 7834,
+    "communicationMs": 2451
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2871,
+     "outputTokens": 1437,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 902,
+     "outputTokens": 480,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}
