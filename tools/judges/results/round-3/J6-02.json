@@ -10,28 +10,26 @@
   ]
  },
  "status": 200,
- "ms": 5675,
+ "ms": 4996,
  "check": {
   "fail": [],
-  "warn": [
-   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
-   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
-   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
-  ],
+  "warn": [],
   "pass": [
    "HTTP 200",
-   "quick check confirms nothing",
-   "quick check is labelled"
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "4 questions",
+   "\"UPI\" confirmed"
   ],
-  "skipped": true,
-  "summary": "quick check only (AI unavailable) · 5.7 s"
+  "summary": "3 confirmed · 0 unclear · 4 missing · 4 questions · 5.0 s"
  },
  "result": {
-  "id": "5864ec7e-768f-4d84-8431-eb377741b5d5",
-  "createdAt": "2026-12-05T15:34:38.343Z",
-  "mode": "rules",
-  "provider": "rules",
-  "model": "rules-only",
+  "id": "0255a0f5-e0d4-4a70-b562-e69e201f1a88",
+  "createdAt": "2026-12-06T08:23:36.284Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
   "originalText": "Humare restaurant ke liye online ordering app chahiye, Diwali se pehle live hona chahiye. Payment UPI se ho.",
   "lens": {
    "requested": "auto",
@@ -41,121 +39,171 @@
    "detectedBy": "ai"
   },
   "analysis": {
-   "projectTitle": "Project request",
-   "summary": "",
+   "projectTitle": "Restaurant Online Ordering App",
+   "summary": "The client wants an online ordering app for their restaurant to go live before Diwali, with UPI payment support.",
    "requirements": [
     {
      "id": "R1",
-     "category": "page",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Number of pages or screens",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Online ordering app",
+     "detail": "An online ordering app for the restaurant is requested.",
+     "evidence": [
+      {
+       "quote": "online ordering app chahiye",
+       "spans": [
+        {
+         "start": 26,
+         "end": 53
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Which pages or screens do you need?",
-     "field": "scope_size",
-     "whyItMatters": "The page count drives effort and price.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "The page count drives effort and price."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R2",
-     "category": "feature",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "What the site must do",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Launch before Diwali",
+     "detail": "The app must be live before Diwali.",
+     "evidence": [
+      {
+       "quote": "Diwali se pehle live hona chahiye",
+       "spans": [
+        {
+         "start": 55,
+         "end": 88
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What should visitors be able to do on the site (book, buy, sign up, contact you...)?",
-     "field": "feature_details",
-     "whyItMatters": "Features decide most of the work.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Features decide most of the work."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R3",
-     "category": "content",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Who provides the content",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "UPI payment integration",
+     "detail": "Payments must be done via UPI.",
+     "evidence": [
+      {
+       "quote": "Payment UPI se ho",
+       "spans": [
+        {
+         "start": 90,
+         "end": 107
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Who will provide the text, photos and logo?",
-     "field": "content_owner",
-     "whyItMatters": "Pages cannot be finished without their content.",
-     "impact": {
-      "factors": {
-       "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 1.4,
-      "level": "medium",
-      "rationale": "Pages cannot be finished without their content."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R4",
-     "category": "budget",
+     "category": "deliverable",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Budget",
-     "detail": "The request does not say.",
+     "title": "Scope size",
+     "detail": "No specific screen count or complete menu structure has been provided.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What budget do you have for this?",
-     "field": "budget",
-     "whyItMatters": "Scope and quality follow the budget.",
+     "clarificationNeeded": "Specify the number of screens or specific modules required for the app.",
+     "field": "scope_size",
+     "whyItMatters": "Without knowing the number of screens or features, estimating the timeline and effort is impossible.",
      "impact": {
       "factors": {
        "functional": 3,
-       "dependency": 2,
+       "dependency": 3,
        "rework": 2,
-       "deliveryRisk": 2
+       "deliveryRisk": 3
       },
-      "score": 2.35,
+      "score": 2.75,
       "level": "high",
-      "rationale": "Scope and quality follow the budget."
+      "rationale": "App architecture and development time depend directly on the full scope of features."
      },
      "flags": []
     },
     {
      "id": "R5",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership",
+     "detail": "It is not specified who provides the restaurant menu text and item images.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the client or the developer will supply the menu items, descriptions, and food photos.",
+     "field": "content_owner",
+     "whyItMatters": "The app cannot be populated with items without knowing who provides the menu content.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Missing menu content blocks front-end population and final testing."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget amount or payment terms have been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the allocated budget for building the app.",
+     "field": "budget",
+     "whyItMatters": "Budget constraints determine the complexity and scale of features that can be built.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.15,
+      "level": "low",
+      "rationale": "Resource allocation and scope prioritization depend on the agreed budget."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
      "category": "acceptance",
      "status": "missing",
      "claimedStatus": "missing",
      "title": "What counts as done",
-     "detail": "The request does not say.",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What has to be true for you to call this finished, and who signs it off?",
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
      "field": "acceptance_criteria",
-     "whyItMatters": "Without it, the end of the project is open to dispute.",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
      "impact": {
       "factors": {
        "functional": 1,
@@ -165,22 +213,57 @@
       },
       "score": 1.4,
       "level": "medium",
-      "rationale": "Without it, the end of the project is open to dispute."
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
      },
      "flags": []
     }
    ],
    "contradictions": [],
-   "dependencies": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R4",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "The online ordering app development depends on defining the full scope and screen count.",
+     "flags": []
+    }
+   ],
    "suspiciousInstructions": []
   },
   "brief": {
    "title": {
-    "value": "Project request",
+    "value": "Restaurant Online Ordering App",
     "isWorkingTitle": true
    },
-   "overview": "TO BE CONFIRMED",
-   "confirmedRequirements": [],
+   "overview": "The client has requested an online ordering app for their restaurant with UPI payment integration. The project has a specific timeline requiring the app to be live before Diwali. Few other details are confirmed.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Online ordering app",
+     "detail": "An online ordering app for the restaurant is requested.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Launch before Diwali",
+     "detail": "The app must be live before Diwali.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "UPI payment integration",
+     "detail": "Payments must be done via UPI.",
+     "sourceIds": [
+      "R3"
+     ]
+    }
+   ],
    "sections": [
     {
      "key": "objectives",
@@ -193,13 +276,27 @@
     {
      "key": "functional",
      "title": "Functional requirements",
-     "items": [],
-     "pending": [
-      "R1",
-      "R2"
+     "items": [
+      {
+       "id": "R1",
+       "text": "Online ordering app",
+       "detail": "An online ordering app for the restaurant is requested.",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "UPI payment integration",
+       "detail": "Payments must be done via UPI.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
      ],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "design",
@@ -214,7 +311,7 @@
      "title": "Content and assets",
      "items": [],
      "pending": [
-      "R3"
+      "R5"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -232,7 +329,7 @@
      "title": "Deliverables",
      "items": [],
      "pending": [
-      "R1"
+      "R4"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -242,7 +339,7 @@
      "title": "Constraints",
      "items": [],
      "pending": [
-      "R4"
+      "R6"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -258,10 +355,19 @@
     {
      "key": "timeline",
      "title": "Timeline",
-     "items": [],
+     "items": [
+      {
+       "id": "R2",
+       "text": "Launch before Diwali",
+       "detail": "The app must be live before Diwali.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "clientResponsibilities",
@@ -284,7 +390,7 @@
      "title": "Definition of done",
      "items": [],
      "pending": [
-      "R5"
+      "R7"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -292,54 +398,66 @@
    ],
    "unresolvedDecisions": [
     {
-     "id": "R1",
-     "kind": "missing"
-    },
-    {
-     "id": "R2",
-     "kind": "missing"
-    },
-    {
      "id": "R4",
-     "kind": "missing"
-    },
-    {
-     "id": "R3",
      "kind": "missing"
     },
     {
      "id": "R5",
      "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
     }
    ],
-   "assumptions": [],
-   "dependencies": []
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client supplies all menu items, descriptions, and food photos.",
+     "reason": "No content ownership was specified in the request.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R4",
+     "basis": "inferred"
+    }
+   ]
   },
-  "checklist": [],
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Online ordering app",
+    "detail": "An online ordering app for the restaurant is requested.",
+    "sourceId": "R1",
+    "sourceQuote": "online ordering app chahiye",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "UPI payment integration",
+    "detail": "Payments must be done via UPI.",
+    "sourceId": "R3",
+    "sourceQuote": "Payment UPI se ho",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
   "questions": [
    {
     "id": "Q1",
-    "text": "Which pages or screens do you need?",
-    "group": "critical",
-    "relatedIds": [
-     "R1"
-    ],
-    "priority": "high",
-    "selected": true
-   },
-   {
-    "id": "Q2",
-    "text": "What should visitors be able to do on the site (book, buy, sign up, contact you...)?",
-    "group": "critical",
-    "relatedIds": [
-     "R2"
-    ],
-    "priority": "high",
-    "selected": true
-   },
-   {
-    "id": "Q3",
-    "text": "What budget do you have for this?",
+    "text": "How many screens or specific modules do you need in the app?",
     "group": "critical",
     "relatedIds": [
      "R4"
@@ -348,56 +466,66 @@
     "selected": true
    },
    {
-    "id": "Q4",
-    "text": "Who will provide the text, photos and logo?",
+    "id": "Q2",
+    "text": "Will you provide the menu items, descriptions, and food photos, or should the developer supply them?",
     "group": "design_content",
-    "relatedIds": [
-     "R3"
-    ],
-    "priority": "medium",
-    "selected": true
-   },
-   {
-    "id": "Q5",
-    "text": "What has to be true for you to call this finished, and who signs it off?",
-    "group": "timeline_responsibilities",
     "relatedIds": [
      "R5"
     ],
     "priority": "medium",
     "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What has to be true for you to call this finished, and who signs it off?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What is your allocated budget for building the app?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "low",
+    "selected": true
    }
   ],
   "readiness": {
-   "score": 8,
-   "band": "not_ready",
-   "label": "Not ready",
+   "score": 57,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
    "criteria": [
     {
      "key": "requirementCompleteness",
      "label": "Requirement completeness",
      "weight": 0.3,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 5 open item(s) (impact-weighted 4.2).",
+     "value": 0.55,
+     "contribution": 16.5,
+     "explanation": "3 confirmed vs 4 open item(s) (impact-weighted 2.5).",
      "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
     },
     {
      "key": "deadlineClarity",
      "label": "Deadline clarity",
      "weight": 0.2,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "No confirmed deadline or timeline.",
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
      "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
     },
     {
      "key": "deliverableClarity",
      "label": "Deliverable clarity",
      "weight": 0.2,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 2 open deliverable/feature item(s).",
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
      "method": "Confirmed features/pages/deliverables versus open ones in those categories."
     },
     {
@@ -434,24 +562,24 @@
   "validation": {
    "warnings": [],
    "stats": {
-    "received": 5,
+    "received": 6,
     "duplicatesMerged": 0,
     "downgradedToReview": 0,
     "evidenceRejected": 0,
     "contradictionsFlagged": 0,
     "heldByContradiction": 0,
-    "confirmed": 0,
+    "confirmed": 3,
     "unclear": 0,
-    "missing": 5,
+    "missing": 4,
     "needsReview": 0,
     "contradictions": 0
    }
   },
   "meta": {
-   "durationMs": 3,
+   "durationMs": 4729,
    "timings": {
-    "extractionMs": 2,
-    "communicationMs": 1
+    "extractionMs": 3267,
+    "communicationMs": 1461
    },
    "engine": {
     "promptVersion": "v3",
@@ -465,20 +593,18 @@
    },
    "usage": [
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "extraction"
+     "inputTokens": 2642,
+     "outputTokens": 1139,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
     },
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "communication"
+     "inputTokens": 963,
+     "outputTokens": 302,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
     }
    ]
-  },
-  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
-  "fallbackReason": "AI_RATE_LIMITED"
+  }
  }
 }

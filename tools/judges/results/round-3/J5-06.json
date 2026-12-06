@@ -1,0 +1,672 @@
+{
+ "case": {
+  "label": "Responsibilities split",
+  "text": "Our marketing team will write all page content. Your team handles design, development and hosting setup. We'll provide hosting credentials by 5 Jan. Build a 6-page corporate site.",
+  "confirm": [
+   "marketing team will write all page content"
+  ],
+  "briefHas": [
+   "clientResponsibilities"
+  ]
+ },
+ "status": 200,
+ "ms": 7646,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "4 questions",
+   "\"marketing team will write all page content\" confirmed",
+   "brief clientResponsibilities filled"
+  ],
+  "summary": "4 confirmed · 0 unclear · 4 missing · 4 questions · 7.6 s"
+ },
+ "result": {
+  "id": "e9555452-f742-4c58-9430-5d8eea808047",
+  "createdAt": "2026-12-06T08:35:54.200Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Our marketing team will write all page content. Your team handles design, development and hosting setup. We'll provide hosting credentials by 5 Jan. Build a 6-page corporate site.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Corporate Website Development",
+   "summary": "The marketing team will write all page content, while the development team handles design, development, and hosting setup. The client will provide hosting credentials by 5 Jan to build a 6-page corporate site.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "client_responsibility",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Marketing writes content",
+     "detail": "Our marketing team will write all page content.",
+     "evidence": [
+      {
+       "quote": "Our marketing team will write all page content",
+       "spans": [
+        {
+         "start": 0,
+         "end": 46
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "developer_responsibility",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Design, development, and hosting setup",
+     "detail": "Your team handles design, development and hosting setup.",
+     "evidence": [
+      {
+       "quote": "Your team handles design, development and hosting setup",
+       "spans": [
+        {
+         "start": 48,
+         "end": 103
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "client_responsibility",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Provide hosting credentials",
+     "detail": "We'll provide hosting credentials by 5 Jan.",
+     "evidence": [
+      {
+       "quote": "We'll provide hosting credentials by 5 Jan",
+       "spans": [
+        {
+         "start": 105,
+         "end": 147
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "page",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "6-page corporate site",
+     "detail": "Build a 6-page corporate site.",
+     "evidence": [
+      {
+       "quote": "6-page corporate site",
+       "spans": [
+        {
+         "start": 157,
+         "end": 178
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "feature",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Feature details",
+     "detail": "No features or functionality for the corporate site have been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify what features and interactive elements the corporate site needs.",
+     "field": "feature_details",
+     "whyItMatters": "Core development work cannot be estimated or planned without knowing the required site features.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.75,
+      "level": "high",
+      "rationale": "Without knowing site features, development scope and effort cannot be determined."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No final project delivery deadline has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the target launch date or completion deadline for the project.",
+     "field": "deadline",
+     "whyItMatters": "A completion date is needed to schedule milestones and allocate team resources.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 1.2,
+      "level": "medium",
+      "rationale": "Without a target deadline, timeline planning and milestone tracking are impossible."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget has been specified for the project.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the allocated budget for the website design and development.",
+     "field": "budget",
+     "whyItMatters": "The budget determines the feasible scope and level of custom work.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Knowing the budget ensures the proposed design and development fit financial constraints."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R3",
+     "basis": "explicit",
+     "evidence": [
+      {
+       "quote": "Your team handles design, development and hosting setup",
+       "spans": [
+        {
+         "start": 48,
+         "end": 103
+        }
+       ]
+      },
+      {
+       "quote": "We'll provide hosting credentials by 5 Jan",
+       "spans": [
+        {
+         "start": 105,
+         "end": 147
+        }
+       ]
+      }
+     ],
+     "explanation": "Hosting setup requires the hosting credentials provided by the client.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Corporate Website Development",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves building a 6-page corporate site where your marketing team will write all page content and provide hosting credentials by 5 Jan. The development team will handle the design, development, and hosting setup.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Marketing writes content",
+     "detail": "Our marketing team will write all page content.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Design, development, and hosting setup",
+     "detail": "Your team handles design, development and hosting setup.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Provide hosting credentials",
+     "detail": "We'll provide hosting credentials by 5 Jan.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "6-page corporate site",
+     "detail": "Build a 6-page corporate site.",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R4",
+       "text": "6-page corporate site",
+       "detail": "Build a 6-page corporate site.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [
+      "R5"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R4",
+       "text": "6-page corporate site",
+       "detail": "Build a 6-page corporate site.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Marketing writes content",
+       "detail": "Our marketing team will write all page content.",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "Provide hosting credentials",
+       "detail": "We'll provide hosting credentials by 5 Jan.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Design, development, and hosting setup",
+       "detail": "Your team handles design, development and hosting setup.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume standard contact form and basic navigation are sufficient for the 6 pages unless specific features are requested.",
+     "reason": "Required to estimate effort and features since specific interactive elements were not detailed.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R3",
+     "basis": "explicit"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "6-page corporate site",
+    "detail": "Build a 6-page corporate site.",
+    "sourceId": "R4",
+    "sourceQuote": "6-page corporate site",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What interactive elements or special features should be included on the 6 pages?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is your target launch date for the website?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What is the allocated budget for this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What needs to be completed for you to consider the website finished, and who will approve it?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 50,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.59,
+     "contribution": 17.7,
+     "explanation": "4 confirmed vs 4 open item(s) (impact-weighted 2.8).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "1 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 1,
+     "contribution": 15,
+     "explanation": "3 confirmed vs 0 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 4,
+    "unclear": 0,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 7372,
+   "timings": {
+    "extractionMs": 5936,
+    "communicationMs": 1436
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2661,
+     "outputTokens": 1340,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 993,
+     "outputTokens": 342,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

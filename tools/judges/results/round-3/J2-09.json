@@ -1,0 +1,605 @@
+{
+ "case": {
+  "label": "Story shout-out sometime",
+  "text": "Can you shout us out in your story sometime this month? Cool, chill vibe.",
+  "lens": "creator",
+  "vague": [
+   "sometime this month"
+  ],
+  "vagueSoft": [
+   "chill"
+  ]
+ },
+ "status": 200,
+ "ms": 14721,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "project type creator",
+   "vague \"sometime this month\" flagged"
+  ],
+  "summary": "1 confirmed · 2 unclear · 3 missing · 5 questions · 14.7 s"
+ },
+ "result": {
+  "id": "d390e46c-8988-436f-b5a4-3c2e429be1d9",
+  "createdAt": "2026-12-06T08:45:41.902Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash, gemini-3.5-flash-lite",
+  "originalText": "Can you shout us out in your story sometime this month? Cool, chill vibe.",
+  "lens": {
+   "requested": "auto",
+   "id": "creator",
+   "label": "Creator & Influencer Sponsorship",
+   "briefTitle": "Sponsorship deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Social Media Story Shoutout",
+   "summary": "The client is requesting a shoutout in a social media story with a “cool, chill vibe” (to be confirmed) sometime during the month. Specific details regarding posting dates, exact content requirements, and compensation are not stated.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Story Shoutout",
+     "detail": "Provide a shoutout post in a social media story.",
+     "evidence": [
+      {
+       "quote": "shout us out in your story",
+       "spans": [
+        {
+         "start": 8,
+         "end": 34
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Unclear Posting Date",
+     "detail": "The requested timeframe is 'sometime this month', which does not specify exact posting dates or times.",
+     "evidence": [
+      {
+       "quote": "sometime this month",
+       "spans": [
+        {
+         "start": 35,
+         "end": 54
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the target posting date and time window for the story shoutout.",
+     "field": "deadline",
+     "whyItMatters": "A specific date is needed to schedule content alongside other planned posts or campaign milestones.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Vague posting dates disrupt scheduling and campaign alignment."
+     },
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Unclear Content Vibe and Creative Direction",
+     "detail": "The requested style is described as 'Cool, chill vibe', which is open to interpretation.",
+     "evidence": [
+      {
+       "quote": "Cool, chill vibe",
+       "spans": [
+        {
+         "start": 56,
+         "end": 72
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify key talking points, visual preferences, tags, links, or specific brand tone requirements.",
+     "field": "design_direction",
+     "whyItMatters": "Subjective aesthetic descriptors can lead to misaligned content that requires re-creation.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 1
+      },
+      "score": 1.85,
+      "level": "medium",
+      "rationale": "Guessing creative direction risks creating story content the client finds unacceptable."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Missing Compensation Details",
+     "detail": "No compensation, fee structure, or product exchange terms are specified for the requested shoutout.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define the payment amount, product gifting, or commercial terms for the story shoutout.",
+     "field": "budget",
+     "whyItMatters": "Commercial agreements must be settled before committing to deliverables and content creation.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 0,
+       "deliveryRisk": 3
+      },
+      "score": 2.25,
+      "level": "high",
+      "rationale": "Work cannot proceed without agreed financial or material compensation."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Missing Story Quantity and Deliverable Details",
+     "detail": "The request does not specify the number of story frames, tags, swipe-up/sticker links, or duration.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify how many story frames are required and what specific tags (@mention) or links must be included.",
+     "field": "scope_size",
+     "whyItMatters": "The scope of effort depends directly on the number of frames and required links or mentions.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Not knowing the frame count or tags makes scope and pricing estimation impossible."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Missing Script and Content Approval Terms",
+     "detail": "The request does not state whether the client requires pre-posting review or draft approval.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm if the client needs to review and approve the draft story before it is posted.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Approval steps affect production timelines and posting schedules.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Unspecified review cycles can cause missed publishing dates if approval is unexpectedly required."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R4",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Publishing the story deliverable depends on agreeing upon compensation details.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R3",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Story creation depends on understanding the required message and aesthetic guidelines.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Social Media Story Shoutout",
+    "isWorkingTitle": true
+   },
+   "overview": "The project is for a social media story shoutout deliverable. Beyond this confirmed item, details regarding compensation, quantity, creative direction, posting date, and approval terms remain to be clarified.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Story Shoutout",
+     "detail": "Provide a shoutout post in a social media story.",
+     "sourceIds": [
+      "R1"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R3"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Story Shoutout",
+       "detail": "Provide a shoutout post in a social media story.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [
+      "R5"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R2"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R4",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R2",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the story shoutout will consist of a single frame unless specified otherwise.",
+     "reason": "Quantity is not specified in the request.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume posting can happen on any agreed date once the content is ready.",
+     "reason": "Specific target posting date and time are missing.",
+     "relatedIds": [
+      "R2"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R4",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R3",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Story Shoutout",
+    "detail": "Provide a shoutout post in a social media story.",
+    "sourceId": "R1",
+    "sourceQuote": "shout us out in your story",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What is the payment amount or commercial terms for the story shoutout?",
+    "group": "critical",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "How many story frames are required and what specific tags or links must be included?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What is the target posting date and time window for the story shoutout?",
+    "group": "critical",
+    "relatedIds": [
+     "R2"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What are your key talking points, visual preferences, and brand tone requirements for the content?",
+    "group": "design_content",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Do you need to review and approve the draft story before it is posted?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 24,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.21,
+     "contribution": 6.3,
+     "explanation": "1 confirmed vs 5 open item(s) (impact-weighted 3.8).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "1 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 6,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 1,
+    "unclear": 2,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 14480,
+   "timings": {
+    "extractionMs": 12987,
+    "communicationMs": 1492
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2642,
+     "outputTokens": 1374,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash"
+    },
+    {
+     "inputTokens": 986,
+     "outputTokens": 443,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

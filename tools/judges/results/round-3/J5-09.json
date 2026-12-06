@@ -1,0 +1,645 @@
+{
+ "case": {
+  "label": "Definition of done",
+  "text": "Build a 5-page website for our law firm. Done means all pages pass Lighthouse 90+ on mobile and the managing partner signs off in writing.",
+  "confirm": [
+   "Lighthouse 90+"
+  ],
+  "briefHas": [
+   "definitionOfDone"
+  ]
+ },
+ "status": 200,
+ "ms": 5970,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "4 questions",
+   "\"Lighthouse 90+\" confirmed",
+   "brief definitionOfDone filled"
+  ],
+  "summary": "4 confirmed · 0 unclear · 4 missing · 4 questions · 6.0 s"
+ },
+ "result": {
+  "id": "c61e4c3d-da5b-4b86-ac26-c2df0464639c",
+  "createdAt": "2026-12-06T08:46:36.133Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Build a 5-page website for our law firm. Done means all pages pass Lighthouse 90+ on mobile and the managing partner signs off in writing.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Law Firm Website Development",
+   "summary": "Build a 5-page website for a law firm. Completion is defined as passing mobile Lighthouse 90+ across all pages and receiving written sign-off from the managing partner.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "page",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Five-page website",
+     "detail": "Build a 5-page website for our law firm.",
+     "evidence": [
+      {
+       "quote": "5-page website",
+       "spans": [
+        {
+         "start": 8,
+         "end": 22
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Law firm target client",
+     "detail": "The website is for our law firm.",
+     "evidence": [
+      {
+       "quote": "for our law firm",
+       "spans": [
+        {
+         "start": 23,
+         "end": 39
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "acceptance",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Lighthouse performance score",
+     "detail": "All pages must pass Lighthouse 90+ on mobile.",
+     "evidence": [
+      {
+       "quote": "all pages pass Lighthouse 90+ on mobile",
+       "spans": [
+        {
+         "start": 52,
+         "end": 91
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "acceptance",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Managing partner sign-off",
+     "detail": "The managing partner signs off in writing.",
+     "evidence": [
+      {
+       "quote": "the managing partner signs off in writing",
+       "spans": [
+        {
+         "start": 96,
+         "end": 137
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "feature",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Website feature details",
+     "detail": "No specific features or functionality have been specified for the 5 pages.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify what features, sections, or user interactions each of the 5 pages must contain.",
+     "field": "feature_details",
+     "whyItMatters": "Without knowing what features are required, development effort and architecture cannot be estimated.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 3,
+      "level": "high",
+      "rationale": "Building pages without knowing their required features or purpose risks complete architectural rework."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership",
+     "detail": "No mention of who provides the text, photos, and branding assets for the law firm website.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the client or the development team will supply the copy, images, and branding assets.",
+     "field": "content_owner",
+     "whyItMatters": "Unclear content ownership can stall development progress if copy and imagery are not ready when needed.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Missing copy and assets can block final page assembly and delay meeting the performance and sign-off criteria."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No completion date or timeline has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the target launch date or deadline for the project.",
+     "field": "deadline",
+     "whyItMatters": "Without a deadline, team capacity and delivery scheduling cannot be planned.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.55,
+      "level": "low",
+      "rationale": "An unspecified timeline makes it difficult to manage milestones and allocate resources effectively."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget amount or financial constraints have been provided.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the allocated budget for building the website.",
+     "field": "budget",
+     "whyItMatters": "Budget limits determine the scope of tooling, design customization, and third-party integrations.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.15,
+      "level": "low",
+      "rationale": "Without a budget boundary, proposing appropriate technical solutions or scope tiers is prone to mismatch."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Law Firm Website Development",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves building a five-page website for a law firm. All pages must achieve a Lighthouse performance score of 90 or higher on mobile, and the project will be considered complete after the managing partner provides written sign-off.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Five-page website",
+     "detail": "Build a 5-page website for our law firm.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Law firm target client",
+     "detail": "The website is for our law firm.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Lighthouse performance score",
+     "detail": "All pages must pass Lighthouse 90+ on mobile.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Managing partner sign-off",
+     "detail": "The managing partner signs off in writing.",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Law firm target client",
+       "detail": "The website is for our law firm.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Five-page website",
+       "detail": "Build a 5-page website for our law firm.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [
+      "R5"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Five-page website",
+       "detail": "Build a 5-page website for our law firm.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Lighthouse performance score",
+       "detail": "All pages must pass Lighthouse 90+ on mobile.",
+       "sourceIds": [
+        "R3"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "Managing partner sign-off",
+       "detail": "The managing partner signs off in writing.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will supply all text, images, and branding assets for the five pages.",
+     "reason": "Required because content ownership has not been specified yet.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Five-page website",
+    "detail": "Build a 5-page website for our law firm.",
+    "sourceId": "R1",
+    "sourceQuote": "5-page website",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Law firm target client",
+    "detail": "The website is for our law firm.",
+    "sourceId": "R2",
+    "sourceQuote": "for our law firm",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Could you list the specific sections, features, and user interactions required for each of the five pages?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is your target launch date or deadline for this website?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Will your team provide all the text, images, and branding assets, or should we create them for you?",
+    "group": "design_content",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What is the allocated budget for building this website?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 37,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.65,
+     "contribution": 19.5,
+     "explanation": "4 confirmed vs 4 open item(s) (impact-weighted 2.2).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "1 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 8,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 4,
+    "unclear": 0,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 5643,
+   "timings": {
+    "extractionMs": 4354,
+    "communicationMs": 1288
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2652,
+     "outputTokens": 1460,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 990,
+     "outputTokens": 321,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

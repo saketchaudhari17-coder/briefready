@@ -1,0 +1,602 @@
+{
+ "case": {
+  "label": "Do not want a blog",
+  "text": "We don't want a blog. Please add a news section where we post updates weekly, and a contact form.",
+  "noPositive": "\\bblog\\b",
+  "confirm": [
+   "news section"
+  ]
+ },
+ "status": 200,
+ "ms": 4874,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "4 questions",
+   "\"news section\" confirmed"
+  ],
+  "summary": "3 confirmed · 0 unclear · 4 missing · 4 questions · 4.9 s"
+ },
+ "result": {
+  "id": "990012f9-2d5f-42f2-b9af-1949a0077023",
+  "createdAt": "2026-12-06T08:32:42.325Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "We don't want a blog. Please add a news section where we post updates weekly, and a contact form.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "News Section and Contact Form",
+   "summary": "The client requests a news section for weekly updates and a contact form, while explicitly stating they do not want a blog.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "exclusion",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Exclude blog",
+     "detail": "The client explicitly states they do not want a blog.",
+     "evidence": [
+      {
+       "quote": "We don't want a blog",
+       "spans": [
+        {
+         "start": 0,
+         "end": 20
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "News section",
+     "detail": "A news section where updates are posted weekly.",
+     "evidence": [
+      {
+       "quote": "a news section where we post updates weekly",
+       "spans": [
+        {
+         "start": 33,
+         "end": 76
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Contact form",
+     "detail": "A contact form must be included.",
+     "evidence": [
+      {
+       "quote": "a contact form",
+       "spans": [
+        {
+         "start": 82,
+         "end": 96
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No deadline has been specified for completing the work.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the target deadline for completing the project.",
+     "field": "deadline",
+     "whyItMatters": "Without a deadline, it is impossible to plan resource allocation and delivery schedules.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Missing a deadline makes timeline planning impossible and risks project delays."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget has been stated for this project.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define the allocated budget for the project.",
+     "field": "budget",
+     "whyItMatters": "Knowing the budget ensures the proposed implementation stays within financial boundaries.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 1
+      },
+      "score": 0.4,
+      "level": "low",
+      "rationale": "An undefined budget prevents accurate scoping and cost alignment."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "page",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Total scope size",
+     "detail": "The total number of pages or screens for the project has not been defined.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm the total number of pages or screens needed for the project.",
+     "field": "scope_size",
+     "whyItMatters": "The number of pages dictates the overall scale and estimated effort required.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Without knowing the page count, development effort cannot be accurately estimated."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "News Section and Contact Form",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves building a news section with weekly updates and a contact form, while explicitly excluding a blog. Since most project details are not specified, further clarification is needed on page scope, deliverables, budget, and deadlines.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Exclude blog",
+     "detail": "The client explicitly states they do not want a blog.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "News section",
+     "detail": "A news section where updates are posted weekly.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Contact form",
+     "detail": "A contact form must be included.",
+     "sourceIds": [
+      "R3"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "News section",
+       "detail": "A news section where updates are posted weekly.",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "Contact form",
+       "detail": "A contact form must be included.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R6"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Exclude blog",
+       "detail": "The client explicitly states they do not want a blog.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R4",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the project consists only of the news section and contact form on a single page or minimal pages.",
+     "reason": "Needed to estimate effort and scope since the total number of pages is not specified.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume standard testing by the developer before you review and approve the finished work.",
+     "reason": "Needed to define the sign-off process since no completion criteria were provided.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "News section",
+    "detail": "A news section where updates are posted weekly.",
+    "sourceId": "R2",
+    "sourceQuote": "a news section where we post updates weekly",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Contact form",
+    "detail": "A contact form must be included.",
+    "sourceId": "R3",
+    "sourceQuote": "a contact form",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What is your target deadline for completing this project?",
+    "group": "critical",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "How many total pages or screens do you need for this project?",
+    "group": "functional",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What needs to be completed for you to consider this project finished, and who will approve it?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What is the allocated budget for this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 40,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.63,
+     "contribution": 18.9,
+     "explanation": "3 confirmed vs 4 open item(s) (impact-weighted 1.8).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "Nobody is assigned any responsibility in the request.",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 6,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 3,
+    "unclear": 0,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 4571,
+   "timings": {
+    "extractionMs": 2957,
+    "communicationMs": 1612
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2649,
+     "outputTokens": 1057,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 952,
+     "outputTokens": 368,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

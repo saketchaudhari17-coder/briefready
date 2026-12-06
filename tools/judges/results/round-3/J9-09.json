@@ -1,0 +1,682 @@
+{
+ "case": {
+  "label": "Carousels, fully specified",
+  "text": "Create 8 Instagram carousel posts (10 slides each) from our blog articles, in Canva using our template, 2 per week through March, caption copy included, ₹2,000 per post.",
+  "minConfirmed": 5,
+  "maxQuestions": 5
+ },
+ "status": 200,
+ "ms": 23844,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "2 questions"
+  ],
+  "summary": "6 confirmed · 0 unclear · 2 missing · 2 questions · 23.8 s"
+ },
+ "result": {
+  "id": "ddee3e7a-4a99-403c-b4a5-0dd0def83867",
+  "createdAt": "2026-12-06T08:48:28.347Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash, gemini-3.5-flash-lite",
+  "originalText": "Create 8 Instagram carousel posts (10 slides each) from our blog articles, in Canva using our template, 2 per week through March, caption copy included, ₹2,000 per post.",
+  "lens": {
+   "requested": "auto",
+   "id": "designer",
+   "label": "Brand & Graphic Design",
+   "briefTitle": "Brand & design deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Instagram Carousel Posts Creation",
+   "summary": "The client requires 8 Instagram carousel posts of 10 slides each, created in Canva using their existing template and adapted from their blog articles. Deliveries are scheduled at 2 posts per week through March, including caption copy, paid at ₹2,000 per post.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Create 8 Instagram carousel posts",
+     "detail": "Create 8 Instagram carousel posts containing 10 slides each.",
+     "evidence": [
+      {
+       "quote": "Create 8 Instagram carousel posts (10 slides each)",
+       "spans": [
+        {
+         "start": 0,
+         "end": 50
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "content",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Source content from blog articles",
+     "detail": "The carousel posts must be adapted from the client's blog articles.",
+     "evidence": [
+      {
+       "quote": "from our blog articles",
+       "spans": [
+        {
+         "start": 51,
+         "end": 73
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Design in Canva using client template",
+     "detail": "Posts must be created in Canva utilizing the client's provided template.",
+     "evidence": [
+      {
+       "quote": "in Canva using our template",
+       "spans": [
+        {
+         "start": 75,
+         "end": 102
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Delivery schedule through March",
+     "detail": "Deliver 2 posts per week through the end of March.",
+     "evidence": [
+      {
+       "quote": "2 per week through March",
+       "spans": [
+        {
+         "start": 104,
+         "end": 128
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Include caption copy",
+     "detail": "Caption copy must be provided for each carousel post.",
+     "evidence": [
+      {
+       "quote": "caption copy included",
+       "spans": [
+        {
+         "start": 130,
+         "end": 151
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Payment rate per post",
+     "detail": "Compensation is fixed at ₹2,000 per post.",
+     "evidence": [
+      {
+       "quote": "₹2,000 per post",
+       "spans": [
+        {
+         "start": 153,
+         "end": 168
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Selection of specific blog articles",
+     "detail": "No list or selection mechanism for which 8 blog articles to convert has been provided.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify which specific blog articles should be converted into the 8 carousel posts.",
+     "field": "content_owner",
+     "whyItMatters": "Content extraction and copywriting cannot start without knowing which articles to adapt.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 3,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Creation of post content relies directly on receiving or selecting the target blog posts."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Revision rounds and approval workflow",
+     "detail": "The request does not specify how many design and caption revision rounds are included per post.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define the review procedure and the allowed number of revision cycles per post.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Clear sign-off criteria prevent excessive feedback loops on fixed-rate deliverables.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Unbounded revision rounds threaten the weekly delivery schedule and effective hourly rate."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R7",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Designing the carousel posts depends on identifying the source blog articles.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R5",
+     "to": "R7",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Writing post captions requires access to the specific blog article context.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Instagram Carousel Posts Creation",
+    "isWorkingTitle": true
+   },
+   "overview": "The project involves creating 8 Instagram carousel posts with 10 slides each, adapted from the client's blog articles and designed in Canva using the client's provided template. The deliverables include caption copy for each post, delivered at a rate of 2 posts per week through the end of March. Compensation is fixed at ₹2,000 per post.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Create 8 Instagram carousel posts",
+     "detail": "Create 8 Instagram carousel posts containing 10 slides each.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Source content from blog articles",
+     "detail": "The carousel posts must be adapted from the client's blog articles.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Design in Canva using client template",
+     "detail": "Posts must be created in Canva utilizing the client's provided template.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Delivery schedule through March",
+     "detail": "Deliver 2 posts per week through the end of March.",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Include caption copy",
+     "detail": "Caption copy must be provided for each carousel post.",
+     "sourceIds": [
+      "R5"
+     ]
+    },
+    {
+     "id": "R6",
+     "text": "Payment rate per post",
+     "detail": "Compensation is fixed at ₹2,000 per post.",
+     "sourceIds": [
+      "R6"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Source content from blog articles",
+       "detail": "The carousel posts must be adapted from the client's blog articles.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [
+      "R7"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [
+      {
+       "id": "R3",
+       "text": "Design in Canva using client template",
+       "detail": "Posts must be created in Canva utilizing the client's provided template.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Create 8 Instagram carousel posts",
+       "detail": "Create 8 Instagram carousel posts containing 10 slides each.",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Include caption copy",
+       "detail": "Caption copy must be provided for each carousel post.",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R6",
+       "text": "Payment rate per post",
+       "detail": "Compensation is fixed at ₹2,000 per post.",
+       "sourceIds": [
+        "R6"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Delivery schedule through March",
+       "detail": "Deliver 2 posts per week through the end of March.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [
+      {
+       "id": "R2",
+       "text": "Source content from blog articles",
+       "detail": "The carousel posts must be adapted from the client's blog articles.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will provide the list of 8 specific blog articles at the start of the project.",
+     "reason": "Needed to begin content adaptation for the weekly schedule without delay.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume up to two rounds of revisions per post are included.",
+     "reason": "Needed to estimate the time required for feedback and final approvals.",
+     "relatedIds": [
+      "R8"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R7",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R5",
+     "to": "R7",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Create 8 Instagram carousel posts",
+    "detail": "Create 8 Instagram carousel posts containing 10 slides each.",
+    "sourceId": "R1",
+    "sourceQuote": "Create 8 Instagram carousel posts (10 slides each)",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Include caption copy",
+    "detail": "Caption copy must be provided for each carousel post.",
+    "sourceId": "R5",
+    "sourceQuote": "caption copy included",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Which specific blog articles should be used to create the 8 carousel posts?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "How many revision rounds are included for each post, and what is the approval process before publishing?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 79,
+   "band": "ready",
+   "label": "Ready to start",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.79,
+     "contribution": 23.7,
+     "explanation": "6 confirmed vs 2 open item(s) (impact-weighted 1.6).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 1,
+     "contribution": 20,
+     "explanation": "2 confirmed vs 0 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 1,
+     "contribution": 15,
+     "explanation": "1 confirmed vs 0 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 8,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 6,
+    "unclear": 0,
+    "missing": 2,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 23544,
+   "timings": {
+    "extractionMs": 22179,
+    "communicationMs": 1364
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2665,
+     "outputTokens": 1553,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash"
+    },
+    {
+     "inputTokens": 1001,
+     "outputTokens": 332,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

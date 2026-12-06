@@ -14,7 +14,7 @@
   ]
  },
  "status": 200,
- "ms": 33946,
+ "ms": 6604,
  "check": {
   "fail": [],
   "warn": [],
@@ -28,14 +28,14 @@
    "vague \"ASAP\" flagged",
    "\"4 hours\" confirmed"
   ],
-  "summary": "2 confirmed · 2 unclear · 5 missing · 7 questions · 33.9 s"
+  "summary": "2 confirmed · 2 unclear · 5 missing · 7 questions · 6.6 s"
  },
  "result": {
-  "id": "dfd03f14-3880-43d9-afbb-184de92dc98d",
-  "createdAt": "2026-12-05T15:18:00.284Z",
+  "id": "d5c95665-ae79-499a-a7e6-4b359ebb2f96",
+  "createdAt": "2026-12-06T08:18:37.314Z",
   "mode": "live",
   "provider": "gemini",
-  "model": "gemini-3.5-flash",
+  "model": "gemini-3.5-flash-lite",
   "originalText": "Need a dynamic hype recap video from 4 hours of conference footage ASAP.",
   "lens": {
    "requested": "auto",
@@ -45,22 +45,22 @@
    "detectedBy": "ai"
   },
   "analysis": {
-   "projectTitle": "Conference Recap Video Editing",
-   "summary": "The client requested a “dynamic hype” (to be confirmed) recap video created from 4 hours of conference footage, needed “ASAP” (to be confirmed). No details regarding target length, format, music, or budget were provided.",
+   "projectTitle": "Conference Hype Recap Video",
+   "summary": "The client needs a “dynamic” (to be confirmed) hype recap video created from four hours of conference footage as soon as possible.",
    "requirements": [
     {
      "id": "R1",
-     "category": "deliverable",
+     "category": "objective",
      "status": "confirmed",
      "claimedStatus": "confirmed",
-     "title": "Recap video",
-     "detail": "The client requested a recap video produced from conference footage.",
+     "title": "Create hype recap video",
+     "detail": "The request asks for a “dynamic” (to be confirmed) hype recap video.",
      "evidence": [
       {
-       "quote": "recap video",
+       "quote": "dynamic hype recap video",
        "spans": [
         {
-         "start": 20,
+         "start": 7,
          "end": 31
         }
        ]
@@ -75,11 +75,11 @@
     },
     {
      "id": "R2",
-     "category": "content",
+     "category": "deliverable",
      "status": "confirmed",
      "claimedStatus": "confirmed",
-     "title": "4 hours of source footage",
-     "detail": "The client provided 4 hours of conference footage to be edited.",
+     "title": "Use conference footage",
+     "detail": "The source material provided is 4 hours of conference footage.",
      "evidence": [
       {
        "quote": "4 hours of conference footage",
@@ -100,46 +100,11 @@
     },
     {
      "id": "R3",
-     "category": "design",
-     "status": "unclear",
-     "claimedStatus": "unclear",
-     "title": "Dynamic hype editing style",
-     "detail": "The client requested a 'dynamic hype' style for the recap video.",
-     "evidence": [
-      {
-       "quote": "dynamic hype",
-       "spans": [
-        {
-         "start": 7,
-         "end": 19
-        }
-       ]
-      }
-     ],
-     "rejectedEvidence": [],
-     "clarificationNeeded": "Clarify what 'dynamic hype' means in terms of editing pace, motion graphics, sound design, and visual effects.",
-     "field": "design_direction",
-     "whyItMatters": "Editing style and graphic complexity dictate the level of post-production effort required.",
-     "impact": {
-      "factors": {
-       "functional": 2,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 1
-      },
-      "score": 1.6,
-      "level": "medium",
-      "rationale": "Misinterpreting the expected visual style could lead to major re-editing of cuts and graphics."
-     },
-     "flags": []
-    },
-    {
-     "id": "R4",
      "category": "timeline",
      "status": "unclear",
      "claimedStatus": "unclear",
-     "title": "ASAP delivery timeline",
-     "detail": "The client asked for completion 'ASAP'.",
+     "title": "ASAP deadline",
+     "detail": "The timeline is specified as ASAP.",
      "evidence": [
       {
        "quote": "ASAP",
@@ -152,84 +117,34 @@
       }
      ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Clarify the specific deadline date and time required for the final video delivery.",
+     "clarificationNeeded": "Specify a concrete delivery date and time.",
      "field": "deadline",
-     "whyItMatters": "Without a firm deadline, resource scheduling and potential rush fees cannot be determined.",
+     "whyItMatters": "An exact deadline is necessary to schedule editing and review phases for a large volume of source footage.",
      "impact": {
       "factors": {
-       "functional": 1,
-       "dependency": 2,
-       "rework": 0,
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
        "deliveryRisk": 3
       },
-      "score": 1.3,
-      "level": "medium",
-      "rationale": "Vague urgency creates a high risk of failing to meet unstated client timeline expectations."
+      "score": 0.95,
+      "level": "low",
+      "rationale": "Without a specific deadline, planning resource allocation for four hours of editing is impossible."
      },
      "flags": []
     },
     {
-     "id": "R5",
+     "id": "R4",
      "category": "deliverable",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Target video duration",
-     "detail": "No target runtime for the final recap video was specified.",
+     "title": "Target length of the final video",
+     "detail": "No target runtime for the final video is specified.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Clarify the desired length of the final video (e.g., 60 seconds, 2 minutes, 5 minutes).",
+     "clarificationNeeded": "State the desired runtime of the final recap video.",
      "field": "scope_size",
-     "whyItMatters": "The duration dictates the narrative pacing, music choice, and depth of footage review needed.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Filtering 4 hours of footage into a 1-minute highlight reel requires a completely different approach than a 10-minute recap."
-     },
-     "flags": []
-    },
-    {
-     "id": "R6",
-     "category": "technical",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Aspect ratio and resolution",
-     "detail": "No video aspect ratio or resolution specifications were provided.",
-     "evidence": [],
-     "rejectedEvidence": [],
-     "clarificationNeeded": "Clarify the target aspect ratio (e.g., 16:9 horizontal, 9:16 vertical) and resolution (e.g., 1080p, 4K).",
-     "field": "platform",
-     "whyItMatters": "Framing, graphics placement, and export settings depend on the intended publishing platform.",
-     "impact": {
-      "factors": {
-       "functional": 2,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 1
-      },
-      "score": 1.6,
-      "level": "medium",
-      "rationale": "Exporting for the wrong platform or aspect ratio requires re-framing footage and re-positioning titles."
-     },
-     "flags": []
-    },
-    {
-     "id": "R7",
-     "category": "content",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Music supply and licensing",
-     "detail": "No details were provided about who supplies or licenses the background audio.",
-     "evidence": [],
-     "rejectedEvidence": [],
-     "clarificationNeeded": "Clarify whether the client will provide licensed music or if the editor should source royalty-free tracks.",
-     "field": "asset_owner",
-     "whyItMatters": "Hype recap videos rely heavily on music timing, and licensing affects commercial distribution.",
+     "whyItMatters": "Knowing the final length determines the pacing, cutting strategy, and structuring required to condense four hours of footage.",
      "impact": {
       "factors": {
        "functional": 2,
@@ -239,79 +154,177 @@
       },
       "score": 2,
       "level": "high",
-      "rationale": "Changing the soundtrack later requires re-timing cuts to match new music beats."
+      "rationale": "Editing four hours down to 30 seconds requires a completely different workflow than cutting it down to 5 minutes."
      },
      "flags": []
     },
     {
-     "id": "R8",
-     "category": "budget",
+     "id": "R5",
+     "category": "design",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Project budget",
-     "detail": "No budget details were stated in the request.",
+     "title": "Aspect ratio and resolution",
+     "detail": "No aspect ratio or resolution is provided for the final video.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Clarify the budget allocated for the video post-production.",
-     "field": "budget",
-     "whyItMatters": "Budget defines the feasibility of custom motion graphics, sound design, and turn-around speed.",
+     "clarificationNeeded": "Specify the required resolution and aspect ratio (e.g. 16:9 or 9:16).",
+     "field": "platform",
+     "whyItMatters": "The export format dictates framing and how the source footage is cropped and edited.",
      "impact": {
       "factors": {
-       "functional": 1,
-       "dependency": 3,
-       "rework": 0,
-       "deliveryRisk": 3
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
       },
-      "score": 1.55,
+      "score": 1.75,
       "level": "medium",
-      "rationale": "Work cannot be properly scoped or contracted without an agreed financial framework."
+      "rationale": "Editing for vertical social media requires different framing choices than horizontal widescreen formats."
      },
      "flags": []
     },
     {
-     "id": "R9",
-     "category": "acceptance",
+     "id": "R6",
+     "category": "content",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "What counts as done",
-     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "title": "Music supply and licensing",
+     "detail": "No instructions are provided regarding who supplies or licenses the background music.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
-     "field": "acceptance_criteria",
-     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "clarificationNeeded": "Clarify whether the client provides licensed music or if the editor must source and license it.",
+     "field": "asset_owner",
+     "whyItMatters": "A hype video relies heavily on music choice, which impacts licensing costs and editing rhythm.",
      "impact": {
       "factors": {
        "functional": 1,
        "dependency": 1,
        "rework": 2,
-       "deliveryRisk": 2
+       "deliveryRisk": 1
       },
-      "score": 1.4,
+      "score": 1.25,
       "level": "medium",
-      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+      "rationale": "Sourcing the wrong track style or failing to clear rights can require re-editing the entire rhythm of the video."
      },
      "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number of revision rounds",
+     "detail": "The request does not mention how many revision rounds are included.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the number of included revision rounds.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Agreed-upon revision limits prevent scope creep when refining the edit.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.05,
+      "level": "low",
+      "rationale": "Uncapped revisions can break the tight timeline implied by an ASAP request."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "client_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Source footage delivery method",
+     "detail": "No mechanism or details are provided on how the four hours of footage will be transferred.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify how and where the source footage will be delivered to the editor.",
+     "field": "responsibilities",
+     "whyItMatters": "Transferring four hours of high-resolution video requires adequate bandwidth and file-sharing infrastructure.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 0,
+       "deliveryRisk": 3
+      },
+      "score": 2.25,
+      "level": "high",
+      "rationale": "Work cannot begin until the editor has access to the raw files."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "“dynamic” needs a clear meaning",
+     "detail": "The request says “dynamic” in “dynamic hype recap video”, which different people read differently.",
+     "evidence": [
+      {
+       "found": true,
+       "quote": "dynamic",
+       "spans": [
+        {
+         "start": 7,
+         "end": 14
+        }
+       ],
+       "matchedText": "dynamic"
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Can you point to an example of the style you mean?",
+     "field": "design_direction",
+     "whyItMatters": "A vague word left unasked becomes a guess, and a guess is the most common reason for rework.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 0,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1,
+      "level": "low",
+      "rationale": "Vague wording."
+     },
+     "flags": [
+      "Added by BriefReady’s vague-word check: this word is vague in nearly every request."
+     ]
     }
    ],
    "contradictions": [],
    "dependencies": [
     {
      "id": "D1",
-     "from": "R3",
-     "to": "R5",
+     "from": "R1",
+     "to": "R4",
      "basis": "inferred",
      "evidence": [],
-     "explanation": "The editing pace and cut frequency for a hype video depend on the total target video length.",
+     "explanation": "Creating the recap video requires knowing its target length.",
      "flags": []
     },
     {
      "id": "D2",
-     "from": "R3",
-     "to": "R7",
+     "from": "R1",
+     "to": "R5",
      "basis": "inferred",
      "evidence": [],
-     "explanation": "Editing a high-energy recap video requires cutting footage to the rhythm of a selected audio track.",
+     "explanation": "Editing the video requires knowing the target resolution and aspect ratio.",
+     "flags": []
+    },
+    {
+     "id": "D3",
+     "from": "R1",
+     "to": "R8",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Starting the edit depends on receiving the source footage.",
      "flags": []
     }
    ],
@@ -319,23 +332,23 @@
   },
   "brief": {
    "title": {
-    "value": "Conference Recap Video Editing",
+    "value": "Conference Hype Recap Video",
     "isWorkingTitle": true
    },
-   "overview": "The client requires a recap video produced from conference footage. A total of four hours of source footage has been provided to be edited.",
+   "overview": "The project involves creating a “dynamic” (to be confirmed) hype recap video using four hours of conference footage as source material. Because several details such as length, delivery method, and deadlines are currently missing, additional information is needed to start work.",
    "confirmedRequirements": [
     {
      "id": "R1",
-     "text": "Recap video",
-     "detail": "The client requested a recap video produced from conference footage.",
+     "text": "Create hype recap video",
+     "detail": "The request asks for a “dynamic” (to be confirmed) hype recap video.",
      "sourceIds": [
       "R1"
      ]
     },
     {
      "id": "R2",
-     "text": "4 hours of source footage",
-     "detail": "The client provided 4 hours of conference footage to be edited.",
+     "text": "Use conference footage",
+     "detail": "The source material provided is 4 hours of conference footage.",
      "sourceIds": [
       "R2"
      ]
@@ -345,10 +358,19 @@
     {
      "key": "objectives",
      "title": "Project objectives",
-     "items": [],
+     "items": [
+      {
+       "id": "R1",
+       "text": "Create hype recap video",
+       "detail": "The request asks for a “dynamic” (to be confirmed) hype recap video.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "functional",
@@ -363,7 +385,8 @@
      "title": "Design requirements",
      "items": [],
      "pending": [
-      "R3"
+      "R5",
+      "R9"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -371,25 +394,6 @@
     {
      "key": "content",
      "title": "Content and assets",
-     "items": [
-      {
-       "id": "R2",
-       "text": "4 hours of source footage",
-       "detail": "The client provided 4 hours of conference footage to be edited.",
-       "sourceIds": [
-        "R2"
-       ]
-      }
-     ],
-     "pending": [
-      "R7"
-     ],
-     "status": "has_confirmed",
-     "placeholder": null
-    },
-    {
-     "key": "technical",
-     "title": "Technical requirements",
      "items": [],
      "pending": [
       "R6"
@@ -398,20 +402,28 @@
      "placeholder": "TO BE CONFIRMED"
     },
     {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
      "key": "deliverables",
      "title": "Deliverables",
      "items": [
       {
-       "id": "R1",
-       "text": "Recap video",
-       "detail": "The client requested a recap video produced from conference footage.",
+       "id": "R2",
+       "text": "Use conference footage",
+       "detail": "The source material provided is 4 hours of conference footage.",
        "sourceIds": [
-        "R1"
+        "R2"
        ]
       }
      ],
      "pending": [
-      "R5"
+      "R4"
      ],
      "status": "has_confirmed",
      "placeholder": null
@@ -420,9 +432,7 @@
      "key": "constraints",
      "title": "Constraints",
      "items": [],
-     "pending": [
-      "R8"
-     ],
+     "pending": [],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
@@ -439,7 +449,7 @@
      "title": "Timeline",
      "items": [],
      "pending": [
-      "R4"
+      "R3"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -448,7 +458,9 @@
      "key": "clientResponsibilities",
      "title": "Client responsibilities",
      "items": [],
-     "pending": [],
+     "pending": [
+      "R8"
+     ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
@@ -465,7 +477,7 @@
      "title": "Definition of done",
      "items": [],
      "pending": [
-      "R9"
+      "R7"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -473,7 +485,19 @@
    ],
    "unresolvedDecisions": [
     {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R4",
+     "kind": "missing"
+    },
+    {
      "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
      "kind": "missing"
     },
     {
@@ -481,31 +505,19 @@
      "kind": "missing"
     },
     {
-     "id": "R3",
+     "id": "R9",
      "kind": "unclear"
     },
     {
-     "id": "R6",
-     "kind": "missing"
-    },
-    {
-     "id": "R8",
-     "kind": "missing"
-    },
-    {
-     "id": "R9",
-     "kind": "missing"
-    },
-    {
-     "id": "R4",
+     "id": "R3",
      "kind": "unclear"
     }
    ],
    "assumptions": [
     {
      "id": "A1",
-     "text": "Assume the final recap video will be edited to a standard length of approximately 2 minutes.",
-     "reason": "Editing 4 hours of footage requires a specific target duration to establish the structure and pacing.",
+     "text": "Assume the final video will be standard 16:9 horizontal format at 1080p resolution.",
+     "reason": "Needed to set up the editing project dimensions.",
      "relatedIds": [
       "R5"
      ],
@@ -513,18 +525,8 @@
     },
     {
      "id": "A2",
-     "text": "Assume royalty-free background music will be selected by the editor if client music is not supplied.",
-     "reason": "Audio selection is required to cut footage in sync with the beat.",
-     "relatedIds": [
-      "R6",
-      "R7"
-     ],
-     "status": "requires_approval"
-    },
-    {
-     "id": "A3",
-     "text": "Assume the final deliverable will be provided in horizontal 16:9 format at 1080p resolution.",
-     "reason": "A standard video format is necessary to establish framing and export settings.",
+     "text": "Assume the editor will source and include royalty-free music.",
+     "reason": "Needed to know whether to acquire a music track.",
      "relatedIds": [
       "R6"
      ],
@@ -534,14 +536,20 @@
    "dependencies": [
     {
      "id": "D1",
-     "from": "R3",
-     "to": "R5",
+     "from": "R1",
+     "to": "R4",
      "basis": "inferred"
     },
     {
      "id": "D2",
-     "from": "R3",
-     "to": "R7",
+     "from": "R1",
+     "to": "R5",
+     "basis": "inferred"
+    },
+    {
+     "id": "D3",
+     "from": "R1",
+     "to": "R8",
      "basis": "inferred"
     }
    ]
@@ -549,10 +557,19 @@
   "checklist": [
    {
     "id": "T1",
-    "description": "Recap video",
-    "detail": "The client requested a recap video produced from conference footage.",
+    "description": "Create hype recap video",
+    "detail": "The request asks for a “dynamic” (to be confirmed) hype recap video.",
     "sourceId": "R1",
-    "sourceQuote": "recap video",
+    "sourceQuote": "dynamic hype recap video",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Use conference footage",
+    "detail": "The source material provided is 4 hours of conference footage.",
+    "sourceId": "R2",
+    "sourceQuote": "4 hours of conference footage",
     "status": "not_started",
     "priority": "medium"
    }
@@ -560,17 +577,17 @@
   "questions": [
    {
     "id": "Q1",
-    "text": "What is the target length of the final recap video, such as 60 seconds or 2 minutes?",
+    "text": "How should the 4 hours of conference footage be sent to the editor?",
     "group": "critical",
     "relatedIds": [
-     "R5"
+     "R8"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q2",
-    "text": "What is your exact required deadline date and time for receiving the final video?",
+    "text": "What is the exact target length in minutes or seconds for the final video?",
     "group": "critical",
     "relatedIds": [
      "R4"
@@ -580,18 +597,28 @@
    },
    {
     "id": "Q3",
-    "text": "Will you provide licensed music tracks, or should royalty-free music be chosen for you?",
+    "text": "What is your exact deadline date and time for the finished video?",
     "group": "critical",
     "relatedIds": [
-     "R7"
+     "R3"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q4",
-    "text": "Where will the final video be published, and do you need horizontal (16:9) or vertical (9:16) format?",
-    "group": "functional",
+    "text": "What screen shape and quality do you need, such as horizontal or vertical?",
+    "group": "design_content",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Will you provide the background music, or should the editor find and license it?",
+    "group": "design_content",
     "relatedIds": [
      "R6"
     ],
@@ -599,38 +626,28 @@
     "selected": true
    },
    {
-    "id": "Q5",
-    "text": "Could you share 1-2 example videos that showcase the style, pacing, and visual effects you want?",
+    "id": "Q6",
+    "text": "Could you share a link to a video that shows the exact style you mean by \"dynamic\"?",
     "group": "design_content",
     "relatedIds": [
-     "R3"
+     "R9"
     ],
-    "priority": "medium",
-    "selected": true
-   },
-   {
-    "id": "Q6",
-    "text": "What budget range do you have set aside for this video editing project?",
-    "group": "timeline_responsibilities",
-    "relatedIds": [
-     "R8"
-    ],
-    "priority": "medium",
+    "priority": "low",
     "selected": true
    },
    {
     "id": "Q7",
-    "text": "What specific review steps or sign-offs are required before the project is considered fully complete?",
+    "text": "How many rounds of changes or revisions are included in this project?",
     "group": "timeline_responsibilities",
     "relatedIds": [
-     "R9"
+     "R7"
     ],
-    "priority": "medium",
+    "priority": "low",
     "selected": true
    }
   ],
   "readiness": {
-   "score": 19,
+   "score": 20,
    "band": "not_ready",
    "label": "Not ready",
    "criteria": [
@@ -638,9 +655,9 @@
      "key": "requirementCompleteness",
      "label": "Requirement completeness",
      "weight": 0.3,
-     "value": 0.29,
-     "contribution": 8.7,
-     "explanation": "2 confirmed vs 7 open item(s) (impact-weighted 5).",
+     "value": 0.33,
+     "contribution": 9.9,
+     "explanation": "2 confirmed vs 7 open item(s) (impact-weighted 4.1).",
      "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
     },
     {
@@ -667,7 +684,7 @@
      "weight": 0.15,
      "value": 0,
      "contribution": 0,
-     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "explanation": "0 confirmed vs 2 open responsibility item(s).",
      "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
     },
     {
@@ -709,10 +726,10 @@
    }
   },
   "meta": {
-   "durationMs": 33650,
+   "durationMs": 6297,
    "timings": {
-    "extractionMs": 23444,
-    "communicationMs": 10204
+    "extractionMs": 4455,
+    "communicationMs": 1840
    },
    "engine": {
     "promptVersion": "v3",
@@ -726,16 +743,16 @@
    },
    "usage": [
     {
-     "inputTokens": 2637,
-     "outputTokens": 1134,
+     "inputTokens": 2634,
+     "outputTokens": 1713,
      "stage": "extraction",
-     "model": "gemini-3.5-flash"
+     "model": "gemini-3.5-flash-lite"
     },
     {
-     "inputTokens": 1113,
-     "outputTokens": 421,
+     "inputTokens": 1054,
+     "outputTokens": 568,
      "stage": "communication",
-     "model": "gemini-3.5-flash"
+     "model": "gemini-3.5-flash-lite"
     }
    ]
   }

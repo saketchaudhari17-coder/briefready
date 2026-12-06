@@ -1,0 +1,610 @@
+{
+ "case": {
+  "label": "Few posts, usage rights",
+  "text": "Can you make a few posts about our app? Usage rights for 6 months on our ads. ASAP pls.",
+  "lens": "creator",
+  "vague": [
+   "ASAP"
+  ],
+  "vagueSoft": [
+   "a few posts"
+  ],
+  "confirm": [
+   "6 months"
+  ]
+ },
+ "status": 200,
+ "ms": 5863,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "project type creator",
+   "vague \"ASAP\" flagged",
+   "\"6 months\" confirmed"
+  ],
+  "summary": "2 confirmed · 2 unclear · 3 missing · 5 questions · 5.9 s"
+ },
+ "result": {
+  "id": "a6ce07fd-202e-4cff-954b-c0d71c42e66e",
+  "createdAt": "2026-12-06T08:31:40.292Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Can you make a few posts about our app? Usage rights for 6 months on our ads. ASAP pls.",
+  "lens": {
+   "requested": "auto",
+   "id": "creator",
+   "label": "Creator & Influencer Sponsorship",
+   "briefTitle": "Sponsorship deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "App Promotional Social Media Posts",
+   "summary": "The client requests a few promotional posts for their app with usage rights for 6 months on their ads, requested as soon as possible.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Number and type of posts",
+     "detail": "The request asks for a few posts about the app without specifying the exact quantity, format, or platform.",
+     "evidence": [
+      {
+       "quote": "a few posts",
+       "spans": [
+        {
+         "start": 13,
+         "end": 24
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the exact number, format (e.g., reels, stories, feed posts), and target platform for the posts.",
+     "field": "scope_size",
+     "whyItMatters": "Without knowing the count and format of the deliverables, scoping and pricing the project accurately is impossible.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Without knowing the exact deliverables, neither the workload nor the pricing can be determined."
+     },
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "App promotion content",
+     "detail": "The posts must be about the client's app.",
+     "evidence": [
+      {
+       "quote": "about our app",
+       "spans": [
+        {
+         "start": 25,
+         "end": 38
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "other",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Ad usage rights duration",
+     "detail": "Usage rights for 6 months on ads are required.",
+     "evidence": [
+      {
+       "quote": "Usage rights for 6 months on our ads",
+       "spans": [
+        {
+         "start": 40,
+         "end": 76
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Urgent timeline",
+     "detail": "The client requests the work ASAP.",
+     "evidence": [
+      {
+       "quote": "ASAP pls",
+       "spans": [
+        {
+         "start": 78,
+         "end": 86
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Provide a specific deadline or target delivery date instead of ASAP.",
+     "field": "deadline",
+     "whyItMatters": "An ambiguous timeline makes schedule planning impossible.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.05,
+      "level": "low",
+      "rationale": "A vague timeline creates scheduling risks and makes it difficult to plan production milestones."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Compensation details",
+     "detail": "No budget or compensation has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the compensation is a monetary fee, free product, or both.",
+     "field": "budget",
+     "whyItMatters": "Compensation terms must be agreed upon before starting the sponsorship work.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Agreement on financial terms is required before commercial engagement can proceed."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Script or concept approval process",
+     "detail": "The request does not mention whether concepts or scripts require approval before posting.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify if content needs client approval prior to publication and specify posting dates.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Knowing if an approval workflow exists prevents publishing content that does not meet brand guidelines.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.65,
+      "level": "medium",
+      "rationale": "Lack of a defined approval process can cause publishing delays and unexpected revisions."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "client_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Product delivery schedule",
+     "detail": "The request does not state when the app or product access will be delivered to the creator.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State when the product or app access will be provided.",
+     "field": "deadline",
+     "whyItMatters": "The creator needs access to the app to produce accurate content.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Without product access, content creation cannot begin."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "App Promotional Social Media Posts",
+    "isWorkingTitle": true
+   },
+   "overview": "This project involves creating app promotion content with usage rights for 6 months on ads. Beyond these confirmed details, the project scope, timeline, and deliverables are not yet specified.",
+   "confirmedRequirements": [
+    {
+     "id": "R2",
+     "text": "App promotion content",
+     "detail": "The posts must be about the client's app.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Ad usage rights duration",
+     "detail": "Usage rights for 6 months on ads are required.",
+     "sourceIds": [
+      "R3"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R2",
+       "text": "App promotion content",
+       "detail": "The posts must be about the client's app.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R1"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R1",
+     "kind": "unclear"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R4",
+     "kind": "unclear"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the project includes a standard set of three social media posts in feed format.",
+     "reason": "Needed to estimate the amount of work since the number and format of posts were not specified.",
+     "relatedIds": [
+      "R1"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume app access will be provided on the first day of the project.",
+     "reason": "Needed to schedule the work without a confirmed product delivery date.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "App promotion content",
+    "detail": "The posts must be about the client's app.",
+    "sourceId": "R2",
+    "sourceQuote": "about our app",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What is the exact number of posts, formats like reels or stories, and target platforms you need?",
+    "group": "critical",
+    "relatedIds": [
+     "R1"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is your target delivery date instead of ASAP?",
+    "group": "critical",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "When will you provide access to the app for creating the promotion content?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "Do you need to approve the content or scripts before they are published, and what are the posting dates?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Could you specify if the compensation is a monetary fee, free product, or both?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 30,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.42,
+     "contribution": 12.6,
+     "explanation": "2 confirmed vs 5 open item(s) (impact-weighted 2.8).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "1 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 2,
+    "unclear": 2,
+    "missing": 3,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 5597,
+   "timings": {
+    "extractionMs": 3911,
+    "communicationMs": 1684
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2648,
+     "outputTokens": 1344,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 991,
+     "outputTokens": 419,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,692 @@
+{
+ "case": {
+  "label": "Like Swiggy, ASAP",
+  "text": "App jaisa Swiggy chahiye but sirf hamare area ke liye. Jitna jaldi ho sake.",
+  "vague": [
+   "jaldi"
+  ],
+  "vagueSoft": [
+   "jaisa Swiggy"
+  ]
+ },
+ "status": 200,
+ "ms": 6759,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "8 questions",
+   "vague \"jaldi\" flagged"
+  ],
+  "summary": "0 confirmed · 4 unclear · 4 missing · 8 questions · 6.8 s"
+ },
+ "result": {
+  "id": "6e208260-e946-4863-98ef-4ed5cb1f2d47",
+  "createdAt": "2026-12-06T08:39:23.375Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "App jaisa Swiggy chahiye but sirf hamare area ke liye. Jitna jaldi ho sake.",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Local food delivery application",
+   "summary": "The client requests a Swiggy-like application specifically for their local area, delivered as quickly as possible.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "feature",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Swiggy-like app functionality",
+     "detail": "The request asks for an application like Swiggy.",
+     "evidence": [
+      {
+       "quote": "App jaisa Swiggy chahiye",
+       "spans": [
+        {
+         "start": 0,
+         "end": 24
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the specific features and workflows required from the Swiggy-like system.",
+     "field": "feature_details",
+     "whyItMatters": "Building an entire Swiggy clone without a defined scope makes effort estimation and prioritization impossible.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 3,
+      "level": "high",
+      "rationale": "Without knowing what features are included, core architecture and development cannot begin."
+     },
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "deliverable",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Application platform",
+     "detail": "The request mentions an app.",
+     "evidence": [
+      {
+       "quote": "App",
+       "spans": [
+        {
+         "start": 0,
+         "end": 3
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the application needs to be built for Android, iOS, web, or multiple platforms.",
+     "field": "platform",
+     "whyItMatters": "The target platform dictates the entire technology stack and development approach.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.85,
+      "level": "high",
+      "rationale": "Choosing the wrong platform requires rewriting the application from scratch."
+     },
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "constraint",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Local area scope",
+     "detail": "The application should be limited to a specific area.",
+     "evidence": [
+      {
+       "quote": "sirf hamare area ke liye",
+       "spans": [
+        {
+         "start": 29,
+         "end": 53
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the exact geographical boundaries or service area limits.",
+     "field": "target_audience",
+     "whyItMatters": "Geographic boundaries affect location services, delivery radius logic, and vendor onboarding.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 1.35,
+      "level": "medium",
+      "rationale": "Location-based configurations depend on the exact operational boundaries."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Urgent timeline",
+     "detail": "The client wants the project done as quickly as possible.",
+     "evidence": [
+      {
+       "quote": "Jitna jaldi ho sake",
+       "spans": [
+        {
+         "start": 55,
+         "end": 74
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Provide a target delivery date or timeframe.",
+     "field": "deadline",
+     "whyItMatters": "An indefinite speed requirement prevents realistic sprint planning and resource allocation.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 0.95,
+      "level": "low",
+      "rationale": "Without a specific deadline, managing project milestones and team capacity is impossible."
+     },
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget has been specified for the project.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the financial budget or pricing expectations for the development.",
+     "field": "budget",
+     "whyItMatters": "Budget limits determine what features and architectural complexity can be delivered.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 3
+      },
+      "score": 2.15,
+      "level": "high",
+      "rationale": "Development scope cannot be aligned with financial constraints without a stated budget."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content and data ownership",
+     "detail": "Who will supply restaurant menus, listings, images, and other content is not stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify who provides restaurant data, images, and text content.",
+     "field": "content_owner",
+     "whyItMatters": "Restaurant listings and menu items are essential for any food delivery platform.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 2.1,
+      "level": "high",
+      "rationale": "The application cannot be tested or launched without initial restaurant data and content."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Payment gateway provider",
+     "detail": "No payment provider or transaction handling method is mentioned.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify which payment gateways or methods must be integrated.",
+     "field": "payment_provider",
+     "whyItMatters": "A food delivery app requires processing customer payments securely.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2.35,
+      "level": "high",
+      "rationale": "Checkout and order placement depend entirely on the chosen payment integration."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R2",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "The features of the Swiggy-like app depend on the chosen target platform.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R7",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "A Swiggy-like ordering workflow requires a payment provider to handle transactions.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Local food delivery application",
+    "isWorkingTitle": true
+   },
+   "overview": "The client has submitted a request for a Local food delivery application. Currently, no specific requirements, features, technologies, budgets, or timelines have been confirmed.",
+   "confirmedRequirements": [],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [
+      "R1"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R2"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R3",
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R4"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R1",
+     "kind": "unclear"
+    },
+    {
+     "id": "R2",
+     "kind": "unclear"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
+    },
+    {
+     "id": "R4",
+     "kind": "unclear"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the application will be built for both Android and iOS mobile platforms.",
+     "reason": "Needed to estimate development effort when platform is not specified.",
+     "relatedIds": [
+      "R2"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume you will provide all restaurant menus, images, and text content.",
+     "reason": "Needed to plan content creation and entry responsibilities.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R2",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R7",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "Which platforms do you want to build this application for, such as Android, iOS, or web?",
+    "group": "critical",
+    "relatedIds": [
+     "R2"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "Could you list the exact features you need from the food delivery system, such as ordering, tracking, or restaurant management?",
+    "group": "critical",
+    "relatedIds": [
+     "R1"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Which payment methods or gateway providers do you need integrated into the app?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What is your financial budget for this project?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Who will provide the restaurant data, images, and text content for the app?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "What is your target delivery date or timeframe for this project?",
+    "group": "critical",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q7",
+    "text": "What geographical area or city should the delivery service cover?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q8",
+    "text": "What needs to be completed for you to consider this project finished, and who will review and approve it?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 0,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 8 open item(s) (impact-weighted 6.5).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 0,
+    "unclear": 4,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 6479,
+   "timings": {
+    "extractionMs": 4026,
+    "communicationMs": 2452
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2641,
+     "outputTokens": 1516,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1032,
+     "outputTokens": 539,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

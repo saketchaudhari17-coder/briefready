@@ -1,0 +1,673 @@
+{
+ "case": {
+  "label": "Canonical vague site",
+  "text": "Build a modern website quickly with 200k budget",
+  "vague": [
+   "modern",
+   "quickly"
+  ],
+  "ask": [
+   "scope_size"
+  ],
+  "askSoft": [
+   "content_owner",
+   "feature_details"
+  ],
+  "confirmSoft": [
+   "200k"
+  ]
+ },
+ "status": 200,
+ "ms": 8438,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "8 questions",
+   "vague \"modern\" flagged",
+   "vague \"quickly\" flagged",
+   "scope_size asked"
+  ],
+  "summary": "1 confirmed · 2 unclear · 4 missing · 8 questions · 8.4 s"
+ },
+ "result": {
+  "id": "f04f7273-61c6-439a-a0fa-01fe9514cbc3",
+  "createdAt": "2026-12-05T15:16:23.830Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Build a modern website quickly with 200k budget",
+  "lens": {
+   "requested": "auto",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Website development project",
+   "summary": "The client wants to build a “modern” (to be confirmed) website “quickly” (to be confirmed) with a 200k budget.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "objective",
+     "status": "needs_review",
+     "claimedStatus": "confirmed",
+     "title": "Build a website",
+     "detail": "Build a website.",
+     "evidence": [],
+     "rejectedEvidence": [
+      {
+       "quote": "Build a website",
+       "reason": "not found in the original request"
+      }
+     ],
+     "clarificationNeeded": "",
+     "field": "other",
+     "whyItMatters": "",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 0,
+       "rework": 0,
+       "deliveryRisk": 0
+      },
+      "score": 0,
+      "level": "low",
+      "rationale": ""
+     },
+     "flags": [
+      "The AI marked this as confirmed, but no exact supporting quote exists in the request. It is NOT confirmed."
+     ]
+    },
+    {
+     "id": "R2",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Modern design",
+     "detail": "The request asks for a modern website.",
+     "evidence": [
+      {
+       "quote": "modern",
+       "spans": [
+        {
+         "start": 8,
+         "end": 14
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify what design style and visual expectations are meant by modern.",
+     "field": "design_direction",
+     "whyItMatters": "Without visual guidelines, the delivered design may not match the client's aesthetic expectations.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Misunderstanding the design direction can lead to extensive rework of the front-end layout."
+     },
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Quick timeline",
+     "detail": "The request asks to build the website quickly.",
+     "evidence": [
+      {
+       "quote": "quickly",
+       "spans": [
+        {
+         "start": 23,
+         "end": 30
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify a precise target date or maximum duration for completion.",
+     "field": "deadline",
+     "whyItMatters": "Quickly is subjective and does not provide a concrete milestone for project delivery.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.05,
+      "level": "low",
+      "rationale": "Without a specific deadline, it is impossible to plan resource allocation and delivery milestones effectively."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "200k budget",
+     "detail": "The budget is 200k.",
+     "evidence": [
+      {
+       "quote": "200k budget",
+       "spans": [
+        {
+         "start": 36,
+         "end": 47
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "page",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number of pages or screens",
+     "detail": "No page count or screen inventory has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the exact number and list of pages or screens required for the website.",
+     "field": "scope_size",
+     "whyItMatters": "The total volume of pages directly dictates the development effort, timeline, and cost.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 3,
+      "level": "high",
+      "rationale": "Scope size is foundational to estimating workload and planning all subsequent development tasks."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "feature",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Main features and functionality",
+     "detail": "No specific functional features or user capabilities are mentioned.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Define what visitors can do on the website and list all required features.",
+     "field": "feature_details",
+     "whyItMatters": "Without knowing the feature requirements, technical implementation cannot be planned.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.6,
+      "level": "high",
+      "rationale": "Core functionality is required to determine the architecture and build the application."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership and provision",
+     "detail": "No mention of who provides the text, images, and logo for the website.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm whether the client or the development team will supply the page text, images, and branding assets.",
+     "field": "content_owner",
+     "whyItMatters": "Website development cannot be finalized without knowing who is responsible for creating and supplying content.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Missing content blocks layout completion and delays final deployment."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "What counts as done",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Website development project",
+    "isWorkingTitle": true
+   },
+   "overview": "This project has a confirmed budget of 200k to build a website. Because most details are currently unspecified, further clarification is needed to define the pages, features, design, and timeline.",
+   "confirmedRequirements": [
+    {
+     "id": "R4",
+     "text": "200k budget",
+     "detail": "The budget is 200k.",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [
+      "R1"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [
+      "R5",
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R2"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [
+      {
+       "id": "R4",
+       "text": "200k budget",
+       "detail": "The budget is 200k.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R3"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R2",
+     "kind": "unclear"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
+    },
+    {
+     "id": "R1",
+     "kind": "needs_review"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will supply all page text, images, and branding assets.",
+     "reason": "Needed to estimate content integration workload since provision is unspecified.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume a standard 4 to 6 weeks project duration for completion.",
+     "reason": "Needed to plan a preliminary schedule since no specific target date was provided.",
+     "relatedIds": [
+      "R3"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": []
+  },
+  "checklist": [],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What exact pages or screens do you need on the website?",
+    "group": "critical",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What main features and functionality should visitors be able to use on the website?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Will you provide all the page text, images, and branding assets, or should the development team create them?",
+    "group": "critical",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What is your target completion date or maximum duration for this project?",
+    "group": "critical",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "Could you clarify the primary objective or goal you want the website to achieve?",
+    "group": "functional",
+    "relatedIds": [
+     "R1"
+    ],
+    "priority": "low",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "Could you share 2-3 reference websites that represent the design style you expect for the modern look?",
+    "group": "design_content",
+    "relatedIds": [
+     "R2"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q7",
+    "text": "What specific criteria must be met for you to consider this project finished, and who will sign off on it?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "text": "Which currency is the budget (“200k budget”) in?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "medium",
+    "selected": true,
+    "id": "Q8"
+   }
+  ],
+  "readiness": {
+   "score": 13,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.17,
+     "contribution": 5.1,
+     "explanation": "1 confirmed vs 7 open item(s) (impact-weighted 4.8).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 2 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [
+    "1 item(s) could not be backed by exact evidence and were moved to \"Needs review\"."
+   ],
+   "stats": {
+    "received": 7,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 1,
+    "evidenceRejected": 1,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 1,
+    "unclear": 2,
+    "missing": 4,
+    "needsReview": 1,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 7864,
+   "timings": {
+    "extractionMs": 4291,
+    "communicationMs": 3435
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2637,
+     "outputTokens": 1314,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1020,
+     "outputTokens": 516,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

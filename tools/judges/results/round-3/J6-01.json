@@ -13,28 +13,27 @@
   ]
  },
  "status": 200,
- "ms": 1607,
+ "ms": 5528,
  "check": {
   "fail": [],
-  "warn": [
-   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
-   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
-   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
-  ],
+  "warn": [],
   "pass": [
    "HTTP 200",
-   "quick check confirms nothing",
-   "quick check is labelled"
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "7 questions",
+   "vague \"jaldi\" flagged",
+   "\"50k\" confirmed"
   ],
-  "skipped": true,
-  "summary": "quick check only (AI unavailable) · 1.6 s"
+  "summary": "2 confirmed · 2 unclear · 4 missing · 7 questions · 5.5 s"
  },
  "result": {
-  "id": "17510700-1df2-4a33-b71b-e07ab484b970",
-  "createdAt": "2026-12-05T15:22:48.425Z",
-  "mode": "rules",
-  "provider": "rules",
-  "model": "rules-only",
+  "id": "9a4968d1-c01c-4f66-a707-f2a0c940d625",
+  "createdAt": "2026-12-06T08:19:39.265Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
   "originalText": "Bhai ek website banani hai jaldi, achha sa design chahiye, budget 50k hai.",
   "lens": {
    "requested": "auto",
@@ -44,16 +43,41 @@
    "detectedBy": "ai"
   },
   "analysis": {
-   "projectTitle": "Project request",
-   "summary": "",
+   "projectTitle": "Website Design and Development",
+   "summary": "The client wants a website built quickly with a good design and a budget of 50k.",
    "requirements": [
     {
      "id": "R1",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Build a website",
+     "detail": "The request explicitly asks to build a website.",
+     "evidence": [
+      {
+       "quote": "website banani hai",
+       "spans": [
+        {
+         "start": 8,
+         "end": 26
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
      "category": "timeline",
      "status": "unclear",
      "claimedStatus": "unclear",
-     "title": "“jaldi” needs a definition",
-     "detail": "The request says “jaldi” without saying what it means in practice.",
+     "title": "Unspecified deadline",
+     "detail": "The client requested the website quickly using vague terminology without a concrete date.",
      "evidence": [
       {
        "quote": "jaldi",
@@ -66,144 +90,169 @@
       }
      ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Kis date tak chahiye? (What exact date do you need it by?)",
+     "clarificationNeeded": "Specify the exact completion date or timeline for the project.",
      "field": "deadline",
-     "whyItMatters": "Vague wording is read differently by the client and the builder.",
+     "whyItMatters": "Without a specific deadline, it is impossible to plan resources or guarantee delivery timing.",
      "impact": {
       "factors": {
-       "functional": 2,
-       "dependency": 2,
-       "rework": 2,
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
        "deliveryRisk": 2
       },
-      "score": 2,
-      "level": "high",
-      "rationale": "Settles scope or schedule."
-     },
-     "flags": []
-    },
-    {
-     "id": "R2",
-     "category": "design",
-     "status": "unclear",
-     "claimedStatus": "unclear",
-     "title": "“achha sa” needs a definition",
-     "detail": "The request says “achha sa” without saying what it means in practice.",
-     "evidence": [
-      {
-       "quote": "achha sa",
-       "spans": [
-        {
-         "start": 34,
-         "end": 42
-        }
-       ]
-      }
-     ],
-     "rejectedEvidence": [],
-     "clarificationNeeded": "Could you share an example of the look you have in mind?",
-     "field": "design_direction",
-     "whyItMatters": "Vague wording is read differently by the client and the builder.",
-     "impact": {
-      "factors": {
-       "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 1
-      },
-      "score": 1.25,
-      "level": "medium",
-      "rationale": "Visible rework if guessed wrong."
+      "score": 0.8,
+      "level": "low",
+      "rationale": "An ambiguous timeline makes sprint planning and delivery commitments risky."
      },
      "flags": []
     },
     {
      "id": "R3",
-     "category": "page",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Number of pages or screens",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Vague design direction",
+     "detail": "The client wants a good design expressed through subjective Hinglish wording.",
+     "evidence": [
+      {
+       "quote": "achha sa design chahiye",
+       "spans": [
+        {
+         "start": 34,
+         "end": 57
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Which pages or screens do you need?",
-     "field": "scope_size",
-     "whyItMatters": "The page count drives effort and price.",
+     "clarificationNeeded": "Clarify the specific design style, layout preferences, or reference websites.",
+     "field": "design_direction",
+     "whyItMatters": "Subjective terms like achha sa lead to misaligned visual expectations and heavy rework.",
      "impact": {
       "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
+       "functional": 1,
+       "dependency": 0,
+       "rework": 3,
        "deliveryRisk": 2
       },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "The page count drives effort and price."
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Guessing the design style without concrete examples or guidelines almost always causes major rework."
      },
      "flags": []
     },
     {
      "id": "R4",
-     "category": "feature",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "What the site must do",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Budget of 50k",
+     "detail": "The client stated a fixed budget amount of 50k.",
+     "evidence": [
+      {
+       "quote": "budget 50k hai",
+       "spans": [
+        {
+         "start": 59,
+         "end": 73
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What should visitors be able to do on the site (book, buy, sign up, contact you...)?",
-     "field": "feature_details",
-     "whyItMatters": "Features decide most of the work.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Features decide most of the work."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R5",
-     "category": "content",
+     "category": "page",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Who provides the content",
-     "detail": "The request does not say.",
+     "title": "Scope size",
+     "detail": "No page count or screen list has been specified.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Who will provide the text, photos and logo?",
-     "field": "content_owner",
-     "whyItMatters": "Pages cannot be finished without their content.",
+     "clarificationNeeded": "Define the number of pages or screens needed for the website.",
+     "field": "scope_size",
+     "whyItMatters": "The total volume of pages directly determines the workload and feasibility within the 50k budget.",
      "impact": {
       "factors": {
-       "functional": 1,
-       "dependency": 1,
+       "functional": 3,
+       "dependency": 3,
        "rework": 2,
-       "deliveryRisk": 2
+       "deliveryRisk": 3
       },
-      "score": 1.4,
-      "level": "medium",
-      "rationale": "Pages cannot be finished without their content."
+      "score": 2.75,
+      "level": "high",
+      "rationale": "Scope size is fundamental for planning development effort and preventing budget overruns."
      },
      "flags": []
     },
     {
      "id": "R6",
+     "category": "feature",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Feature details",
+     "detail": "No specific features or functionality for the website are mentioned.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "List the core features and user interactions required on the website.",
+     "field": "feature_details",
+     "whyItMatters": "Without knowing what the website must do, technical planning and pricing cannot be finalized.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 3
+      },
+      "score": 2.75,
+      "level": "high",
+      "rationale": "Core feature requirements are essential to determine technical feasibility and development time."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content owner",
+     "detail": "It is not specified who will supply text, images, and other page content.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the client or the developer will provide text and media assets.",
+     "field": "content_owner",
+     "whyItMatters": "Waiting on content from the client can stall development and derail the delivery schedule.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Unclear content ownership often creates unexpected bottlenecks during final assembly."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
      "category": "acceptance",
      "status": "missing",
      "claimedStatus": "missing",
      "title": "What counts as done",
-     "detail": "The request does not say.",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What has to be true for you to call this finished, and who signs it off?",
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
      "field": "acceptance_criteria",
-     "whyItMatters": "Without it, the end of the project is open to dispute.",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
      "impact": {
       "factors": {
        "functional": 1,
@@ -213,7 +262,7 @@
       },
       "score": 1.4,
       "level": "medium",
-      "rationale": "Without it, the end of the project is open to dispute."
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
      },
      "flags": []
     }
@@ -224,27 +273,53 @@
   },
   "brief": {
    "title": {
-    "value": "Project request",
+    "value": "Website Design and Development",
     "isWorkingTitle": true
    },
-   "overview": "TO BE CONFIRMED",
-   "confirmedRequirements": [],
+   "overview": "The client wants to build a website with a fixed budget of 50k. Currently, no specific project details, page count, or core features are provided yet.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Build a website",
+     "detail": "The request explicitly asks to build a website.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Budget of 50k",
+     "detail": "The client stated a fixed budget amount of 50k.",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
    "sections": [
     {
      "key": "objectives",
      "title": "Project objectives",
-     "items": [],
+     "items": [
+      {
+       "id": "R1",
+       "text": "Build a website",
+       "detail": "The request explicitly asks to build a website.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "functional",
      "title": "Functional requirements",
      "items": [],
      "pending": [
-      "R3",
-      "R4"
+      "R5",
+      "R6"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -254,7 +329,7 @@
      "title": "Design requirements",
      "items": [],
      "pending": [
-      "R2"
+      "R3"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -264,7 +339,7 @@
      "title": "Content and assets",
      "items": [],
      "pending": [
-      "R5"
+      "R7"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -282,7 +357,7 @@
      "title": "Deliverables",
      "items": [],
      "pending": [
-      "R3"
+      "R5"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -290,10 +365,19 @@
     {
      "key": "constraints",
      "title": "Constraints",
-     "items": [],
+     "items": [
+      {
+       "id": "R4",
+       "text": "Budget of 50k",
+       "detail": "The client stated a fixed budget amount of 50k.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "outOfScope",
@@ -308,7 +392,7 @@
      "title": "Timeline",
      "items": [],
      "pending": [
-      "R1"
+      "R2"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -334,25 +418,13 @@
      "title": "Definition of done",
      "items": [],
      "pending": [
-      "R6"
+      "R8"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     }
    ],
    "unresolvedDecisions": [
-    {
-     "id": "R3",
-     "kind": "missing"
-    },
-    {
-     "id": "R4",
-     "kind": "missing"
-    },
-    {
-     "id": "R1",
-     "kind": "unclear"
-    },
     {
      "id": "R5",
      "kind": "missing"
@@ -362,61 +434,102 @@
      "kind": "missing"
     },
     {
+     "id": "R3",
+     "kind": "unclear"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
      "id": "R2",
      "kind": "unclear"
     }
    ],
-   "assumptions": [],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the project includes up to 5 standard pages such as Home, About, Services, Contact, and Blog.",
+     "reason": "Needed to estimate the workload since the exact page count was not provided.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the client will provide all text, logos, and images needed for the website.",
+     "reason": "Needed to plan content creation tasks since it is not specified who provides the assets.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    }
+   ],
    "dependencies": []
   },
-  "checklist": [],
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Build a website",
+    "detail": "The request explicitly asks to build a website.",
+    "sourceId": "R1",
+    "sourceQuote": "website banani hai",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
   "questions": [
    {
     "id": "Q1",
-    "text": "Kis date tak chahiye? (What exact date do you need it by?)",
+    "text": "How many pages or screens do you need for the website?",
     "group": "critical",
     "relatedIds": [
-     "R1"
+     "R5"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q2",
-    "text": "Which pages or screens do you need?",
+    "text": "What are the core features and user interactions required on the website?",
     "group": "critical",
     "relatedIds": [
-     "R3"
+     "R6"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q3",
-    "text": "What should visitors be able to do on the site (book, buy, sign up, contact you...)?",
+    "text": "What is your expected completion date or timeline for the project?",
     "group": "critical",
     "relatedIds": [
-     "R4"
+     "R2"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q4",
-    "text": "Could you share an example of the look you have in mind?",
+    "text": "Could you share 2-3 reference websites that represent the design style you expect?",
     "group": "design_content",
     "relatedIds": [
-     "R2"
+     "R3"
     ],
     "priority": "medium",
     "selected": true
    },
    {
     "id": "Q5",
-    "text": "Who will provide the text, photos and logo?",
+    "text": "Will you provide the text and images for the website, or should the developer create them?",
     "group": "design_content",
     "relatedIds": [
-     "R5"
+     "R7"
     ],
     "priority": "medium",
     "selected": true
@@ -426,14 +539,24 @@
     "text": "What has to be true for you to call this finished, and who signs it off?",
     "group": "timeline_responsibilities",
     "relatedIds": [
-     "R6"
+     "R8"
     ],
     "priority": "medium",
     "selected": true
+   },
+   {
+    "text": "Which currency is the budget (“budget 50k hai”) in?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R4"
+    ],
+    "priority": "medium",
+    "selected": true,
+    "id": "Q7"
    }
   ],
   "readiness": {
-   "score": 8,
+   "score": 17,
    "band": "not_ready",
    "label": "Not ready",
    "criteria": [
@@ -441,9 +564,9 @@
      "key": "requirementCompleteness",
      "label": "Requirement completeness",
      "weight": 0.3,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 6 open item(s) (impact-weighted 4.8).",
+     "value": 0.33,
+     "contribution": 9.9,
+     "explanation": "2 confirmed vs 6 open item(s) (impact-weighted 4.1).",
      "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
     },
     {
@@ -498,13 +621,13 @@
   "validation": {
    "warnings": [],
    "stats": {
-    "received": 6,
+    "received": 7,
     "duplicatesMerged": 0,
     "downgradedToReview": 0,
     "evidenceRejected": 0,
     "contradictionsFlagged": 0,
     "heldByContradiction": 0,
-    "confirmed": 0,
+    "confirmed": 2,
     "unclear": 2,
     "missing": 4,
     "needsReview": 0,
@@ -512,10 +635,10 @@
    }
   },
   "meta": {
-   "durationMs": 3,
+   "durationMs": 5231,
    "timings": {
-    "extractionMs": 1,
-    "communicationMs": 2
+    "extractionMs": 3527,
+    "communicationMs": 1704
    },
    "engine": {
     "promptVersion": "v3",
@@ -529,20 +652,18 @@
    },
    "usage": [
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "extraction"
+     "inputTokens": 2648,
+     "outputTokens": 1333,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
     },
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "communication"
+     "inputTokens": 1010,
+     "outputTokens": 513,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
     }
    ]
-  },
-  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
-  "fallbackReason": "AI_RATE_LIMITED"
+  }
  }
 }

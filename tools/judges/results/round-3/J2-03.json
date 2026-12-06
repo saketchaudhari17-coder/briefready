@@ -11,28 +11,27 @@
   ]
  },
  "status": 200,
- "ms": 1602,
+ "ms": 6339,
  "check": {
   "fail": [],
-  "warn": [
-   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
-   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
-   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
-  ],
+  "warn": [],
   "pass": [
    "HTTP 200",
-   "quick check confirms nothing",
-   "quick check is labelled"
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "6 questions",
+   "project type creator",
+   "vague \"viral\" flagged"
   ],
-  "skipped": true,
-  "summary": "quick check only (AI unavailable) · 1.6 s"
+  "summary": "2 confirmed · 1 unclear · 5 missing · 6 questions · 6.3 s"
  },
  "result": {
-  "id": "090aabff-d122-4e99-a9d3-6d73dcb06d60",
-  "createdAt": "2026-12-05T15:40:01.950Z",
-  "mode": "rules",
-  "provider": "rules",
-  "model": "rules-only",
+  "id": "2ae685de-38fe-4f3b-b5c0-4321e78ec442",
+  "createdAt": "2026-12-06T08:25:22.636Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
   "originalText": "Collab? We'd love some content for our new sneaker drop, something viral and fun. Can pay in exposure + shoes.",
   "lens": {
    "requested": "auto",
@@ -42,141 +41,156 @@
    "detectedBy": "ai"
   },
   "analysis": {
-   "projectTitle": "Project request",
-   "summary": "",
+   "projectTitle": "Sneaker Drop Sponsorship Content",
+   "summary": "The client requests content for a new sneaker drop, aiming for “something viral and fun” (to be confirmed), offering compensation in exposure and shoes.",
    "requirements": [
     {
      "id": "R1",
-     "category": "feature",
-     "status": "unclear",
-     "claimedStatus": "unclear",
-     "title": "“some” needs a definition",
-     "detail": "The request says “some” without saying what it means in practice.",
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Create content for sneaker drop",
+     "detail": "The request states they would love some content for their new sneaker drop.",
      "evidence": [
       {
-       "quote": "some",
+       "quote": "some content for our new sneaker drop",
        "spans": [
         {
          "start": 18,
-         "end": 22
+         "end": 55
         }
        ]
       }
      ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "How many exactly?",
-     "field": "scope_size",
-     "whyItMatters": "Vague wording is read differently by the client and the builder.",
-     "impact": {
-      "factors": {
-       "functional": 2,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2,
-      "level": "high",
-      "rationale": "Settles scope or schedule."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R2",
-     "category": "feature",
+     "category": "design",
      "status": "unclear",
      "claimedStatus": "unclear",
-     "title": "“viral” needs a definition",
-     "detail": "The request says “viral” without saying what it means in practice.",
+     "title": "Viral and fun style",
+     "detail": "The client wants something viral and fun.",
      "evidence": [
       {
-       "quote": "viral",
+       "quote": "something viral and fun",
        "spans": [
         {
-         "start": 67,
-         "end": 72
+         "start": 57,
+         "end": 80
         }
        ]
       }
      ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What result would count as success for you?",
-     "field": "feature_details",
-     "whyItMatters": "Vague wording is read differently by the client and the builder.",
+     "clarificationNeeded": "Clarify what specific concepts, platforms, or creative styles are expected to achieve the viral and fun goal.",
+     "field": "design_direction",
+     "whyItMatters": "Without a concrete creative direction, the produced content may not align with the brand's expectations.",
      "impact": {
       "factors": {
        "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 1
+       "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 2
       },
-      "score": 1.25,
+      "score": 1.9,
       "level": "medium",
-      "rationale": "Visible rework if guessed wrong."
+      "rationale": "Guessing the wrong creative direction leads to complete content rework."
      },
      "flags": []
     },
     {
      "id": "R3",
      "category": "budget",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Compensation",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Compensation in exposure and shoes",
+     "detail": "The client states they can pay in exposure plus shoes.",
+     "evidence": [
+      {
+       "quote": "exposure + shoes",
+       "spans": [
+        {
+         "start": 93,
+         "end": 109
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Is this paid? If so, what is the fee and when is it paid?",
-     "field": "budget",
-     "whyItMatters": "Free product alone rarely covers the work.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Free product alone rarely covers the work."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R4",
-     "category": "constraint",
+     "category": "deliverable",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Usage rights",
-     "detail": "The request does not say.",
+     "title": "Number and type of deliverables",
+     "detail": "No specific number, type, or length of deliverables has been specified.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Will you use the content only on my account, or also in your ads, and for how long?",
-     "field": "compliance",
-     "whyItMatters": "Ad usage is usually priced separately.",
+     "clarificationNeeded": "Specify how many deliverables are required and what type or length they should be.",
+     "field": "scope_size",
+     "whyItMatters": "The scope of work cannot be estimated or planned without knowing the exact deliverables.",
      "impact": {
       "factors": {
-       "functional": 1,
-       "dependency": 1,
+       "functional": 3,
+       "dependency": 3,
        "rework": 2,
-       "deliveryRisk": 2
+       "deliveryRisk": 3
       },
-      "score": 1.4,
-      "level": "medium",
-      "rationale": "Ad usage is usually priced separately."
+      "score": 2.75,
+      "level": "high",
+      "rationale": "The entire workload depends on knowing the exact number and format of deliverables."
      },
      "flags": []
     },
     {
      "id": "R5",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No deadline or posting date has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the target deadline for content delivery and posting.",
+     "field": "deadline",
+     "whyItMatters": "Without a schedule, it is impossible to plan production milestones or align with the sneaker drop date.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 1.9,
+      "level": "medium",
+      "rationale": "Missing deadlines risk missing the launch window for the sneaker drop."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
      "category": "acceptance",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Approval before posting",
-     "detail": "The request does not say.",
+     "title": "Script or concept approval",
+     "detail": "The request does not state if concepts or scripts require approval before production.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Do you need to approve a script or draft before it goes live?",
+     "clarificationNeeded": "Clarify whether content concepts or drafts need to be approved prior to final production.",
      "field": "acceptance_criteria",
-     "whyItMatters": "Approval steps add time to the schedule.",
+     "whyItMatters": "Lack of an approval process can lead to misaligned content and unexpected revision cycles.",
      "impact": {
       "factors": {
        "functional": 1,
@@ -186,64 +200,131 @@
       },
       "score": 1.4,
       "level": "medium",
-      "rationale": "Approval steps add time to the schedule."
+      "rationale": "Proceeding without approval checkpoints risks major revisions late in the process."
      },
      "flags": []
     },
     {
-     "id": "R6",
-     "category": "timeline",
+     "id": "R7",
+     "category": "client_responsibility",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Deadline",
-     "detail": "The request does not say.",
+     "title": "Product delivery schedule",
+     "detail": "The request does not state when the shoes will be delivered to the creator.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What date do you need this by?",
-     "field": "deadline",
-     "whyItMatters": "The date sets the schedule.",
+     "clarificationNeeded": "Specify when the shoes will be provided so content creation can begin.",
+     "field": "responsibilities",
+     "whyItMatters": "Physical products are needed to create the content, making the delivery schedule a dependency.",
      "impact": {
       "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
+       "functional": 2,
+       "dependency": 3,
+       "rework": 1,
        "deliveryRisk": 2
       },
-      "score": 2.35,
+      "score": 2,
       "level": "high",
-      "rationale": "The date sets the schedule."
+      "rationale": "Content creation cannot start without the product."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Monetary compensation",
+     "detail": "No monetary fee has been specified alongside non-monetary compensation.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify if any monetary compensation applies or if compensation is strictly non-monetary.",
+     "field": "budget",
+     "whyItMatters": "Compensation terms directly impact resource allocation and project agreement.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 0.65,
+      "level": "low",
+      "rationale": "Unclear compensation terms affect project acceptance and formal agreements."
      },
      "flags": []
     }
    ],
    "contradictions": [],
-   "dependencies": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R4",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Creating content for the sneaker drop requires knowing the specific deliverables.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R5",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "The sneaker drop content must be scheduled around a specific project timeline.",
+     "flags": []
+    }
+   ],
    "suspiciousInstructions": []
   },
   "brief": {
    "title": {
-    "value": "Project request",
+    "value": "Sneaker Drop Sponsorship Content",
     "isWorkingTitle": true
    },
-   "overview": "TO BE CONFIRMED",
-   "confirmedRequirements": [],
+   "overview": "The client is looking to create content for a new sneaker drop. Compensation for this project is offered in the form of exposure and shoes.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Create content for sneaker drop",
+     "detail": "The request states they would love some content for their new sneaker drop.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Compensation in exposure and shoes",
+     "detail": "The client states they can pay in exposure plus shoes.",
+     "sourceIds": [
+      "R3"
+     ]
+    }
+   ],
    "sections": [
     {
      "key": "objectives",
      "title": "Project objectives",
-     "items": [],
+     "items": [
+      {
+       "id": "R1",
+       "text": "Create content for sneaker drop",
+       "detail": "The request states they would love some content for their new sneaker drop.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "functional",
      "title": "Functional requirements",
      "items": [],
-     "pending": [
-      "R1",
-      "R2"
-     ],
+     "pending": [],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
@@ -251,7 +332,9 @@
      "key": "design",
      "title": "Design requirements",
      "items": [],
-     "pending": [],
+     "pending": [
+      "R2"
+     ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
@@ -275,20 +358,30 @@
      "key": "deliverables",
      "title": "Deliverables",
      "items": [],
-     "pending": [],
+     "pending": [
+      "R4"
+     ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
     {
      "key": "constraints",
      "title": "Constraints",
-     "items": [],
-     "pending": [
-      "R3",
-      "R4"
+     "items": [
+      {
+       "id": "R3",
+       "text": "Compensation in exposure and shoes",
+       "detail": "The client states they can pay in exposure plus shoes.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
      ],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "pending": [
+      "R8"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "outOfScope",
@@ -303,7 +396,7 @@
      "title": "Timeline",
      "items": [],
      "pending": [
-      "R6"
+      "R5"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -312,7 +405,9 @@
      "key": "clientResponsibilities",
      "title": "Client responsibilities",
      "items": [],
-     "pending": [],
+     "pending": [
+      "R7"
+     ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
@@ -329,7 +424,7 @@
      "title": "Definition of done",
      "items": [],
      "pending": [
-      "R5"
+      "R6"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -337,7 +432,19 @@
    ],
    "unresolvedDecisions": [
     {
-     "id": "R3",
+     "id": "R4",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R2",
+     "kind": "unclear"
+    },
+    {
+     "id": "R5",
      "kind": "missing"
     },
     {
@@ -345,61 +452,91 @@
      "kind": "missing"
     },
     {
-     "id": "R1",
-     "kind": "unclear"
-    },
-    {
-     "id": "R4",
+     "id": "R8",
      "kind": "missing"
-    },
-    {
-     "id": "R5",
-     "kind": "missing"
-    },
-    {
-     "id": "R2",
-     "kind": "unclear"
     }
    ],
-   "assumptions": [],
-   "dependencies": []
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume compensation is strictly limited to exposure and shoes as stated.",
+     "reason": "Needed to clarify payment terms before starting work.",
+     "relatedIds": [
+      "R8"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume a standard content review process where drafts are shared once before final delivery.",
+     "reason": "Needed to estimate the review timeline without explicit approval steps.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R4",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R5",
+     "basis": "inferred"
+    }
+   ]
   },
-  "checklist": [],
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Create content for sneaker drop",
+    "detail": "The request states they would love some content for their new sneaker drop.",
+    "sourceId": "R1",
+    "sourceQuote": "some content for our new sneaker drop",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
   "questions": [
    {
     "id": "Q1",
-    "text": "How many exactly?",
+    "text": "How many deliverables are required, and what type or length should they be?",
     "group": "critical",
     "relatedIds": [
-     "R1"
+     "R4"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q2",
-    "text": "Is this paid? If so, what is the fee and when is it paid?",
+    "text": "When will the shoes be provided so content creation can begin?",
     "group": "critical",
     "relatedIds": [
-     "R3"
+     "R7"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q3",
-    "text": "What date do you need this by?",
+    "text": "What is the target deadline for content delivery and posting?",
     "group": "critical",
     "relatedIds": [
-     "R6"
+     "R5"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q4",
-    "text": "What result would count as success for you?",
-    "group": "functional",
+    "text": "Could you share examples or specific ideas for the viral and fun style you are looking for?",
+    "group": "design_content",
     "relatedIds": [
      "R2"
     ],
@@ -408,27 +545,27 @@
    },
    {
     "id": "Q5",
-    "text": "Will you use the content only on my account, or also in your ads, and for how long?",
+    "text": "Do content concepts or drafts need to be approved prior to final production?",
     "group": "timeline_responsibilities",
     "relatedIds": [
-     "R4"
+     "R6"
     ],
     "priority": "medium",
     "selected": true
    },
    {
     "id": "Q6",
-    "text": "Do you need to approve a script or draft before it goes live?",
+    "text": "Is compensation strictly non-monetary, or is there any monetary compensation included?",
     "group": "timeline_responsibilities",
     "relatedIds": [
-     "R5"
+     "R8"
     ],
-    "priority": "medium",
+    "priority": "low",
     "selected": true
    }
   ],
   "readiness": {
-   "score": 8,
+   "score": 17,
    "band": "not_ready",
    "label": "Not ready",
    "criteria": [
@@ -436,9 +573,9 @@
      "key": "requirementCompleteness",
      "label": "Requirement completeness",
      "weight": 0.3,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 6 open item(s) (impact-weighted 4.8).",
+     "value": 0.33,
+     "contribution": 9.9,
+     "explanation": "2 confirmed vs 6 open item(s) (impact-weighted 4.1).",
      "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
     },
     {
@@ -456,7 +593,7 @@
      "weight": 0.2,
      "value": 0,
      "contribution": 0,
-     "explanation": "0 confirmed vs 2 open deliverable/feature item(s).",
+     "explanation": "0 confirmed vs 1 open deliverable/feature item(s).",
      "method": "Confirmed features/pages/deliverables versus open ones in those categories."
     },
     {
@@ -465,7 +602,7 @@
      "weight": 0.15,
      "value": 0,
      "contribution": 0,
-     "explanation": "Nobody is assigned any responsibility in the request.",
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
      "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
     },
     {
@@ -507,24 +644,24 @@
   "validation": {
    "warnings": [],
    "stats": {
-    "received": 6,
+    "received": 8,
     "duplicatesMerged": 0,
     "downgradedToReview": 0,
     "evidenceRejected": 0,
     "contradictionsFlagged": 0,
     "heldByContradiction": 0,
-    "confirmed": 0,
-    "unclear": 2,
-    "missing": 4,
+    "confirmed": 2,
+    "unclear": 1,
+    "missing": 5,
     "needsReview": 0,
     "contradictions": 0
    }
   },
   "meta": {
-   "durationMs": 2,
+   "durationMs": 6054,
    "timings": {
-    "extractionMs": 1,
-    "communicationMs": 0
+    "extractionMs": 4411,
+    "communicationMs": 1643
    },
    "engine": {
     "promptVersion": "v3",
@@ -538,20 +675,18 @@
    },
    "usage": [
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "extraction"
+     "inputTokens": 2646,
+     "outputTokens": 1635,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
     },
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "communication"
+     "inputTokens": 1030,
+     "outputTokens": 432,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
     }
    ]
-  },
-  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
-  "fallbackReason": "AI_RATE_LIMITED"
+  }
  }
 }

@@ -1,0 +1,682 @@
+{
+ "case": {
+  "label": "Tea packaging",
+  "text": "Need packaging design for our tea range, 4 SKUs, eco-friendly feel, printer specs to follow.",
+  "lens": "designer",
+  "confirm": [
+   "4 SKUs"
+  ],
+  "vagueSoft": [
+   "eco-friendly feel"
+  ]
+ },
+ "status": 200,
+ "ms": 5502,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "project type designer",
+   "\"4 SKUs\" confirmed"
+  ],
+  "summary": "3 confirmed · 1 unclear · 4 missing · 5 questions · 5.5 s"
+ },
+ "result": {
+  "id": "8475a427-b160-4e1a-976d-8d8e81ca7403",
+  "createdAt": "2026-12-06T08:32:21.906Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Need packaging design for our tea range, 4 SKUs, eco-friendly feel, printer specs to follow.",
+  "lens": {
+   "requested": "auto",
+   "id": "designer",
+   "label": "Brand & Graphic Design",
+   "briefTitle": "Brand & design deliverables brief",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Eco-Friendly Tea Packaging Design",
+   "summary": "The client needs packaging design for a tea range consisting of four SKUs with an “eco-friendly feel” (to be confirmed), while printer specifications will be provided later.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Packaging design for tea range",
+     "detail": "Packaging design for our tea range",
+     "evidence": [
+      {
+       "quote": "packaging design for our tea range",
+       "spans": [
+        {
+         "start": 5,
+         "end": 39
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Four SKUs",
+     "detail": "4 SKUs",
+     "evidence": [
+      {
+       "quote": "4 SKUs",
+       "spans": [
+        {
+         "start": 41,
+         "end": 47
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Eco-friendly feel design direction",
+     "detail": "eco-friendly feel",
+     "evidence": [
+      {
+       "quote": "eco-friendly feel",
+       "spans": [
+        {
+         "start": 49,
+         "end": 66
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify specific visual style, colors, and branding elements that convey the eco-friendly feel.",
+     "field": "design_direction",
+     "whyItMatters": "The visual style determines the aesthetic direction and needs to align with the brand before final artwork can be produced.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1.25,
+      "level": "medium",
+      "rationale": "Guessing the wrong visual style for eco-friendly branding will require major rework during the design phase."
+     },
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "client_responsibility",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Printer specs to follow",
+     "detail": "printer specs to follow",
+     "evidence": [
+      {
+       "quote": "printer specs to follow",
+       "spans": [
+        {
+         "start": 68,
+         "end": 91
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "feature",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Deliverable file formats",
+     "detail": "No deliverable file formats have been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether vector files, raster files, or specific design software formats are required.",
+     "field": "feature_details",
+     "whyItMatters": "The designer needs to know which file types to export and deliver for manufacturing and digital use.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 1
+      },
+      "score": 1.35,
+      "level": "medium",
+      "rationale": "Without knowing the required formats, the final files may not be compatible with the printer or client needs."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No deadline has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the target completion date for the packaging designs.",
+     "field": "deadline",
+     "whyItMatters": "A deadline is required to schedule design milestones and printer handover.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
+       "deliveryRisk": 2
+      },
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Without a schedule, it is impossible to plan resource allocation or ensure timely delivery to the printer."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the financial budget allocated for this design project.",
+     "field": "budget",
+     "whyItMatters": "The budget determines the scope of initial concepts and revision rounds that can be offered.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 0,
+       "rework": 0,
+       "deliveryRisk": 1
+      },
+      "score": 0.15,
+      "level": "low",
+      "rationale": "Unspecified budget makes it difficult to align expectations on the depth of work and number of concepts."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Initial concepts and revision rounds",
+     "detail": "No number of initial concepts or revision rounds has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify how many initial design concepts and revision rounds are included in the scope.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Defining revision limits prevents scope creep during the design process.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Unbounded revisions can cause significant delays and cost overruns."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R4",
+     "basis": "explicit",
+     "evidence": [
+      {
+       "quote": "printer specs to follow",
+       "spans": [
+        {
+         "start": 68,
+         "end": 91
+        }
+       ]
+      }
+     ],
+     "explanation": "Final packaging artwork depends on receiving the printer specifications.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Eco-Friendly Tea Packaging Design",
+    "isWorkingTitle": true
+   },
+   "overview": "The project requires packaging design for a tea range consisting of four SKUs. The client will provide the printer specs to follow for the deliverables. As the request only includes a few confirmed items, further details regarding the design, formats, and timeline are needed.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Packaging design for tea range",
+     "detail": "Packaging design for our tea range",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Four SKUs",
+     "detail": "4 SKUs",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Printer specs to follow",
+     "detail": "printer specs to follow",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [],
+     "pending": [
+      "R5"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [
+      "R3"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Packaging design for tea range",
+       "detail": "Packaging design for our tea range",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R2",
+       "text": "Four SKUs",
+       "detail": "4 SKUs",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R7"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R6"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Printer specs to follow",
+       "detail": "printer specs to follow",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R8"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
+    },
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the project includes two initial design options and up to two rounds of revisions.",
+     "reason": "This is needed to estimate the work involved since the number of concepts and revisions was not specified.",
+     "relatedIds": [
+      "R8"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume standard print-ready PDF and vector source files are required for each SKU.",
+     "reason": "This is necessary to plan the final deliverables since specific file formats were not mentioned.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R4",
+     "basis": "explicit"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Packaging design for tea range",
+    "detail": "Packaging design for our tea range",
+    "sourceId": "R1",
+    "sourceQuote": "packaging design for our tea range",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Four SKUs",
+    "detail": "4 SKUs",
+    "sourceId": "R2",
+    "sourceQuote": "4 SKUs",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What is your target completion date for the packaging designs?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What specific file formats do you need for the final designs?",
+    "group": "functional",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "Could you share your preferred visual style, colors, or examples for the eco-friendly look?",
+    "group": "design_content",
+    "relatedIds": [
+     "R3"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "How many initial design concepts and revision rounds should be included?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "What is the financial budget allocated for this project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 53,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.56,
+     "contribution": 16.8,
+     "explanation": "3 confirmed vs 5 open item(s) (impact-weighted 2.4).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 1,
+     "contribution": 15,
+     "explanation": "1 confirmed vs 0 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 8,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 3,
+    "unclear": 1,
+    "missing": 4,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 5192,
+   "timings": {
+    "extractionMs": 3627,
+    "communicationMs": 1564
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2642,
+     "outputTokens": 1538,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 994,
+     "outputTokens": 465,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

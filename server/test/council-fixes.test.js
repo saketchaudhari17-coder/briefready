@@ -224,6 +224,27 @@ test('judges round 2: a confirmed point that is only a vague word becomes Unclea
   assert.ok(out.some((r) => r.status === 'unclear' && r.evidence[0].quote === 'like a Travis Scott'));
 });
 
+test('judges round 3 (J4-10): a confirmed "like Nike" is held as Unclear, then tagged in the overview', async () => {
+  const { addVagueWordGuard } = await import('../src/analysis/completeness.js');
+  const { applyHonesty } = await import('../src/analysis/honesty.js');
+  // "like Nike" is vague only after a word such as "logo", so the quote on its own must not be re-scanned.
+  const text = 'Make me a logo like Nike but for my sports academy. Cheap and quick.';
+  const s = text.indexOf('like Nike');
+  const logo = { ...req('R1', 'confirmed', [], { title: 'Academy logo' }), evidence: [{ quote: 'Make me a logo', spans: [{ start: 0, end: 14 }] }] };
+  const style = { ...req('R2', 'confirmed', [], { title: 'Logo style reference', category: 'design' }), evidence: [{ quote: 'like Nike', spans: [{ start: s, end: s + 9 }] }] };
+  const out = addVagueWordGuard([logo, style], text);
+  assert.equal(style.status, 'unclear', 'the confirmed point that is only "like Nike" becomes Unclear');
+  assert.equal(logo.status, 'confirmed');
+  assert.equal(out.filter((r) => r.evidence.some((e) => e.quote === 'like Nike')).length, 1, 'one point for the phrase, not two');
+  const result = {
+    analysis: { projectTitle: 'Academy logo', summary: '', requirements: out },
+    brief: { title: { value: 'Academy logo' }, overview: 'The design style should be like Nike.', confirmedRequirements: [], sections: [] },
+    checklist: [],
+  };
+  applyHonesty(result);
+  assert.match(result.brief.overview, /“like Nike” \(to be confirmed\)/);
+});
+
 test('round-3 council: K-pop, quick-start, GPay phones, "you will write", two vague words, total + share', async () => {
   const guard = (t) => findVagueTerms(t).filter((v) => v.guard).map((v) => v.quote);
   assert.deepEqual(guard('A K-pop fan page with a quick-start guide.'), []);

@@ -90,7 +90,7 @@ Analyses are rate-limited per user IP: 30 per 10 minutes by default, with a `Ret
 
 ## Privacy, security and human oversight
 
-- **What leaves the browser.** The request text goes to our server and then to Google Gemini, with emails and phone numbers masked first. Masking covers text only: attached images, audio and video are sent to Gemini as they are, so contact details inside them are not masked.
+- **What leaves the browser.** The request text goes to our server and then to Google Gemini, with emails and phone numbers masked first.
 - **No server storage.** The server logs only method, path, status, time and body size. It stores no request text.
 - **Browser storage.** Analyses and history are kept in the browser's local storage. The history panel has "Clear history on this browser".
 - **Headers.** `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`; API responses are `no-store`. There is no Content-Security-Policy yet, because Google sign-in loads Firebase scripts.
@@ -115,7 +115,7 @@ Analyses are rate-limited per user IP: 30 per 10 minutes by default, with a `Ret
   | Question relevance | 50% | 79% |
 
   The test split has not been run yet. Industry-lens results are in [docs/industry-lens.md](docs/industry-lens.md).
-- **Unit and integration tests.** `npm test` runs 81 tests: engine, validation, scope comparison, the council's fixes and the injected site scripts.
+- **Unit and integration tests.** `npm test` runs 82 tests: engine, validation, scope comparison, the council's fixes and the injected site scripts.
 - **Review council and judges.** Five review panels raised 56 findings, and ten tester personas ran 100 real requests per round. The process, findings, verdicts and results are in [docs/review-council.md](docs/review-council.md).
 
 ## Disclosures

@@ -6,7 +6,7 @@
   "code": "INPUT_TOO_SHORT"
  },
  "status": 400,
- "ms": 215,
+ "ms": 303,
  "check": {
   "fail": [],
   "warn": [],

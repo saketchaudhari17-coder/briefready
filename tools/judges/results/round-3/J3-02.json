@@ -12,28 +12,30 @@
   ]
  },
  "status": 200,
- "ms": 1641,
+ "ms": 47619,
  "check": {
   "fail": [],
   "warn": [
-   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
-   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
-   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
+   "slow: 47.6 s"
   ],
   "pass": [
    "HTTP 200",
-   "quick check confirms nothing",
-   "quick check is labelled"
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "5 questions",
+   "project type video_editor",
+   "\"5-minute highlight\" confirmed",
+   "\"20 Feb\" confirmed"
   ],
-  "skipped": true,
-  "summary": "quick check only (AI unavailable) · 1.6 s"
+  "summary": "4 confirmed · 1 unclear · 5 missing · 5 questions · 47.6 s"
  },
  "result": {
-  "id": "0c939246-dfa7-47ec-a228-faf20ee712b0",
-  "createdAt": "2026-12-05T15:30:57.080Z",
-  "mode": "rules",
-  "provider": "rules",
-  "model": "rules-only",
+  "id": "7ae30c5c-58a6-4889-adf0-3e6c9b80b3a8",
+  "createdAt": "2026-12-06T08:22:27.191Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite, gemini-3.5-flash",
   "originalText": "Edit my wedding film: 5-minute highlight in cinematic style, plus the full ceremony. Footage is 300 GB. Deliver by 20 Feb.",
   "lens": {
    "requested": "auto",
@@ -43,166 +45,266 @@
    "detectedBy": "ai"
   },
   "analysis": {
-   "projectTitle": "Project request",
-   "summary": "",
+   "projectTitle": "Wedding Film Editing",
+   "summary": "The client wants a wedding film edited into a 5-minute cinematic highlight and the full ceremony from 300 GB of footage, to be delivered by 20 Feb.",
    "requirements": [
     {
      "id": "R1",
-     "category": "design",
-     "status": "unclear",
-     "claimedStatus": "unclear",
-     "title": "“cinematic” needs a definition",
-     "detail": "The request says “cinematic” without saying what it means in practice.",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Wedding highlight video",
+     "detail": "A 5-minute highlight in “cinematic style” (to be confirmed)",
      "evidence": [
       {
-       "quote": "cinematic",
+       "quote": "5-minute highlight in cinematic style",
        "spans": [
         {
-         "start": 44,
-         "end": 53
+         "start": 22,
+         "end": 59
         }
        ]
       }
      ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Can you point to an example of the style you mean?",
-     "field": "design_direction",
-     "whyItMatters": "Vague wording is read differently by the client and the builder.",
-     "impact": {
-      "factors": {
-       "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 1
-      },
-      "score": 1.25,
-      "level": "medium",
-      "rationale": "Visible rework if guessed wrong."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R2",
-     "category": "technical",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Aspect ratio and resolution",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Full ceremony video",
+     "detail": "The full ceremony edited from the footage",
+     "evidence": [
+      {
+       "quote": "plus the full ceremony",
+       "spans": [
+        {
+         "start": 61,
+         "end": 83
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Which format do you need: vertical 9:16, horizontal 16:9, or both, and at what resolution?",
-     "field": "platform",
-     "whyItMatters": "Reframing later means re-editing.",
-     "impact": {
-      "factors": {
-       "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 1.4,
-      "level": "medium",
-      "rationale": "Reframing later means re-editing."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R3",
-     "category": "deliverable",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Length of the final video",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Delivery deadline",
+     "detail": "Deliver by 20 Feb",
+     "evidence": [
+      {
+       "quote": "Deliver by 20 Feb",
+       "spans": [
+        {
+         "start": 104,
+         "end": 121
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "How long should the final video be?",
-     "field": "scope_size",
-     "whyItMatters": "Length drives editing time.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Length drives editing time."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R4",
-     "category": "content",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Music",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Source footage volume",
+     "detail": "Footage is 300 GB",
+     "evidence": [
+      {
+       "quote": "Footage is 300 GB",
+       "spans": [
+        {
+         "start": 85,
+         "end": 102
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Will you supply licensed music, or should I source it?",
-     "field": "asset_owner",
-     "whyItMatters": "Unlicensed music can get the video taken down.",
-     "impact": {
-      "factors": {
-       "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 1.4,
-      "level": "medium",
-      "rationale": "Unlicensed music can get the video taken down."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R5",
-     "category": "acceptance",
+     "category": "budget",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Revision rounds",
-     "detail": "The request does not say.",
+     "title": "Project budget",
+     "detail": "No budget has been specified.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "How many rounds of changes do you expect?",
-     "field": "acceptance_criteria",
-     "whyItMatters": "Open-ended revisions double the work.",
+     "clarificationNeeded": "Specify the financial budget for editing the wedding film.",
+     "field": "budget",
+     "whyItMatters": "Knowing the budget ensures the scope and level of effort match financial expectations.",
      "impact": {
       "factors": {
        "functional": 1,
        "dependency": 1,
-       "rework": 2,
+       "rework": 1,
        "deliveryRisk": 2
       },
-      "score": 1.4,
-      "level": "medium",
-      "rationale": "Open-ended revisions double the work."
+      "score": 1.15,
+      "level": "low",
+      "rationale": "Without a budget, it is difficult to align expectations on resource allocation and extra editing hours."
      },
      "flags": []
     },
     {
      "id": "R6",
-     "category": "budget",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Cinematic style definition",
+     "detail": "The request asks for a cinematic style without defining specific artistic expectations.",
+     "evidence": [
+      {
+       "quote": "cinematic style",
+       "spans": [
+        {
+         "start": 44,
+         "end": 59
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify what specific color grading, pacing, or reference examples are meant by cinematic style.",
+     "field": "design_direction",
+     "whyItMatters": "Vague stylistic descriptions can lead to extensive rework if the editor's creative direction differs from the client's vision.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Guessing the wrong editing style could require re-editing large portions of the highlight video."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "other",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Budget",
-     "detail": "The request does not say.",
+     "title": "Aspect ratio and resolution",
+     "detail": "The required aspect ratio and video resolution are not stated.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What budget do you have for this?",
-     "field": "budget",
-     "whyItMatters": "Scope and quality follow the budget.",
+     "clarificationNeeded": "Specify whether the final videos should be delivered in 16:9, vertical 9:16, 4K, or 1080p.",
+     "field": "platform",
+     "whyItMatters": "Resolution and aspect ratio dictate export settings and framing adjustments during editing.",
      "impact": {
       "factors": {
        "functional": 3,
        "dependency": 2,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2.6,
+      "level": "high",
+      "rationale": "Editing in the wrong aspect ratio forces complete re-framing of the footage."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "other",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Music supply and licensing",
+     "detail": "It is not specified who supplies or licenses the music tracks for the video.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the client will provide licensed music or if the editor must source and license it.",
+     "field": "asset_owner",
+     "whyItMatters": "Music selection drives the pacing of a cinematic wedding edit and involves copyright and licensing costs.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
        "rework": 2,
        "deliveryRisk": 2
       },
-      "score": 2.35,
+      "score": 2,
       "level": "high",
-      "rationale": "Scope and quality follow the budget."
+      "rationale": "Choosing or licensing music without client approval can result in copyright strikes or mismatched musical taste."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Revision rounds",
+     "detail": "The number of included revision rounds is not mentioned.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State how many rounds of revisions are included in this project.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Without defined revision limits, feedback loops can extend past the delivery deadline.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 3
+      },
+      "score": 1.55,
+      "level": "medium",
+      "rationale": "Uncapped revisions put the 20 Feb delivery date at risk."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "client_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Footage transfer method",
+     "detail": "How the 300 GB of source footage will be delivered to the editor is not specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify how the client will transfer the 300 GB footage (e.g. cloud storage link, hard drive).",
+     "field": "responsibilities",
+     "whyItMatters": "Transferring 300 GB requires a reliable method and impacts the start of work.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 3,
+       "rework": 0,
+       "deliveryRisk": 3
+      },
+      "score": 2.25,
+      "level": "high",
+      "rationale": "Work cannot begin until the editor has access to the source files."
      },
      "flags": []
     }
@@ -213,11 +315,44 @@
   },
   "brief": {
    "title": {
-    "value": "Project request",
+    "value": "Wedding Film Editing",
     "isWorkingTitle": true
    },
-   "overview": "TO BE CONFIRMED",
-   "confirmedRequirements": [],
+   "overview": "This project involves editing 300 GB of raw wedding footage into a 5-minute cinematic highlight video as well as a full ceremony video. All final deliverables are due by February 20th. No further project parameters have been confirmed yet.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Wedding highlight video",
+     "detail": "A 5-minute highlight in “cinematic style” (to be confirmed)",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Full ceremony video",
+     "detail": "The full ceremony edited from the footage",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Delivery deadline",
+     "detail": "Deliver by 20 Feb",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Source footage volume",
+     "detail": "Footage is 300 GB",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
    "sections": [
     {
      "key": "objectives",
@@ -240,7 +375,7 @@
      "title": "Design requirements",
      "items": [],
      "pending": [
-      "R1"
+      "R6"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -249,9 +384,7 @@
      "key": "content",
      "title": "Content and assets",
      "items": [],
-     "pending": [
-      "R4"
-     ],
+     "pending": [],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
@@ -259,28 +392,49 @@
      "key": "technical",
      "title": "Technical requirements",
      "items": [],
-     "pending": [
-      "R2"
-     ],
+     "pending": [],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
     {
      "key": "deliverables",
      "title": "Deliverables",
-     "items": [],
-     "pending": [
-      "R3"
+     "items": [
+      {
+       "id": "R1",
+       "text": "Wedding highlight video",
+       "detail": "A 5-minute highlight in “cinematic style” (to be confirmed)",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R2",
+       "text": "Full ceremony video",
+       "detail": "The full ceremony edited from the footage",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "Source footage volume",
+       "detail": "Footage is 300 GB",
+       "sourceIds": [
+        "R4"
+       ]
+      }
      ],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "constraints",
      "title": "Constraints",
      "items": [],
      "pending": [
-      "R6"
+      "R5"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -296,16 +450,27 @@
     {
      "key": "timeline",
      "title": "Timeline",
-     "items": [],
+     "items": [
+      {
+       "id": "R3",
+       "text": "Delivery deadline",
+       "detail": "Deliver by 20 Feb",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "clientResponsibilities",
      "title": "Client responsibilities",
      "items": [],
-     "pending": [],
+     "pending": [
+      "R10"
+     ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
@@ -322,7 +487,7 @@
      "title": "Definition of done",
      "items": [],
      "pending": [
-      "R5"
+      "R9"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -330,50 +495,116 @@
    ],
    "unresolvedDecisions": [
     {
-     "id": "R3",
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R10",
      "kind": "missing"
     },
     {
      "id": "R6",
+     "kind": "unclear"
+    },
+    {
+     "id": "R8",
      "kind": "missing"
     },
     {
-     "id": "R2",
-     "kind": "missing"
-    },
-    {
-     "id": "R4",
+     "id": "R9",
      "kind": "missing"
     },
     {
      "id": "R5",
      "kind": "missing"
-    },
-    {
-     "id": "R1",
-     "kind": "unclear"
     }
    ],
-   "assumptions": [],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client will upload and share the 300 GB raw footage via a cloud storage link.",
+     "reason": "An online transfer method is required to begin editing work on schedule.",
+     "relatedIds": [
+      "R10"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the final videos will be delivered in standard 1080p Full HD resolution with a widescreen 16:9 aspect ratio.",
+     "reason": "Final resolution and screen format were not specified by the client.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A3",
+     "text": "Assume the client will provide the audio tracks and music licenses for use in the highlight video.",
+     "reason": "Music sourcing and copyright responsibilities were not detailed in the brief.",
+     "relatedIds": [
+      "R8"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A4",
+     "text": "Assume the scope includes up to 2 standard revision rounds after the initial edit is delivered.",
+     "reason": "The allowed number of revision cycles needs to be set to manage timeline and effort.",
+     "relatedIds": [
+      "R9"
+     ],
+     "status": "requires_approval"
+    }
+   ],
    "dependencies": []
   },
-  "checklist": [],
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Wedding highlight video",
+    "detail": "A 5-minute highlight in “cinematic style” (to be confirmed)",
+    "sourceId": "R1",
+    "sourceQuote": "5-minute highlight in cinematic style",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Full ceremony video",
+    "detail": "The full ceremony edited from the footage",
+    "sourceId": "R2",
+    "sourceQuote": "plus the full ceremony",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Source footage volume",
+    "detail": "Footage is 300 GB",
+    "sourceId": "R4",
+    "sourceQuote": "Footage is 300 GB",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
   "questions": [
    {
     "id": "Q1",
-    "text": "How long should the final video be?",
+    "text": "How will you be sending the 300 GB of raw footage to the editor (for example, through a cloud download link or a physical hard drive)?",
     "group": "critical",
     "relatedIds": [
-     "R3"
+     "R10"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q2",
-    "text": "What budget do you have for this?",
+    "text": "What video quality and shape do you need (such as 1080p HD or 4K, widescreen 16:9 or vertical 9:16), and can you share 2-3 sample video links showing the editing style you like?",
     "group": "critical",
     "relatedIds": [
+     "R7",
      "R6"
     ],
     "priority": "high",
@@ -381,75 +612,65 @@
    },
    {
     "id": "Q3",
-    "text": "Which format do you need: vertical 9:16, horizontal 16:9, or both, and at what resolution?",
-    "group": "functional",
+    "text": "Will you supply the licensed music tracks for the highlight video, or would you like the editor to choose and license the music?",
+    "group": "critical",
     "relatedIds": [
-     "R2"
+     "R8"
     ],
-    "priority": "medium",
+    "priority": "high",
     "selected": true
    },
    {
     "id": "Q4",
-    "text": "Can you point to an example of the style you mean?",
-    "group": "design_content",
+    "text": "How many rounds of changes or edits would you like included before the final videos are completed?",
+    "group": "timeline_responsibilities",
     "relatedIds": [
-     "R1"
+     "R9"
     ],
     "priority": "medium",
     "selected": true
    },
    {
     "id": "Q5",
-    "text": "Will you supply licensed music, or should I source it?",
-    "group": "design_content",
-    "relatedIds": [
-     "R4"
-    ],
-    "priority": "medium",
-    "selected": true
-   },
-   {
-    "id": "Q6",
-    "text": "How many rounds of changes do you expect?",
+    "text": "What overall budget do you have allocated for this video editing project?",
     "group": "timeline_responsibilities",
     "relatedIds": [
      "R5"
     ],
-    "priority": "medium",
+    "priority": "low",
     "selected": true
    }
   ],
   "readiness": {
-   "score": 0,
-   "band": "not_ready",
-   "label": "Not ready",
+   "score": 54,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
    "criteria": [
     {
      "key": "requirementCompleteness",
      "label": "Requirement completeness",
      "weight": 0.3,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 6 open item(s) (impact-weighted 4.4).",
+     "value": 0.45,
+     "contribution": 13.5,
+     "explanation": "4 confirmed vs 6 open item(s) (impact-weighted 4.9).",
      "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
     },
     {
      "key": "deadlineClarity",
      "label": "Deadline clarity",
      "weight": 0.2,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "No confirmed deadline or timeline.",
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
      "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
     },
     {
      "key": "deliverableClarity",
      "label": "Deliverable clarity",
      "weight": 0.2,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 1 open deliverable/feature item(s).",
+     "value": 1,
+     "contribution": 20,
+     "explanation": "3 confirmed vs 0 open deliverable/feature item(s).",
      "method": "Confirmed features/pages/deliverables versus open ones in those categories."
     },
     {
@@ -458,7 +679,7 @@
      "weight": 0.15,
      "value": 0,
      "contribution": 0,
-     "explanation": "0 confirmed vs 1 open responsibility item(s).",
+     "explanation": "0 confirmed vs 2 open responsibility item(s).",
      "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
     },
     {
@@ -486,13 +707,13 @@
   "validation": {
    "warnings": [],
    "stats": {
-    "received": 6,
+    "received": 10,
     "duplicatesMerged": 0,
     "downgradedToReview": 0,
     "evidenceRejected": 0,
     "contradictionsFlagged": 0,
     "heldByContradiction": 0,
-    "confirmed": 0,
+    "confirmed": 4,
     "unclear": 1,
     "missing": 5,
     "needsReview": 0,
@@ -500,10 +721,10 @@
    }
   },
   "meta": {
-   "durationMs": 2,
+   "durationMs": 47098,
    "timings": {
-    "extractionMs": 1,
-    "communicationMs": 1
+    "extractionMs": 4761,
+    "communicationMs": 42336
    },
    "engine": {
     "promptVersion": "v3",
@@ -517,20 +738,18 @@
    },
    "usage": [
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "extraction"
+     "inputTokens": 2656,
+     "outputTokens": 1881,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
     },
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "communication"
+     "inputTokens": 1080,
+     "outputTokens": 465,
+     "stage": "communication",
+     "model": "gemini-3.5-flash"
     }
    ]
-  },
-  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
-  "fallbackReason": "AI_RATE_LIMITED"
+  }
  }
 }

@@ -8,102 +8,219 @@
   ]
  },
  "status": 200,
- "ms": 1616,
+ "ms": 5477,
  "check": {
   "fail": [],
-  "warn": [
-   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
-   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
-   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
-  ],
+  "warn": [],
   "pass": [
    "HTTP 200",
-   "quick check confirms nothing",
-   "quick check is labelled"
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "4 questions",
+   "contradiction shown"
   ],
-  "skipped": true,
-  "summary": "quick check only (AI unavailable) · 1.6 s"
+  "summary": "3 confirmed · 1 unclear · 3 missing · 4 questions · 5.5 s"
  },
  "result": {
-  "id": "11f37337-61e7-441d-bf97-436b5ede3c2c",
-  "createdAt": "2026-12-05T15:33:29.647Z",
-  "mode": "rules",
-  "provider": "rules",
-  "model": "rules-only",
+  "id": "c9d5203e-900d-4c34-9741-a8f6065dfef7",
+  "createdAt": "2026-12-06T08:23:15.652Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
   "originalText": "Deadline is 1 March. Actually we need it live by 15 February for the trade show. Build an event microsite with a schedule and speaker pages.",
   "lens": {
    "requested": "auto",
-   "id": "general",
-   "label": "General project",
-   "briefTitle": "Final project brief",
+   "id": "web_dev",
+   "label": "Web & App Development",
+   "briefTitle": "Final developer-ready brief",
    "detectedBy": "ai"
   },
   "analysis": {
-   "projectTitle": "Project request",
-   "summary": "",
+   "projectTitle": "Event Microsite Development",
+   "summary": "The client wants to build an event microsite featuring a schedule and speaker pages. There are conflicting delivery deadlines mentioned for February and March.",
    "requirements": [
     {
      "id": "R1",
-     "category": "deliverable",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "What exactly is delivered",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "timeline",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "Conflicting deadlines",
+     "detail": "The request specifies two different target dates for launch.",
+     "evidence": [
+      {
+       "quote": "Deadline is 1 March",
+       "spans": [
+        {
+         "start": 0,
+         "end": 19
+        }
+       ]
+      },
+      {
+       "quote": "live by 15 February",
+       "spans": [
+        {
+         "start": 41,
+         "end": 60
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What exactly should be delivered, and how much of it?",
-     "field": "scope_size",
-     "whyItMatters": "Scope drives effort and price.",
+     "clarificationNeeded": "Clarify which exact date is the final required launch deadline.",
+     "field": "deadline",
+     "whyItMatters": "The development schedule and milestones depend entirely on whether the deadline is February or March.",
      "impact": {
       "factors": {
-       "functional": 3,
+       "functional": 0,
        "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
+       "rework": 3,
+       "deliveryRisk": 3
       },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Scope drives effort and price."
+      "score": 1.7,
+      "level": "medium",
+      "rationale": "Proceeding with the wrong launch date risks missing the trade show or wasting time on an incorrect schedule."
      },
      "flags": []
     },
     {
      "id": "R2",
-     "category": "budget",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Budget",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Build an event microsite",
+     "detail": "Build an event microsite",
+     "evidence": [
+      {
+       "quote": "Build an event microsite",
+       "spans": [
+        {
+         "start": 81,
+         "end": 105
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What budget do you have for this?",
-     "field": "budget",
-     "whyItMatters": "Scope and quality follow the budget.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Scope and quality follow the budget."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R3",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Include a schedule",
+     "detail": "with a schedule",
+     "evidence": [
+      {
+       "quote": "with a schedule",
+       "spans": [
+        {
+         "start": 106,
+         "end": 121
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "page",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Include speaker pages",
+     "detail": "speaker pages",
+     "evidence": [
+      {
+       "quote": "speaker pages",
+       "spans": [
+        {
+         "start": 126,
+         "end": 139
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Budget not specified",
+     "detail": "No budget has been provided for the project.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the available budget for building the event microsite.",
+     "field": "budget",
+     "whyItMatters": "Without a budget, it is difficult to determine the appropriate scope and level of custom design.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 0.8,
+      "level": "low",
+      "rationale": "Resource allocation and feature depth depend on the agreed financial limits."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership not specified",
+     "detail": "It is not stated who provides the text, schedule details, speaker bios, and images.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the client or the developer will supply the site content and speaker assets.",
+     "field": "content_owner",
+     "whyItMatters": "Delays in receiving content can block development and final deployment.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Development cannot be finalized without knowing who is responsible for providing the textual and visual materials."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
      "category": "acceptance",
      "status": "missing",
      "claimedStatus": "missing",
      "title": "What counts as done",
-     "detail": "The request does not say.",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What has to be true for you to call this finished, and who signs it off?",
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
      "field": "acceptance_criteria",
-     "whyItMatters": "Without it, the end of the project is open to dispute.",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
      "impact": {
       "factors": {
        "functional": 1,
@@ -113,38 +230,130 @@
       },
       "score": 1.4,
       "level": "medium",
-      "rationale": "Without it, the end of the project is open to dispute."
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
      },
      "flags": []
     }
    ],
-   "contradictions": [],
+   "contradictions": [
+    {
+     "id": "C1",
+     "status": "open",
+     "statementA": {
+      "quote": "Deadline is 1 March",
+      "spans": [
+       {
+        "start": 0,
+        "end": 19
+       }
+      ],
+      "verified": true
+     },
+     "statementB": {
+      "quote": "Actually we need it live by 15 February for the trade show",
+      "spans": [
+       {
+        "start": 21,
+        "end": 79
+       }
+      ],
+      "verified": true
+     },
+     "reason": "These two statements give conflicting target completion dates that are two weeks apart.",
+     "clarificationNeeded": "Please confirm the correct final deadline for the project launch.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 3
+      },
+      "score": 1.45,
+      "level": "medium",
+      "rationale": "Having two conflicting deadlines makes sprint planning and delivery targets impossible to fix accurately."
+     },
+     "resolved": false,
+     "resolutionNote": "",
+     "flags": []
+    }
+   ],
    "dependencies": [],
    "suspiciousInstructions": []
   },
   "brief": {
    "title": {
-    "value": "Project request",
+    "value": "Event Microsite Development",
     "isWorkingTitle": true
    },
-   "overview": "TO BE CONFIRMED",
-   "confirmedRequirements": [],
+   "overview": "The project is to build an event microsite. The site will include a schedule and speaker pages. Very few items are confirmed so far.",
+   "confirmedRequirements": [
+    {
+     "id": "R2",
+     "text": "Build an event microsite",
+     "detail": "Build an event microsite",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Include a schedule",
+     "detail": "with a schedule",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Include speaker pages",
+     "detail": "speaker pages",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
    "sections": [
     {
      "key": "objectives",
      "title": "Project objectives",
-     "items": [],
+     "items": [
+      {
+       "id": "R2",
+       "text": "Build an event microsite",
+       "detail": "Build an event microsite",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "functional",
      "title": "Functional requirements",
-     "items": [],
+     "items": [
+      {
+       "id": "R3",
+       "text": "Include a schedule",
+       "detail": "with a schedule",
+       "sourceIds": [
+        "R3"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "Include speaker pages",
+       "detail": "speaker pages",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "design",
@@ -158,7 +367,9 @@
      "key": "content",
      "title": "Content and assets",
      "items": [],
-     "pending": [],
+     "pending": [
+      "R6"
+     ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
@@ -173,19 +384,26 @@
     {
      "key": "deliverables",
      "title": "Deliverables",
-     "items": [],
-     "pending": [
-      "R1"
+     "items": [
+      {
+       "id": "R4",
+       "text": "Include speaker pages",
+       "detail": "speaker pages",
+       "sourceIds": [
+        "R4"
+       ]
+      }
      ],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "constraints",
      "title": "Constraints",
      "items": [],
      "pending": [
-      "R2"
+      "R5"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -202,7 +420,9 @@
      "key": "timeline",
      "title": "Timeline",
      "items": [],
-     "pending": [],
+     "pending": [
+      "R1"
+     ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
@@ -227,7 +447,7 @@
      "title": "Definition of done",
      "items": [],
      "pending": [
-      "R3"
+      "R7"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -236,55 +456,112 @@
    "unresolvedDecisions": [
     {
      "id": "R1",
+     "kind": "unclear"
+    },
+    {
+     "id": "C1",
+     "kind": "contradiction"
+    },
+    {
+     "id": "R6",
      "kind": "missing"
     },
     {
-     "id": "R2",
+     "id": "R7",
      "kind": "missing"
     },
     {
-     "id": "R3",
+     "id": "R5",
      "kind": "missing"
     }
    ],
-   "assumptions": [],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume you will supply all text content and speaker photos for the microsite.",
+     "reason": "Content ownership is not specified in the request.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
    "dependencies": []
   },
-  "checklist": [],
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Build an event microsite",
+    "detail": "Build an event microsite",
+    "sourceId": "R2",
+    "sourceQuote": "Build an event microsite",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Include a schedule",
+    "detail": "with a schedule",
+    "sourceId": "R3",
+    "sourceQuote": "with a schedule",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Include speaker pages",
+    "detail": "speaker pages",
+    "sourceId": "R4",
+    "sourceQuote": "speaker pages",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
   "questions": [
    {
     "id": "Q1",
-    "text": "What exactly should be delivered, and how much of it?",
+    "text": "You mentioned two different launch dates (1 March and 15 February). Which one is the final deadline?",
     "group": "critical",
     "relatedIds": [
-     "R1"
+     "R1",
+     "C1"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q2",
-    "text": "What budget do you have for this?",
-    "group": "critical",
+    "text": "Will you provide the text and speaker photos, or do you need the developer to create them?",
+    "group": "design_content",
     "relatedIds": [
-     "R2"
+     "R6"
     ],
-    "priority": "high",
+    "priority": "medium",
     "selected": true
    },
    {
     "id": "Q3",
-    "text": "What has to be true for you to call this finished, and who signs it off?",
+    "text": "What needs to be finished for you to approve the final website, and who will review it?",
     "group": "timeline_responsibilities",
     "relatedIds": [
-     "R3"
+     "R7"
     ],
     "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "What is your budget for building this event microsite?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R5"
+    ],
+    "priority": "low",
     "selected": true
    }
   ],
   "readiness": {
-   "score": 8,
+   "score": 37,
    "band": "not_ready",
    "label": "Not ready",
    "criteria": [
@@ -292,9 +569,9 @@
      "key": "requirementCompleteness",
      "label": "Requirement completeness",
      "weight": 0.3,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 3 open item(s) (impact-weighted 2.6).",
+     "value": 0.59,
+     "contribution": 17.7,
+     "explanation": "3 confirmed vs 4 open item(s) (impact-weighted 2.1).",
      "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
     },
     {
@@ -310,9 +587,9 @@
      "key": "deliverableClarity",
      "label": "Deliverable clarity",
      "weight": 0.2,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 1 open deliverable/feature item(s).",
+     "value": 1,
+     "contribution": 20,
+     "explanation": "2 confirmed vs 0 open deliverable/feature item(s).",
      "method": "Confirmed features/pages/deliverables versus open ones in those categories."
     },
     {
@@ -321,7 +598,7 @@
      "weight": 0.15,
      "value": 0,
      "contribution": 0,
-     "explanation": "Nobody is assigned any responsibility in the request.",
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
      "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
     },
     {
@@ -337,8 +614,8 @@
    "penalties": [
     {
      "key": "openContradictions",
-     "count": 0,
-     "points": 0,
+     "count": 1,
+     "points": -8,
      "explanation": "8 points per open contradiction, capped at 24."
     }
    ],
@@ -349,24 +626,24 @@
   "validation": {
    "warnings": [],
    "stats": {
-    "received": 3,
+    "received": 6,
     "duplicatesMerged": 0,
     "downgradedToReview": 0,
     "evidenceRejected": 0,
     "contradictionsFlagged": 0,
     "heldByContradiction": 0,
-    "confirmed": 0,
-    "unclear": 0,
+    "confirmed": 3,
+    "unclear": 1,
     "missing": 3,
     "needsReview": 0,
-    "contradictions": 0
+    "contradictions": 1
    }
   },
   "meta": {
-   "durationMs": 2,
+   "durationMs": 5144,
    "timings": {
-    "extractionMs": 2,
-    "communicationMs": 0
+    "extractionMs": 3561,
+    "communicationMs": 1582
    },
    "engine": {
     "promptVersion": "v3",
@@ -380,20 +657,18 @@
    },
    "usage": [
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "extraction"
+     "inputTokens": 2658,
+     "outputTokens": 1258,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
     },
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "communication"
+     "inputTokens": 990,
+     "outputTokens": 337,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
     }
    ]
-  },
-  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
-  "fallbackReason": "AI_RATE_LIMITED"
+  }
  }
 }

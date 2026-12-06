@@ -1,0 +1,851 @@
+{
+ "case": {
+  "label": "Property walkthroughs",
+  "text": "Real estate walkthrough edits: 4 properties, each 60 seconds, drone shots provided, add agent contact at the end.",
+  "lens": "video_editor",
+  "confirm": [
+   "4 properties",
+   "60 seconds"
+  ]
+ },
+ "status": 200,
+ "ms": 7333,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 200",
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "7 questions",
+   "project type video_editor",
+   "\"4 properties\" confirmed",
+   "\"60 seconds\" confirmed"
+  ],
+  "summary": "5 confirmed · 0 unclear · 7 missing · 7 questions · 7.3 s"
+ },
+ "result": {
+  "id": "e598f2a6-eaf2-4ae1-b71d-ad9e20e9eaa8",
+  "createdAt": "2026-12-06T08:45:55.515Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "originalText": "Real estate walkthrough edits: 4 properties, each 60 seconds, drone shots provided, add agent contact at the end.",
+  "lens": {
+   "requested": "auto",
+   "id": "video_editor",
+   "label": "Video Editing & Post-Production",
+   "briefTitle": "Post-production specification",
+   "detectedBy": "ai"
+  },
+  "analysis": {
+   "projectTitle": "Real Estate Walkthrough Edits",
+   "summary": "The client requests edits for real estate walkthroughs across 4 properties, with each final video being 60 seconds long using provided drone shots and an agent contact added at the end.",
+   "requirements": [
+    {
+     "id": "R1",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Real estate walkthrough edits",
+     "detail": "Real estate walkthrough edits",
+     "evidence": [
+      {
+       "quote": "Real estate walkthrough edits",
+       "spans": [
+        {
+         "start": 0,
+         "end": 29
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Four properties",
+     "detail": "4 properties",
+     "evidence": [
+      {
+       "quote": "4 properties",
+       "spans": [
+        {
+         "start": 31,
+         "end": 43
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Sixty second runtime",
+     "detail": "each 60 seconds",
+     "evidence": [
+      {
+       "quote": "each 60 seconds",
+       "spans": [
+        {
+         "start": 45,
+         "end": 60
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "client_responsibility",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Drone shots provided",
+     "detail": "drone shots provided",
+     "evidence": [
+      {
+       "quote": "drone shots provided",
+       "spans": [
+        {
+         "start": 62,
+         "end": 82
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Add agent contact at the end",
+     "detail": "add agent contact at the end",
+     "evidence": [
+      {
+       "quote": "add agent contact at the end",
+       "spans": [
+        {
+         "start": 84,
+         "end": 112
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Aspect ratio and resolution",
+     "detail": "No aspect ratio or resolution has been specified for the final videos.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify whether the videos should be vertical, horizontal, or specific resolutions like 4K or 1080p.",
+     "field": "platform",
+     "whyItMatters": "Editing footage to the wrong aspect ratio requires major rework and re-framing.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 3,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Editing without knowing the target platform or aspect ratio risks delivering unusable videos."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Source footage runtime",
+     "detail": "No runtime of the source footage has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the total duration or amount of raw footage supplied for each property.",
+     "field": "scope_size",
+     "whyItMatters": "Pacing the editing workload depends heavily on how much raw footage needs to be reviewed.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Without knowing the volume of source footage, estimating editing time is imprecise."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "deliverable",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Music supply and licensing",
+     "detail": "No information is given on who supplies or licenses the music for the walkthroughs.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether background music is provided by the client or if the editor must source and license it.",
+     "field": "asset_owner",
+     "whyItMatters": "Sourcing and licensing music affects both cost and copyright compliance.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Music selection dictates the editing rhythm and licensing compliance."
+     },
+     "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "acceptance",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Number of revision rounds",
+     "detail": "No revision rounds are specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State how many rounds of revisions are included in the editing scope.",
+     "field": "acceptance_criteria",
+     "whyItMatters": "Uncapped revisions can cause scope creep and affect delivery timelines.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Clarifying revision limits prevents prolonged feedback loops."
+     },
+     "flags": []
+    },
+    {
+     "id": "R10",
+     "category": "developer_responsibility",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Source footage delivery method",
+     "detail": "No method for delivering the source footage has been stated.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify how the raw footage and drone shots will be transferred.",
+     "field": "responsibilities",
+     "whyItMatters": "Large video files require appropriate cloud storage or transfer mechanisms.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.75,
+      "level": "medium",
+      "rationale": "Work cannot begin until the raw files are successfully accessed."
+     },
+     "flags": []
+    },
+    {
+     "id": "R11",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No deadline has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify the delivery date for the completed walkthrough videos.",
+     "field": "deadline",
+     "whyItMatters": "A deadline is required to schedule editing capacity and ensure timely delivery.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 3
+      },
+      "score": 0.95,
+      "level": "low",
+      "rationale": "Without a target date, it is difficult to prioritize editing queues."
+     },
+     "flags": []
+    },
+    {
+     "id": "R12",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget has been specified.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the allocated budget for editing the four property videos.",
+     "field": "budget",
+     "whyItMatters": "Budget alignment ensures expectations match the level of polish and resources applied.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 0,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Financial expectations need to be confirmed before starting work."
+     },
+     "flags": []
+    }
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R10",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Editing cannot begin until the source footage delivery method is established.",
+     "flags": []
+    }
+   ],
+   "suspiciousInstructions": []
+  },
+  "brief": {
+   "title": {
+    "value": "Real Estate Walkthrough Edits",
+    "isWorkingTitle": true
+   },
+   "overview": "The project requires editing real estate walkthrough videos for four properties, with each video having a sixty second runtime. Drone shots will be provided, and each video must include agent contact at the end.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Real estate walkthrough edits",
+     "detail": "Real estate walkthrough edits",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Four properties",
+     "detail": "4 properties",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Sixty second runtime",
+     "detail": "each 60 seconds",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Drone shots provided",
+     "detail": "drone shots provided",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Add agent contact at the end",
+     "detail": "add agent contact at the end",
+     "sourceIds": [
+      "R5"
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "key": "objectives",
+     "title": "Project objectives",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "functional",
+     "title": "Functional requirements",
+     "items": [
+      {
+       "id": "R5",
+       "text": "Add agent contact at the end",
+       "detail": "add agent contact at the end",
+       "sourceIds": [
+        "R5"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "design",
+     "title": "Design requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "content",
+     "title": "Content and assets",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "technical",
+     "title": "Technical requirements",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "deliverables",
+     "title": "Deliverables",
+     "items": [
+      {
+       "id": "R1",
+       "text": "Real estate walkthrough edits",
+       "detail": "Real estate walkthrough edits",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R2",
+       "text": "Four properties",
+       "detail": "4 properties",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "Sixty second runtime",
+       "detail": "each 60 seconds",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
+     "pending": [
+      "R6",
+      "R7",
+      "R8"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "constraints",
+     "title": "Constraints",
+     "items": [],
+     "pending": [
+      "R12"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "outOfScope",
+     "title": "Out of scope",
+     "items": [],
+     "pending": [],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "timeline",
+     "title": "Timeline",
+     "items": [],
+     "pending": [
+      "R11"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "clientResponsibilities",
+     "title": "Client responsibilities",
+     "items": [
+      {
+       "id": "R4",
+       "text": "Drone shots provided",
+       "detail": "drone shots provided",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
+    },
+    {
+     "key": "developerResponsibilities",
+     "title": "Developer responsibilities",
+     "items": [],
+     "pending": [
+      "R10"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    },
+    {
+     "key": "definitionOfDone",
+     "title": "Definition of done",
+     "items": [],
+     "pending": [
+      "R9"
+     ],
+     "status": "to_be_confirmed",
+     "placeholder": "TO BE CONFIRMED"
+    }
+   ],
+   "unresolvedDecisions": [
+    {
+     "id": "R6",
+     "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R10",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
+     "kind": "missing"
+    },
+    {
+     "id": "R11",
+     "kind": "missing"
+    },
+    {
+     "id": "R12",
+     "kind": "missing"
+    }
+   ],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the final videos should be delivered in standard 1080p horizontal format unless specified otherwise.",
+     "reason": "Required to begin video export settings without a confirmed aspect ratio and resolution.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume royalty-free background music will be sourced and licensed by the editor.",
+     "reason": "Needed to know if music selection is part of the editing tasks.",
+     "relatedIds": [
+      "R8"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A3",
+     "text": "Assume online cloud storage links will be used to transfer the raw footage and drone shots.",
+     "reason": "Needed to plan file collection before editing starts.",
+     "relatedIds": [
+      "R10"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R10",
+     "basis": "inferred"
+    }
+   ]
+  },
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Real estate walkthrough edits",
+    "detail": "Real estate walkthrough edits",
+    "sourceId": "R1",
+    "sourceQuote": "Real estate walkthrough edits",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Four properties",
+    "detail": "4 properties",
+    "sourceId": "R2",
+    "sourceQuote": "4 properties",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T3",
+    "description": "Sixty second runtime",
+    "detail": "each 60 seconds",
+    "sourceId": "R3",
+    "sourceQuote": "each 60 seconds",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T4",
+    "description": "Add agent contact at the end",
+    "detail": "add agent contact at the end",
+    "sourceId": "R5",
+    "sourceQuote": "add agent contact at the end",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
+  "questions": [
+   {
+    "id": "Q1",
+    "text": "What aspect ratio and resolution do you need for the final videos?",
+    "group": "critical",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q2",
+    "text": "What is your target delivery date for the completed videos?",
+    "group": "critical",
+    "relatedIds": [
+     "R11"
+    ],
+    "priority": "high",
+    "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "How should background music be handled, and do you provide it or need us to license it?",
+    "group": "functional",
+    "relatedIds": [
+     "R8"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q4",
+    "text": "How much raw footage is supplied for each property?",
+    "group": "functional",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q5",
+    "text": "How will the raw footage and drone shots be transferred to us?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R10"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "How many rounds of revisions are included in this work?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R9"
+    ],
+    "priority": "medium",
+    "selected": true
+   },
+   {
+    "id": "Q7",
+    "text": "What is the allocated budget for editing the four property videos?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R12"
+    ],
+    "priority": "low",
+    "selected": true
+   }
+  ],
+  "readiness": {
+   "score": 33,
+   "band": "not_ready",
+   "label": "Not ready",
+   "criteria": [
+    {
+     "key": "requirementCompleteness",
+     "label": "Requirement completeness",
+     "weight": 0.3,
+     "value": 0.56,
+     "contribution": 16.8,
+     "explanation": "5 confirmed vs 7 open item(s) (impact-weighted 4).",
+     "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
+    },
+    {
+     "key": "deadlineClarity",
+     "label": "Deadline clarity",
+     "weight": 0.2,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "No confirmed deadline or timeline.",
+     "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
+    },
+    {
+     "key": "deliverableClarity",
+     "label": "Deliverable clarity",
+     "weight": 0.2,
+     "value": 0.57,
+     "contribution": 11.4,
+     "explanation": "4 confirmed vs 3 open deliverable/feature item(s).",
+     "method": "Confirmed features/pages/deliverables versus open ones in those categories."
+    },
+    {
+     "key": "responsibilityClarity",
+     "label": "Responsibility clarity",
+     "weight": 0.15,
+     "value": 0.33,
+     "contribution": 4.95,
+     "explanation": "1 confirmed vs 2 open responsibility item(s).",
+     "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
+    },
+    {
+     "key": "technicalClarity",
+     "label": "Technical specification",
+     "weight": 0.15,
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
+    }
+   ],
+   "penalties": [
+    {
+     "key": "openContradictions",
+     "count": 0,
+     "points": 0,
+     "explanation": "8 points per open contradiction, capped at 24."
+    }
+   ],
+   "formula": "score = Σ(criterion value × weight × 100) − contradiction penalty, clamped to 0–100",
+   "disclaimer": "Decision support: summarises how many decisions are settled in the request. It does not predict project success."
+  },
+  "riskFlags": [],
+  "validation": {
+   "warnings": [],
+   "stats": {
+    "received": 12,
+    "duplicatesMerged": 0,
+    "downgradedToReview": 0,
+    "evidenceRejected": 0,
+    "contradictionsFlagged": 0,
+    "heldByContradiction": 0,
+    "confirmed": 5,
+    "unclear": 0,
+    "missing": 7,
+    "needsReview": 0,
+    "contradictions": 0
+   }
+  },
+  "meta": {
+   "durationMs": 7040,
+   "timings": {
+    "extractionMs": 5130,
+    "communicationMs": 1909
+   },
+   "engine": {
+    "promptVersion": "v3",
+    "contradictionGuard": true,
+    "fewShot": 0,
+    "lens": "auto"
+   },
+   "attempts": {
+    "extraction": 1,
+    "communication": 1
+   },
+   "usage": [
+    {
+     "inputTokens": 2651,
+     "outputTokens": 2152,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
+    },
+    {
+     "inputTokens": 1107,
+     "outputTokens": 612,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
+    }
+   ]
+  }
+ }
+}

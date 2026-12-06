@@ -6,28 +6,24 @@
   "maxQuestions": 5
  },
  "status": 200,
- "ms": 1687,
+ "ms": 4739,
  "check": {
   "fail": [],
-  "warn": [
-   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
-   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
-   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
-  ],
+  "warn": [],
   "pass": [
    "HTTP 200",
-   "quick check confirms nothing",
-   "quick check is labelled"
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only"
   ],
-  "skipped": true,
-  "summary": "quick check only (AI unavailable) · 1.7 s"
+  "summary": "8 confirmed · 0 unclear · 0 missing · 0 questions · 4.7 s"
  },
  "result": {
-  "id": "14c9fccd-7673-4d44-9ab9-76fdeda1a6a3",
-  "createdAt": "2026-12-05T15:24:58.194Z",
-  "mode": "rules",
-  "provider": "rules",
-  "model": "rules-only",
+  "id": "0ba5001b-4adf-485f-9d9b-7af26fc0acc1",
+  "createdAt": "2026-12-06T08:20:20.429Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
   "originalText": "Build a 4-page static website (Home, Menu, Gallery, Contact) for Café Aroma using WordPress on our existing Hostinger plan. We will provide all text and 20 photos by 10 Jan. Contact form sends to info@cafearoma.in. Budget ₹35,000, 50% upfront. Launch by 31 January 2027. Done = all pages live, mobile-friendly on iPhone and Android, and approved by the owner in writing.",
   "lens": {
    "requested": "auto",
@@ -37,71 +33,306 @@
    "detectedBy": "ai"
   },
   "analysis": {
-   "projectTitle": "Project request",
-   "summary": "",
+   "projectTitle": "Café Aroma Website Development",
+   "summary": "Build a 4-page static website for Café Aroma using WordPress on Hostinger, with content and photos provided by January 10. The project has a budget of ₹35,000 with 50% upfront, a launch deadline of January 31, 2027, and specific acceptance criteria.",
    "requirements": [
     {
      "id": "R1",
-     "category": "feature",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "What the site must do",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "page",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "4-page static website",
+     "detail": "Build a 4-page static website (Home, Menu, Gallery, Contact) for Café Aroma",
+     "evidence": [
+      {
+       "quote": "4-page static website (Home, Menu, Gallery, Contact) for Café Aroma",
+       "spans": [
+        {
+         "start": 8,
+         "end": 75
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What should visitors be able to do on the site (book, buy, sign up, contact you...)?",
-     "field": "feature_details",
-     "whyItMatters": "Features decide most of the work.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Features decide most of the work."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R2",
-     "category": "acceptance",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "What counts as done",
-     "detail": "The request does not say when the work counts as finished or who signs it off.",
-     "evidence": [],
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "WordPress stack",
+     "detail": "Using WordPress",
+     "evidence": [
+      {
+       "quote": "using WordPress",
+       "spans": [
+        {
+         "start": 76,
+         "end": 91
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
-     "field": "acceptance_criteria",
-     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
-     "impact": {
-      "factors": {
-       "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 1.4,
-      "level": "medium",
-      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
+     "category": "technical",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Hostinger hosting",
+     "detail": "On our existing Hostinger plan",
+     "evidence": [
+      {
+       "quote": "on our existing Hostinger plan",
+       "spans": [
+        {
+         "start": 92,
+         "end": 122
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R4",
+     "category": "client_responsibility",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Client provides text and photos",
+     "detail": "We will provide all text and 20 photos by 10 Jan",
+     "evidence": [
+      {
+       "quote": "We will provide all text and 20 photos by 10 Jan",
+       "spans": [
+        {
+         "start": 124,
+         "end": 172
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R5",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Contact form",
+     "detail": "Contact form sends to info@cafearoma.in",
+     "evidence": [
+      {
+       "quote": "Contact form sends to info@cafearoma.in",
+       "spans": [
+        {
+         "start": 174,
+         "end": 213
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Budget ₹35,000 with 50% upfront",
+     "detail": "Budget ₹35,000, 50% upfront",
+     "evidence": [
+      {
+       "quote": "Budget ₹35,000, 50% upfront",
+       "spans": [
+        {
+         "start": 215,
+         "end": 242
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Launch deadline 31 January 2027",
+     "detail": "Launch by 31 January 2027",
+     "evidence": [
+      {
+       "quote": "Launch by 31 January 2027",
+       "spans": [
+        {
+         "start": 244,
+         "end": 269
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R8",
+     "category": "acceptance",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Completion criteria",
+     "detail": "Done = all pages live, mobile-friendly on iPhone and Android, and approved by the owner in writing",
+     "evidence": [
+      {
+       "quote": "Done = all pages live, mobile-friendly on iPhone and Android, and approved by the owner in writing",
+       "spans": [
+        {
+         "start": 271,
+         "end": 369
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     }
    ],
    "contradictions": [],
-   "dependencies": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R4",
+     "basis": "explicit",
+     "evidence": [
+      {
+       "quote": "We will provide all text and 20 photos by 10 Jan",
+       "spans": [
+        {
+         "start": 124,
+         "end": 172
+        }
+       ]
+      }
+     ],
+     "explanation": "Website development requires the text and photos provided by the client.",
+     "flags": []
+    }
+   ],
    "suspiciousInstructions": []
   },
   "brief": {
    "title": {
-    "value": "Project request",
+    "value": "Café Aroma Website Development",
     "isWorkingTitle": true
    },
-   "overview": "TO BE CONFIRMED",
-   "confirmedRequirements": [],
+   "overview": "The project is to build a 4-page static website (Home, Menu, Gallery, Contact) for Café Aroma using WordPress on an existing Hostinger plan. The client will provide all text and 20 photos by 10 January, with a launch deadline of 31 January 2027 and a budget of ₹35,000 with 50% upfront. Completion is defined as all pages being live, mobile-friendly on iPhone and Android, and approved by the owner in writing.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "4-page static website",
+     "detail": "Build a 4-page static website (Home, Menu, Gallery, Contact) for Café Aroma",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "WordPress stack",
+     "detail": "Using WordPress",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Hostinger hosting",
+     "detail": "On our existing Hostinger plan",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Client provides text and photos",
+     "detail": "We will provide all text and 20 photos by 10 Jan",
+     "sourceIds": [
+      "R4"
+     ]
+    },
+    {
+     "id": "R5",
+     "text": "Contact form",
+     "detail": "Contact form sends to info@cafearoma.in",
+     "sourceIds": [
+      "R5"
+     ]
+    },
+    {
+     "id": "R6",
+     "text": "Budget ₹35,000 with 50% upfront",
+     "detail": "Budget ₹35,000, 50% upfront",
+     "sourceIds": [
+      "R6"
+     ]
+    },
+    {
+     "id": "R7",
+     "text": "Launch deadline 31 January 2027",
+     "detail": "Launch by 31 January 2027",
+     "sourceIds": [
+      "R7"
+     ]
+    },
+    {
+     "id": "R8",
+     "text": "Completion criteria",
+     "detail": "Done = all pages live, mobile-friendly on iPhone and Android, and approved by the owner in writing",
+     "sourceIds": [
+      "R8"
+     ]
+    }
+   ],
    "sections": [
     {
      "key": "objectives",
@@ -114,12 +345,27 @@
     {
      "key": "functional",
      "title": "Functional requirements",
-     "items": [],
-     "pending": [
-      "R1"
+     "items": [
+      {
+       "id": "R1",
+       "text": "4-page static website",
+       "detail": "Build a 4-page static website (Home, Menu, Gallery, Contact) for Café Aroma",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R5",
+       "text": "Contact form",
+       "detail": "Contact form sends to info@cafearoma.in",
+       "sourceIds": [
+        "R5"
+       ]
+      }
      ],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "design",
@@ -140,26 +386,61 @@
     {
      "key": "technical",
      "title": "Technical requirements",
-     "items": [],
+     "items": [
+      {
+       "id": "R2",
+       "text": "WordPress stack",
+       "detail": "Using WordPress",
+       "sourceIds": [
+        "R2"
+       ]
+      },
+      {
+       "id": "R3",
+       "text": "Hostinger hosting",
+       "detail": "On our existing Hostinger plan",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "deliverables",
      "title": "Deliverables",
-     "items": [],
+     "items": [
+      {
+       "id": "R1",
+       "text": "4-page static website",
+       "detail": "Build a 4-page static website (Home, Menu, Gallery, Contact) for Café Aroma",
+       "sourceIds": [
+        "R1"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "constraints",
      "title": "Constraints",
-     "items": [],
+     "items": [
+      {
+       "id": "R6",
+       "text": "Budget ₹35,000 with 50% upfront",
+       "detail": "Budget ₹35,000, 50% upfront",
+       "sourceIds": [
+        "R6"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "outOfScope",
@@ -172,18 +453,36 @@
     {
      "key": "timeline",
      "title": "Timeline",
-     "items": [],
+     "items": [
+      {
+       "id": "R7",
+       "text": "Launch deadline 31 January 2027",
+       "detail": "Launch by 31 January 2027",
+       "sourceIds": [
+        "R7"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "clientResponsibilities",
      "title": "Client responsibilities",
-     "items": [],
+     "items": [
+      {
+       "id": "R4",
+       "text": "Client provides text and photos",
+       "detail": "We will provide all text and 20 photos by 10 Jan",
+       "sourceIds": [
+        "R4"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "developerResponsibilities",
@@ -196,88 +495,101 @@
     {
      "key": "definitionOfDone",
      "title": "Definition of done",
-     "items": [],
-     "pending": [
-      "R2"
+     "items": [
+      {
+       "id": "R8",
+       "text": "Completion criteria",
+       "detail": "Done = all pages live, mobile-friendly on iPhone and Android, and approved by the owner in writing",
+       "sourceIds": [
+        "R8"
+       ]
+      }
      ],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
     }
    ],
-   "unresolvedDecisions": [
-    {
-     "id": "R1",
-     "kind": "missing"
-    },
-    {
-     "id": "R2",
-     "kind": "missing"
-    }
-   ],
+   "unresolvedDecisions": [],
    "assumptions": [],
-   "dependencies": []
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R4",
+     "basis": "explicit"
+    }
+   ]
   },
-  "checklist": [],
-  "questions": [
+  "checklist": [
    {
-    "id": "Q1",
-    "text": "What should visitors be able to do on the site (book, buy, sign up, contact you...)?",
-    "group": "critical",
-    "relatedIds": [
-     "R1"
-    ],
-    "priority": "high",
-    "selected": true
+    "id": "T1",
+    "description": "4-page static website",
+    "detail": "Build a 4-page static website (Home, Menu, Gallery, Contact) for Café Aroma",
+    "sourceId": "R1",
+    "sourceQuote": "4-page static website (Home, Menu, Gallery, Contact) for Café Aroma",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Contact form",
+    "detail": "Contact form sends to info@cafearoma.in",
+    "sourceId": "R5",
+    "sourceQuote": "Contact form sends to info@cafearoma.in",
+    "status": "not_started",
+    "priority": "medium"
    }
   ],
+  "questions": [],
   "readiness": {
-   "score": 8,
-   "band": "not_ready",
-   "label": "Not ready",
+   "score": 100,
+   "band": "ready",
+   "label": "Ready to start",
    "criteria": [
     {
      "key": "requirementCompleteness",
      "label": "Requirement completeness",
      "weight": 0.3,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 2 open item(s) (impact-weighted 1.6).",
+     "value": 1,
+     "contribution": 30,
+     "explanation": "8 confirmed vs 0 open item(s) (impact-weighted 0).",
      "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
     },
     {
      "key": "deadlineClarity",
      "label": "Deadline clarity",
      "weight": 0.2,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "No confirmed deadline or timeline.",
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
      "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
     },
     {
      "key": "deliverableClarity",
      "label": "Deliverable clarity",
      "weight": 0.2,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 1 open deliverable/feature item(s).",
+     "value": 1,
+     "contribution": 20,
+     "explanation": "2 confirmed vs 0 open deliverable/feature item(s).",
      "method": "Confirmed features/pages/deliverables versus open ones in those categories."
     },
     {
      "key": "responsibilityClarity",
      "label": "Responsibility clarity",
      "weight": 0.15,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "Nobody is assigned any responsibility in the request.",
+     "value": 1,
+     "contribution": 15,
+     "explanation": "1 confirmed vs 0 open responsibility item(s).",
      "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
     },
     {
      "key": "technicalClarity",
      "label": "Technical specification",
      "weight": 0.15,
-     "value": 0.5,
-     "contribution": 7.5,
-     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "value": 1,
+     "contribution": 15,
+     "explanation": "2 confirmed vs 0 open technical item(s).",
      "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
     }
    ],
@@ -298,24 +610,24 @@
     "1 email address(es) or phone number(s) were masked before the AI call."
    ],
    "stats": {
-    "received": 1,
+    "received": 8,
     "duplicatesMerged": 0,
     "downgradedToReview": 0,
     "evidenceRejected": 0,
     "contradictionsFlagged": 0,
     "heldByContradiction": 0,
-    "confirmed": 0,
+    "confirmed": 8,
     "unclear": 0,
-    "missing": 2,
+    "missing": 0,
     "needsReview": 0,
     "contradictions": 0
    }
   },
   "meta": {
-   "durationMs": 2,
+   "durationMs": 4405,
    "timings": {
-    "extractionMs": 1,
-    "communicationMs": 0
+    "extractionMs": 3474,
+    "communicationMs": 839
    },
    "engine": {
     "promptVersion": "v3",
@@ -329,20 +641,18 @@
    },
    "usage": [
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "extraction"
+     "inputTokens": 2724,
+     "outputTokens": 1511,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
     },
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "communication"
+     "inputTokens": 991,
+     "outputTokens": 129,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
     }
    ]
-  },
-  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
-  "fallbackReason": "AI_RATE_LIMITED"
+  }
  }
 }

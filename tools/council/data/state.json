@@ -1,6 +1,6 @@
 {
-  "round": 5,
-  "phase": 6,
+  "round": 6,
+  "phase": 7,
   "phases": [
     "Capture the site",
     "Panels review",
@@ -1250,6 +1250,51 @@
       "t": "2026-12-05T15:49:14.319Z",
       "who": "Clerk",
       "text": "R5-T1: fixed (el() accepts null attributes; card now placed inside the stage header so it lines up with the stage text; regression test in site-scripts.test.js)"
+    },
+    {
+      "t": "2026-12-06T08:17:55.816Z",
+      "who": "Clerk",
+      "text": "Phase: Re-test"
+    },
+    {
+      "t": "2026-12-06T08:17:55.918Z",
+      "who": "Clerk",
+      "text": "Judges round 3 restarted on the live engine after the quota reset: 100 runs, 21 s apart. The partial attempt is kept in round-3-partial."
+    },
+    {
+      "t": "2026-12-06T08:55:51.083Z",
+      "who": "Clerk",
+      "text": "Round 6 opened"
+    },
+    {
+      "t": "2026-12-06T08:55:51.243Z",
+      "who": "Clerk",
+      "text": "R6-J1: verified (fixed in completeness.js, test added, 3/3 live re-runs clean)"
+    },
+    {
+      "t": "2026-12-06T08:55:51.404Z",
+      "who": "Clerk",
+      "text": "R6-J2: rejected (output correct; check stricter than the product needs)"
+    },
+    {
+      "t": "2026-12-06T08:55:51.562Z",
+      "who": "Clerk",
+      "text": "R6-J3: accepted (deferred: prompt change needs an eval re-run)"
+    },
+    {
+      "t": "2026-12-06T08:55:51.724Z",
+      "who": "Clerk",
+      "text": "R6-J4: accepted (deferred: small question-coverage gap)"
+    },
+    {
+      "t": "2026-12-06T08:55:51.811Z",
+      "who": "Clerk",
+      "text": "Judges round 3: 100 runs on the live engine (93 analyses, 7 input-limit checks). 99 passed, 1 failed (J6-08, check too strict). 5 warnings. One real problem found and fixed (R6-J1)."
+    },
+    {
+      "t": "2026-12-06T08:55:51.885Z",
+      "who": "Clerk",
+      "text": "Phase: Sign-off"
     }
   ],
   "findings": [
@@ -1495,6 +1540,34 @@
       "severity": "high",
       "title": "Terms to agree card did not render",
       "detail": "council-fixes.js el(tag, null, text): a default parameter does not replace null, so Object.entries(null) threw and the card was never placed. Found while capturing screenshots for the report."
+    },
+    {
+      "id": "R6-J1",
+      "panel": "judges",
+      "severity": "medium",
+      "title": "\"like Nike\" stated as settled in the brief overview",
+      "detail": "J4-10: the AI confirmed \"like Nike\" as the style reference and the vague-word guard added a second, Unclear point for the same words. The guard decides whether a confirmed point is only the vague word by re-scanning its quote on its own, but \"like Nike\" is vague only after a word such as \"logo\", so the quote alone matched nothing. The honesty pass then skipped tagging it because a Confirmed item quoted it. Fix: completeness.js uses the hits found in the whole request, by position. Test added; 3 of 3 live re-runs show one Unclear point and no settled wording."
+    },
+    {
+      "id": "R6-J2",
+      "panel": "judges",
+      "severity": "low",
+      "title": "J6-08: \"4 pages\" not confirmed as a phrase",
+      "detail": "The engine confirmed Home, About, Products and Contact as four separate pages, each with its quote, and the overview says four-page website. The judge check looks for the literal phrase \"4 pages\" in a confirmed quote. The output is correct; rounds 1 and 2 passed the same case. The run stays counted as a fail; the check was not loosened after the fact."
+    },
+    {
+      "id": "R6-J3",
+      "panel": "judges",
+      "severity": "low",
+      "title": "\"Keep it simple\" with nine heavy features is not reported as a contradiction",
+      "detail": "J5-01 (warning): \"simple\" is held as Unclear and asked about, but the clash with a client portal, booking engine, 5 languages and an admin dashboard is not named. This is a model prompt judgement; changing the prompt needs an accuracy eval re-run, so it is deferred."
+    },
+    {
+      "id": "R6-J4",
+      "panel": "judges",
+      "severity": "low",
+      "title": "No question about features for a bare one-line request",
+      "detail": "J10-01 (warning): for \"Build a modern website quickly\" the six questions cover pages, date, content, style, sign-off and budget, but none asks what the site must do."
     }
   ],
   "status": {
@@ -1867,6 +1940,26 @@
       "status": "fixed",
       "note": "el() accepts null attributes; card now placed inside the stage header so it lines up with the stage text; regression test in site-scripts.test.js",
       "t": "2026-12-05T15:49:14.319Z"
+    },
+    "R6-J1": {
+      "status": "verified",
+      "note": "fixed in completeness.js, test added, 3/3 live re-runs clean",
+      "t": "2026-12-06T08:55:51.243Z"
+    },
+    "R6-J2": {
+      "status": "rejected",
+      "note": "output correct; check stricter than the product needs",
+      "t": "2026-12-06T08:55:51.404Z"
+    },
+    "R6-J3": {
+      "status": "accepted",
+      "note": "deferred: prompt change needs an eval re-run",
+      "t": "2026-12-06T08:55:51.562Z"
+    },
+    "R6-J4": {
+      "status": "accepted",
+      "note": "deferred: small question-coverage gap",
+      "t": "2026-12-06T08:55:51.724Z"
     }
   },
   "ideas": [],
@@ -1892,5 +1985,5 @@
       "text": "Round 3: R2-E1 verified; E1 reopened (aap bana do as client); new R3-E1 (phones after GPay/from unmasked)."
     }
   },
-  "updatedAt": "2026-12-05T15:49:14.319Z"
+  "updatedAt": "2026-12-06T08:55:51.885Z"
 }

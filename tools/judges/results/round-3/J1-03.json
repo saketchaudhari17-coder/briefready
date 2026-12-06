@@ -10,28 +10,26 @@
   ]
  },
  "status": 200,
- "ms": 1568,
+ "ms": 5720,
  "check": {
   "fail": [],
-  "warn": [
-   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
-   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
-   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
-  ],
+  "warn": [],
   "pass": [
    "HTTP 200",
-   "quick check confirms nothing",
-   "quick check is labelled"
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "4 questions",
+   "\"e-commerce\" confirmed"
   ],
-  "skipped": true,
-  "summary": "quick check only (AI unavailable) · 1.6 s"
+  "summary": "4 confirmed · 1 unclear · 4 missing · 4 questions · 5.7 s"
  },
  "result": {
-  "id": "bb26508f-0b21-4a72-8fb7-a36a87ba024e",
-  "createdAt": "2026-12-05T15:38:57.238Z",
-  "mode": "rules",
-  "provider": "rules",
-  "model": "rules-only",
+  "id": "4b854726-4a68-4d68-b1b4-0a12ff60b349",
+  "createdAt": "2026-12-06T08:25:00.965Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
   "originalText": "Can you make an e-commerce site like Amazon for my clothing brand? Budget around 1.5 lakh, deadline end of month.",
   "lens": {
    "requested": "auto",
@@ -41,156 +39,196 @@
    "detectedBy": "ai"
   },
   "analysis": {
-   "projectTitle": "Project request",
-   "summary": "",
+   "projectTitle": "Clothing Brand E-Commerce Platform",
+   "summary": "The client wants an e-commerce website similar to Amazon for their clothing brand, with a budget around 1.5 lakh and a deadline at the end of the month.",
    "requirements": [
     {
      "id": "R1",
-     "category": "design",
-     "status": "unclear",
-     "claimedStatus": "unclear",
-     "title": "“like Amazon” needs a definition",
-     "detail": "The request says “like Amazon” without saying what it means in practice.",
+     "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "E-commerce site like Amazon",
+     "detail": "Build an e-commerce site “like Amazon” (to be confirmed)",
      "evidence": [
       {
-       "quote": "like Amazon",
+       "quote": "e-commerce site like Amazon",
        "spans": [
         {
-         "start": 32,
+         "start": 16,
          "end": 43
         }
        ]
       }
      ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What exactly do you like about that reference: the look, the features, or both?",
-     "field": "design_direction",
-     "whyItMatters": "Vague wording is read differently by the client and the builder.",
-     "impact": {
-      "factors": {
-       "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 1
-      },
-      "score": 1.25,
-      "level": "medium",
-      "rationale": "Visible rework if guessed wrong."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R2",
-     "category": "page",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Number of pages or screens",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "objective",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "For clothing brand",
+     "detail": "Targeted for a clothing brand",
+     "evidence": [
+      {
+       "quote": "for my clothing brand",
+       "spans": [
+        {
+         "start": 44,
+         "end": 65
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Which pages or screens do you need?",
-     "field": "scope_size",
-     "whyItMatters": "The page count drives effort and price.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "The page count drives effort and price."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R3",
-     "category": "feature",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "What the site must do",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "budget",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Budget around 1.5 lakh",
+     "detail": "Budget is specified around 1.5 lakh",
+     "evidence": [
+      {
+       "quote": "Budget around 1.5 lakh",
+       "spans": [
+        {
+         "start": 67,
+         "end": 89
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What should visitors be able to do on the site (book, buy, sign up, contact you...)?",
-     "field": "feature_details",
-     "whyItMatters": "Features decide most of the work.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Features decide most of the work."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R4",
-     "category": "content",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Who provides the content",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "timeline",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Deadline end of month",
+     "detail": "Deadline is set for the end of the month",
+     "evidence": [
+      {
+       "quote": "deadline end of month",
+       "spans": [
+        {
+         "start": 91,
+         "end": 112
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Who will provide the text, photos and logo?",
-     "field": "content_owner",
-     "whyItMatters": "Pages cannot be finished without their content.",
-     "impact": {
-      "factors": {
-       "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 1.4,
-      "level": "medium",
-      "rationale": "Pages cannot be finished without their content."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R5",
-     "category": "timeline",
+     "category": "feature",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Deadline",
-     "detail": "The request does not say.",
+     "title": "Number of pages or screens",
+     "detail": "No page count or screen inventory has been specified.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What date do you need this by?",
-     "field": "deadline",
-     "whyItMatters": "The date sets the schedule.",
+     "clarificationNeeded": "Specify the required number of pages and core screens for the e-commerce platform.",
+     "field": "scope_size",
+     "whyItMatters": "Without a defined scope, building a multi-vendor platform like Amazon within a tight month-end deadline is practically impossible on a 1.5 lakh budget.",
      "impact": {
       "factors": {
        "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
       },
-      "score": 2.35,
+      "score": 3,
       "level": "high",
-      "rationale": "The date sets the schedule."
+      "rationale": "Scope uncertainty directly threatens the tight month-end deadline."
      },
      "flags": []
     },
     {
      "id": "R6",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content ownership",
+     "detail": "It is not specified who provides product descriptions, images, and brand text.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify whether the client will provide all product data and text content or if content creation is required.",
+     "field": "content_owner",
+     "whyItMatters": "Product data is essential to populate an e-commerce store before launch.",
+     "impact": {
+      "factors": {
+       "functional": 2,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 2
+      },
+      "score": 2,
+      "level": "high",
+      "rationale": "Missing product content will stall frontend development and catalog setup."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "technical",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Payment provider",
+     "detail": "No payment gateway or provider has been specified for processing transactions.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Specify which payment gateways or payment providers must be integrated.",
+     "field": "payment_provider",
+     "whyItMatters": "An e-commerce site requires payment integration to process customer purchases.",
+     "impact": {
+      "factors": {
+       "functional": 3,
+       "dependency": 2,
+       "rework": 2,
+       "deliveryRisk": 3
+      },
+      "score": 2.5,
+      "level": "high",
+      "rationale": "Transaction capabilities cannot be implemented without knowing the payment processor."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
      "category": "acceptance",
      "status": "missing",
      "claimedStatus": "missing",
      "title": "What counts as done",
-     "detail": "The request does not say.",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What has to be true for you to call this finished, and who signs it off?",
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
      "field": "acceptance_criteria",
-     "whyItMatters": "Without it, the end of the project is open to dispute.",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
      "impact": {
       "factors": {
        "functional": 1,
@@ -200,48 +238,156 @@
       },
       "score": 1.4,
       "level": "medium",
-      "rationale": "Without it, the end of the project is open to dispute."
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
      },
      "flags": []
+    },
+    {
+     "id": "R9",
+     "category": "design",
+     "status": "unclear",
+     "claimedStatus": "unclear",
+     "title": "“like Amazon” needs a clear meaning",
+     "detail": "The request says “like Amazon” in “e-commerce site like Amazon”, which different people read differently.",
+     "evidence": [
+      {
+       "found": true,
+       "quote": "like Amazon",
+       "spans": [
+        {
+         "start": 32,
+         "end": 43
+        }
+       ],
+       "matchedText": "like Amazon"
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "What exactly do you like about that reference: the look, the features, or both?",
+     "field": "design_direction",
+     "whyItMatters": "A vague word left unasked becomes a guess, and a guess is the most common reason for rework.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 0,
+       "rework": 2,
+       "deliveryRisk": 1
+      },
+      "score": 1,
+      "level": "low",
+      "rationale": "Vague wording."
+     },
+     "flags": [
+      "Added by BriefReady’s vague-word check: this word is vague in nearly every request."
+     ]
     }
    ],
    "contradictions": [],
-   "dependencies": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R5",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "The e-commerce feature implementation depends on defining the scope and screen count.",
+     "flags": []
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R7",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "An e-commerce site requires a payment provider to handle online transactions.",
+     "flags": []
+    }
+   ],
    "suspiciousInstructions": []
   },
   "brief": {
    "title": {
-    "value": "Project request",
+    "value": "Clothing Brand E-Commerce Platform",
     "isWorkingTitle": true
    },
-   "overview": "TO BE CONFIRMED",
-   "confirmedRequirements": [],
+   "overview": "This project is for building an e-commerce platform targeted for a clothing brand. The budget is specified around 1.5 lakh with a deadline set for the end of the month.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "E-commerce site like Amazon",
+     "detail": "Build an e-commerce site “like Amazon” (to be confirmed)",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "For clothing brand",
+     "detail": "Targeted for a clothing brand",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Budget around 1.5 lakh",
+     "detail": "Budget is specified around 1.5 lakh",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "Deadline end of month",
+     "detail": "Deadline is set for the end of the month",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
    "sections": [
     {
      "key": "objectives",
      "title": "Project objectives",
-     "items": [],
+     "items": [
+      {
+       "id": "R2",
+       "text": "For clothing brand",
+       "detail": "Targeted for a clothing brand",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "functional",
      "title": "Functional requirements",
-     "items": [],
-     "pending": [
-      "R2",
-      "R3"
+     "items": [
+      {
+       "id": "R1",
+       "text": "E-commerce site like Amazon",
+       "detail": "Build an e-commerce site “like Amazon” (to be confirmed)",
+       "sourceIds": [
+        "R1"
+       ]
+      }
      ],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "pending": [
+      "R5"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "design",
      "title": "Design requirements",
      "items": [],
      "pending": [
-      "R1"
+      "R9"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -251,7 +397,7 @@
      "title": "Content and assets",
      "items": [],
      "pending": [
-      "R4"
+      "R6"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -260,7 +406,9 @@
      "key": "technical",
      "title": "Technical requirements",
      "items": [],
-     "pending": [],
+     "pending": [
+      "R7"
+     ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
@@ -268,19 +416,26 @@
      "key": "deliverables",
      "title": "Deliverables",
      "items": [],
-     "pending": [
-      "R2"
-     ],
+     "pending": [],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
     {
      "key": "constraints",
      "title": "Constraints",
-     "items": [],
+     "items": [
+      {
+       "id": "R3",
+       "text": "Budget around 1.5 lakh",
+       "detail": "Budget is specified around 1.5 lakh",
+       "sourceIds": [
+        "R3"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "outOfScope",
@@ -293,12 +448,19 @@
     {
      "key": "timeline",
      "title": "Timeline",
-     "items": [],
-     "pending": [
-      "R5"
+     "items": [
+      {
+       "id": "R4",
+       "text": "Deadline end of month",
+       "detail": "Deadline is set for the end of the month",
+       "sourceIds": [
+        "R4"
+       ]
+      }
      ],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "clientResponsibilities",
@@ -321,7 +483,7 @@
      "title": "Definition of done",
      "items": [],
      "pending": [
-      "R6"
+      "R8"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -329,19 +491,11 @@
    ],
    "unresolvedDecisions": [
     {
-     "id": "R2",
-     "kind": "missing"
-    },
-    {
-     "id": "R3",
-     "kind": "missing"
-    },
-    {
      "id": "R5",
      "kind": "missing"
     },
     {
-     "id": "R4",
+     "id": "R7",
      "kind": "missing"
     },
     {
@@ -349,106 +503,142 @@
      "kind": "missing"
     },
     {
-     "id": "R1",
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R9",
      "kind": "unclear"
     }
    ],
-   "assumptions": [],
-   "dependencies": []
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume you will provide all product images, descriptions, and pricing data.",
+     "reason": "Required to know who prepares the store inventory before the end of the month deadline.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume standard payment gateways like UPI and credit/debit cards will be used.",
+     "reason": "Needed to start the payment integration without a specific provider list.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R1",
+     "to": "R5",
+     "basis": "inferred"
+    },
+    {
+     "id": "D2",
+     "from": "R1",
+     "to": "R7",
+     "basis": "inferred"
+    }
+   ]
   },
-  "checklist": [],
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "E-commerce site like Amazon",
+    "detail": "Build an e-commerce site “like Amazon” (to be confirmed)",
+    "sourceId": "R1",
+    "sourceQuote": "e-commerce site like Amazon",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "For clothing brand",
+    "detail": "Targeted for a clothing brand",
+    "sourceId": "R2",
+    "sourceQuote": "for my clothing brand",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
   "questions": [
    {
     "id": "Q1",
-    "text": "Which pages or screens do you need?",
+    "text": "What specific features or pages from Amazon do you need us to include for your clothing brand site by the end of the month?",
     "group": "critical",
     "relatedIds": [
-     "R2"
+     "R5",
+     "R9"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q2",
-    "text": "What should visitors be able to do on the site (book, buy, sign up, contact you...)?",
+    "text": "Which payment options or gateways need to be integrated into the store?",
     "group": "critical",
     "relatedIds": [
-     "R3"
+     "R7"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q3",
-    "text": "What date do you need this by?",
+    "text": "Will you provide all product photos and text content, or do you need help creating them?",
     "group": "critical",
     "relatedIds": [
-     "R5"
+     "R6"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q4",
-    "text": "What exactly do you like about that reference: the look, the features, or both?",
-    "group": "design_content",
-    "relatedIds": [
-     "R1"
-    ],
-    "priority": "medium",
-    "selected": true
-   },
-   {
-    "id": "Q5",
-    "text": "Who will provide the text, photos and logo?",
-    "group": "design_content",
-    "relatedIds": [
-     "R4"
-    ],
-    "priority": "medium",
-    "selected": true
-   },
-   {
-    "id": "Q6",
-    "text": "What has to be true for you to call this finished, and who signs it off?",
+    "text": "What needs to be completed for you to consider the project finished, and who will review and approve it?",
     "group": "timeline_responsibilities",
     "relatedIds": [
-     "R6"
+     "R8"
     ],
     "priority": "medium",
     "selected": true
    }
   ],
   "readiness": {
-   "score": 8,
-   "band": "not_ready",
-   "label": "Not ready",
+   "score": 45,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
    "criteria": [
     {
      "key": "requirementCompleteness",
      "label": "Requirement completeness",
      "weight": 0.3,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 6 open item(s) (impact-weighted 4.8).",
+     "value": 0.51,
+     "contribution": 15.3,
+     "explanation": "4 confirmed vs 5 open item(s) (impact-weighted 3.9).",
      "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
     },
     {
      "key": "deadlineClarity",
      "label": "Deadline clarity",
      "weight": 0.2,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "No confirmed deadline or timeline.",
+     "value": 1,
+     "contribution": 20,
+     "explanation": "Timeline confirmed with no open timeline questions.",
      "method": "1 if a timeline is confirmed and nothing about it is open, 0.5 if confirmed but questioned or conflicting, 0 if missing."
     },
     {
      "key": "deliverableClarity",
      "label": "Deliverable clarity",
      "weight": 0.2,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 2 open deliverable/feature item(s).",
+     "value": 0.5,
+     "contribution": 10,
+     "explanation": "1 confirmed vs 1 open deliverable/feature item(s).",
      "method": "Confirmed features/pages/deliverables versus open ones in those categories."
     },
     {
@@ -464,9 +654,9 @@
      "key": "technicalClarity",
      "label": "Technical specification",
      "weight": 0.15,
-     "value": 0.5,
-     "contribution": 7.5,
-     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
      "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
     }
    ],
@@ -485,24 +675,24 @@
   "validation": {
    "warnings": [],
    "stats": {
-    "received": 6,
+    "received": 7,
     "duplicatesMerged": 0,
     "downgradedToReview": 0,
     "evidenceRejected": 0,
     "contradictionsFlagged": 0,
     "heldByContradiction": 0,
-    "confirmed": 0,
+    "confirmed": 4,
     "unclear": 1,
-    "missing": 5,
+    "missing": 4,
     "needsReview": 0,
     "contradictions": 0
    }
   },
   "meta": {
-   "durationMs": 1,
+   "durationMs": 5387,
    "timings": {
-    "extractionMs": 1,
-    "communicationMs": 0
+    "extractionMs": 3623,
+    "communicationMs": 1761
    },
    "engine": {
     "promptVersion": "v3",
@@ -516,20 +706,18 @@
    },
    "usage": [
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "extraction"
+     "inputTokens": 2650,
+     "outputTokens": 1392,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
     },
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "communication"
+     "inputTokens": 1041,
+     "outputTokens": 424,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
     }
    ]
-  },
-  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
-  "fallbackReason": "AI_RATE_LIMITED"
+  }
  }
 }

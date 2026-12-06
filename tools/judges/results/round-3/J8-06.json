@@ -1,0 +1,23 @@
+{
+ "case": {
+  "label": "Malformed JSON",
+  "raw": "{\"text\": \"Build a website for my shop",
+  "status": 400
+ },
+ "status": 400,
+ "ms": 240,
+ "check": {
+  "fail": [],
+  "warn": [],
+  "pass": [
+   "HTTP 400",
+   "clear error: \"Request body is not valid JSON.\""
+  ]
+ },
+ "result": {
+  "error": {
+   "code": "INVALID_JSON",
+   "message": "Request body is not valid JSON."
+  }
+ }
+}

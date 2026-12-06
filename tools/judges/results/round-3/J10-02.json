@@ -11,28 +11,28 @@
   ]
  },
  "status": 200,
- "ms": 1580,
+ "ms": 5322,
  "check": {
   "fail": [],
-  "warn": [
-   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
-   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
-   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
-  ],
+  "warn": [],
   "pass": [
    "HTTP 200",
-   "quick check confirms nothing",
-   "quick check is labelled"
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "6 questions",
+   "vague \"simple\" flagged",
+   "vague \"ASAP\" flagged",
+   "scope_size asked"
   ],
-  "skipped": true,
-  "summary": "quick check only (AI unavailable) · 1.6 s"
+  "summary": "1 confirmed · 2 unclear · 5 missing · 6 questions · 5.3 s"
  },
  "result": {
-  "id": "2c5efe0f-e361-429a-9f07-295f07a426d0",
-  "createdAt": "2026-12-05T15:37:52.491Z",
-  "mode": "rules",
-  "provider": "rules",
-  "model": "rules-only",
+  "id": "619050eb-4a32-468d-b0fb-35fc5a859e38",
+  "createdAt": "2026-12-06T08:24:39.540Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
   "originalText": "Build a simple app for my business ASAP",
   "lens": {
    "requested": "auto",
@@ -42,16 +42,41 @@
    "detectedBy": "ai"
   },
   "analysis": {
-   "projectTitle": "Project request",
-   "summary": "",
+   "projectTitle": "Business App",
+   "summary": "The client requested to build a “simple” (to be confirmed) app for their business as soon as possible.",
    "requirements": [
     {
      "id": "R1",
      "category": "feature",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Build app",
+     "detail": "The request asks to build an app.",
+     "evidence": [
+      {
+       "quote": "Build a simple app",
+       "spans": [
+        {
+         "start": 0,
+         "end": 18
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R2",
+     "category": "design",
      "status": "unclear",
      "claimedStatus": "unclear",
-     "title": "“simple” needs a definition",
-     "detail": "The request says “simple” without saying what it means in practice.",
+     "title": "Simple app scope",
+     "detail": "The request mentions a simple app without defining what simple means.",
      "evidence": [
       {
        "quote": "simple",
@@ -64,29 +89,29 @@
       }
      ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What should a \"simple\" version include, and what can wait?",
+     "clarificationNeeded": "Clarify what features and complexity are included in a simple app.",
      "field": "scope_size",
-     "whyItMatters": "Vague wording is read differently by the client and the builder.",
+     "whyItMatters": "Without knowing what features are required, the scope and effort cannot be estimated.",
      "impact": {
       "factors": {
-       "functional": 2,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
       },
-      "score": 2,
+      "score": 3,
       "level": "high",
-      "rationale": "Settles scope or schedule."
+      "rationale": "Building the wrong application features would require rewriting the entire product."
      },
      "flags": []
     },
     {
-     "id": "R2",
+     "id": "R3",
      "category": "timeline",
      "status": "unclear",
      "claimedStatus": "unclear",
-     "title": "“ASAP” needs a definition",
-     "detail": "The request says “ASAP” without saying what it means in practice.",
+     "title": "Timeline urgency",
+     "detail": "The request specifies ASAP without a concrete date.",
      "evidence": [
       {
        "quote": "ASAP",
@@ -99,109 +124,134 @@
       }
      ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What is the exact date you need it by, and why that date?",
+     "clarificationNeeded": "Provide a specific target date or timeframe instead of ASAP.",
      "field": "deadline",
-     "whyItMatters": "Vague wording is read differently by the client and the builder.",
+     "whyItMatters": "ASAP is subjective and does not provide an actionable delivery schedule.",
      "impact": {
       "factors": {
-       "functional": 2,
-       "dependency": 2,
-       "rework": 2,
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
        "deliveryRisk": 2
       },
-      "score": 2,
-      "level": "high",
-      "rationale": "Settles scope or schedule."
-     },
-     "flags": []
-    },
-    {
-     "id": "R3",
-     "category": "feature",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "What the site must do",
-     "detail": "The request does not say.",
-     "evidence": [],
-     "rejectedEvidence": [],
-     "clarificationNeeded": "What should visitors be able to do on the site (book, buy, sign up, contact you...)?",
-     "field": "feature_details",
-     "whyItMatters": "Features decide most of the work.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Features decide most of the work."
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Without a fixed date, scheduling and resource allocation are difficult."
      },
      "flags": []
     },
     {
      "id": "R4",
-     "category": "content",
+     "category": "feature",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Who provides the content",
-     "detail": "The request does not say.",
+     "title": "App functionality details",
+     "detail": "No specific features or business logic are stated in the request.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Who will provide the text, photos and logo?",
-     "field": "content_owner",
-     "whyItMatters": "Pages cannot be finished without their content.",
+     "clarificationNeeded": "Define the core features and user flows required for the business app.",
+     "field": "feature_details",
+     "whyItMatters": "Development cannot start without knowing what the app is supposed to do.",
      "impact": {
       "factors": {
-       "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 2
+       "functional": 3,
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
       },
-      "score": 1.4,
-      "level": "medium",
-      "rationale": "Pages cannot be finished without their content."
+      "score": 3,
+      "level": "high",
+      "rationale": "Core functionality is completely unknown, making planning impossible."
      },
      "flags": []
     },
     {
      "id": "R5",
-     "category": "budget",
+     "category": "technical",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Budget",
-     "detail": "The request does not say.",
+     "title": "Platform specification",
+     "detail": "The request does not specify whether the app is web-based, iOS, Android, or desktop.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What budget do you have for this?",
-     "field": "budget",
-     "whyItMatters": "Scope and quality follow the budget.",
+     "clarificationNeeded": "Specify whether the app should be built for web, iOS, Android, or multiple platforms.",
+     "field": "platform",
+     "whyItMatters": "The target platform determines the entire technology stack and architecture.",
      "impact": {
       "factors": {
        "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
+       "dependency": 3,
+       "rework": 3,
+       "deliveryRisk": 3
       },
-      "score": 2.35,
+      "score": 3,
       "level": "high",
-      "rationale": "Scope and quality follow the budget."
+      "rationale": "Choosing the wrong platform requires rebuilding the application from scratch."
      },
      "flags": []
     },
     {
      "id": "R6",
+     "category": "content",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Content and asset provision",
+     "detail": "The request does not state who provides the text, images, and branding assets.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify if the client or the developer will provide text, logos, and graphic assets.",
+     "field": "content_owner",
+     "whyItMatters": "App screens require copy and branding elements to be completed.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 2,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.4,
+      "level": "medium",
+      "rationale": "Missing content can delay UI integration and final delivery."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget or financial limit is specified for the project.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "State the available budget or financial constraints for building the app.",
+     "field": "budget",
+     "whyItMatters": "Budget determines how many features and resources can be allocated.",
+     "impact": {
+      "factors": {
+       "functional": 1,
+       "dependency": 1,
+       "rework": 1,
+       "deliveryRisk": 2
+      },
+      "score": 1.15,
+      "level": "low",
+      "rationale": "Building a solution outside the client's financial expectations causes project failure."
+     },
+     "flags": []
+    },
+    {
+     "id": "R8",
      "category": "acceptance",
      "status": "missing",
      "claimedStatus": "missing",
      "title": "What counts as done",
-     "detail": "The request does not say.",
+     "detail": "The request does not say when the work counts as finished or who signs it off.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What has to be true for you to call this finished, and who signs it off?",
+     "clarificationNeeded": "What has to be true for the client to call this finished, and who signs it off?",
      "field": "acceptance_criteria",
-     "whyItMatters": "Without it, the end of the project is open to dispute.",
+     "whyItMatters": "Without an agreed finish line, the end of the project and the final payment are open to dispute.",
      "impact": {
       "factors": {
        "functional": 1,
@@ -211,7 +261,7 @@
       },
       "score": 1.4,
       "level": "medium",
-      "rationale": "Without it, the end of the project is open to dispute."
+      "rationale": "Without an agreed finish line, the end of the project and the final payment are open to dispute."
      },
      "flags": []
     }
@@ -222,11 +272,20 @@
   },
   "brief": {
    "title": {
-    "value": "Project request",
+    "value": "Business App",
     "isWorkingTitle": true
    },
-   "overview": "TO BE CONFIRMED",
-   "confirmedRequirements": [],
+   "overview": "The project involves building an app based on the working title “Simple” (to be confirmed) Business App. At this stage, specific details about features, platforms, design complexity, content, and timeline are not yet defined.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Build app",
+     "detail": "The request asks to build an app.",
+     "sourceIds": [
+      "R1"
+     ]
+    }
+   ],
    "sections": [
     {
      "key": "objectives",
@@ -239,19 +298,29 @@
     {
      "key": "functional",
      "title": "Functional requirements",
-     "items": [],
-     "pending": [
-      "R1",
-      "R3"
+     "items": [
+      {
+       "id": "R1",
+       "text": "Build app",
+       "detail": "The request asks to build an app.",
+       "sourceIds": [
+        "R1"
+       ]
+      }
      ],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "pending": [
+      "R4"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "design",
      "title": "Design requirements",
      "items": [],
-     "pending": [],
+     "pending": [
+      "R2"
+     ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
@@ -260,7 +329,7 @@
      "title": "Content and assets",
      "items": [],
      "pending": [
-      "R4"
+      "R6"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -269,7 +338,9 @@
      "key": "technical",
      "title": "Technical requirements",
      "items": [],
-     "pending": [],
+     "pending": [
+      "R5"
+     ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
@@ -286,7 +357,7 @@
      "title": "Constraints",
      "items": [],
      "pending": [
-      "R5"
+      "R7"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -304,7 +375,7 @@
      "title": "Timeline",
      "items": [],
      "pending": [
-      "R2"
+      "R3"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -330,25 +401,13 @@
      "title": "Definition of done",
      "items": [],
      "pending": [
-      "R6"
+      "R8"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     }
    ],
    "unresolvedDecisions": [
-    {
-     "id": "R3",
-     "kind": "missing"
-    },
-    {
-     "id": "R5",
-     "kind": "missing"
-    },
-    {
-     "id": "R1",
-     "kind": "unclear"
-    },
     {
      "id": "R2",
      "kind": "unclear"
@@ -358,38 +417,84 @@
      "kind": "missing"
     },
     {
+     "id": "R5",
+     "kind": "missing"
+    },
+    {
      "id": "R6",
      "kind": "missing"
+    },
+    {
+     "id": "R8",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R3",
+     "kind": "unclear"
     }
    ],
-   "assumptions": [],
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the app targets both iOS and Android platforms.",
+     "reason": "Platform specification is currently missing.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume the client will supply all text, logos, and graphic assets.",
+     "reason": "Content provision details are currently missing.",
+     "relatedIds": [
+      "R6"
+     ],
+     "status": "requires_approval"
+    }
+   ],
    "dependencies": []
   },
-  "checklist": [],
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Build app",
+    "detail": "The request asks to build an app.",
+    "sourceId": "R1",
+    "sourceQuote": "Build a simple app",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
   "questions": [
    {
     "id": "Q1",
-    "text": "What should a \"simple\" version include, and what can wait?",
+    "text": "Could you specify whether the app should be built for web, iOS, Android, or multiple platforms?",
     "group": "critical",
     "relatedIds": [
-     "R1"
+     "R5"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q2",
-    "text": "What is the exact date you need it by, and why that date?",
+    "text": "What are the core features and user flows required for the business app?",
     "group": "critical",
     "relatedIds": [
-     "R2"
+     "R2",
+     "R4"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q3",
-    "text": "What should visitors be able to do on the site (book, buy, sign up, contact you...)?",
+    "text": "What is your target launch date or timeframe for this project?",
     "group": "critical",
     "relatedIds": [
      "R3"
@@ -399,37 +504,37 @@
    },
    {
     "id": "Q4",
-    "text": "What budget do you have for this?",
-    "group": "critical",
+    "text": "Will you provide the text, logos, and graphic assets, or should the developer create them?",
+    "group": "design_content",
     "relatedIds": [
-     "R5"
+     "R6"
     ],
-    "priority": "high",
+    "priority": "medium",
     "selected": true
    },
    {
     "id": "Q5",
-    "text": "Who will provide the text, photos and logo?",
-    "group": "design_content",
+    "text": "What has to be true for you to call this finished, and who will sign it off?",
+    "group": "timeline_responsibilities",
     "relatedIds": [
-     "R4"
+     "R8"
     ],
     "priority": "medium",
     "selected": true
    },
    {
     "id": "Q6",
-    "text": "What has to be true for you to call this finished, and who signs it off?",
+    "text": "What is your available budget or financial constraints for building the app?",
     "group": "timeline_responsibilities",
     "relatedIds": [
-     "R6"
+     "R7"
     ],
-    "priority": "medium",
+    "priority": "low",
     "selected": true
    }
   ],
   "readiness": {
-   "score": 8,
+   "score": 12,
    "band": "not_ready",
    "label": "Not ready",
    "criteria": [
@@ -437,9 +542,9 @@
      "key": "requirementCompleteness",
      "label": "Requirement completeness",
      "weight": 0.3,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 6 open item(s) (impact-weighted 5.2).",
+     "value": 0.17,
+     "contribution": 5.1,
+     "explanation": "1 confirmed vs 7 open item(s) (impact-weighted 4.8).",
      "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
     },
     {
@@ -455,9 +560,9 @@
      "key": "deliverableClarity",
      "label": "Deliverable clarity",
      "weight": 0.2,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 2 open deliverable/feature item(s).",
+     "value": 0.33,
+     "contribution": 6.6,
+     "explanation": "1 confirmed vs 2 open deliverable/feature item(s).",
      "method": "Confirmed features/pages/deliverables versus open ones in those categories."
     },
     {
@@ -473,9 +578,9 @@
      "key": "technicalClarity",
      "label": "Technical specification",
      "weight": 0.15,
-     "value": 0.5,
-     "contribution": 7.5,
-     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
+     "value": 0,
+     "contribution": 0,
+     "explanation": "0 confirmed vs 1 open technical item(s).",
      "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
     }
    ],
@@ -494,24 +599,24 @@
   "validation": {
    "warnings": [],
    "stats": {
-    "received": 6,
+    "received": 7,
     "duplicatesMerged": 0,
     "downgradedToReview": 0,
     "evidenceRejected": 0,
     "contradictionsFlagged": 0,
     "heldByContradiction": 0,
-    "confirmed": 0,
+    "confirmed": 1,
     "unclear": 2,
-    "missing": 4,
+    "missing": 5,
     "needsReview": 0,
     "contradictions": 0
    }
   },
   "meta": {
-   "durationMs": 2,
+   "durationMs": 4976,
    "timings": {
-    "extractionMs": 1,
-    "communicationMs": 0
+    "extractionMs": 3586,
+    "communicationMs": 1390
    },
    "engine": {
     "promptVersion": "v3",
@@ -525,20 +630,18 @@
    },
    "usage": [
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "extraction"
+     "inputTokens": 2633,
+     "outputTokens": 1322,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
     },
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "communication"
+     "inputTokens": 1018,
+     "outputTokens": 451,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
     }
    ]
-  },
-  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
-  "fallbackReason": "AI_RATE_LIMITED"
+  }
  }
 }

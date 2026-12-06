@@ -154,9 +154,31 @@ The three failures became findings T7–T9:
 - All six were probed against the code and on the local site; each has a test. 80 tests pass.
 - The dashboard shows **0 open findings**; the council signed off.
 - **Live check after deploy (R4-J1):** "Rs 40000 fixed, can stretch to 60000" stayed Confirmed, because the second figure had no currency. Fixed (a bare amount after a currency amount now counts), tested, redeployed and re-checked live: the point is now Unclear.
-- **Judges round 3 (partial):** run against the live site. 3 of 3 live runs passed, then the live key's daily quota also ran out; the run was stopped rather than record 97 quick checks. The rest, and the lens eval re-run, wait for the reset (about 13:30 IST). Commands: `node tools/judges/run.mjs --round 3 --api https://briefready-gamma.vercel.app/api --gap-ms 21000` (the live limit is 30 analyses per 10 minutes) and `docs/industry-lens.md`.
+- **Judges round 3 (partial):** run against the live site. 3 of 3 live runs passed, then the live key's daily quota also ran out; the run was stopped rather than record 97 quick checks. That attempt is kept in `tools/judges/results/round-3-partial/` with a note; the full round is below.
 - **Found while preparing the report (R5-T1):** the "Terms to agree" card never rendered, because the element helper in `site/council-fixes.js` threw on `null` attributes. Fixed, placed inside the stage header so it lines up with the stage text, and covered by a test in `server/test/site-scripts.test.js`. 81 tests pass.
 - **Reports:** `docs/reports/BriefReady-Council-Report.pdf` and `docs/reports/BriefReady-Ideas.pdf`.
+
+### Judges, round 3 (live site, after the quota reset)
+
+Run on 6 December 2026 against https://briefready-gamma.vercel.app with `node tools/judges/run.mjs --round 3 --api https://briefready-gamma.vercel.app/api --gap-ms 21000` (the live limit is 30 analyses per 10 minutes).
+
+| | Runs | Passed | Failed | Skipped (AI out of quota) | Warnings | Median / 90th percentile time |
+|---|---|---|---|---|---|---|
+| Round 1 | 100 | 94 | 6 | 0 | 46 | 7.4 s / 16.6 s |
+| Round 2 | 100 | 83 of 86 | 3 | 14 | 6 | 6.9 s / 10.0 s |
+| Round 3 | 100 | 99 | 1 | 0 | 5 | 5.7 s / 8.3 s |
+
+- 93 runs were analyses by the live AI; 7 checked the input limits (too short, too long). No run fell back to the quick check.
+- The slowest runs took 51 s and 48 s, inside the 58 s limit.
+
+| Finding | Run | What happened | Verdict |
+|---|---|---|---|
+| R6-J1 | J4-10 (warning) | "like Nike" was confirmed as the style reference and also added as Unclear, and the overview said "The design style should be like Nike" with no tag. The vague-word check re-read the confirmed quote on its own, and "like Nike" counts as vague only after a word such as "logo". | **Fixed.** The check now uses the vague words found in the whole request, by position. Test added (82 tests pass). Re-run live 3 times: one Unclear point each time, and the overview no longer states it as settled. |
+| R6-J2 | J6-08 (the one failure) | The check expects the phrase "4 pages" in a confirmed quote. The engine confirmed Home, About, Products and Contact one by one, each with its quote, and the overview says "four-page website". | **Rejected:** the output is correct; rounds 1 and 2 passed the same case. The run is still counted as a failure; the check was not loosened after the fact. |
+| R6-J3 | J5-01 (warning) | "Keep it simple" next to nine heavy features (portal, booking engine, 5 languages, admin) was not reported as a contradiction; "simple" was held as Unclear and asked about. | **Accepted, deferred:** a prompt change needs an accuracy eval re-run. |
+| R6-J4 | J10-01 (warning) | For "Build a modern website quickly" no question asks what the site must do; the six questions cover pages, date, content, style, sign-off and budget. | **Accepted, deferred.** |
+
+The lens eval re-run is still to do (`docs/industry-lens.md`).
 
 ### A mistake on our side
 

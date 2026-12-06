@@ -9,28 +9,28 @@
   ]
  },
  "status": 200,
- "ms": 1596,
+ "ms": 42850,
  "check": {
   "fail": [],
-  "warn": [
-   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
-   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
-   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
-  ],
+  "warn": [],
   "pass": [
    "HTTP 200",
-   "quick check confirms nothing",
-   "quick check is labelled"
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "3 questions",
+   "project type designer",
+   "\"Sugar Loaf\" confirmed",
+   "\"AI and PNG\" confirmed"
   ],
-  "skipped": true,
-  "summary": "quick check only (AI unavailable) · 1.6 s"
+  "summary": "4 confirmed · 0 unclear · 3 missing · 3 questions · 42.9 s"
  },
  "result": {
-  "id": "6eee80c5-aaf8-459a-8b34-63d1ad8248a9",
-  "createdAt": "2026-12-05T15:32:24.851Z",
-  "mode": "rules",
-  "provider": "rules",
-  "model": "rules-only",
+  "id": "a2faeec9-a578-48da-930a-0639e31bbaab",
+  "createdAt": "2026-12-06T08:23:10.276Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash, gemini-3.5-flash-lite",
   "originalText": "Design a logo for my bakery 'Sugar Loaf'. Pastel colours, must work on boxes and Instagram. Need AI and PNG files.",
   "lens": {
    "requested": "auto",
@@ -40,107 +40,107 @@
    "detectedBy": "ai"
   },
   "analysis": {
-   "projectTitle": "Project request",
-   "summary": "",
+   "projectTitle": "Sugar Loaf Bakery Logo Design",
+   "summary": "The client requires a logo for a bakery named 'Sugar Loaf' using pastel colours. The design must be suitable for use on packaging boxes and Instagram, with deliverables requested in AI and PNG file formats.",
    "requirements": [
     {
      "id": "R1",
      "category": "deliverable",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Concepts and revisions",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Bakery logo design",
+     "detail": "Design a logo for the client's bakery named 'Sugar Loaf'.",
+     "evidence": [
+      {
+       "quote": "Design a logo for my bakery 'Sugar Loaf",
+       "spans": [
+        {
+         "start": 0,
+         "end": 39
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "How many first concepts and how many revision rounds do you expect?",
-     "field": "scope_size",
-     "whyItMatters": "Concepts and rounds set the effort.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Concepts and rounds set the effort."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R2",
-     "category": "technical",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Print or digital use",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "design",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Pastel colour scheme",
+     "detail": "The logo design must use pastel colours.",
+     "evidence": [
+      {
+       "quote": "Pastel colours",
+       "spans": [
+        {
+         "start": 42,
+         "end": 56
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Will it be used in print, on screens, or both?",
-     "field": "platform",
-     "whyItMatters": "Print needs different colours and files.",
-     "impact": {
-      "factors": {
-       "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 1.4,
-      "level": "medium",
-      "rationale": "Print needs different colours and files."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R3",
-     "category": "timeline",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Deadline",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "constraint",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Packaging and social media compatibility",
+     "detail": "The logo design must work effectively across physical packaging boxes and Instagram.",
+     "evidence": [
+      {
+       "quote": "must work on boxes and Instagram",
+       "spans": [
+        {
+         "start": 58,
+         "end": 90
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What date do you need this by?",
-     "field": "deadline",
-     "whyItMatters": "The date sets the schedule.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "The date sets the schedule."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R4",
-     "category": "budget",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "Budget",
-     "detail": "The request does not say.",
-     "evidence": [],
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "AI and PNG deliverable formats",
+     "detail": "Provide final logo assets in vector AI format and raster PNG format.",
+     "evidence": [
+      {
+       "quote": "Need AI and PNG files",
+       "spans": [
+        {
+         "start": 92,
+         "end": 113
+        }
+       ]
+      }
+     ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What budget do you have for this?",
-     "field": "budget",
-     "whyItMatters": "Scope and quality follow the budget.",
-     "impact": {
-      "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
-       "deliveryRisk": 2
-      },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Scope and quality follow the budget."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
@@ -148,38 +148,131 @@
      "category": "acceptance",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "What counts as done",
-     "detail": "The request does not say.",
+     "title": "Number of initial concepts and revision rounds",
+     "detail": "No details are provided regarding how many initial logo concepts will be delivered or how many rounds of revision are included.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What has to be true for you to call this finished, and who signs it off?",
+     "clarificationNeeded": "Specify how many initial design concepts and revision rounds are expected.",
      "field": "acceptance_criteria",
-     "whyItMatters": "Without it, the end of the project is open to dispute.",
+     "whyItMatters": "Defining concept counts and revision limits sets clear evaluation criteria and protects against unlimited design iterations.",
      "impact": {
       "factors": {
        "functional": 1,
-       "dependency": 1,
-       "rework": 2,
+       "dependency": 2,
+       "rework": 3,
        "deliveryRisk": 2
       },
-      "score": 1.4,
+      "score": 1.9,
       "level": "medium",
-      "rationale": "Without it, the end of the project is open to dispute."
+      "rationale": "Without explicit revision boundaries, endless feedback cycles could lead to scope creep and rework."
+     },
+     "flags": []
+    },
+    {
+     "id": "R6",
+     "category": "timeline",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project deadline",
+     "detail": "No delivery timeline or target completion date is stated in the request.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Confirm the required target completion date for final logo file handoff.",
+     "field": "deadline",
+     "whyItMatters": "A clear schedule is needed to plan design milestones and file delivery.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 2,
+       "rework": 0,
+       "deliveryRisk": 3
+      },
+      "score": 0.95,
+      "level": "low",
+      "rationale": "Missing deadline details creates uncertainty around designer availability and scheduling."
+     },
+     "flags": []
+    },
+    {
+     "id": "R7",
+     "category": "budget",
+     "status": "missing",
+     "claimedStatus": "missing",
+     "title": "Project budget",
+     "detail": "No budget or financial allocation is mentioned for the branding work.",
+     "evidence": [],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "Clarify the budget allocated for this logo design project.",
+     "field": "budget",
+     "whyItMatters": "Budget parameters determine the depth of creative exploration and overall commercial terms.",
+     "impact": {
+      "factors": {
+       "functional": 0,
+       "dependency": 3,
+       "rework": 0,
+       "deliveryRisk": 3
+      },
+      "score": 1.2,
+      "level": "medium",
+      "rationale": "Work cannot begin without an agreed fee structure for the deliverables."
      },
      "flags": []
     }
    ],
    "contradictions": [],
-   "dependencies": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R4",
+     "to": "R1",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Generating final AI and PNG files requires completing and approving the primary logo design.",
+     "flags": []
+    }
+   ],
    "suspiciousInstructions": []
   },
   "brief": {
    "title": {
-    "value": "Project request",
+    "value": "Sugar Loaf Bakery Logo Design",
     "isWorkingTitle": true
    },
-   "overview": "TO BE CONFIRMED",
-   "confirmedRequirements": [],
+   "overview": "The client requires a logo design for their bakery named 'Sugar Loaf', featuring a pastel colour scheme. The final design needs to work effectively across physical packaging boxes and Instagram. Final assets must be delivered in vector AI format and raster PNG format.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Bakery logo design",
+     "detail": "Design a logo for the client's bakery named 'Sugar Loaf'.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Pastel colour scheme",
+     "detail": "The logo design must use pastel colours.",
+     "sourceIds": [
+      "R2"
+     ]
+    },
+    {
+     "id": "R3",
+     "text": "Packaging and social media compatibility",
+     "detail": "The logo design must work effectively across physical packaging boxes and Instagram.",
+     "sourceIds": [
+      "R3"
+     ]
+    },
+    {
+     "id": "R4",
+     "text": "AI and PNG deliverable formats",
+     "detail": "Provide final logo assets in vector AI format and raster PNG format.",
+     "sourceIds": [
+      "R4"
+     ]
+    }
+   ],
    "sections": [
     {
      "key": "objectives",
@@ -200,10 +293,19 @@
     {
      "key": "design",
      "title": "Design requirements",
-     "items": [],
+     "items": [
+      {
+       "id": "R2",
+       "text": "Pastel colour scheme",
+       "detail": "The logo design must use pastel colours.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
      "pending": [],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "content",
@@ -217,31 +319,53 @@
      "key": "technical",
      "title": "Technical requirements",
      "items": [],
-     "pending": [
-      "R2"
-     ],
+     "pending": [],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
     {
      "key": "deliverables",
      "title": "Deliverables",
-     "items": [],
-     "pending": [
-      "R1"
+     "items": [
+      {
+       "id": "R1",
+       "text": "Bakery logo design",
+       "detail": "Design a logo for the client's bakery named 'Sugar Loaf'.",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R4",
+       "text": "AI and PNG deliverable formats",
+       "detail": "Provide final logo assets in vector AI format and raster PNG format.",
+       "sourceIds": [
+        "R4"
+       ]
+      }
      ],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "pending": [],
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "constraints",
      "title": "Constraints",
-     "items": [],
-     "pending": [
-      "R4"
+     "items": [
+      {
+       "id": "R3",
+       "text": "Packaging and social media compatibility",
+       "detail": "The logo design must work effectively across physical packaging boxes and Instagram.",
+       "sourceIds": [
+        "R3"
+       ]
+      }
      ],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "pending": [
+      "R7"
+     ],
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "outOfScope",
@@ -256,7 +380,7 @@
      "title": "Timeline",
      "items": [],
      "pending": [
-      "R3"
+      "R6"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -290,94 +414,102 @@
    ],
    "unresolvedDecisions": [
     {
-     "id": "R1",
-     "kind": "missing"
-    },
-    {
-     "id": "R3",
-     "kind": "missing"
-    },
-    {
-     "id": "R4",
-     "kind": "missing"
-    },
-    {
-     "id": "R2",
-     "kind": "missing"
-    },
-    {
      "id": "R5",
+     "kind": "missing"
+    },
+    {
+     "id": "R7",
+     "kind": "missing"
+    },
+    {
+     "id": "R6",
      "kind": "missing"
     }
    ],
-   "assumptions": [],
-   "dependencies": []
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the project includes two initial design concepts and up to two rounds of revisions.",
+     "reason": "This is needed to estimate the work effort and cost when the exact number is not stated.",
+     "relatedIds": [
+      "R5"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R4",
+     "to": "R1",
+     "basis": "inferred"
+    }
+   ]
   },
-  "checklist": [],
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Bakery logo design",
+    "detail": "Design a logo for the client's bakery named 'Sugar Loaf'.",
+    "sourceId": "R1",
+    "sourceQuote": "Design a logo for my bakery 'Sugar Loaf",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "AI and PNG deliverable formats",
+    "detail": "Provide final logo assets in vector AI format and raster PNG format.",
+    "sourceId": "R4",
+    "sourceQuote": "Need AI and PNG files",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
   "questions": [
    {
     "id": "Q1",
-    "text": "How many first concepts and how many revision rounds do you expect?",
+    "text": "What is your target completion date for receiving the final logo files?",
     "group": "critical",
     "relatedIds": [
-     "R1"
+     "R6"
     ],
     "priority": "high",
     "selected": true
    },
    {
     "id": "Q2",
-    "text": "What date do you need this by?",
-    "group": "critical",
-    "relatedIds": [
-     "R3"
-    ],
-    "priority": "high",
-    "selected": true
-   },
-   {
-    "id": "Q3",
-    "text": "What budget do you have for this?",
-    "group": "critical",
-    "relatedIds": [
-     "R4"
-    ],
-    "priority": "high",
-    "selected": true
-   },
-   {
-    "id": "Q4",
-    "text": "Will it be used in print, on screens, or both?",
-    "group": "functional",
-    "relatedIds": [
-     "R2"
-    ],
-    "priority": "medium",
-    "selected": true
-   },
-   {
-    "id": "Q5",
-    "text": "What has to be true for you to call this finished, and who signs it off?",
+    "text": "How many initial design concepts and revision rounds should be included?",
     "group": "timeline_responsibilities",
     "relatedIds": [
      "R5"
     ],
     "priority": "medium",
     "selected": true
+   },
+   {
+    "id": "Q3",
+    "text": "What is the total budget allocated for this logo design project?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R7"
+    ],
+    "priority": "medium",
+    "selected": true
    }
   ],
   "readiness": {
-   "score": 0,
-   "band": "not_ready",
-   "label": "Not ready",
+   "score": 49,
+   "band": "needs_clarification",
+   "label": "Needs clarification",
    "criteria": [
     {
      "key": "requirementCompleteness",
      "label": "Requirement completeness",
      "weight": 0.3,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 5 open item(s) (impact-weighted 4.2).",
+     "value": 0.73,
+     "contribution": 21.9,
+     "explanation": "4 confirmed vs 3 open item(s) (impact-weighted 1.5).",
      "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
     },
     {
@@ -393,9 +525,9 @@
      "key": "deliverableClarity",
      "label": "Deliverable clarity",
      "weight": 0.2,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 1 open deliverable/feature item(s).",
+     "value": 1,
+     "contribution": 20,
+     "explanation": "2 confirmed vs 0 open deliverable/feature item(s).",
      "method": "Confirmed features/pages/deliverables versus open ones in those categories."
     },
     {
@@ -411,9 +543,9 @@
      "key": "technicalClarity",
      "label": "Technical specification",
      "weight": 0.15,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
      "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
     }
    ],
@@ -432,24 +564,24 @@
   "validation": {
    "warnings": [],
    "stats": {
-    "received": 5,
+    "received": 7,
     "duplicatesMerged": 0,
     "downgradedToReview": 0,
     "evidenceRejected": 0,
     "contradictionsFlagged": 0,
     "heldByContradiction": 0,
-    "confirmed": 0,
+    "confirmed": 4,
     "unclear": 0,
-    "missing": 5,
+    "missing": 3,
     "needsReview": 0,
     "contradictions": 0
    }
   },
   "meta": {
-   "durationMs": 1,
+   "durationMs": 42624,
    "timings": {
-    "extractionMs": 1,
-    "communicationMs": 0
+    "extractionMs": 41397,
+    "communicationMs": 1226
    },
    "engine": {
     "promptVersion": "v3",
@@ -463,20 +595,18 @@
    },
    "usage": [
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "extraction"
+     "inputTokens": 2649,
+     "outputTokens": 1342,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash"
     },
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "communication"
+     "inputTokens": 968,
+     "outputTokens": 293,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
     }
    ]
-  },
-  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
-  "fallbackReason": "AI_RATE_LIMITED"
+  }
  }
 }

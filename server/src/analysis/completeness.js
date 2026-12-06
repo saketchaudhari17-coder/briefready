@@ -61,7 +61,16 @@ export function addVagueWordGuard(requirements, originalText) {
     open.some((r) => r.evidence.some((e) => e.quote.toLowerCase() === h.quote.toLowerCase()));
   const seen = new Set();
   let added = 0;
-  for (const h of findVagueTerms(originalText)) {
+  const hits = findVagueTerms(originalText);
+  // The words of a confirmed point's quotes once every always-vague word in them is blanked out. Uses the hits
+  // found in the whole request, by position: some words are vague only in context ("a logo like Nike"), so the
+  // quote on its own ("like Nike") would not be recognised.
+  const leftover = (point) => point.evidence.flatMap((e) => e.spans ?? []).map((s) => {
+    const chars = [...originalText.slice(s.start, s.end)];
+    for (const v of hits) if (v.guard && v.start >= s.start && v.end <= s.end) chars.fill(' ', v.start - s.start, v.end - s.start);
+    return chars.join('');
+  }).join(' ');
+  for (const h of hits) {
     if (!h.guard || added >= MAX_GUARD) continue;
     const key = h.quote.toLowerCase();
     if (seen.has(key) || covered(h)) continue;
@@ -70,8 +79,7 @@ export function addVagueWordGuard(requirements, originalText) {
     // The confirmed point IS the vague word ("professional" confirmed as "Professional style"): that point
     // becomes Unclear itself, rather than the same words being shown as both Confirmed and Unclear.
     // What is left of the quote once every always-vague word in it is taken out ("modern and professional" → "and").
-    const quoteText = inside ? inside.evidence.map((e) => e.quote).join(' ') : '';
-    const rest = inside && findVagueTerms(quoteText).filter((v) => v.guard).reduce((s, v) => s.replace(v.quote, ' '), quoteText).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const rest = inside && leftover(inside).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     if (inside && (!rest || /^(?:and|very|really|look|looking|style|feel|design|a|an|the|it|should be|make it|kuch|sa)(?: (?:and|very|really|look|looking|style|feel|design|a|an|the|it|be|make))*$/.test(rest))) {
       Object.assign(inside, {
         status: 'unclear',

@@ -11,28 +11,27 @@
   ]
  },
  "status": 200,
- "ms": 1630,
+ "ms": 5602,
  "check": {
   "fail": [],
-  "warn": [
-   "AI unavailable (AI_RATE_LIMITED): quick check returned; AI checks skipped",
-   "retried: attempt 1 got HTTP 200 AI_RATE_LIMITED",
-   "retried: attempt 2 got HTTP 200 AI_RATE_LIMITED"
-  ],
+  "warn": [],
   "pass": [
    "HTTP 200",
-   "quick check confirms nothing",
-   "quick check is labelled"
+   "original wording kept exactly",
+   "every quote found in the request",
+   "brief and checklist use confirmed items only",
+   "6 questions",
+   "project type designer",
+   "vague \"luxury\" flagged"
   ],
-  "skipped": true,
-  "summary": "quick check only (AI unavailable) · 1.6 s"
+  "summary": "2 confirmed · 1 unclear · 5 missing · 6 questions · 5.6 s"
  },
  "result": {
-  "id": "ee0df84f-d577-4df7-a526-a7dc27f40f7a",
-  "createdAt": "2026-12-05T15:19:05.096Z",
-  "mode": "rules",
-  "provider": "rules",
-  "model": "rules-only",
+  "id": "0f4cb278-394c-4815-951d-ea2cb32f7355",
+  "createdAt": "2026-12-06T08:18:57.313Z",
+  "mode": "live",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
   "originalText": "We need a clean, luxury logo and pitch deck for our startup.",
   "lens": {
    "requested": "auto",
@@ -42,101 +41,91 @@
    "detectedBy": "ai"
   },
   "analysis": {
-   "projectTitle": "Project request",
-   "summary": "",
+   "projectTitle": "Startup Logo and Pitch Deck",
+   "summary": "The client requests a “clean, luxury” (to be confirmed) logo and a pitch deck for their startup.",
    "requirements": [
     {
      "id": "R1",
-     "category": "design",
-     "status": "unclear",
-     "claimedStatus": "unclear",
-     "title": "“clean” needs a definition",
-     "detail": "The request says “clean” without saying what it means in practice.",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Startup logo",
+     "detail": "The client requests a logo for their startup.",
      "evidence": [
       {
-       "quote": "clean",
+       "quote": "logo",
        "spans": [
         {
-         "start": 10,
-         "end": 15
+         "start": 24,
+         "end": 28
         }
        ]
       }
      ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Can you share examples of the style you mean?",
-     "field": "design_direction",
-     "whyItMatters": "Vague wording is read differently by the client and the builder.",
-     "impact": {
-      "factors": {
-       "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 1
-      },
-      "score": 1.25,
-      "level": "medium",
-      "rationale": "Visible rework if guessed wrong."
-     },
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
      "flags": []
     },
     {
      "id": "R2",
+     "category": "deliverable",
+     "status": "confirmed",
+     "claimedStatus": "confirmed",
+     "title": "Startup pitch deck",
+     "detail": "The client requests a pitch deck for their startup.",
+     "evidence": [
+      {
+       "quote": "pitch deck",
+       "spans": [
+        {
+         "start": 33,
+         "end": 43
+        }
+       ]
+      }
+     ],
+     "rejectedEvidence": [],
+     "clarificationNeeded": "",
+     "field": null,
+     "whyItMatters": "",
+     "impact": null,
+     "flags": []
+    },
+    {
+     "id": "R3",
      "category": "design",
      "status": "unclear",
      "claimedStatus": "unclear",
-     "title": "“luxury” needs a definition",
-     "detail": "The request says “luxury” without saying what it means in practice.",
+     "title": "Clean, luxury design direction",
+     "detail": "The client wants a clean, luxury style for the deliverables.",
      "evidence": [
       {
-       "quote": "luxury",
+       "quote": "clean, luxury",
        "spans": [
         {
-         "start": 17,
+         "start": 10,
          "end": 23
         }
        ]
       }
      ],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Which brands or examples show the premium look you have in mind?",
+     "clarificationNeeded": "Clarify what aesthetic elements and visual references define 'clean, luxury' for this brand.",
      "field": "design_direction",
-     "whyItMatters": "Vague wording is read differently by the client and the builder.",
+     "whyItMatters": "Without visual examples or specific brand guidelines, the design concepts risk missing the client's expectations for a luxury aesthetic.",
      "impact": {
       "factors": {
        "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 1
-      },
-      "score": 1.25,
-      "level": "medium",
-      "rationale": "Visible rework if guessed wrong."
-     },
-     "flags": []
-    },
-    {
-     "id": "R3",
-     "category": "deliverable",
-     "status": "missing",
-     "claimedStatus": "missing",
-     "title": "File formats",
-     "detail": "The request does not say.",
-     "evidence": [],
-     "rejectedEvidence": [],
-     "clarificationNeeded": "Which files do you need at the end (for example vector and PNG)?",
-     "field": "feature_details",
-     "whyItMatters": "Formats decide what can be printed or scaled.",
-     "impact": {
-      "factors": {
-       "functional": 3,
        "dependency": 2,
-       "rework": 2,
+       "rework": 3,
        "deliveryRisk": 2
       },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Formats decide what can be printed or scaled."
+      "score": 1.9,
+      "level": "medium",
+      "rationale": "Guessing the luxury design direction can lead to extensive rework on both the logo and pitch deck."
      },
      "flags": []
     },
@@ -145,88 +134,88 @@
      "category": "deliverable",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Concepts and revisions",
-     "detail": "The request does not say.",
+     "title": "Deliverable file formats",
+     "detail": "No specific file formats are stated for the logo and pitch deck.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "How many first concepts and how many revision rounds do you expect?",
-     "field": "scope_size",
-     "whyItMatters": "Concepts and rounds set the effort.",
+     "clarificationNeeded": "Specify required file formats for final deliverables (such as vector files or presentation slides).",
+     "field": "feature_details",
+     "whyItMatters": "Knowing the required formats ensures the deliverables are usable across print, digital, and presentation platforms.",
      "impact": {
       "factors": {
-       "functional": 3,
-       "dependency": 2,
+       "functional": 2,
+       "dependency": 1,
        "rework": 2,
-       "deliveryRisk": 2
+       "deliveryRisk": 1
       },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "Concepts and rounds set the effort."
+      "score": 1.6,
+      "level": "medium",
+      "rationale": "Delivering incorrect file formats will require exporting and converting assets at the end of the project."
      },
      "flags": []
     },
     {
      "id": "R5",
-     "category": "technical",
+     "category": "timeline",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Print or digital use",
-     "detail": "The request does not say.",
+     "title": "Project deadline",
+     "detail": "No deadline or delivery date is specified.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "Will it be used in print, on screens, or both?",
-     "field": "platform",
-     "whyItMatters": "Print needs different colours and files.",
+     "clarificationNeeded": "State the target delivery date for the logo and pitch deck.",
+     "field": "deadline",
+     "whyItMatters": "A deadline is required to schedule design milestones and manage review cycles.",
      "impact": {
       "factors": {
-       "functional": 1,
-       "dependency": 1,
-       "rework": 2,
-       "deliveryRisk": 2
+       "functional": 0,
+       "dependency": 2,
+       "rework": 0,
+       "deliveryRisk": 3
       },
-      "score": 1.4,
-      "level": "medium",
-      "rationale": "Print needs different colours and files."
+      "score": 0.95,
+      "level": "low",
+      "rationale": "Without a schedule, pacing the design and revision rounds becomes difficult."
      },
      "flags": []
     },
     {
      "id": "R6",
-     "category": "timeline",
+     "category": "budget",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Deadline",
-     "detail": "The request does not say.",
+     "title": "Project budget",
+     "detail": "No budget or compensation amount is specified.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What date do you need this by?",
-     "field": "deadline",
-     "whyItMatters": "The date sets the schedule.",
+     "clarificationNeeded": "State the allocated budget for these design services.",
+     "field": "budget",
+     "whyItMatters": "Budget limits determine how many concepts and revision rounds can be accommodated.",
      "impact": {
       "factors": {
-       "functional": 3,
-       "dependency": 2,
-       "rework": 2,
+       "functional": 0,
+       "dependency": 1,
+       "rework": 0,
        "deliveryRisk": 2
       },
-      "score": 2.35,
-      "level": "high",
-      "rationale": "The date sets the schedule."
+      "score": 0.55,
+      "level": "low",
+      "rationale": "Unspecified budget makes it impossible to align scope with available resources."
      },
      "flags": []
     },
     {
      "id": "R7",
-     "category": "budget",
+     "category": "content",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "Budget",
-     "detail": "The request does not say.",
+     "title": "Pitch deck content source",
+     "detail": "It is not specified whether the client provides text and data for the pitch deck slides or if copywriting is needed.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What budget do you have for this?",
-     "field": "budget",
-     "whyItMatters": "Scope and quality follow the budget.",
+     "clarificationNeeded": "Clarify who supplies the text, data, and messaging for the pitch deck slides.",
+     "field": "content_owner",
+     "whyItMatters": "Slide layout and design depend heavily on the amount and structure of the provided content.",
      "impact": {
       "factors": {
        "functional": 3,
@@ -236,7 +225,7 @@
       },
       "score": 2.35,
       "level": "high",
-      "rationale": "Scope and quality follow the budget."
+      "rationale": "Designing slides without confirmed content will cause layout and structure rework once text is supplied."
      },
      "flags": []
     },
@@ -245,13 +234,13 @@
      "category": "acceptance",
      "status": "missing",
      "claimedStatus": "missing",
-     "title": "What counts as done",
-     "detail": "The request does not say.",
+     "title": "Revision rounds and concepts",
+     "detail": "The number of initial design concepts and revision rounds is not stated.",
      "evidence": [],
      "rejectedEvidence": [],
-     "clarificationNeeded": "What has to be true for you to call this finished, and who signs it off?",
+     "clarificationNeeded": "State how many initial design concepts and revision rounds are included.",
      "field": "acceptance_criteria",
-     "whyItMatters": "Without it, the end of the project is open to dispute.",
+     "whyItMatters": "Defining revision limits prevents scope creep during the design phase.",
      "impact": {
       "factors": {
        "functional": 1,
@@ -261,22 +250,49 @@
       },
       "score": 1.4,
       "level": "medium",
-      "rationale": "Without it, the end of the project is open to dispute."
+      "rationale": "Unbounded revisions can cause prolonged timelines and project delays."
      },
      "flags": []
     }
    ],
    "contradictions": [],
-   "dependencies": [],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R7",
+     "basis": "inferred",
+     "evidence": [],
+     "explanation": "Designing the pitch deck requires content to be supplied or written.",
+     "flags": []
+    }
+   ],
    "suspiciousInstructions": []
   },
   "brief": {
    "title": {
-    "value": "Project request",
+    "value": "Startup Logo and Pitch Deck",
     "isWorkingTitle": true
    },
-   "overview": "TO BE CONFIRMED",
-   "confirmedRequirements": [],
+   "overview": "The client requests a startup logo and a startup pitch deck. No further details are confirmed at this stage.",
+   "confirmedRequirements": [
+    {
+     "id": "R1",
+     "text": "Startup logo",
+     "detail": "The client requests a logo for their startup.",
+     "sourceIds": [
+      "R1"
+     ]
+    },
+    {
+     "id": "R2",
+     "text": "Startup pitch deck",
+     "detail": "The client requests a pitch deck for their startup.",
+     "sourceIds": [
+      "R2"
+     ]
+    }
+   ],
    "sections": [
     {
      "key": "objectives",
@@ -299,8 +315,7 @@
      "title": "Design requirements",
      "items": [],
      "pending": [
-      "R1",
-      "R2"
+      "R3"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -309,7 +324,9 @@
      "key": "content",
      "title": "Content and assets",
      "items": [],
-     "pending": [],
+     "pending": [
+      "R7"
+     ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
@@ -317,29 +334,43 @@
      "key": "technical",
      "title": "Technical requirements",
      "items": [],
-     "pending": [
-      "R5"
-     ],
+     "pending": [],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
     },
     {
      "key": "deliverables",
      "title": "Deliverables",
-     "items": [],
+     "items": [
+      {
+       "id": "R1",
+       "text": "Startup logo",
+       "detail": "The client requests a logo for their startup.",
+       "sourceIds": [
+        "R1"
+       ]
+      },
+      {
+       "id": "R2",
+       "text": "Startup pitch deck",
+       "detail": "The client requests a pitch deck for their startup.",
+       "sourceIds": [
+        "R2"
+       ]
+      }
+     ],
      "pending": [
-      "R3",
       "R4"
      ],
-     "status": "to_be_confirmed",
-     "placeholder": "TO BE CONFIRMED"
+     "status": "has_confirmed",
+     "placeholder": null
     },
     {
      "key": "constraints",
      "title": "Constraints",
      "items": [],
      "pending": [
-      "R7"
+      "R6"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -357,7 +388,7 @@
      "title": "Timeline",
      "items": [],
      "pending": [
-      "R6"
+      "R5"
      ],
      "status": "to_be_confirmed",
      "placeholder": "TO BE CONFIRMED"
@@ -391,23 +422,15 @@
    ],
    "unresolvedDecisions": [
     {
-     "id": "R3",
-     "kind": "missing"
-    },
-    {
-     "id": "R4",
-     "kind": "missing"
-    },
-    {
-     "id": "R6",
-     "kind": "missing"
-    },
-    {
      "id": "R7",
      "kind": "missing"
     },
     {
-     "id": "R5",
+     "id": "R3",
+     "kind": "unclear"
+    },
+    {
+     "id": "R4",
      "kind": "missing"
     },
     {
@@ -415,52 +438,76 @@
      "kind": "missing"
     },
     {
-     "id": "R1",
-     "kind": "unclear"
+     "id": "R5",
+     "kind": "missing"
     },
     {
-     "id": "R2",
-     "kind": "unclear"
+     "id": "R6",
+     "kind": "missing"
     }
    ],
-   "assumptions": [],
-   "dependencies": []
+   "assumptions": [
+    {
+     "id": "A1",
+     "text": "Assume the client supplies all content, copy, and data for the pitch deck.",
+     "reason": "Pitch deck content source is currently missing.",
+     "relatedIds": [
+      "R7"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A2",
+     "text": "Assume standard industry file formats will be delivered upon completion.",
+     "reason": "Specific deliverable file formats are not stated.",
+     "relatedIds": [
+      "R4"
+     ],
+     "status": "requires_approval"
+    },
+    {
+     "id": "A3",
+     "text": "Assume up to two rounds of revisions are included for the designs.",
+     "reason": "Revision rounds and concepts are not specified.",
+     "relatedIds": [
+      "R8"
+     ],
+     "status": "requires_approval"
+    }
+   ],
+   "dependencies": [
+    {
+     "id": "D1",
+     "from": "R2",
+     "to": "R7",
+     "basis": "inferred"
+    }
+   ]
   },
-  "checklist": [],
+  "checklist": [
+   {
+    "id": "T1",
+    "description": "Startup logo",
+    "detail": "The client requests a logo for their startup.",
+    "sourceId": "R1",
+    "sourceQuote": "logo",
+    "status": "not_started",
+    "priority": "medium"
+   },
+   {
+    "id": "T2",
+    "description": "Startup pitch deck",
+    "detail": "The client requests a pitch deck for their startup.",
+    "sourceId": "R2",
+    "sourceQuote": "pitch deck",
+    "status": "not_started",
+    "priority": "medium"
+   }
+  ],
   "questions": [
    {
     "id": "Q1",
-    "text": "Which files do you need at the end (for example vector and PNG)?",
-    "group": "critical",
-    "relatedIds": [
-     "R3"
-    ],
-    "priority": "high",
-    "selected": true
-   },
-   {
-    "id": "Q2",
-    "text": "How many first concepts and how many revision rounds do you expect?",
-    "group": "critical",
-    "relatedIds": [
-     "R4"
-    ],
-    "priority": "high",
-    "selected": true
-   },
-   {
-    "id": "Q3",
-    "text": "What date do you need this by?",
-    "group": "critical",
-    "relatedIds": [
-     "R6"
-    ],
-    "priority": "high",
-    "selected": true
-   },
-   {
-    "id": "Q4",
-    "text": "What budget do you have for this?",
+    "text": "Could you please clarify who will provide the text, data, and messaging for the pitch deck slides?",
     "group": "critical",
     "relatedIds": [
      "R7"
@@ -469,48 +516,58 @@
     "selected": true
    },
    {
-    "id": "Q5",
-    "text": "Will it be used in print, on screens, or both?",
-    "group": "functional",
+    "id": "Q2",
+    "text": "What is your target delivery date for the completed logo and pitch deck?",
+    "group": "critical",
     "relatedIds": [
      "R5"
     ],
-    "priority": "medium",
+    "priority": "high",
     "selected": true
    },
    {
-    "id": "Q6",
-    "text": "Can you share examples of the style you mean?",
-    "group": "design_content",
+    "id": "Q3",
+    "text": "What file types do you need for the final logo and pitch deck?",
+    "group": "functional",
     "relatedIds": [
-     "R1"
+     "R4"
     ],
     "priority": "medium",
     "selected": true
    },
    {
-    "id": "Q7",
-    "text": "Which brands or examples show the premium look you have in mind?",
+    "id": "Q4",
+    "text": "Could you share 2-3 reference examples or visual ideas that represent your expected clean, luxury design direction?",
     "group": "design_content",
     "relatedIds": [
-     "R2"
+     "R3"
     ],
     "priority": "medium",
     "selected": true
    },
    {
-    "id": "Q8",
-    "text": "What has to be true for you to call this finished, and who signs it off?",
+    "id": "Q5",
+    "text": "How many initial design ideas and revision rounds should be included?",
     "group": "timeline_responsibilities",
     "relatedIds": [
      "R8"
     ],
     "priority": "medium",
     "selected": true
+   },
+   {
+    "id": "Q6",
+    "text": "What is the allocated budget for these design services?",
+    "group": "timeline_responsibilities",
+    "relatedIds": [
+     "R6"
+    ],
+    "priority": "low",
+    "selected": true
    }
   ],
   "readiness": {
-   "score": 0,
+   "score": 32,
    "band": "not_ready",
    "label": "Not ready",
    "criteria": [
@@ -518,9 +575,9 @@
      "key": "requirementCompleteness",
      "label": "Requirement completeness",
      "weight": 0.3,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 8 open item(s) (impact-weighted 6.4).",
+     "value": 0.37,
+     "contribution": 11.1,
+     "explanation": "2 confirmed vs 6 open item(s) (impact-weighted 3.4).",
      "method": "Share of identified items that are confirmed, weighting open items by impact (high 1.0, medium 0.6, low 0.3)."
     },
     {
@@ -536,9 +593,9 @@
      "key": "deliverableClarity",
      "label": "Deliverable clarity",
      "weight": 0.2,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 2 open deliverable/feature item(s).",
+     "value": 0.67,
+     "contribution": 13.4,
+     "explanation": "2 confirmed vs 1 open deliverable/feature item(s).",
      "method": "Confirmed features/pages/deliverables versus open ones in those categories."
     },
     {
@@ -547,16 +604,16 @@
      "weight": 0.15,
      "value": 0,
      "contribution": 0,
-     "explanation": "Nobody is assigned any responsibility in the request.",
+     "explanation": "0 confirmed vs 1 open responsibility item(s).",
      "method": "Confirmed client/developer/content responsibilities versus open ones (0 if none are stated)."
     },
     {
      "key": "technicalClarity",
      "label": "Technical specification",
      "weight": 0.15,
-     "value": 0,
-     "contribution": 0,
-     "explanation": "0 confirmed vs 1 open technical item(s).",
+     "value": 0.5,
+     "contribution": 7.5,
+     "explanation": "No technical requirements or decisions identified (neutral 0.5).",
      "method": "Confirmed technical items versus open technical decisions (0.5 if neither is mentioned)."
     }
    ],
@@ -581,18 +638,18 @@
     "evidenceRejected": 0,
     "contradictionsFlagged": 0,
     "heldByContradiction": 0,
-    "confirmed": 0,
-    "unclear": 2,
-    "missing": 6,
+    "confirmed": 2,
+    "unclear": 1,
+    "missing": 5,
     "needsReview": 0,
     "contradictions": 0
    }
   },
   "meta": {
-   "durationMs": 2,
+   "durationMs": 5299,
    "timings": {
-    "extractionMs": 1,
-    "communicationMs": 1
+    "extractionMs": 3818,
+    "communicationMs": 1480
    },
    "engine": {
     "promptVersion": "v3",
@@ -606,20 +663,18 @@
    },
    "usage": [
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "extraction"
+     "inputTokens": 2633,
+     "outputTokens": 1567,
+     "stage": "extraction",
+     "model": "gemini-3.5-flash-lite"
     },
     {
-     "inputTokens": 0,
-     "outputTokens": 0,
-     "model": "rules-only",
-     "stage": "communication"
+     "inputTokens": 1012,
+     "outputTokens": 478,
+     "stage": "communication",
+     "model": "gemini-3.5-flash-lite"
     }
    ]
-  },
-  "notice": "Quick check without the AI: the AI service is busy or unavailable, so BriefReady checked your request with fixed rules. Vague wording and common missing decisions are listed; nothing is marked Confirmed. Run the review again later for the full analysis.",
-  "fallbackReason": "AI_RATE_LIMITED"
+  }
  }
 }
