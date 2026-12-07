@@ -320,7 +320,7 @@ function start() {
     last = now;
     const prev = current;
     target = borrowed ? borrowed.progress : progress();
-    current += (target - current) * Math.min(1, dt * 7.5);
+    current += (target - current) * Math.min(1, dt * 4);
     if (Math.abs(target - current) < 0.0002) current = target;
     velocity += ((current - prev) / dt - velocity) * Math.min(1, dt * 6);
     if (!borrowed) captions(current);

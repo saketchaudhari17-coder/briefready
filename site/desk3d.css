@@ -12,7 +12,7 @@ main > section#how { display: none !important; }
   position: relative;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  height: 640vh;
+  height: 1100vh;
   color: var(--d-ivory);
   font-family: "IBM Plex Sans", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
@@ -127,7 +127,7 @@ main > section#how { display: none !important; }
 
 /* Phones: captions sit at the bottom over a darker band; the rail hides. */
 @media (max-width: 760px) {
-  .br-desk { height: 560vh; }
+  .br-desk { height: 950vh; }
   .br-desk-stage::after {
     background: linear-gradient(0deg, rgba(20, 16, 12, 0.94) 0%, rgba(20, 16, 12, 0.7) 30%, rgba(20, 16, 12, 0) 52%);
   }

@@ -13,7 +13,7 @@ site/desk3d.js  (ES module, Three.js r187 from site/vendor/three)
   │             and used as a texture, so the words are real text, never AI-generated lettering
   ├─ timeline   one pure function: state = timeline(progress), progress 0..1
   │             every object's position, rotation and visibility, and the camera, come from it
-  └─ scroll     progress = how far the 600vh section has scrolled; damped toward the target each frame
+  └─ scroll     progress = how far the 1100vh section (950vh on phones) has scrolled; damped toward the target each frame
 site/desk3d.css  the sticky stage and the five chapter captions (real HTML, readable by screen readers)
 ```
 
