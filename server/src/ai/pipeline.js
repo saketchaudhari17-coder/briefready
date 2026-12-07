@@ -19,6 +19,7 @@ import { LENS_IDS, describeLens, detectDomainByKeywords, lensPromptBlock } from 
 import { findPii, maskText, unmaskDeep } from './pii.js';
 import { applyHonesty } from '../analysis/honesty.js';
 import { findRiskFlags } from '../analysis/riskFlags.js';
+import { findDateHints } from '../analysis/dates.js';
 import { addBudgetConflict, addCurrencyQuestion, addMissingDecisions, addVagueWordGuard, asQuestions } from '../analysis/completeness.js';
 
 // With the auto-detect lens the model also names the project's domain (same call, no extra latency).
@@ -180,6 +181,8 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
     questions,
     readiness,
     riskFlags: findRiskFlags(originalText),
+    // Festival and relative dates as questions to confirm (never confirmed dates). Deterministic; prompts unchanged.
+    dateHints: findDateHints(originalText, { requirements }),
     validation: {
       warnings: [...validated.warnings, ...questionWarnings],
       stats: {

@@ -18,9 +18,9 @@ Live: https://briefready-gamma.vercel.app
 | Stage | Contents |
 |---|---|
 | 1. Understood | The request in plain words, and every point labelled Confirmed, Unclear or Missing. Confirmed and Unclear points quote the client's own words, highlighted in the original text. |
-| 2. Clarify | Vague words ("modern", "ASAP", "jaldi", "like Nike"), missing decisions and contradictions, ordered by impact. "Terms to agree" warns about risky wording (unlimited revisions, payment after launch, "exposure", rush) and gives the exact quote and a polite reply. |
-| 3. Scope and ideas | Paste the client's reply: each change is marked new, modified, removed or resolves an open point. Nothing changes until you accept it. |
-| 4. Final brief | An editable brief and checklist built from confirmed points only, with open fields marked TO BE CONFIRMED. Questions copy as an email, a WhatsApp message or a plain list. Export PDF prints the brief only. |
+| 2. Clarify | Vague words ("modern", "ASAP", "jaldi", "like Nike"), missing decisions and contradictions, ordered by impact. "Terms to agree" warns about risky wording (unlimited revisions, payment after launch, "exposure", rush) and gives the exact quote and a polite reply. "Dates to confirm" turns festival and relative dates ("Diwali ke 10 din pehle", "month end") into a suggested date and a question. Paste the client's reply here: each change is marked new, modified, removed or resolves an open point, and nothing changes until you accept it. The request timeline shows the first request and every reply, oldest first. |
+| 3. Scope and ideas | Confirmed deliverables, the confirmed and open points, and optional ideas kept apart from the agreed scope. |
+| 4. Final brief | An editable brief and checklist built from confirmed points only, with open fields marked TO BE CONFIRMED. Questions copy as an email, a WhatsApp message or a plain list. Export PDF prints the brief only. The build prompt (for a developer or an AI coding tool) is rebuilt from the latest accepted state each time you accept or reject a reply. |
 
 A **project type** (Auto-detect, Web & app, Creator sponsorship, Video editing, Brand & design) adds that trade's checks: for example usage rights for a sponsored reel, or aspect ratio for an edit. See [docs/industry-lens.md](docs/industry-lens.md).
 
@@ -56,6 +56,7 @@ blender/  Blender sources: the 3D desk models (desk_scene.py) and the older "how
    - `theme.css` and `theme.js`: the editorial theme (walnut, paper, brass hairlines; light and dark modes with a header toggle) and the accuracy band on the landing page. See [docs/design-system.md](docs/design-system.md).
    - `workspace-fixes.js`: field sizing and stage scrolling.
    - `council-fixes.js` and `council-fixes.css`: the council's UI fixes.
+   - `workflow.js` and `workflow.css`: dates to confirm, the request timeline and the build prompt. See [docs/request-timeline.md](docs/request-timeline.md).
 3. **Same-origin API.** The bundle calls `/api`, which Vercel routes to `server/`.
 
 ## The engine (`POST /api/analyse`)
@@ -132,6 +133,7 @@ Analyses are rate-limited per user IP: 30 per 10 minutes by default, with a `Ret
 - **Libraries.** Express, Zod, @google/genai, React, Vite, Tailwind CSS, Lucide, three.js r187 (MIT, vendored in `site/vendor/three` with its licence), under their licences.
 - **3D section.** The desk models and baked wood and leather textures are made by `blender/desk_scene.py` (Blender 5.3, procedural, no downloaded assets). The page text on the desk is drawn live in the browser, not baked or AI-generated. The fallback video was rendered with Blender from `blender/`.
 - **Dataset.** Synthetic, AI-assisted and machine-validated. See `server/eval/dataset/README.md`.
+- **Holiday dates.** `server/src/data/holidays-in.json` holds the central government holiday lists for 2026 and 2027 (Department of Personnel and Training office memoranda). The official PDFs are scanned images, so the dates were transcribed from the StaffNews copies of those memoranda and are labelled that way in the file. The lists apply to central government offices in Delhi/New Delhi; state lists differ.
 
 ## Setup and run
 
@@ -163,12 +165,14 @@ To try the website locally, serve `site/` with any static server that proxies `/
 - **Language.** Hinglish is handled by word lists and prompt rules, and was tested by one tester persona. Other languages are untested.
 - **Bundle source.** The website's source is not in this repository, so UI changes are patches and companion scripts.
 - **Accessibility.** No screen-reader pass with NVDA or VoiceOver has been done.
+- **Festival dates.** Only 2026 and 2027 are in the holiday data, from the central government (Delhi) lists. Regional dates and moon-sighting festivals (Eid) can differ; the checker says so and always asks rather than deciding. Festivals not on those lists (for example Onam, Pongal by name) are only flagged as "which date?".
+- **Client replies.** Each reply is compared with the brief as it stands after earlier accepted replies. Contradictions are only detected in the first request.
 
 ## Roadmap
 
 1. Run the locked test split and publish the results.
-2. Fill the brief from the client's reply, with quoted evidence (the scope comparison already classifies replies).
-3. Resolve festival and relative dates ("before Diwali", "month end") into a date to confirm.
-4. Write the questions in the client's own language, for example Hindi.
+2. Write the questions in the client's own language, for example Hindi.
+3. Keep the holiday data current each year (the 2028 list is due in mid 2027), and add state lists.
+4. Check client replies for new contradictions, not only the first request.
 5. Add a Content-Security-Policy that allows Firebase sign-in.
 6. Do a full screen-reader pass.

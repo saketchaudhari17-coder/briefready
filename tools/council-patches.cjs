@@ -39,6 +39,12 @@ const reps = [
   ['yl&&(0,x.jsxs)(`button`,{type:`button`,onClick:r,className:`btn-quiet w-full justify-center py-2`,children:[(0,x.jsx)(Ye,{className:`h-4 w-4`}),`Continue without signing in`]}),', null],
   // U7 (round 2): Clarify gets the green "done" check only when no point there is still open.
   ['children:Vd.map(n=>{let r=n.n===e,i=n.n<e;', 'children:Vd.map(n=>{let r=n.n===e,i=n.n<e&&!(n.n===2&&a>0);'],
+  // Request timeline: each new client reply is compared with the brief as it stands now (accepted
+  // answers and additions included, removed points left out), not with the first request only.
+  // ... and its "Previously" column reads the brief as it stood before that reply, so a point added by
+  // an earlier reply shows its text instead of "Not in the analysis".
+  ['y=fn(e.result),{accepted:b', 'y=fn(wd(e.result,g.slice(1),e.suggestions)),{accepted:b'],
+  ['Ml.compareScope(e.result,t,', 'Ml.compareScope((q=>({...q,analysis:{...q.analysis,requirements:q.analysis.requirements.filter(z=>!q.revision.removedIds.has(z.id))}}))(wd(e.result,e.scopeChecks,e.suggestions)),t,'],
 ];
 
 // A patch whose result is already in the file (and whose source is gone) was applied on an earlier run.

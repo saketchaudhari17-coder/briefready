@@ -1,0 +1,79 @@
+{
+  "about": "Central Government holiday lists for offices in Delhi/New Delhi, as published by the Department of Personnel and Training (DoPT). Used only to suggest dates for the user to confirm with the client; never to confirm a deadline.",
+  "verification": "Dates transcribed from the DoPT office memoranda as reproduced by StaffNews (staffnews.in), fetched 2026-12-07. The official DoPT/ministry PDFs found are scanned images, so they could not be machine-compared. Update this file when DoPT publishes the next year's list (usually in June or July).",
+  "regionNote": "These are Delhi/New Delhi central-government dates. State lists and local observance can differ, especially for regional festivals.",
+  "moonSightingNote": "DoPT O.M. para 5.1: Id-ul-Fitr, Id-ul-Zuha, Muharram and Id-e-Milad may move depending on the sighting of the moon.",
+  "years": {
+    "2026": {
+      "source": "DoPT O.M. F.No.12/2/2023-JCA dated 03.07.2025",
+      "sourceUrls": [
+        "https://www.staffnews.in/2025/07/list-of-holidays-2026-closed-holidays.html",
+        "https://www.staffnews.in/2025/07/list-of-holidays-2026-restricted-holidays.html"
+      ],
+      "holidays": [
+        { "key": "makar_sankranti", "name": "Makar Sankranti", "date": "2026-01-14", "list": "restricted" },
+        { "key": "pongal", "name": "Pongal", "date": "2026-01-14", "list": "restricted" },
+        { "key": "republic_day", "name": "Republic Day", "date": "2026-01-26", "list": "gazetted" },
+        { "key": "maha_shivratri", "name": "Maha Shivratri", "date": "2026-02-15", "list": "restricted" },
+        { "key": "holi", "name": "Holi", "date": "2026-03-04", "list": "gazetted" },
+        { "key": "eid_ul_fitr", "name": "Id-ul-Fitr (Eid)", "date": "2026-03-21", "list": "gazetted", "moonSighting": true },
+        { "key": "ram_navami", "name": "Ram Navami", "date": "2026-03-26", "list": "gazetted" },
+        { "key": "good_friday", "name": "Good Friday", "date": "2026-04-03", "list": "gazetted" },
+        { "key": "baisakhi", "name": "Vaisakhi (Baisakhi)", "date": "2026-04-14", "list": "restricted" },
+        { "key": "eid_ul_zuha", "name": "Id-ul-Zuha (Bakrid)", "date": "2026-05-27", "list": "gazetted", "moonSighting": true },
+        { "key": "muharram", "name": "Muharram", "date": "2026-06-26", "list": "gazetted", "moonSighting": true },
+        { "key": "independence_day", "name": "Independence Day", "date": "2026-08-15", "list": "gazetted" },
+        { "key": "onam", "name": "Onam", "date": "2026-08-26", "list": "restricted" },
+        { "key": "raksha_bandhan", "name": "Raksha Bandhan", "date": "2026-08-28", "list": "restricted" },
+        { "key": "janmashtami", "name": "Janmashtami", "date": "2026-09-04", "list": "gazetted" },
+        { "key": "ganesh_chaturthi", "name": "Ganesh Chaturthi", "date": "2026-09-14", "list": "restricted" },
+        { "key": "gandhi_jayanti", "name": "Gandhi Jayanti", "date": "2026-10-02", "list": "gazetted" },
+        { "key": "durga_puja", "name": "Durga Puja (Maha Saptami)", "date": "2026-10-18", "list": "restricted", "spanTo": "2026-10-20" },
+        { "key": "dussehra", "name": "Dussehra", "date": "2026-10-20", "list": "gazetted" },
+        { "key": "karva_chauth", "name": "Karva Chauth", "date": "2026-10-29", "list": "restricted" },
+        { "key": "diwali", "name": "Diwali", "date": "2026-11-08", "list": "gazetted" },
+        { "key": "govardhan_puja", "name": "Govardhan Puja", "date": "2026-11-09", "list": "restricted" },
+        { "key": "bhai_dooj", "name": "Bhai Dooj", "date": "2026-11-11", "list": "restricted" },
+        { "key": "chhath", "name": "Chhath Puja", "date": "2026-11-15", "list": "restricted" },
+        { "key": "guru_nanak_jayanti", "name": "Guru Nanak Jayanti", "date": "2026-11-24", "list": "gazetted" },
+        { "key": "christmas", "name": "Christmas", "date": "2026-12-25", "list": "gazetted" }
+      ]
+    },
+    "2027": {
+      "source": "DoPT O.M. F.No.12/2/2023-JCA dated 16.07.2026",
+      "sourceUrls": [
+        "https://www.staffnews.in/2026/07/list-of-holidays-for-the-year-2027-gazetted.html",
+        "https://www.staffnews.in/2026/07/list-of-restricted-holidays-for-the-year-2027.html"
+      ],
+      "holidays": [
+        { "key": "makar_sankranti", "name": "Makar Sankranti", "date": "2027-01-14", "list": "restricted" },
+        { "key": "pongal", "name": "Pongal", "date": "2027-01-15", "list": "restricted" },
+        { "key": "republic_day", "name": "Republic Day", "date": "2027-01-26", "list": "gazetted" },
+        { "key": "maha_shivratri", "name": "Maha Shivratri", "date": "2027-03-06", "list": "restricted" },
+        { "key": "eid_ul_fitr", "name": "Id-ul-Fitr (Eid)", "date": "2027-03-10", "list": "gazetted", "moonSighting": true },
+        { "key": "holi", "name": "Holi", "date": "2027-03-23", "list": "gazetted" },
+        { "key": "good_friday", "name": "Good Friday", "date": "2027-03-26", "list": "gazetted" },
+        { "key": "navratri", "name": "Chaitra Navratri (first day)", "date": "2027-04-07", "list": "restricted" },
+        { "key": "baisakhi", "name": "Vaisakhi (Baisakhi)", "date": "2027-04-14", "list": "restricted" },
+        { "key": "ram_navami", "name": "Ram Navami", "date": "2027-04-15", "list": "gazetted" },
+        { "key": "eid_ul_zuha", "name": "Id-ul-Zuha (Bakrid)", "date": "2027-05-17", "list": "gazetted", "moonSighting": true },
+        { "key": "muharram", "name": "Muharram", "date": "2027-06-16", "list": "gazetted", "moonSighting": true },
+        { "key": "independence_day", "name": "Independence Day", "date": "2027-08-15", "list": "gazetted" },
+        { "key": "raksha_bandhan", "name": "Raksha Bandhan", "date": "2027-08-17", "list": "restricted" },
+        { "key": "janmashtami", "name": "Janmashtami", "date": "2027-08-25", "list": "gazetted" },
+        { "key": "ganesh_chaturthi", "name": "Ganesh Chaturthi", "date": "2027-09-04", "list": "restricted" },
+        { "key": "onam", "name": "Onam", "date": "2027-09-12", "list": "restricted" },
+        { "key": "gandhi_jayanti", "name": "Gandhi Jayanti", "date": "2027-10-02", "list": "gazetted" },
+        { "key": "durga_puja", "name": "Durga Puja (Maha Saptami)", "date": "2027-10-06", "list": "restricted", "spanTo": "2027-10-08" },
+        { "key": "dussehra", "name": "Dussehra", "date": "2027-10-09", "list": "gazetted" },
+        { "key": "karva_chauth", "name": "Karva Chauth", "date": "2027-10-18", "list": "restricted" },
+        { "key": "diwali", "name": "Diwali", "date": "2027-10-29", "list": "gazetted" },
+        { "key": "govardhan_puja", "name": "Govardhan Puja", "date": "2027-10-30", "list": "restricted" },
+        { "key": "bhai_dooj", "name": "Bhai Dooj", "date": "2027-10-31", "list": "restricted" },
+        { "key": "chhath", "name": "Chhath Puja", "date": "2027-11-04", "list": "restricted" },
+        { "key": "guru_nanak_jayanti", "name": "Guru Nanak Jayanti", "date": "2027-11-14", "list": "gazetted" },
+        { "key": "christmas", "name": "Christmas", "date": "2027-12-25", "list": "gazetted" }
+      ]
+    }
+  }
+}
