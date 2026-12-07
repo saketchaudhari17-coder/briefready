@@ -8,6 +8,19 @@ This describes the website that is deployed: `site/`. It is a production build o
 
 The older React app in `client/` used a different, neutral design system. It is not deployed. Its tokens are in `client/src/index.css`.
 
+> **Theme update (December 2026).** The steampunk look (brass frames, rivets, gears, Cinzel) has been replaced by an editorial theme: walnut desk, archival paper and brass hairlines, in light and dark modes. It lives in `site/theme.css` and `site/theme.js`, loaded after everything else; the bundle is not changed. `theme.css` points the bundle's tokens below at the new palette, so the token names still apply, but the hex values in the older tables are those of the previous dark-only theme.
+>
+> | Role | Light | Dark |
+> |---|---|---|
+> | Page / band / paper | #f6f1e7 / #ede6d8 / #fdfaf4 | #171411 / #3a2a1d / #211c17 |
+> | Text / secondary / hint | #191612 / #52493d / #6b6153 | #f3eadb / #c2b6a2 / #a3967f |
+> | Hairline / brass accent | #d4c8b4 / #8a5a12 | #3d342a / #e5b869 |
+> | Confirmed | #1f702b on #d4efd0 | #8fd39a on #1f3a24 |
+> | Needs review | #7430a3 on #ecd7f8 | #d9a9f3 on #3b2547 |
+> | Unclear / Missing / Conflict | #8f5400 / #a3420f / #a8261b | #efbd6b / #ee9a62 / #ef8a7c |
+>
+> Type: Newsreader (display), IBM Plex Sans (body), IBM Plex Mono (data). The theme follows the system setting until the visitor picks one with the header toggle (saved in localStorage as `br-theme`). The 3D desk stays a dark stage in both modes.
+
 ## Principles
 
 1. **Evidence first.** The most distinct things on screen are the client's own words and the status of each point.

@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#14100C" />
+    <meta name="theme-color" content="#f6f1e7" />
+    <!-- Theme before first paint: saved choice, else the system setting (see theme.js / theme.css) -->
+    <script>(function(){var t;try{t=localStorage.getItem("br-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
+    <link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="description" content="BriefReady reads a client's project request and shows what is confirmed, unclear, missing or in conflict before you build." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>BriefReady</title>
@@ -25,6 +29,9 @@
     <!-- Review-council fixes: copy formats, terms guard, print scope, focus, mobile stage bar, hints (see council-fixes.js) -->
     <link rel="stylesheet" href="/council-fixes.css">
     <script src="/council-fixes.js" defer></script>
+    <!-- Editorial theme (walnut, paper, brass hairlines; light and dark). Loaded last so it wins. -->
+    <link rel="stylesheet" href="/theme.css">
+    <script src="/theme.js" defer></script>
   </head>
   <body>
     <div id="root"></div>

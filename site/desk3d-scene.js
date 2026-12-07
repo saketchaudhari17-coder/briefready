@@ -18,9 +18,9 @@ const C = {
   cardCream: '#f7f0e1', cardSage: '#dcebd3', cardAmber: '#f3dfb0', cardLav: '#e3d6f2', cardRed: '#fbefe9',
 };
 const F = {
-  serif: '"Cinzel Variable", Cinzel, Georgia, serif',
-  sans: '"Inter Variable", Inter, system-ui, sans-serif',
-  mono: '"JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace',
+  serif: '"Newsreader Variable", Newsreader, Georgia, serif',
+  sans: '"IBM Plex Sans", "Inter Variable", system-ui, sans-serif',
+  mono: '"IBM Plex Mono", ui-monospace, monospace',
   hand: '"Segoe Print", "Bradley Hand", "Comic Sans MS", cursive',
 };
 

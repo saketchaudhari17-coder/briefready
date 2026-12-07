@@ -53,6 +53,7 @@ blender/  Blender sources: the 3D desk models (desk_scene.py) and the older "how
    - `lens.js` and `lens.css`: the project type.
    - `desk3d.js`, `desk3d-scene.js` and `desk3d.css`: the real-time 3D desk section (three.js, models in `site/desk/desk.glb`). See [docs/desk-3d.md](docs/desk-3d.md).
    - `engine-scroll.js` and `engine-scroll.css`: the older video section, now only the fallback when WebGL2 is missing or reduced motion is on.
+   - `theme.css` and `theme.js`: the editorial theme (walnut, paper, brass hairlines; light and dark modes with a header toggle) and the accuracy band on the landing page. See [docs/design-system.md](docs/design-system.md).
    - `workspace-fixes.js`: field sizing and stage scrolling.
    - `council-fixes.js` and `council-fixes.css`: the council's UI fixes.
 3. **Same-origin API.** The bundle calls `/api`, which Vercel routes to `server/`.
@@ -127,6 +128,7 @@ Analyses are rate-limited per user IP: 30 per 10 minutes by default, with a `Ret
   - Google Gemini API (analysis; reading attached media).
   - Firebase Authentication (optional Google sign-in).
   - Vercel (hosting).
+- **Fonts.** Newsreader and IBM Plex Sans / Mono (SIL Open Font License, from the Fontsource packages; licences in `site/fonts/`).
 - **Libraries.** Express, Zod, @google/genai, React, Vite, Tailwind CSS, Lucide, three.js r187 (MIT, vendored in `site/vendor/three` with its licence), under their licences.
 - **3D section.** The desk models and baked wood and leather textures are made by `blender/desk_scene.py` (Blender 5.3, procedural, no downloaded assets). The page text on the desk is drawn live in the browser, not baked or AI-generated. The fallback video was rendered with Blender from `blender/`.
 - **Dataset.** Synthetic, AI-assisted and machine-validated. See `server/eval/dataset/README.md`.
