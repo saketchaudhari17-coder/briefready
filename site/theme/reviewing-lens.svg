@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <!-- Magnifying glass that moves over the request while it is read. -->
+  <defs>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+    <radialGradient id="glass" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".7" stop-color="#e9f1ee" stop-opacity=".35"/><stop offset="1" stop-color="#c9d8d2" stop-opacity=".45"/></radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2ae"/><stop offset=".45" stop-color="#c69443"/><stop offset=".75" stop-color="#8d6324"/><stop offset="1" stop-color="#e5b869"/></linearGradient>
+    <linearGradient id="walnut" x1="0" x2="1"><stop offset="0" stop-color="#2a170c"/><stop offset=".4" stop-color="#6e4224"/><stop offset=".6" stop-color="#83512d"/><stop offset="1" stop-color="#2e1a0d"/></linearGradient>
+    <clipPath id="lens"><circle r="48"/></clipPath>
+  </defs>
+  <g transform="translate(142 94) rotate(40)">
+    <g opacity=".3" filter="url(#sh)" transform="translate(14 12)"><circle r="56" fill="none" stroke="#3a2a16" stroke-width="10"/><rect x="-11" y="56" width="22" height="122" rx="10" fill="#3a2a16"/></g>
+    <g clip-path="url(#lens)">
+      <circle r="48" fill="#fbf6ea" opacity=".55"/>
+      <g transform="rotate(-48)">
+        <path d="M-44 -26h70" stroke="#9e8f75" stroke-width="5" stroke-linecap="round"/>
+        <rect x="-44" y="-12" width="80" height="12" rx="4" fill="#8fd39a" opacity=".85"/>
+        <path d="M-40 -6h60" stroke="#5c7f5f" stroke-width="3" stroke-linecap="round"/>
+        <rect x="-36" y="10" width="64" height="11" rx="4" fill="#ebb75f" opacity=".85"/>
+        <path d="M-32 15.5h22 l4 -5 l4 8 l4 -4h16" fill="none" stroke="#7a5420" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M-44 34h84" stroke="#9e8f75" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <circle r="48" fill="url(#glass)"/>
+    </g>
+    <circle r="53" fill="none" stroke="url(#brass)" stroke-width="10"/>
+    <circle r="57.5" fill="none" stroke="#6d4a1c" stroke-width="1"/>
+    <circle r="48.5" fill="none" stroke="#6d4a1c" stroke-width="1"/>
+    <path d="M-34 -22 A40 40 0 0 1 -6 -40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    <rect x="-8" y="57" width="16" height="16" rx="2" fill="url(#brass)"/>
+    <rect x="-10.5" y="72" width="21" height="7" rx="2" fill="url(#brass)"/>
+    <path d="M-10 79 C-12 110 -13 140 -11 168 Q0 174 11 168 C13 140 12 110 10 79 Z" fill="url(#walnut)"/>
+    <path d="M-4 86 V160" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+    <rect x="-12" y="166" width="24" height="8" rx="2.5" fill="url(#brass)"/>
+    <circle cx="0" cy="180" r="9" fill="url(#brass)"/>
+  </g>
+</svg>

@@ -302,29 +302,56 @@ html[data-theme="dark"] .br-accuracy::before {
   header.sticky::after, .br-theme-toggle, .br-accuracy::before { display: none !important; }
 }
 
-/* ------------------------------------------------------------------ "Reviewing the request": a sheet being read, not a gear machine */
-[aria-label="Analysing the request"].fixed { background: color-mix(in srgb, var(--t-bg) 82%, transparent) !important; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-[aria-label="Analysing the request"] .grid > .flex.flex-col.items-center { position: relative; min-height: 250px; justify-content: center; }
+/* ------------------------------------------------------------------ "Reviewing the request": a magnifier and fountain pen over the request, not a gear machine */
+[aria-label="Analysing the request"].fixed { background: color-mix(in srgb, var(--t-bg) 80%, transparent) !important; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+[aria-label="Analysing the request"] .brass-frame { max-width: 860px !important; }
+[aria-label="Analysing the request"] .glass { padding: 44px 40px 36px !important; }
+[aria-label="Analysing the request"] .grid.items-center { grid-template-columns: 1fr !important; gap: 20px !important; }
+@media (min-width: 768px) { [aria-label="Analysing the request"] .grid.items-center { grid-template-columns: 300px 1fr !important; gap: 28px !important; } }
+[aria-label="Analysing the request"] .grid > .flex.flex-col.items-center { position: relative; width: 300px; height: 280px; margin: -8px auto -8px -14px; justify-content: center; }
+@media (max-width: 767px) { [aria-label="Analysing the request"] .grid > .flex.flex-col.items-center { width: 220px; height: 200px; margin: -10px auto -6px; } }
 [aria-label="Analysing the request"] .grid > .flex.flex-col.items-center > div[aria-hidden] { display: none !important; }
 [aria-label="Analysing the request"] .grid > .flex.flex-col.items-center > svg[role="img"] {
   position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden; clip-path: inset(50%);
 }
-[aria-label="Analysing the request"] .grid > .flex.flex-col.items-center::before {
-  content: ""; width: 176px; height: 228px; border-radius: 4px; transform: rotate(-2deg);
-  background:
-    linear-gradient(90deg, transparent 18px, color-mix(in srgb, var(--t-conf) 30%, transparent) 18px 19px, transparent 19px),
-    repeating-linear-gradient(transparent 0 15px, color-mix(in srgb, var(--t-line) 90%, transparent) 15px 16px) 0 34px / 100% calc(100% - 50px) no-repeat,
-    #fbf6ea;
-  box-shadow: 0 1px 0 #fff inset, 0 2px 4px rgb(40 25 10 / 0.18), 0 22px 40px -22px rgb(40 25 10 / 0.6);
-}
+[aria-label="Analysing the request"] .grid > .flex.flex-col.items-center::before,
 [aria-label="Analysing the request"] .grid > .flex.flex-col.items-center::after {
-  content: ""; position: absolute; left: 50%; width: 200px; height: 2px; margin-left: -100px; top: 30px;
-  background: linear-gradient(90deg, transparent, #c8a15a 20% 80%, transparent);
-  box-shadow: 0 0 14px 2px rgb(229 184 105 / 0.55);
-  animation: br-read 2.6s ease-in-out infinite alternate;
+  content: ""; position: absolute; inset: 0; background: center / contain no-repeat; pointer-events: none;
 }
-@keyframes br-read { from { transform: translateY(0); } to { transform: translateY(190px); } }
-@media (prefers-reduced-motion: reduce) { [aria-label="Analysing the request"] .grid > .flex.flex-col.items-center::after { animation: none; top: 120px; } }
+[aria-label="Analysing the request"] .grid > .flex.flex-col.items-center::before { background-image: url(/theme/reviewing-desk.svg); }
+[aria-label="Analysing the request"] .grid > .flex.flex-col.items-center::after {
+  background-image: url(/theme/reviewing-lens.svg);
+  animation: br-lens 5.5s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+@keyframes br-lens {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  30% { transform: translate(26px, 16px) rotate(-3deg); }
+  55% { transform: translate(6px, 34px) rotate(2deg); }
+  80% { transform: translate(-10px, 12px) rotate(-1deg); }
+}
+@media (prefers-reduced-motion: reduce) { [aria-label="Analysing the request"] .grid > .flex.flex-col.items-center::after { animation: none; } }
+
+[aria-label="Analysing the request"] h2.font-display { font-size: clamp(2rem, 3.6vw, 2.75rem) !important; line-height: 1.05 !important; }
+[aria-label="Analysing the request"] p.text-muted { font-size: 14.5px !important; color: var(--t-ink) !important; margin-top: 8px; }
+[aria-label="Analysing the request"] ol { margin-top: 20px !important; }
+[aria-label="Analysing the request"] ol > li + li { margin-top: 4px !important; }
+[aria-label="Analysing the request"] ol > li {
+  font-family: var(--font-sans) !important; font-size: 16px !important; line-height: 1.35; letter-spacing: 0;
+  padding: 5px 12px 5px 6px; margin-left: -6px; border-radius: 6px; color: var(--t-ink) !important;
+}
+[aria-label="Analysing the request"] ol > li.text-faint { color: var(--t-ink) !important; opacity: .85; }
+[aria-label="Analysing the request"] ol > li.text-parchment { background: color-mix(in srgb, var(--t-accent) 13%, transparent); }
+[aria-label="Analysing the request"] ol > li .text-brass { font-family: var(--font-mono); color: var(--t-ink) !important; margin-right: 2px; }
+[aria-label="Analysing the request"] ol > li.text-muted .text-brass { color: var(--t-ok) !important; }
+[aria-label="Analysing the request"] ol > li .lamp { --lamp: color-mix(in srgb, var(--t-accent) 55%, var(--t-paper)) !important; opacity: 1 !important; }
+[aria-label="Analysing the request"] ol > li.text-parchment .lamp { --lamp: color-mix(in srgb, var(--t-accent) 70%, var(--t-paper)) !important; }
+[aria-label="Analysing the request"] .step-check { width: 20px !important; height: 20px !important; }
+[aria-label="Analysing the request"] .btn-glass {
+  background: var(--t-btn-bg) !important; color: var(--t-btn-fg) !important; border-color: var(--t-btn-bg) !important;
+  padding: 10px 20px !important; font-size: 15px !important;
+}
+[aria-label="Analysing the request"] .btn-glass:hover:not(:disabled) { background: var(--t-btn-hover) !important; }
+[aria-label="Analysing the request"] .complete-badge { background: var(--t-ok-bg) !important; color: var(--t-ok) !important; border-color: var(--t-ok) !important; }
 .step-check { background: var(--t-ok) !important; box-shadow: none !important; }
 .step-check svg { color: var(--t-paper) !important; }
 
@@ -389,3 +416,7 @@ html[data-theme="light"] .bg-black\/35, html[data-theme="light"] .bg-black\/40 {
 }
 #accuracy-figures, #truth, #samples, #desk-story { scroll-margin-top: 90px; }
 body { overflow-x: clip; }
+@media (max-width: 639px) {
+  [aria-label="Analysing the request"] .glass { padding: 34px 20px 26px !important; }
+  [aria-label="Analysing the request"] ol > li { font-size: 15px !important; }
+}

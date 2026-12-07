@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <!-- BriefReady "Reviewing the request": paper being signed. Hand-written SVG, no external assets. -->
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffcf4"/><stop offset="1" stop-color="#f1e8d4"/></linearGradient>
+    <linearGradient id="walnut" x1="0" x2="1"><stop offset="0" stop-color="#2a170c"/><stop offset=".35" stop-color="#6a3f22"/><stop offset=".55" stop-color="#7d4c2a"/><stop offset="1" stop-color="#2e1a0d"/></linearGradient>
+    <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8d6324"/><stop offset=".4" stop-color="#f1d79c"/><stop offset=".7" stop-color="#c69443"/><stop offset="1" stop-color="#7a5420"/></linearGradient>
+    <linearGradient id="nib" x1="0" x2="1"><stop offset="0" stop-color="#b8893d"/><stop offset=".5" stop-color="#f6e2ae"/><stop offset="1" stop-color="#a67a3d"/></linearGradient>
+  </defs>
+  <g opacity=".35" filter="url(#sh)"><path d="M58 150 L232 108 L262 262 L92 292 Z" fill="#5a4426"/></g>
+  <g transform="rotate(-14 165 190)">
+    <rect x="78" y="100" width="186" height="168" rx="3" fill="url(#paper)" stroke="#bfae8e" stroke-width="1.2"/>
+    <path d="M98 130h120M98 148h140M98 166h96" stroke="#b9aa8f" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(-8 160 200)">
+    <rect x="58" y="118" width="196" height="168" rx="3" fill="url(#paper)" stroke="#bfae8e" stroke-width="1.2"/>
+    <path d="M80 146h150M80 164h132M80 182h146M80 200h90" stroke="#a99a80" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M84 230 l7 8 l13 -18" fill="none" stroke="#3f8a4a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M118 244 c6 -18 10 -22 13 -2 c2 10 6 -20 11 -10 c4 9 7 6 12 -6 c3 -6 6 0 10 2" fill="none" stroke="#2a2018" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M114 256 q38 -8 86 -4" fill="none" stroke="#c8a15a" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <path d="M80 270h120" stroke="#a99a80" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- fountain pen, nib on the signature -->
+  <g transform="translate(148 246) rotate(36)">
+    <g opacity=".28" filter="url(#sh)" transform="translate(16 6)"><rect x="-12" y="-215" width="24" height="200" rx="11" fill="#3a2a16"/></g>
+    <path d="M0 0 L-9 -34 Q0 -40 9 -34 Z" fill="url(#nib)" stroke="#6d4a1c" stroke-width=".8"/>
+    <path d="M0 -4 V-26" stroke="#5a3c1d" stroke-width="1"/><circle cx="0" cy="-27" r="1.8" fill="#5a3c1d"/>
+    <rect x="-10" y="-54" width="20" height="21" rx="4" fill="#24150b"/>
+    <rect x="-11.5" y="-60" width="23" height="7" rx="2" fill="url(#brass)"/>
+    <rect x="-12" y="-152" width="24" height="93" rx="9" fill="url(#walnut)"/>
+    <rect x="-12.6" y="-160" width="25.2" height="9" rx="2" fill="url(#brass)"/>
+    <rect x="-12" y="-218" width="24" height="60" rx="11" fill="url(#walnut)"/>
+    <rect x="9" y="-210" width="5" height="50" rx="2.5" fill="url(#brass)"/>
+    <circle cx="11.5" cy="-161" r="3.2" fill="url(#brass)"/>
+    <ellipse cx="0" cy="-218" rx="9" ry="3.5" fill="url(#brass)"/>
+    <path d="M-6 -146 V-66" stroke="#fff" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
