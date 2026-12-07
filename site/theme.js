@@ -8,7 +8,7 @@
 
   function apply(mode, save) {
     root.dataset.theme = mode;
-    if (meta) meta.content = mode === 'dark' ? '#0a0b0f' : '#eef1f6';
+    if (meta) meta.content = mode === 'dark' ? '#171411' : '#f6f1e7';
     if (save) { try { localStorage.setItem(KEY, mode); } catch { /* private mode */ } }
     document.querySelectorAll('.br-theme-toggle button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
     window.dispatchEvent(new CustomEvent('br-theme', { detail: mode }));

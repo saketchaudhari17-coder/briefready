@@ -8,8 +8,6 @@ This describes the website that is deployed: `site/`. It is a production build o
 
 The older React app in `client/` used a different, neutral design system. It is not deployed. Its tokens are in `client/src/index.css`.
 
-> **Liquid glass (December 2026).** `site/glass.css` is loaded after every other stylesheet and turns the editorial theme into clear frosted glass. Panels, buttons, pills and the header are translucent, with a 22 px blur, a bright top edge and a soft drop shadow. They sit on a neutral background lit by three soft blue, violet and teal glows. There is no brass: the accent is blue (#0a5fcc in light mode, 5.4:1 contrast on the page; #6cb4ff in dark mode). Status colours (confirmed, unclear, missing, conflict) are unchanged in meaning. With "reduce transparency" set, the surfaces become solid. The 3D desk keeps its walnut look because it is an illustration. Layout and features are unchanged.
->
 > **Theme update (December 2026).** The steampunk look (brass frames, rivets, gears, Cinzel) has been replaced by an editorial theme: walnut desk, archival paper and brass hairlines, in light and dark modes. It lives in `site/theme.css` and `site/theme.js`, loaded after everything else; the bundle is not changed. `theme.css` points the bundle's tokens below at the new palette, so the token names still apply, but the hex values in the older tables are those of the previous dark-only theme.
 >
 > | Role | Light | Dark |
