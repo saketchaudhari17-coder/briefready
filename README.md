@@ -54,6 +54,7 @@ blender/  Blender sources: the 3D desk models (desk_scene.py) and the older "how
    - `desk3d.js`, `desk3d-scene.js` and `desk3d.css`: the real-time 3D desk section (three.js, models in `site/desk/desk.glb`). See [docs/desk-3d.md](docs/desk-3d.md).
    - `engine-scroll.js` and `engine-scroll.css`: the older video section, now only the fallback when WebGL2 is missing or reduced motion is on.
    - `theme.css` and `theme.js`: the editorial theme (walnut, paper, brass hairlines; light and dark modes with a header toggle) and the accuracy band on the landing page. See [docs/design-system.md](docs/design-system.md).
+   - `glass.css`: the liquid glass look over that theme (frosted translucent panels and pill buttons, no brass), loaded last. See [docs/design-system.md](docs/design-system.md).
    - `workspace-fixes.js`: field sizing and stage scrolling.
    - `council-fixes.js` and `council-fixes.css`: the council's UI fixes.
    - `workflow.js` and `workflow.css`: dates to confirm, the request timeline and the build prompt. See [docs/request-timeline.md](docs/request-timeline.md).

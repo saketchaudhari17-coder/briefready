@@ -1,0 +1,172 @@
+/* BriefReady liquid glass theme.
+   Loaded after theme.css and every companion stylesheet. It keeps the layout and every
+   feature, and changes only the surfaces: clear frosted glass panels with soft highlights
+   on a neutral, softly lit background. No brass. Light and dark both follow
+   html[data-theme]. The 3D desk keeps its own walnut look: it is an illustration. */
+
+/* ------------------------------------------------------------------ tokens */
+:root, html[data-theme="light"] {
+  --t-bg: #eef1f6;
+  --t-band: #e6eaf1;
+  --t-paper: #f8f9fc;
+  --t-ink: #0d1017;
+  --t-muted: #3b4252;
+  --t-faint: #596172;          /* 5.6:1 on the page */
+  --t-line: rgb(15 23 42 / 0.12);
+  --t-accent: #0a5fcc;         /* 5.4:1 on the page */
+  --t-accent-soft: rgb(10 95 204 / 0.1);
+  --t-shadow: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 24px 48px -24px rgb(15 23 42 / 0.28);
+  --t-btn-bg: #0d1017; --t-btn-fg: #ffffff; --t-btn-hover: #262b36;
+  --t-ok: #12703a;   --t-ok-bg: #d3f1dd;
+  --t-rev: #6a32b8;  --t-rev-bg: #e9dcfb;
+  --t-vague: #8a5300; --t-vague-bg: #fbe8c6;
+  --t-miss: #a3420f; --t-miss-bg: #f9e0cf;
+  --t-conf: #b0241a; --t-conf-bg: #f9d9d5;
+  --t-well: rgb(15 23 42 / 0.04);
+
+  /* glass */
+  --g-fill: linear-gradient(180deg, rgb(255 255 255 / 0.78), rgb(255 255 255 / 0.56));
+  --g-fill-soft: rgb(255 255 255 / 0.5);
+  --g-edge: rgb(255 255 255 / 0.85);
+  --g-rim: rgb(15 23 42 / 0.08);
+  --g-shine: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(255 255 255 / 0.35);
+  --g-drop: 0 1px 2px rgb(15 23 42 / 0.06), 0 24px 56px -28px rgb(15 23 42 / 0.3);
+  --g-blur: blur(22px) saturate(180%);
+  --g-glow-a: rgb(110 160 255 / 0.6);
+  --g-glow-b: rgb(185 150 255 / 0.45);
+  --g-glow-c: rgb(110 215 215 / 0.4);
+}
+html[data-theme="dark"] {
+  --t-bg: #0a0b0f;
+  --t-band: #12141a;
+  --t-paper: #15171e;
+  --t-ink: #f3f5f9;
+  --t-muted: #b9c0cc;
+  --t-faint: #9aa2b1;
+  --t-line: rgb(255 255 255 / 0.1);
+  --t-accent: #6cb4ff;
+  --t-accent-soft: rgb(108 180 255 / 0.14);
+  --t-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 28px 56px -28px rgb(0 0 0 / 0.9);
+  --t-btn-bg: #f3f5f9; --t-btn-fg: #0a0b0f; --t-btn-hover: #ffffff;
+  --t-ok: #7fdc9b;   --t-ok-bg: rgb(60 180 100 / 0.18);
+  --t-rev: #c9a6ff;  --t-rev-bg: rgb(150 100 240 / 0.2);
+  --t-vague: #f2c070; --t-vague-bg: rgb(240 170 60 / 0.18);
+  --t-miss: #f3a06c; --t-miss-bg: rgb(240 120 50 / 0.18);
+  --t-conf: #ff8f84; --t-conf-bg: rgb(240 80 70 / 0.2);
+  --t-well: rgb(255 255 255 / 0.03);
+
+  --g-fill: linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.04));
+  --g-fill-soft: rgb(255 255 255 / 0.05);
+  --g-edge: rgb(255 255 255 / 0.14);
+  --g-rim: rgb(255 255 255 / 0.06);
+  --g-shine: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 -1px 0 rgb(255 255 255 / 0.03);
+  --g-drop: 0 1px 2px rgb(0 0 0 / 0.4), 0 30px 60px -30px rgb(0 0 0 / 0.9);
+  --g-glow-a: rgb(60 110 255 / 0.34);
+  --g-glow-b: rgb(140 80 255 / 0.26);
+  --g-glow-c: rgb(40 180 200 / 0.2);
+}
+::selection { background: color-mix(in srgb, var(--t-accent) 30%, transparent); }
+
+/* ------------------------------------------------------------------ the light behind the glass */
+html { background: var(--t-bg); }
+body { background: transparent !important; }
+body::before {
+  content: ""; position: fixed; inset: -10vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(38vmax 30vmax at 12% 8%, var(--g-glow-a), transparent 70%),
+    radial-gradient(34vmax 28vmax at 92% 22%, var(--g-glow-b), transparent 70%),
+    radial-gradient(40vmax 30vmax at 60% 92%, var(--g-glow-c), transparent 70%),
+    var(--t-bg);
+}
+.lab-backdrop { background: transparent !important; }
+
+/* ------------------------------------------------------------------ header: a floating glass bar */
+header.sticky {
+  background: color-mix(in srgb, var(--t-bg) 74%, transparent) !important;
+  -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+  border-bottom: 1px solid var(--g-rim);
+  box-shadow: var(--g-shine) !important;
+}
+header.sticky::after { display: none !important; } /* the walnut strip */
+header.sticky .font-display { font-weight: 500 !important; }
+
+/* ------------------------------------------------------------------ glass panels */
+.glass, .glass.glass-tall, .brass-frame > .glass {
+  background: var(--g-fill) !important;
+  -webkit-backdrop-filter: var(--g-blur) !important; backdrop-filter: var(--g-blur) !important;
+  border: 1px solid var(--g-edge) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--g-shine), 0 0 0 1px var(--g-rim), var(--g-drop) !important;
+}
+.brass-frame { border-radius: 24px !important; }
+#truth .glass, #samples .glass { box-shadow: var(--g-shine), 0 0 0 1px var(--g-rim), var(--g-drop) !important; }
+#samples .glass { background: var(--g-fill) !important; background-color: transparent !important; }
+.glass-soft {
+  background: var(--g-fill-soft) !important; border-color: var(--g-edge) !important;
+  -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+}
+.glass .glass, .glass .glass-soft { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } /* one blur layer is enough */
+
+/* wells inside panels: the request box and editable fields */
+.glass .rounded-\[14px\][style], [style*="rgba(8, 8, 10"], [style*="rgb(8, 8, 10"],
+[class*="bg-[rgb(8_8_10"], [class*="bg-[linear-gradient(180deg,#24202a"], [class*="bg-[linear-gradient(180deg,#1d1b22"] {
+  background: var(--g-fill-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--g-rim), inset 0 1px 2px rgb(15 23 42 / 0.06) !important;
+  border-radius: 16px !important;
+}
+.field:focus, .field:focus-visible, textarea:focus-visible {
+  outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--t-accent) 35%, transparent) !important;
+}
+
+/* pills and labels */
+.plaque, .readout {
+  background: var(--g-fill-soft) !important; box-shadow: inset 0 0 0 1px var(--g-edge), 0 0 0 1px var(--g-rim) !important;
+  -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+}
+
+/* ------------------------------------------------------------------ buttons: glass pills */
+.btn-brass, .btn-mech {
+  border-radius: 999px !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 24px -12px rgb(15 23 42 / 0.55) !important;
+  transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-brass:hover:not(:disabled), .btn-mech:hover:not(:disabled) { transform: translateY(-1px) !important; }
+.btn-glass {
+  background: var(--g-fill-soft) !important;
+  border: 1px solid var(--g-edge) !important; border-radius: 999px !important;
+  box-shadow: var(--g-shine), 0 0 0 1px var(--g-rim), 0 6px 16px -10px rgb(15 23 42 / 0.35) !important;
+  -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-glass:hover:not(:disabled) { background: var(--g-edge) !important; border-color: var(--g-edge) !important; }
+html[data-theme="dark"] .btn-glass:hover:not(:disabled) { background: rgb(255 255 255 / 0.12) !important; }
+.btn-quiet { border-radius: 999px; }
+#samples .glass .btn-glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* project-type pills and the theme toggle */
+.br-lens-pill { background: var(--g-fill-soft); border-color: var(--g-edge); box-shadow: 0 0 0 1px var(--g-rim); }
+.br-theme-toggle { background: var(--g-fill-soft); box-shadow: inset 0 0 0 1px var(--g-edge), 0 0 0 1px var(--g-rim); -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
+.br-theme-toggle button[aria-pressed="true"] { background: var(--t-paper); }
+
+/* ------------------------------------------------------------------ bands and companion pieces */
+.br-accuracy::before { background: color-mix(in srgb, var(--t-band) 60%, transparent) !important; -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
+html[data-theme="dark"] .br-accuracy::before { background: rgb(255 255 255 / 0.03) !important; }
+.mark-active { background: color-mix(in srgb, var(--t-accent) 28%, transparent) !important; }
+@media (max-width: 639px) {
+  nav[aria-label="Workspace stages"] { background: var(--g-fill) !important; box-shadow: var(--g-shine), 0 0 0 1px var(--g-rim) !important; -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); }
+}
+
+/* reviewing dialog: frosted over the page instead of a solid sheet */
+[aria-label="Analysing the request"].brr {
+  background: linear-gradient(transparent 0 var(--brr-top, 64px), color-mix(in srgb, var(--t-bg) 72%, transparent) var(--brr-top, 64px)) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+}
+
+/* reduced transparency: solid surfaces, same layout */
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-soft, .btn-glass, header.sticky, .plaque, .readout { background: var(--t-paper) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+@media print {
+  body::before { display: none; }
+  .glass { background: #fff !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
