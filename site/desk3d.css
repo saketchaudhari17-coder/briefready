@@ -33,7 +33,9 @@ main > section#how { display: none !important; }
   opacity: 0;
   transition: opacity 0.6s ease;
 }
-.br-desk.is-ready .br-desk-canvas { opacity: 1; }
+.br-desk.is-ready .br-desk-canvas, .br-desk-canvas.is-ready { opacity: 1; }
+.br-desk-canvas { cursor: grab; touch-action: pan-y; }
+.br-desk-canvas.is-dragging { cursor: grabbing; }
 .br-desk-loading {
   position: absolute;
   left: 50%;
@@ -106,26 +108,6 @@ main > section#how { display: none !important; }
 .br-desk-cta:hover { background: #f0cc8a; }
 .br-desk-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-/* Chapter rail, top right. */
-.br-desk-rail {
-  position: absolute;
-  z-index: 2;
-  right: clamp(16px, 3vw, 44px);
-  top: clamp(84px, 12vh, 120px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: 10px;
-  font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(244, 237, 224, 0.42);
-}
-.br-desk-rail li { display: flex; gap: 10px; align-items: center; justify-content: flex-end; transition: color 0.3s; }
-.br-desk-rail .n { order: 2; width: 26px; text-align: right; }
-.br-desk-rail li.is-done { color: rgba(229, 184, 105, 0.65); }
-.br-desk-rail li.is-on { color: var(--d-gold); }
 .br-desk-progress {
   position: absolute;
   z-index: 2;
@@ -161,5 +143,143 @@ main > section#how { display: none !important; }
   .br-desk-cap h3 { font-size: 23px; margin-bottom: 8px; }
   .br-desk-body { font-size: 14.5px; line-height: 1.5; }
   .br-desk-num { margin-bottom: 8px; }
-  .br-desk-rail { display: none; }
+}
+
+/* ---- Step bar: frosted pill, bottom centre; every step scrolls to its chapter. */
+.br-desk-steps {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 54px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid rgba(229, 184, 105, 0.32);
+  border-radius: 999px;
+  background: rgba(23, 20, 17, 0.72);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.8);
+}
+.br-desk-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(244, 237, 224, 0.78);
+  font: 500 14px/1 "IBM Plex Sans", system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.br-desk-step .n { font: 500 11px/1 "IBM Plex Mono", ui-monospace, monospace; color: rgba(229, 184, 105, 0.7); }
+.br-desk-step .l-short { display: none; }
+.br-desk-step:hover { color: #fff; border-color: rgba(229, 184, 105, 0.35); }
+.br-desk-step.is-done .n::after { content: " ✓"; }
+.br-desk-step.is-on {
+  color: #fbe7bd;
+  background: linear-gradient(180deg, rgba(229, 184, 105, 0.32), rgba(229, 184, 105, 0.16));
+  border-color: rgba(229, 184, 105, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 190, 0.25);
+}
+.br-desk-step.is-on .n { color: #fbe7bd; }
+.br-desk-step:focus-visible, .br-desk-tool:focus-visible, .br-desk-pop-close:focus-visible { outline: 2px solid #f0cc8a; outline-offset: 2px; }
+
+/* ---- Tools: inspect (centre, under the steps), peek and lamp (bottom right). */
+.br-desk-tools { position: absolute; inset: auto 0 12px 0; z-index: 3; pointer-events: none; }
+.br-desk-tool {
+  pointer-events: auto;
+  min-height: 34px;
+  padding: 7px 14px;
+  border: 1px solid rgba(229, 184, 105, 0.38);
+  border-radius: 999px;
+  background: rgba(23, 20, 17, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #f4ede0;
+  font: 500 13px/1.1 "IBM Plex Sans", system-ui, sans-serif;
+  cursor: pointer;
+  transition: opacity 0.3s, background 0.2s, border-color 0.2s;
+}
+.br-desk-tool:hover:not(:disabled) { border-color: #e5b869; background: rgba(40, 32, 24, 0.85); }
+.br-desk-tool.is-off { opacity: 0; pointer-events: none; }
+.br-desk-inspect { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); color: #e8dcc6; }
+.br-desk-peek, .br-desk-lamp { position: absolute; bottom: 0; }
+.br-desk-lamp { right: clamp(16px, 3vw, 44px); }
+.br-desk-peek {
+  right: calc(clamp(16px, 3vw, 44px) + 104px);
+  display: grid;
+  text-align: left;
+  padding: 7px 16px;
+  border-radius: 10px;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+.br-desk-peek .k { font: 500 11px/1.2 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #c9b48d; }
+.br-desk-peek .v { font: 600 13px/1.3 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+.br-desk-peek.is-held { border-color: #e5b869; background: rgba(229, 184, 105, 0.22); }
+
+/* ---- Card details popover. */
+.br-desk-pop {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  width: min(340px, calc(100% - 24px));
+  padding: 14px 16px 12px;
+  border: 1px solid #f0cc8a;
+  border-radius: 10px;
+  background: rgba(23, 20, 17, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+  color: #f4ede0;
+}
+.br-desk-pop[hidden] { display: none; }
+.br-desk-pop-badge { margin: 0 0 8px; font: 500 12px/1.4 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; color: #e5b869; }
+.br-desk-pop-badge[data-kind="conflict"] { color: #ff8a92; }
+.br-desk-pop-badge[data-kind="review"] { color: #d9a9f3; }
+.br-desk-pop-badge[data-kind="unclear"] { color: #f2c66b; }
+.br-desk-pop-quote { margin: 0; font: 400 21px/1.3 "Newsreader Variable", Newsreader, Georgia, serif; }
+.br-desk-pop-note { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: #d9cfbf; }
+.br-desk-pop-close {
+  margin-top: 10px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 1px solid rgba(229, 184, 105, 0.45);
+  border-radius: 6px;
+  background: transparent;
+  color: #f4ede0;
+  font: 500 13px/1 "IBM Plex Sans", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+/* Tablets and small laptops: the steps keep their labels but tighten. */
+@media (max-width: 1100px) {
+  .br-desk-step { padding: 8px 12px; font-size: 13px; }
+  .br-desk-peek { right: auto; left: clamp(16px, 3vw, 44px); }
+}
+
+/* Phones: steps at the top (under the site header), tools on one row above the caption. */
+@media (max-width: 760px) {
+  .br-desk-steps { top: 72px; bottom: auto; left: 10px; right: 10px; transform: none; justify-content: space-between; gap: 2px; padding: 4px; }
+  .br-desk-step { flex: 1 1 0; justify-content: center; min-height: 44px; padding: 6px 4px; font-size: 12.5px; flex-direction: column; gap: 3px; }
+  .br-desk-step .l-full { display: none; }
+  .br-desk-step .l-short { display: inline; }
+  .br-desk-tools { inset: 128px 10px auto 10px; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  .br-desk-tool { position: static !important; transform: none !important; min-height: 40px; font-size: 12.5px; }
+  .br-desk-inspect { margin-right: auto; }
+  .br-desk-peek { padding: 4px 12px; }
+  .br-desk-pop { width: calc(100% - 20px); }
+}
+@media (max-width: 360px) {
+  .br-desk-step { font-size: 11.5px; }
+  .br-desk-step .n { display: none; }
 }

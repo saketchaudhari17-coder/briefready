@@ -44,6 +44,9 @@ const reps = [
   // ... and its "Previously" column reads the brief as it stood before that reply, so a point added by
   // an earlier reply shows its text instead of "Not in the analysis".
   ['y=fn(e.result),{accepted:b', 'y=fn(wd(e.result,g.slice(1),e.suggestions)),{accepted:b'],
+  // Reviewing dialog: five steps that match the engine's order and the workbench's step bar (reviewing.js).
+  ['dd=[{at:0,label:`Reading the request`},{at:3,label:`Finding what the client stated`},{at:12,label:`Checking each quote against the original text`},{at:17,label:`Listing vague and missing decisions`},{at:22,label:`Writing questions for the client`},{at:30,label:`Drafting the brief and readiness score`}]',
+   'dd=[{at:0,label:`Masking personal details`},{at:2,label:`Extracting explicit statements`},{at:12,label:`Verifying quotes word for word`},{at:18,label:`Flagging missing decisions`},{at:26,label:`Drafting the brief and readiness score`}]'],
   ['Ml.compareScope(e.result,t,', 'Ml.compareScope((q=>({...q,analysis:{...q.analysis,requirements:q.analysis.requirements.filter(z=>!q.revision.removedIds.has(z.id))}}))(wd(e.result,e.scopeChecks,e.suggestions)),t,'],
 ];
 

@@ -449,9 +449,10 @@ export async function createDesk({ canvas, onProgress } = {}) {
     `600 40px ${F.serif}`, `400 30px ${F.sans}`, `500 30px ${F.sans}`, `600 30px ${F.sans}`, `600 24px ${F.mono}`, `800 30px ${F.mono}`,
   ].map((f) => document.fonts.load(f).catch(() => null)));
 
-  const mobile = matchMedia('(max-width: 760px)').matches;
+  const mobile = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75));
+  let maxRatio = mobile ? 1.5 : 2;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, maxRatio));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
@@ -459,10 +460,25 @@ export async function createDesk({ canvas, onProgress } = {}) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#14100c');
+  // Background: a soft warm glow behind the desk, fading to the page's walnut black at the edges.
+  const bgCanvas = canvasOf(512, 512);
+  {
+    const ctx = bgCanvas.getContext('2d');
+    const g = ctx.createRadialGradient(256, 210, 10, 256, 256, 360);
+    g.addColorStop(0, '#3a2715');
+    g.addColorStop(0.45, '#22180f');
+    g.addColorStop(1, '#14100c');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 512, 512);
+  }
+  const bgTex = new THREE.CanvasTexture(bgCanvas);
+  bgTex.colorSpace = THREE.SRGBColorSpace;
+  scene.background = bgTex;
   scene.fog = new THREE.Fog('#14100c', 2.4, 5.0);
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
+  scene.environment = envRT.texture;
+  pmrem.dispose();
   scene.environmentIntensity = 0.5;
 
   const camera = new THREE.PerspectiveCamera(32, 16 / 9, 0.02, 20);
@@ -554,6 +570,27 @@ export async function createDesk({ canvas, onProgress } = {}) {
     masks.push({ strip, tag, target, frame, w });
   }
 
+  // Optical scan beam: a thin warm-gold bar that sweeps down the letter while contact details are found.
+  const beamCanvas = canvasOf(8, 128);
+  {
+    const ctx = beamCanvas.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 0, 128);
+    g.addColorStop(0, 'rgba(255,200,110,0)');
+    g.addColorStop(0.42, 'rgba(255,205,120,0.35)');
+    g.addColorStop(0.5, 'rgba(255,236,190,1)');
+    g.addColorStop(0.58, 'rgba(255,205,120,0.35)');
+    g.addColorStop(1, 'rgba(255,200,110,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 8, 128);
+  }
+  const beamTex = new THREE.CanvasTexture(beamCanvas);
+  const beam = new THREE.Mesh(new THREE.PlaneGeometry(REQUEST.w * 1.04, 0.022),
+    new THREE.MeshBasicMaterial({ map: beamTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending }));
+  beam.rotation.x = -Math.PI / 2;
+  beam.position.y = PAPER_T / 2 + 0.0009;
+  beam.visible = false;
+  reqSheet.add(beam);
+
   // Sticky notes.
   const notes = [
     { c: drawSticky(['Diwali menu', '(due Friday)'], '#f6c3a6', 5), rest: [0.13, 0.0012, -0.06], ry: deg(-9), side: [-0.44, 0.0012, 0.33], sry: deg(6) },
@@ -607,6 +644,67 @@ export async function createDesk({ canvas, onProgress } = {}) {
   const pulse = new THREE.Mesh(new THREE.RingGeometry(0.02, 0.026, 48), new THREE.MeshBasicMaterial({ color: '#ff3b4a', transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
   pulse.rotation.x = -Math.PI / 2;
   scene.add(pulse);
+
+  // --- what each card says when inspected: real character positions in the letter's body text
+  const bodyText = REQUEST.paras.map((para) => para.map((s) => s.t).join('')).join('\n\n');
+  const charRange = (q) => {
+    const i = bodyText.indexOf(q);
+    return i < 0 ? '' : `CHAR ${i + 1}–${i + q.length}`;
+  };
+  const inspectables = [
+    ...CARDS.map((c) => ({
+      obj: c.obj, kind: c.key === 'modern' ? 'unclear' : 'confirmed', quote: c.quote,
+      badge: c.key === 'modern' ? `VAGUE WORDING · ${charRange(c.quote)}` : `EXACT MATCH · ${charRange(c.quote)}`,
+      note: c.key === 'modern' ? 'Found word for word, but it does not say what “modern” means. It becomes a question for the client.' : 'Found word for word in the request, so it can go in the brief.',
+    })),
+    { obj: claim, kind: 'review', quote: 'Includes an iOS and Android app', badge: 'NO MATCH · NOT IN THE REQUEST', note: 'Nothing in the request says this, so it is set aside for review and kept out of the brief.' },
+    ...conflicts.map((c, i) => ({
+      obj: c.obj, kind: 'conflict', quote: c.quote, badge: `CONFLICT · DELIVERY DATE · ${charRange(c.quote)}`,
+      note: `Cannot hold together with “${conflicts[1 - i].quote}”. Both sides stay open until the client decides.`,
+    })),
+  ];
+  inspectables.forEach((it, i) => {
+    it.id = i;
+    it.obj.userData.inspectId = i;
+    it.hover = 0;       // damped 0..1
+    it.tilt = 0;
+    it.body = it.obj.children[0];
+    it.face = it.obj.children[1];
+  });
+
+  // --- proof filaments: slim curved lines from a phrase on the letter to its card. Buffers are allocated
+  // once; each frame only rewrites the points and the draw range.
+  const FIL_N = 40;
+  const makeFilament = (color) => {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(FIL_N * 3), 3));
+    const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending }));
+    line.frustumCulled = false;
+    line.visible = false;
+    scene.add(line);
+    return line;
+  };
+  const goldFils = CARDS.map(() => makeFilament('#ffcf7a'));
+  const redFils = conflicts.map(() => makeFilament('#ff4a57'));
+  const qA = new THREE.Vector3(), qM = new THREE.Vector3(), qB = new THREE.Vector3(), qP = new THREE.Vector3();
+  function bez(out, a, m, b, t) {
+    const u = 1 - t;
+    return out.set(u * u * a.x + 2 * u * t * m.x + t * t * b.x, u * u * a.y + 2 * u * t * m.y + t * t * b.y, u * u * a.z + 2 * u * t * m.z + t * t * b.z);
+  }
+  function drawFilament(line, from, to, lift, grow, opacity) {
+    if (grow <= 0 || opacity <= 0.001) { line.visible = false; return; }
+    line.visible = true;
+    qM.copy(from).lerp(to, 0.5);
+    qM.y = Math.max(from.y, to.y) + lift;
+    const pos = line.geometry.attributes.position.array;
+    for (let k = 0; k < FIL_N; k++) {
+      bez(qP, from, qM, to, k / (FIL_N - 1));
+      pos[k * 3] = qP.x; pos[k * 3 + 1] = qP.y; pos[k * 3 + 2] = qP.z;
+    }
+    line.geometry.attributes.position.needsUpdate = true;
+    line.geometry.setDrawRange(0, Math.max(2, Math.round(FIL_N * grow)));
+    line.material.opacity = opacity;
+  }
 
   // --- the final brief
   const brief = drawBrief();
@@ -768,6 +866,9 @@ export async function createDesk({ canvas, onProgress } = {}) {
     c.hidden = (p) => p < t0 - 0.002;
     c.anchor = new THREE.Vector3(-c.side * CARD.w * 0.42, 0, -CARD.h * 0.2); // card corner nearest the pin
   });
+  const cardFrom = CARDS.map((c) => phraseWorld(c.key));
+  const conflictFrom = conflicts.map((c) => phraseWorld(c.key));
+  const cardT0 = CARDS.map((c, i) => 0.385 + i * 0.016);
   const pinPose = (p) => {
     const t = seg(p, 0.665, 0.7);
     const y = t < 1 ? lerp(0.32, 0, E.in(t)) : 0;
@@ -775,23 +876,100 @@ export async function createDesk({ canvas, onProgress } = {}) {
     return { p: [PIN.x, y, PIN.z], r: [deg(8) + wob, 0, deg(-6)] };
   };
   const pinHead = new THREE.Vector3(PIN.x, 0.03, PIN.z);
-  const tmpV = new THREE.Vector3();
+  // Cords: a fixed tube mesh (24 segments × 6 sides) whose vertices are rewritten in place, so pulling a
+  // cord taut allocates nothing per frame.
+  const CORD_SEG = 24, CORD_SIDES = 6, CORD_R = 0.0011;
+  cords.forEach((mesh) => {
+    const verts = (CORD_SEG + 1) * (CORD_SIDES + 1);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(verts * 3), 3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(verts * 3), 3));
+    const idx = [];
+    for (let s = 0; s < CORD_SEG; s++) for (let r = 0; r < CORD_SIDES; r++) {
+      const a = s * (CORD_SIDES + 1) + r, b = a + CORD_SIDES + 1;
+      idx.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+    geo.setIndex(idx);
+    mesh.geometry.dispose();
+    mesh.geometry = geo;
+    mesh.frustumCulled = false;
+  });
+  const cA = new THREE.Vector3(), cM = new THREE.Vector3(), cP = new THREE.Vector3(), cT = new THREE.Vector3(), cN = new THREE.Vector3(), cB = new THREE.Vector3(), cQ = new THREE.Vector3();
+  const UP = new THREE.Vector3(0, 1, 0);
   function updateCord(i, p) {
     const grow = seg(p, 0.695 + i * 0.006, 0.725 + i * 0.006);
     const mesh = cords[i];
     if (grow <= 0) { mesh.visible = false; return; }
     mesh.visible = true;
     const card = conflicts[i].obj;
-    const a = tmpV.copy(conflicts[i].anchor).applyMatrix4(card.matrixWorld).clone();
+    cA.copy(conflicts[i].anchor).applyMatrix4(card.matrixWorld);
     const slack = lerp(0.06, 0.0, E.out(seg(p, 0.715, 0.75)));
-    const mid = a.clone().lerp(pinHead, 0.5);
-    mid.y -= slack;
-    const curve = new THREE.QuadraticBezierCurve3(a, mid, pinHead);
-    const pts = [];
-    for (let k = 0; k <= 24; k++) pts.push(curve.getPoint((k / 24) * grow));
-    mesh.geometry.dispose();
-    mesh.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, 0.0011, 6, false);
+    cM.copy(cA).lerp(pinHead, 0.5);
+    cM.y -= slack;
+    const pos = mesh.geometry.attributes.position.array, nor = mesh.geometry.attributes.normal.array;
+    for (let s = 0; s <= CORD_SEG; s++) {
+      const t = (s / CORD_SEG) * grow;
+      bez(cP, cA, cM, pinHead, t);
+      bez(cQ, cA, cM, pinHead, Math.min(1, t + 0.01));
+      cT.subVectors(cQ, cP);
+      if (cT.lengthSq() < 1e-12) cT.set(1, 0, 0);
+      cT.normalize();
+      cN.crossVectors(cT, UP);
+      if (cN.lengthSq() < 1e-8) cN.set(1, 0, 0);
+      cN.normalize();
+      cB.crossVectors(cN, cT).normalize();
+      for (let r = 0; r <= CORD_SIDES; r++) {
+        const ang = (r / CORD_SIDES) * Math.PI * 2, cs = Math.cos(ang), sn = Math.sin(ang);
+        const o = (s * (CORD_SIDES + 1) + r) * 3;
+        const nx = cN.x * cs + cB.x * sn, ny = cN.y * cs + cB.y * sn, nz = cN.z * cs + cB.z * sn;
+        nor[o] = nx; nor[o + 1] = ny; nor[o + 2] = nz;
+        pos[o] = cP.x + nx * CORD_R; pos[o + 1] = cP.y + ny * CORD_R; pos[o + 2] = cP.z + nz * CORD_R;
+      }
+    }
+    mesh.geometry.attributes.position.needsUpdate = true;
+    mesh.geometry.attributes.normal.needsUpdate = true;
   }
+
+  // --- dust motes drifting in the lamp's light cone
+  const DUST = 50;
+  const dustCanvas = canvasOf(64, 64);
+  {
+    const ctx = dustCanvas.getContext('2d');
+    const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(255,236,200,1)');
+    g.addColorStop(0.35, 'rgba(255,210,150,0.45)');
+    g.addColorStop(1, 'rgba(255,200,140,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 64, 64);
+  }
+  const dustTex = new THREE.CanvasTexture(dustCanvas);
+  const dustBase = new Float32Array(DUST * 4); // x, y, z, phase
+  let ds = 11;
+  const drnd = () => ((ds = (ds * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < DUST; i++) {
+    const h = drnd(); // 0 at the desk, 1 at the lamp head
+    const y = lerp(0.03, lampHead.y - 0.03, h);
+    const cx = lerp(lampAim.x, lampHead.x, h), cz = lerp(lampAim.z, lampHead.z, h);
+    const rad = lerp(0.2, 0.05, h) * Math.sqrt(drnd()), a = drnd() * Math.PI * 2;
+    dustBase.set([cx + Math.cos(a) * rad, y, cz + Math.sin(a) * rad, drnd() * 100], i * 4);
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(DUST * 3), 3));
+  const dustMat = new THREE.PointsMaterial({ map: dustTex, size: 0.0045, sizeAttenuation: true, color: '#ffd9a0', transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending });
+  const dust = new THREE.Points(dustGeo, dustMat);
+  dust.frustumCulled = false;
+  scene.add(dust);
+  function updateDust(time) {
+    const pos = dustGeo.attributes.position.array;
+    for (let i = 0; i < DUST; i++) {
+      const b = i * 4, ph = dustBase[b + 3];
+      pos[i * 3] = dustBase[b] + Math.sin(time * 0.13 + ph) * 0.02;
+      pos[i * 3 + 1] = dustBase[b + 1] + Math.sin(time * 0.09 + ph * 1.7) * 0.025;
+      pos[i * 3 + 2] = dustBase[b + 2] + Math.cos(time * 0.11 + ph * 0.6) * 0.02;
+    }
+    dustGeo.attributes.position.needsUpdate = true;
+  }
+  updateDust(0);
 
   const briefTrack = track([
     { t: 0.0, p: [1.3, 0.05, -0.04], r: [0, deg(-18), 0] },
@@ -847,7 +1025,11 @@ export async function createDesk({ canvas, onProgress } = {}) {
     const u = camU(p);
     camPos.getPoint(u, camera.position);
     camLook.getPoint(u, lookV);
-    if (aspect < 1) camera.position.lerp(lookV, -0.18 * (1 - aspect));
+    if (aspect < 1) {
+      // Portrait: pull back along the view line and rise a little, so the letter and the cards fit.
+      camera.position.lerp(lookV, -0.18 * (1 - aspect));
+      camera.position.y += 0.08 * (1 - aspect);
+    }
     camera.lookAt(lookV);
 
     // Chapter 1: the request lands; marker highlights sweep across stated, vague and conflicting phrases.
@@ -872,6 +1054,11 @@ export async function createDesk({ canvas, onProgress } = {}) {
       m.strip.rotation.set(0, (1 - k) * deg(-10), 0);
       m.tag.material.opacity = seg(p, 0.29 + i * 0.022, 0.315 + i * 0.022);
     });
+    // The scan beam sweeps from the top of the letter to the bottom, ahead of the masking strips.
+    const sweep = seg(p, 0.19, 0.25);
+    beam.visible = sweep > 0 && sweep < 1;
+    beam.position.z = lerp(-REQUEST.h / 2, REQUEST.h / 2, E.inOut(sweep));
+    beam.material.opacity = Math.sin(Math.PI * sweep) * 0.95;
     notes.forEach((n, i) => {
       const s = seg(p, 0.3 + i * 0.02, 0.35 + i * 0.02);
       const k = E.inOut(s);
@@ -880,10 +1067,17 @@ export async function createDesk({ canvas, onProgress } = {}) {
     });
 
     // Chapter 3: cards lift out; the unverified claim lands in the tray and is stamped NOT FOUND.
-    for (const c of CARDS) {
+    CARDS.forEach((c, i) => {
       c.obj.visible = !c.hidden(p);
       apply(c.obj, c.pose(p));
-    }
+      // Gold proof filament from the quoted phrase to its card, while the letter is at rest.
+      const t0 = cardT0[i];
+      const grow = E.out(seg(p, t0 + 0.005, t0 + 0.06));
+      const fade = 1 - seg(p, 0.585, 0.62); // gone before the conflict chapter
+      qB.copy(c.obj.position);
+      qA.copy(cardFrom[i]);
+      drawFilament(goldFils[i], qA, qB, 0.05, grow, 0.75 * fade);
+    });
     claim.visible = p > 0.468;
     const cp = claimPose(p);
     apply(claim, cp);
@@ -897,6 +1091,14 @@ export async function createDesk({ canvas, onProgress } = {}) {
       apply(c.obj, c.pose(p));
       c.obj.updateMatrixWorld();
     }
+    // Taut red filaments from each contradictory line on the letter to its card.
+    conflicts.forEach((c, i) => {
+      const t0 = 0.6 + i * 0.012;
+      const grow = E.out(seg(p, t0 + 0.01, t0 + 0.06));
+      const fade = 1 - seg(p, 0.75, 0.765);
+      qB.copy(c.anchor).applyMatrix4(c.obj.matrixWorld);
+      drawFilament(redFils[i], conflictFrom[i], qB, 0.015, grow, 0.85 * fade);
+    });
     props.Pin.visible = p > 0.665;
     apply(props.Pin, pinPose(p));
     cords.forEach((_, i) => updateCord(i, p));
@@ -920,9 +1122,124 @@ export async function createDesk({ canvas, onProgress } = {}) {
     drawScore(score);
   }
 
+  // ------------------------------------------------------------------ interaction (applied after update(p))
+  // Everything here is preallocated; interact() runs every frame while the desk is on screen.
+  const brassGlow = new THREE.Color(C.brassHi);
+  inspectables.forEach((it) => it.body.material.emissive.copy(brassGlow));
+  const ui = { hover: -1, focus: -1, peek: 0, peekOn: false, lamp: 1, lampOn: true, yaw: 0, pitch: 0, dim: 0 };
+  const sph = new THREE.Spherical();
+  const offV = new THREE.Vector3();
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  const pickList = [];
+  const hits = [];
+  const projV = new THREE.Vector3();
+  let dustCount = DUST;
+
+  function interact(dt, time, vel) {
+    const k = 1 - Math.exp(-dt / 0.09);
+    // Camera: pointer parallax and drag orbit around the point the scroll camera looks at.
+    if (ui.yaw || ui.pitch) {
+      offV.subVectors(camera.position, lookV);
+      sph.setFromVector3(offV);
+      sph.theta += ui.yaw;
+      sph.phi = Math.min(1.45, Math.max(0.08, sph.phi - ui.pitch));
+      offV.setFromSpherical(sph);
+      camera.position.copy(lookV).add(offV);
+      camera.lookAt(lookV);
+    }
+    // Cards: hover lift and tilt toward the camera, brass edge glow, the rest dimmed a little;
+    // floating cards lean with the scroll speed, as if they had some air resistance.
+    let active = 0;
+    for (const it of inspectables) {
+      const want = it.obj.visible && (it.id === ui.hover || it.id === ui.focus) ? 1 : 0;
+      it.hover += (want - it.hover) * k;
+      if (it.hover > 0.01) active = Math.max(active, it.hover);
+    }
+    ui.dim += (active - ui.dim) * k;
+    const lean = Math.max(-0.35, Math.min(0.35, vel * 0.5));
+    for (const it of inspectables) {
+      const floating = clamp01((it.obj.position.y - 0.012) / 0.05);
+      it.tilt += (lean * floating - it.tilt) * k;
+      it.obj.position.y += 0.014 * it.hover;
+      it.obj.rotation.x += 0.28 * it.hover + it.tilt;
+      it.body.material.emissiveIntensity = 0.45 * it.hover;
+      it.face.material.color.setScalar(1 - 0.3 * ui.dim * (1 - it.hover));
+      if (it.id < goldFils.length && goldFils[it.id].visible) {
+        goldFils[it.id].material.opacity *= (1 + 0.9 * it.hover) * (1 - 0.5 * ui.dim * (1 - it.hover));
+      }
+    }
+    // Hold to peek: the masking strips slide aside to show what they cover.
+    ui.peek += ((ui.peekOn ? 1 : 0) - ui.peek) * k;
+    if (ui.peek > 0.001) masks.forEach((m) => {
+      m.strip.position.x += m.w * 1.08 * ui.peek;
+      m.strip.position.y += 0.006 * Math.sin(Math.PI * Math.min(1, ui.peek * 1.2));
+      m.tag.material.opacity *= 1 - ui.peek;
+    });
+    // Desk lamp.
+    ui.lamp += ((ui.lampOn ? 1 : 0) - ui.lamp) * k;
+    spot.intensity = 2.4 * lerp(0.1, 1, ui.lamp);
+    dustMat.opacity = 0.55 * ui.lamp;
+    updateDust(time);
+  }
+
+  function pick(x, y) {
+    ndc.set(x, y);
+    ray.setFromCamera(ndc, camera);
+    pickList.length = 0;
+    for (const it of inspectables) if (it.obj.visible) pickList.push(it.obj);
+    hits.length = 0;
+    ray.intersectObjects(pickList, true, hits);
+    for (const h of hits) {
+      let o = h.object;
+      while (o && o.userData.inspectId === undefined) o = o.parent;
+      if (o) return o.userData.inspectId;
+    }
+    return -1;
+  }
+
+  function screenOf(id, out) {
+    const it = inspectables[id];
+    projV.copy(it.obj.position).project(camera);
+    out.x = projV.x; out.y = projV.y; out.visible = it.obj.visible && projV.z < 1;
+    return out;
+  }
+
+  function setQuality(level) {
+    if (level !== 'low') return;
+    maxRatio = 1;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, maxRatio));
+    spot.shadow.mapSize.set(1024, 1024);
+    if (spot.shadow.map) { spot.shadow.map.dispose(); spot.shadow.map = null; }
+    spot.shadow.radius = 3;
+    dustCount = 24;
+    dustGeo.setDrawRange(0, dustCount);
+  }
+
+  function dispose() {
+    const textures = new Set();
+    scene.traverse((o) => {
+      if (o.geometry) o.geometry.dispose();
+      for (const m of [].concat(o.material || [])) {
+        for (const v of Object.values(m)) if (v && v.isTexture) textures.add(v);
+        m.dispose();
+      }
+    });
+    textures.forEach((t) => t.dispose());
+    [bgTex, beamTex, dustTex].forEach((t) => t.dispose());
+    envRT.dispose();
+    renderer.dispose();
+    renderer.forceContextLoss();
+  }
+
   return {
-    renderer, scene, camera, update, setSize,
+    renderer, scene, camera, update, setSize, interact, pick, screenOf, setQuality, dispose,
+    inspect: (id) => inspectables[id] && { id, kind: inspectables[id].kind, quote: inspectables[id].quote, badge: inspectables[id].badge, note: inspectables[id].note },
+    setHover: (id) => { ui.hover = id; },
+    setFocus: (id) => { ui.focus = id; },
+    setPeek: (on) => { ui.peekOn = !!on; },
+    setLamp: (on) => { ui.lampOn = !!on; },
+    setView: (yaw, pitch) => { ui.yaw = yaw; ui.pitch = pitch; },
     render: () => renderer.render(scene, camera),
-    dispose: () => renderer.dispose(),
   };
 }

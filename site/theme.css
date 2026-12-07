@@ -236,15 +236,9 @@ textarea.field, #request { font-family: var(--font-sans); }
 #truth h3.font-display { font-size: 1.35rem !important; }
 #truth .glass svg { color: var(--t-accent) !important; }
 
-/* the request examples read as index cards with a brass clip */
-#samples .brass-frame { position: relative; padding-top: 10px !important; }
-#samples .brass-frame::before {
-  content: ""; position: absolute; z-index: 2; top: 2px; left: 50%; width: 74px; height: 16px; transform: translateX(-50%);
-  border-radius: 5px; background: linear-gradient(180deg, #f1d79c, #c69443 55%, #8d6324);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 2px 4px rgb(40 25 10 / 0.35);
-}
+/* the request examples: plain paper cards */
 #samples .glass {
-  background-image: repeating-linear-gradient(transparent 0 27px, color-mix(in srgb, var(--t-line) 45%, transparent) 27px 28px) !important;
+  background-image: none !important;
   background-color: var(--t-paper) !important;
 }
 #samples .glass .font-mono { color: var(--t-accent) !important; text-transform: uppercase; letter-spacing: 0.12em; font-size: 11px !important; }
@@ -420,3 +414,36 @@ body { overflow-x: clip; }
   [aria-label="Analysing the request"] .glass { padding: 34px 20px 26px !important; }
   [aria-label="Analysing the request"] ol > li { font-size: 15px !important; }
 }
+
+/* ------------------------------------------------------------------ phones: touch targets and 320 px fit */
+/* On phones the light/dark pill becomes one 40 px button that shows the theme you would switch to. */
+@media (max-width: 639px) {
+  .br-theme-toggle { padding: 2px; }
+  .br-theme-toggle button { width: 40px; height: 40px; }
+  .br-theme-toggle button[aria-pressed="true"] { display: none; }
+  .br-theme-toggle svg { width: 18px; height: 18px; }
+  header > div { gap: 8px !important; }
+  /* button rows wrap instead of pushing past the screen edge */
+  .br-copy-format { flex: 0 0 auto; }
+  :has(> .br-copy-format) { flex-wrap: wrap; row-gap: 8px; }
+  .no-print.flex.justify-between.border-t { flex-wrap: wrap; }
+  .no-print.flex.justify-between.border-t > button { white-space: normal; text-align: left; max-width: 100%; }
+}
+@media (max-width: 379px) {
+  header .font-display.text-\[1\.2rem\] { font-size: 1.05rem !important; }
+  header .br-theme-toggle + button { padding-left: 10px !important; padding-right: 10px !important; font-size: 12.5px !important; }
+  header > div { padding-left: 12px !important; padding-right: 12px !important; }
+}
+/* Touch screens and narrow windows: every control at least 44 px tall (WCAG 2.5.5 target size). */
+@media (pointer: coarse), (max-width: 760px) {
+  .btn-quiet, .btn-glass, .btn-brass, .br-copy-format,
+  [aria-label="Previous requests"] button, header button:not(.br-theme-toggle button) {
+    min-height: 44px;
+  }
+  header button:not(.br-theme-toggle button), [aria-label="Previous requests"] button[aria-label] { min-width: 44px; justify-content: center; }
+  main button[aria-pressed], main [role="radio"] { min-height: 44px; }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .brw-btn, main select, main summary, main button[aria-expanded] { min-height: 44px; }
+}
+@media (pointer: coarse) { .br-theme-toggle button { width: 40px; height: 40px; } }
