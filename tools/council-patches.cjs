@@ -47,6 +47,9 @@ const reps = [
   // Reviewing dialog: five steps that match the engine's order and the workbench's step bar (reviewing.js).
   ['dd=[{at:0,label:`Reading the request`},{at:3,label:`Finding what the client stated`},{at:12,label:`Checking each quote against the original text`},{at:17,label:`Listing vague and missing decisions`},{at:22,label:`Writing questions for the client`},{at:30,label:`Drafting the brief and readiness score`}]',
    'dd=[{at:0,label:`Masking personal details`},{at:2,label:`Extracting explicit statements`},{at:12,label:`Verifying quotes word for word`},{at:18,label:`Flagging missing decisions`},{at:26,label:`Drafting the brief and readiness score`}]'],
+  // Share sends a read-only brief link (site/brief-link.js -> /brief/#...); copying the text stays as the fallback.
+  ['async function me(){let e=yn(re);if(navigator.share)',
+   'async function me(){if(window.__brShareBrief)try{if(await window.__brShareBrief(re,{readiness:o.readiness,projectTitle:o.analysis?.projectTitle}))return}catch{}let e=yn(re);if(navigator.share)'],
   ['Ml.compareScope(e.result,t,', 'Ml.compareScope((q=>({...q,analysis:{...q.analysis,requirements:q.analysis.requirements.filter(z=>!q.revision.removedIds.has(z.id))}}))(wd(e.result,e.scopeChecks,e.suggestions)),t,'],
 ];
 

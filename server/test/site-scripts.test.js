@@ -87,9 +87,79 @@ test('the shipped bundle already carries every council patch (patch script finds
 });
 
 test('the injected site scripts parse', () => {
-  for (const f of ['lens.js', 'engine-scroll.js', 'workspace-fixes.js', 'council-fixes.js']) {
+  for (const f of ['lens.js', 'engine-scroll.js', 'workspace-fixes.js', 'council-fixes.js', 'brief-link.js', 'brief/view.js']) {
     assert.doesNotThrow(() => new vm.Script(fs.readFileSync(site(f), 'utf8'), { filename: f }), f);
   }
+});
+
+/** brief-link.js in a stand-in window that has the browser APIs it uses (Node provides them all). */
+function loadBriefLink(nav = {}) {
+  const win = {
+    location: { origin: 'https://briefready.example' },
+    navigator: nav,
+    document: null,
+    setTimeout,
+    btoa, atob, TextEncoder, TextDecoder, Blob, Response, CompressionStream, DecompressionStream,
+  };
+  win.window = win;
+  vm.runInNewContext(fs.readFileSync(site('brief-link.js'), 'utf8'), win);
+  return win;
+}
+
+const sampleBrief = {
+  title: 'Acme Bakery website',
+  overview: 'A new five-page site with online cake orders.',
+  sections: [
+    { title: 'Pages', rows: [{ text: 'Home' }, { text: '' }, { text: '  ' }, { text: 'Menu “seasonal” <b>cakes</b>' }], pending: [] },
+    { title: 'Timeline', rows: [], pending: [{ label: 'Launch date', value: 'TO BE CONFIRMED' }] },
+    { title: '', rows: [], pending: [] },
+  ],
+  openDecisions: ['Who writes the copy?'],
+  assumptions: [],
+};
+
+test('brief-link.js: a shared link opens the same brief, with empty rows dropped', async () => {
+  const win = loadBriefLink();
+  const url = await win.__brBriefLink.buildUrl(sampleBrief, { readiness: { score: 42.4, label: 'Needs answers' } });
+  assert.match(url, /^https:\/\/briefready\.example\/brief\/#b1\.[A-Za-z0-9_-]+$/);
+  const b = JSON.parse(JSON.stringify(await win.__brBriefLink.decode(url.split('#')[1]))); // out of the vm realm
+  assert.equal(b.title, 'Acme Bakery website');
+  assert.deepEqual(b.sections.map((s) => s.title), ['Pages', 'Timeline'], 'a section with nothing in it is left out');
+  assert.deepEqual(b.sections[0].rows, ['Home', 'Menu “seasonal” <b>cakes</b>'], 'blank rows are dropped, text is kept as written');
+  assert.deepEqual(b.sections[1].pending, [['Launch date', 'TO BE CONFIRMED']]);
+  assert.deepEqual(b.readiness, { score: 42, label: 'Needs answers' });
+  assert.deepEqual(b.openDecisions, ['Who writes the copy?']);
+});
+
+test('brief-link.js: damaged or foreign links are refused', async () => {
+  const { __brBriefLink: L } = loadBriefLink();
+  await assert.rejects(L.decode(''), /Not a BriefReady/);
+  await assert.rejects(L.decode('hello'), /Not a BriefReady/);
+  await assert.rejects(L.decode('b1.AAAA'));
+  const plain = Buffer.from(JSON.stringify({ v: 99, sections: [] })).toString('base64url');
+  await assert.rejects(L.decode(`b0.${plain}`), /Unsupported/);
+});
+
+test('brief-link.js: Share copies the link, and reports false so the app can fall back when it cannot', async () => {
+  const copied = [];
+  const win = loadBriefLink({ clipboard: { writeText: async (t) => { copied.push(t); } } });
+  assert.equal(await win.__brShareBrief(sampleBrief, {}), true);
+  assert.match(copied[0], /\/brief\/#b1\./);
+
+  const blocked = loadBriefLink({ clipboard: { writeText: async () => { throw new Error('denied'); } } });
+  assert.equal(await blocked.__brShareBrief(sampleBrief, {}), false);
+
+  const shared = [];
+  const phone = loadBriefLink({ share: async (d) => { shared.push(d); } });
+  assert.equal(await phone.__brShareBrief(sampleBrief, {}), true);
+  assert.equal(shared[0].title, 'Acme Bakery website');
+  assert.match(shared[0].url, /\/brief\/#b1\./);
+});
+
+test('the Share button in the bundle hands the brief to brief-link.js first', () => {
+  const s = fs.readFileSync(site('assets/index-Dt7X07D1.js'), 'utf8');
+  assert.ok(s.includes('async function me(){if(window.__brShareBrief)'), 'share patch applied');
+  assert.match(fs.readFileSync(site('index.html'), 'utf8'), /<script src="\/brief-link\.js"/);
 });
 
 test('council-fixes.js: the element helper accepts null attributes (the terms card calls el(tag, null, text))', () => {
