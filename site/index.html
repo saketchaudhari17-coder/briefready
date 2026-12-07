@@ -11,12 +11,15 @@
     <!-- Industry lens: pills above the request box, lens sent with each analysis, stage badge (see lens.js).
          Loaded before the app so its request hook is in place first. -->
     <script src="/lens.js"></script>
+    <!-- Three.js (r187, MIT) for the 3D desk; its add-ons import "three" by name. Must precede every module script. -->
+    <script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js" } }</script>
     <script type="module" crossorigin src="/assets/index-Dt7X07D1.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-DaraWL-z.css">
     <link rel="stylesheet" href="/lens.css">
-    <!-- 3D engine room: Blender scroll-scrub section, inserted before "How it works" (see engine-scroll.js) -->
-    <link rel="stylesheet" href="/engine-scroll.css">
-    <script src="/engine-scroll.js" defer></script>
+    <!-- 3D desk: real-time, scroll-driven walkthrough inserted before "How it works" (see desk3d.js, docs/desk-3d.md).
+         Without WebGL or with reduced motion it loads the earlier video section (engine-scroll.js) instead. -->
+    <link rel="stylesheet" href="/desk3d.css">
+    <script type="module" src="/desk3d.js"></script>
     <!-- Workspace fixes: brief fields sized to their text; stage changes scroll to the stage heading -->
     <script src="/workspace-fixes.js" defer></script>
     <!-- Review-council fixes: copy formats, terms guard, print scope, focus, mobile stage bar, hints (see council-fixes.js) -->

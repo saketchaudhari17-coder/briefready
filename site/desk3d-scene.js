@@ -1,0 +1,928 @@
+// BriefReady 3D desk: the scene and its scroll timeline. Loaded on demand by desk3d.js.
+//
+// Everything on screen is a pure function of one number, the scroll progress p (0..1): see pose() and
+// update(p). No timers drive the animation, so scrolling back plays it backwards exactly and any point
+// can be shown directly. Static props come from Blender (desk/desk.glb); everything that carries text
+// is built here and drawn with the site's own fonts, so the words stay sharp and real.
+import * as THREE from '/vendor/three/build/three.module.js';
+import { GLTFLoader } from '/vendor/three/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from '/vendor/three/jsm/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from '/vendor/three/jsm/geometries/RoundedBoxGeometry.js';
+
+// ------------------------------------------------------------------ palette (light "archival paper" tokens)
+const C = {
+  paper: '#f4eddf', paperEdge: '#e6dcc8', ink: '#191612', muted: '#52493d', rule: '#d4c8b4',
+  brass: '#8a5a12', brassHi: '#c99a4b',
+  ok: '#1f702b', okBg: '#d4efd0', vague: '#8a5a00', vagueBg: '#f6e2b0', conflict: '#a3121f', conflictBg: '#f6d3d3',
+  review: '#7430a3', reviewBg: '#ecd7f8', redact: '#1c1a19', gold: '#e5b869',
+  cardCream: '#f7f0e1', cardSage: '#dcebd3', cardAmber: '#f3dfb0', cardLav: '#e3d6f2', cardRed: '#fbefe9',
+};
+const F = {
+  serif: '"Cinzel Variable", Cinzel, Georgia, serif',
+  sans: '"Inter Variable", Inter, system-ui, sans-serif',
+  mono: '"JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace',
+  hand: '"Segoe Print", "Bradley Hand", "Comic Sans MS", cursive',
+};
+
+// ------------------------------------------------------------------ math helpers
+const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const seg = (p, a, b) => clamp01((p - a) / (b - a));
+const lerp = (a, b, t) => a + (b - a) * t;
+const E = {
+  linear: (t) => t,
+  in: (t) => t * t * t,
+  out: (t) => 1 - Math.pow(1 - t, 3),
+  inOut: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+  outBack: (t) => { const c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+  sine: (t) => -(Math.cos(Math.PI * t) - 1) / 2,
+};
+const deg = THREE.MathUtils.degToRad;
+
+/** Keyframed pose: keys = [{t, p:[x,y,z], r:[x,y,z], s, e}] → {p, r, s} at progress t. Deterministic. */
+function track(keys) {
+  return (t) => {
+    if (t <= keys[0].t) return keys[0];
+    for (let i = 1; i < keys.length; i++) {
+      const a = keys[i - 1], b = keys[i];
+      if (t <= b.t) {
+        const k = (E[b.e || 'inOut'])((t - a.t) / (b.t - a.t || 1));
+        return {
+          p: [lerp(a.p[0], b.p[0], k), lerp(a.p[1], b.p[1], k), lerp(a.p[2], b.p[2], k)],
+          r: [lerp(a.r[0], b.r[0], k), lerp(a.r[1], b.r[1], k), lerp(a.r[2], b.r[2], k)],
+          s: lerp(a.s ?? 1, b.s ?? 1, k),
+          o: lerp(a.o ?? 1, b.o ?? 1, k),
+        };
+      }
+    }
+    return keys[keys.length - 1];
+  };
+}
+const apply = (obj, st) => {
+  obj.position.set(st.p[0], st.p[1], st.p[2]);
+  obj.rotation.set(st.r[0], st.r[1], st.r[2]);
+  obj.scale.setScalar(st.s ?? 1);
+};
+
+// ------------------------------------------------------------------ canvas text
+function wrapLayout(ctx, segments, maxW, x0, y0, lineH, font) {
+  // segments: [{t, k?}] → draws nothing; returns words with positions and rects per keyed phrase.
+  ctx.font = font;
+  const words = [];
+  for (const s of segments) for (const w of s.t.split(/(\s+)/)) if (w) words.push({ w, k: s.k });
+  let x = x0, y = y0;
+  const placed = [];
+  const space = ctx.measureText(' ').width;
+  for (const it of words) {
+    if (/^\s+$/.test(it.w)) { if (x > x0) x += space; continue; }
+    const w = ctx.measureText(it.w).width;
+    if (x + w > x0 + maxW && x > x0) { x = x0; y += lineH; }
+    placed.push({ ...it, x, y, width: w });
+    x += w;
+  }
+  const rects = {};
+  for (let i = 0; i < placed.length; i++) {
+    const it = placed[i];
+    if (!it.k) continue;
+    const r = (rects[it.k] ||= []);
+    const last = r[r.length - 1];
+    if (last && Math.abs(last.y - it.y) < 1 && it.x - (last.x + last.w) < space * 2) last.w = it.x + it.width - last.x;
+    else r.push({ x: it.x, y: it.y, w: it.width });
+  }
+  return { placed, rects, endY: y + lineH };
+}
+
+function canvasOf(w, h) {
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  return c;
+}
+
+function texture(canvas, renderer) {
+  const t = new THREE.CanvasTexture(canvas);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+// Paper grain: faint fibres so the sheet does not read as flat white.
+function paperGrain(ctx, w, h, seed = 1) {
+  let s = seed;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  ctx.save();
+  for (let i = 0; i < (w * h) / 900; i++) {
+    ctx.fillStyle = `rgba(90,70,40,${0.025 + rnd() * 0.03})`;
+    ctx.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2.5, 1);
+  }
+  ctx.restore();
+}
+
+// ------------------------------------------------------------------ the request (what the client sent)
+const REQUEST = {
+  w: 0.2625, h: 0.371, px: 5200,
+  paras: [
+    [{ t: 'Hi! We are a small bakery and we need a new website: ' }, { t: 'a menu page', k: 'menu' }, { t: ', ' },
+      { t: 'an online order form', k: 'order' }, { t: ' and ' }, { t: 'a gallery of our cakes', k: 'gallery' }, { t: '.' }],
+    [{ t: 'We want it to look ' }, { t: 'modern and premium', k: 'modern' }, { t: ', and we need it ' }, { t: 'ASAP', k: 'asap' }, { t: '.' }],
+    [{ t: 'It must be live within 3 days', k: 'c3' }, { t: ' for our Diwali launch. ' },
+      { t: 'Every page goes through our 2-week approval process', k: 'c14' }, { t: ' before anything is published.' }],
+    [{ t: 'Budget: ₹60,000', k: 'budget' }, { t: ', paid in two parts.' }],
+  ],
+  contact: [
+    [{ t: 'Email: ' }, { t: 'priya@crumbandco.in', k: 'email' }],
+    [{ t: 'Phone: ' }, { t: '+91 98765 43210', k: 'phone' }],
+    [{ t: 'Shop: 14 Baker Lane, Koregaon Park, Pune' }],
+  ],
+};
+const TONE = { menu: 'ok', order: 'ok', gallery: 'ok', budget: 'ok', modern: 'vague', asap: 'vague', c3: 'conflict', c14: 'conflict' };
+
+function drawRequest() {
+  const { w, h, px } = REQUEST;
+  const cw = Math.round(w * px), ch = Math.round(h * px);
+  const c = canvasOf(cw, ch);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = C.paper;
+  ctx.fillRect(0, 0, cw, ch);
+  paperGrain(ctx, cw, ch, 7);
+  const m = 104;
+  ctx.fillStyle = C.brass;
+  ctx.font = `600 46px ${F.serif}`;
+  ctx.fillText('CRUMB & CO', m, 150);
+  ctx.font = `500 22px ${F.sans}`;
+  ctx.fillStyle = C.muted;
+  ctx.fillText('Neighbourhood bakery · Pune', m, 188);
+  ctx.textAlign = 'right';
+  ctx.fillText('12 October', cw - m, 150);
+  ctx.textAlign = 'left';
+  ctx.strokeStyle = C.rule;
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(m, 222); ctx.lineTo(cw - m, 222); ctx.stroke();
+  ctx.fillStyle = C.ink;
+  ctx.font = `600 50px ${F.serif}`;
+  ctx.fillText('Website project request', m, 318);
+
+  const body = `400 38px ${F.sans}`;
+  const rects = {};
+  let y = 420;
+  for (const para of REQUEST.paras) {
+    const L = wrapLayout(ctx, para, cw - m * 2, m, y, 60, body);
+    Object.assign(rects, L.rects);
+    ctx.fillStyle = C.ink;
+    ctx.font = body;
+    for (const it of L.placed) ctx.fillText(it.w, it.x, it.y);
+    y = L.endY + 34;
+  }
+  y += 10;
+  ctx.font = `600 24px ${F.mono}`;
+  ctx.fillStyle = C.muted;
+  ctx.fillText('CONTACT', m, y);
+  y += 56;
+  for (const line of REQUEST.contact) {
+    const L = wrapLayout(ctx, line, cw - m * 2, m, y, 56, body);
+    Object.assign(rects, L.rects);
+    ctx.fillStyle = C.ink;
+    ctx.font = body;
+    for (const it of L.placed) ctx.fillText(it.w, it.x, it.y);
+    y = L.endY + 6;
+  }
+  y += 50;
+  ctx.font = body;
+  ctx.fillText('Thanks,', m, y);
+  ctx.fillText('Priya Shah, Owner', m, y + 56);
+  return { canvas: c, rects, cw, ch };
+}
+
+// ------------------------------------------------------------------ the final brief
+const BRIEF = { w: 0.30, h: 0.42, px: 5000 };
+function drawBrief() {
+  const { w, h, px } = BRIEF;
+  const cw = Math.round(w * px), ch = Math.round(h * px);
+  const c = canvasOf(cw, ch);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#f7f1e4';
+  ctx.fillRect(0, 0, cw, ch);
+  paperGrain(ctx, cw, ch, 11);
+  const m = 96;
+  const rows = {};
+  ctx.fillStyle = C.brass;
+  ctx.font = `600 24px ${F.mono}`;
+  ctx.fillText('BRIEFREADY · DRAFT BRIEF', m, 120);
+  ctx.fillStyle = C.ink;
+  ctx.font = `600 56px ${F.serif}`;
+  ctx.fillText('Crumb & Co website', m, 200);
+  ctx.font = `400 26px ${F.sans}`;
+  ctx.fillStyle = C.muted;
+  ctx.fillText('Built from confirmed points only. Open points read “To be confirmed”.', m, 246);
+  // Readiness label (the number is its own texture, see score()).
+  ctx.font = `600 22px ${F.mono}`;
+  ctx.fillStyle = C.muted;
+  ctx.textAlign = 'right';
+  ctx.fillText('READINESS', cw - m, 120);
+  ctx.textAlign = 'left';
+  rows.score = { x: cw - m - 230, y: 132, w: 230, h: 110 };
+  ctx.strokeStyle = C.rule;
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(m, 280); ctx.lineTo(cw - m, 280); ctx.stroke();
+
+  let y = 336;
+  const head = (t) => {
+    ctx.font = `600 27px ${F.mono}`;
+    ctx.fillStyle = C.brass;
+    ctx.fillText(t.toUpperCase(), m, y);
+    y += 52;
+  };
+  const line = (t, key, opts = {}) => {
+    ctx.font = `${opts.weight || 400} 36px ${F.sans}`;
+    ctx.fillStyle = opts.color || C.ink;
+    if (opts.dot) { ctx.fillStyle = opts.dot; ctx.beginPath(); ctx.arc(m + 8, y - 10, 7, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = opts.color || C.ink; }
+    ctx.fillText(t, m + (opts.dot ? 30 : 0), y);
+    if (key) rows[key] = { x: cw - m - 300, y: y - 38, w: 300, h: 50 };
+    y += 58;
+  };
+  head('Project overview');
+  ctx.font = `400 33px ${F.sans}`;
+  ctx.fillStyle = C.ink;
+  for (const l of ['A website for a neighbourhood bakery: a menu page, an', 'online order form and a cake gallery. Look: “modern and', 'premium” (to be confirmed).']) { ctx.fillText(l, m, y); y += 46; }
+  y += 22;
+  head('Confirmed requirements');
+  line('Menu page', 'r_menu');
+  line('Online order form', 'r_order');
+  line('Gallery of cakes', 'r_gallery');
+  line('Budget ₹60,000', 'r_budget');
+  y += 14;
+  head('Needs clarification');
+  line('“modern and premium”: which look?', 'r_modern', { dot: C.vague });
+  line('“ASAP”: which date?', 'r_asap', { dot: C.vague });
+  y += 14;
+  head('Unverified claims');
+  line('iOS and Android app: no quote', 'r_app', { dot: C.review });
+  y += 14;
+  head('Conflicting requirements');
+  line('Live in 3 days  ↔  2-week approval', 'r_conflict', { dot: C.conflict, weight: 600 });
+  y += 14;
+  head('Missing information');
+  line('Who writes the menu text', 'r_m1');
+  line('How online orders are paid', 'r_m2');
+  line('What counts as done', 'r_m3');
+  y += 14;
+  head('Next actions');
+  ctx.font = `400 33px ${F.sans}`;
+  ctx.fillStyle = C.ink;
+  ctx.fillText('Send Priya 6 questions; agree the launch date first.', m, y);
+  return { canvas: c, rows, cw, ch };
+}
+
+function pill(text, fg, bg, opts = {}) {
+  const font = `${opts.weight || 700} ${opts.size || 30}px ${opts.font || F.mono}`;
+  const probe = canvasOf(8, 8).getContext('2d');
+  probe.font = font;
+  const tw = Math.ceil(probe.measureText(text).width);
+  const pad = opts.pad ?? 26, hh = opts.h ?? 54;
+  const c = canvasOf(tw + pad * 2, hh);
+  const ctx = c.getContext('2d');
+  roundRect(ctx, 2, 2, c.width - 4, hh - 4, opts.radius ?? (hh / 2 - 2));
+  if (bg) { ctx.fillStyle = bg; ctx.fill(); }
+  if (opts.border) { ctx.lineWidth = 4; ctx.strokeStyle = opts.border; ctx.stroke(); }
+  ctx.fillStyle = fg;
+  ctx.font = font;
+  ctx.textBaseline = 'middle';
+  ctx.fillText(text, pad, hh / 2 + 1);
+  return c;
+}
+
+// A rubber-stamp impression: double border, letters with a little ink loss.
+function stampImpression(text, color, opts = {}) {
+  const font = `800 ${opts.size || 44}px ${F.mono}`;
+  const probe = canvasOf(8, 8).getContext('2d');
+  probe.font = font;
+  const tw = Math.ceil(probe.measureText(text).width);
+  const c = canvasOf(tw + 70, (opts.size || 44) + 54);
+  const ctx = c.getContext('2d');
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 6;
+  roundRect(ctx, 6, 6, c.width - 12, c.height - 12, 10); ctx.stroke();
+  ctx.lineWidth = 2;
+  roundRect(ctx, 15, 15, c.width - 30, c.height - 30, 6); ctx.stroke();
+  ctx.font = font;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center';
+  ctx.fillText(text, c.width / 2, c.height / 2 + 2);
+  // Ink loss: knock out small specks.
+  ctx.globalCompositeOperation = 'destination-out';
+  let s = 3;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < c.width * c.height / 160; i++) {
+    ctx.globalAlpha = 0.25 + rnd() * 0.6;
+    ctx.fillRect(rnd() * c.width, rnd() * c.height, 1 + rnd() * 3, 1 + rnd() * 2);
+  }
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+  return c;
+}
+
+function drawCard({ tag, tagFg, tagBg, quote, foot, fill, border }) {
+  const cw = 640, ch = 390;
+  const c = canvasOf(cw, ch);
+  const ctx = c.getContext('2d');
+  roundRect(ctx, 0, 0, cw, ch, 22);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  ctx.save();
+  ctx.clip();
+  paperGrain(ctx, cw, ch, quote.length);
+  ctx.restore();
+  if (border) { ctx.lineWidth = 10; ctx.strokeStyle = border; roundRect(ctx, 5, 5, cw - 10, ch - 10, 18); ctx.stroke(); }
+  // Ruled index-card lines.
+  ctx.strokeStyle = 'rgba(120,100,70,0.16)';
+  ctx.lineWidth = 2;
+  for (let y = 150; y < ch - 40; y += 52) { ctx.beginPath(); ctx.moveTo(34, y); ctx.lineTo(cw - 34, y); ctx.stroke(); }
+  const tagC = pill(tag, tagFg, tagBg, { size: 22, h: 44, pad: 18 });
+  ctx.drawImage(tagC, 34, 34);
+  ctx.fillStyle = C.ink;
+  const L = wrapLayout(ctx, [{ t: `“${quote}”` }], cw - 80, 40, 142, 50, `500 38px ${F.sans}`);
+  ctx.font = `500 38px ${F.sans}`;
+  for (const it of L.placed) ctx.fillText(it.w, it.x, it.y);
+  ctx.font = `500 22px ${F.mono}`;
+  ctx.fillStyle = C.muted;
+  ctx.fillText(foot, 40, ch - 36);
+  return c;
+}
+
+function drawSticky(lines, color, seed) {
+  const cw = 420, ch = 420;
+  const c = canvasOf(cw, ch);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, cw, ch);
+  const g = ctx.createLinearGradient(0, 0, 0, ch);
+  g.addColorStop(0, 'rgba(0,0,0,0.06)');
+  g.addColorStop(0.18, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, cw, ch);
+  paperGrain(ctx, cw, ch, seed);
+  ctx.fillStyle = '#3a3026';
+  ctx.font = `400 46px ${F.hand}`;
+  lines.forEach((l, i) => ctx.fillText(l, 40, 130 + i * 72));
+  return c;
+}
+
+// ------------------------------------------------------------------ scene objects
+const PAPER_T = 0.0006;
+const CARD = { w: 0.105, h: 0.064, t: 0.0016 };
+
+function curlMaterial(mat, uniforms, plane) {
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uCurl = uniforms.uCurl;
+    sh.uniforms.uHalf = uniforms.uHalf;
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nuniform float uCurl; uniform vec2 uHalf;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vec2 q = ${plane ? 'vec2(transformed.x, -transformed.y)' : 'transformed.xz'} / uHalf;
+        float lift = uCurl * 0.014 * (0.6 * q.x * q.x + 0.4 * q.y * q.y);
+        ${plane ? 'transformed.z += lift;' : 'transformed.y += lift;'}`);
+  };
+  return mat;
+}
+
+/** A sheet of paper: a thin box body plus a printed top surface, both bendable by uCurl. */
+function makeSheet(w, h, map, renderer) {
+  const g = new THREE.Group();
+  const uniforms = { uCurl: { value: 0 }, uHalf: { value: new THREE.Vector2(w / 2, h / 2) } };
+  const edge = curlMaterial(new THREE.MeshStandardMaterial({ color: C.paperEdge, roughness: 0.92 }), uniforms, false);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(w, PAPER_T, h, 18, 1, 24), edge);
+  body.castShadow = true;
+  body.receiveShadow = true;
+  g.add(body);
+  const top = new THREE.Mesh(
+    new THREE.PlaneGeometry(w, h, 18, 24),
+    curlMaterial(new THREE.MeshStandardMaterial({ map, roughness: 0.88, metalness: 0 }), uniforms, true),
+  );
+  top.rotation.x = -Math.PI / 2;
+  top.position.y = PAPER_T / 2 + 0.00005;
+  top.receiveShadow = true;
+  g.add(top);
+  g.userData.uniforms = uniforms;
+  return g;
+}
+
+function decal(canvas, widthM, renderer, opts = {}) {
+  const hM = widthM * canvas.height / canvas.width;
+  const m = new THREE.MeshStandardMaterial({
+    map: texture(canvas, renderer), transparent: true, depthWrite: false, roughness: opts.rough ?? 0.8,
+    polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
+  });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(widthM, hM), m);
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.receiveShadow = true;
+  return mesh;
+}
+
+function makeCard(spec, renderer) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(
+    new RoundedBoxGeometry(CARD.w, CARD.t, CARD.h, 2, 0.003),
+    new THREE.MeshStandardMaterial({ color: spec.fill, roughness: 0.85 }),
+  );
+  body.castShadow = true;
+  body.receiveShadow = true;
+  g.add(body);
+  const face = new THREE.Mesh(
+    new THREE.PlaneGeometry(CARD.w, CARD.h),
+    new THREE.MeshStandardMaterial({ map: texture(drawCard(spec), renderer), roughness: 0.82, transparent: true, alphaTest: 0.5 }),
+  );
+  face.rotation.x = -Math.PI / 2;
+  face.position.y = CARD.t / 2 + 0.00006;
+  face.receiveShadow = true;
+  g.add(face);
+  return g;
+}
+
+// ------------------------------------------------------------------ build
+export async function createDesk({ canvas, onProgress } = {}) {
+  await Promise.all([
+    `600 40px ${F.serif}`, `400 30px ${F.sans}`, `500 30px ${F.sans}`, `600 30px ${F.sans}`, `600 24px ${F.mono}`, `800 30px ${F.mono}`,
+  ].map((f) => document.fonts.load(f).catch(() => null)));
+
+  const mobile = matchMedia('(max-width: 760px)').matches;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.5 : 1.75));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#14100c');
+  scene.fog = new THREE.Fog('#14100c', 2.4, 5.0);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.5;
+
+  const camera = new THREE.PerspectiveCamera(32, 16 / 9, 0.02, 20);
+
+  // Lights: warm 3200 K lamp (the one shadow caster), cool fill from the upper left, a little sky.
+  const lampHead = new THREE.Vector3(0.394, 0.403, -0.119);
+  const lampAim = new THREE.Vector3(0.11, 0, 0.11);
+  const spot = new THREE.SpotLight('#ffc993', 2.4, 0, deg(70), 1.0, 1.1);
+  spot.position.copy(lampHead);
+  spot.target.position.copy(lampAim);
+  spot.castShadow = true;
+  spot.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
+  spot.shadow.camera.near = 0.05;
+  spot.shadow.camera.far = 2.5;
+  spot.shadow.bias = -0.00025;
+  spot.shadow.normalBias = 0.004;
+  spot.shadow.radius = 5;
+  scene.add(spot, spot.target);
+  const fill = new THREE.DirectionalLight('#b4c4ee', 0.9);
+  fill.position.set(-1.3, 1.6, -0.9);
+  scene.add(fill);
+  scene.add(new THREE.HemisphereLight('#f3e6d2', '#2a1a10', 0.55));
+
+  // Props from Blender.
+  const gltf = await new GLTFLoader().loadAsync('/desk/desk.glb', (e) => onProgress && e.total && onProgress(e.loaded / e.total));
+  const props = {};
+  gltf.scene.traverse((o) => {
+    if (o.isMesh) {
+      o.castShadow = o.name !== 'Desk';
+      o.receiveShadow = true;
+      for (const m of [].concat(o.material)) for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) m[k].anisotropy = renderer.capabilities.getMaxAnisotropy();
+    }
+  });
+  for (const o of gltf.scene.children) props[o.name] = o;
+  scene.add(gltf.scene);
+  const stampRest = props.Stamp.position.clone();
+  props.Pin.visible = false;
+
+  // --- the request sheet
+  const req = drawRequest();
+  const reqSheet = makeSheet(REQUEST.w, REQUEST.h, texture(req.canvas, renderer), renderer);
+  scene.add(reqSheet);
+  const reqLocal = (r, lift = 0) => new THREE.Vector3(
+    (r.x + r.w / 2) / req.cw * REQUEST.w - REQUEST.w / 2, PAPER_T / 2 + lift, (r.y - 13) / req.ch * REQUEST.h - REQUEST.h / 2);
+  const pxToM = REQUEST.w / req.cw;
+
+  // Marker highlights (they sweep in from the left), masking strips and their gold labels.
+  const highlights = [];
+  for (const [k, tone] of Object.entries(TONE)) {
+    for (const r of req.rects[k] || []) {
+      const color = tone === 'ok' ? '#bfe5b6' : tone === 'vague' ? '#f7d98c' : '#f2aab0';
+      const w = (r.w + 12) * pxToM, hgt = 44 * pxToM;
+      const geo = new THREE.PlaneGeometry(w, hgt);
+      geo.translate(w / 2, 0, 0);
+      const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 1, depthWrite: false, toneMapped: false, blending: THREE.MultiplyBlending, premultipliedAlpha: true }));
+      mesh.rotation.x = -Math.PI / 2;
+      const c = reqLocal(r, 0.00012);
+      mesh.position.set(c.x - w / 2 + 6 * pxToM, c.y, c.z);
+      mesh.scale.x = 0.0001;
+      reqSheet.add(mesh);
+      highlights.push({ mesh, tone });
+    }
+  }
+  const masks = [];
+  for (const [k, label] of [['email', 'EMAIL_1'], ['phone', 'PHONE_1']]) {
+    const r = req.rects[k][0];
+    const w = (r.w + 30) * pxToM, hgt = 52 * pxToM;
+    const strip = new THREE.Group();
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(w, 0.0004, hgt), new THREE.MeshStandardMaterial({ color: C.redact, roughness: 0.95 }));
+    bar.castShadow = true;
+    strip.add(bar);
+    const tag = decal(pill(label, C.gold, null, { size: 30, h: 50, pad: 10 }), Math.min(w * 0.9, 0.05), renderer, { rough: 0.4 });
+    tag.position.y = 0.00024;
+    tag.material.opacity = 0;
+    strip.add(tag);
+    const target = reqLocal(r, 0.0005);
+    target.x -= 3 * pxToM;
+    reqSheet.add(strip);
+    // Brass "found it" frame: an outline rectangle drawn on a canvas.
+    const oc = canvasOf(512, Math.round(512 * hgt / w * 1.4));
+    const octx = oc.getContext('2d');
+    octx.strokeStyle = C.brassHi;
+    octx.lineWidth = 10;
+    roundRect(octx, 8, 8, oc.width - 16, oc.height - 16, 14); octx.stroke();
+    const frame = decal(oc, w * 1.12, renderer, { rough: 0.5 });
+    frame.material.opacity = 0;
+    frame.position.copy(target).setY(0.0003);
+    reqSheet.add(frame);
+    masks.push({ strip, tag, target, frame, w });
+  }
+
+  // Sticky notes.
+  const notes = [
+    { c: drawSticky(['Diwali menu', '(due Friday)'], '#f6c3a6', 5), rest: [0.13, 0.0012, -0.06], ry: deg(-9), side: [-0.44, 0.0012, 0.33], sry: deg(6) },
+    { c: drawSticky(['Call Priya re:', 'order #4592'], '#f3e39a', 9), rest: [0.17, 0.0024, 0.03], ry: deg(8), side: [-0.34, 0.0024, 0.37], sry: deg(-5) },
+  ].map((n) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.0008, 0.075), [
+      ...Array(2).fill(new THREE.MeshStandardMaterial({ color: '#e9d18a', roughness: 0.9 })),
+      new THREE.MeshStandardMaterial({ map: texture(n.c, renderer), roughness: 0.9 }),
+      ...Array(3).fill(new THREE.MeshStandardMaterial({ color: '#e9d18a', roughness: 0.9 })),
+    ]);
+    m.castShadow = m.receiveShadow = true;
+    scene.add(m);
+    return { ...n, mesh: m };
+  });
+
+  // --- extracted cards
+  const CARDS = [
+    { key: 'menu', tag: 'QUOTE FOUND ✓', tagFg: C.ok, tagBg: C.okBg, quote: 'a menu page', foot: 'Confirmed · paragraph 1', fill: C.cardCream },
+    { key: 'order', tag: 'QUOTE FOUND ✓', tagFg: C.ok, tagBg: C.okBg, quote: 'an online order form', foot: 'Confirmed · paragraph 1', fill: C.cardSage },
+    { key: 'gallery', tag: 'QUOTE FOUND ✓', tagFg: C.ok, tagBg: C.okBg, quote: 'a gallery of our cakes', foot: 'Confirmed · paragraph 1', fill: C.cardCream },
+    { key: 'budget', tag: 'QUOTE FOUND ✓', tagFg: C.ok, tagBg: C.okBg, quote: 'Budget: ₹60,000', foot: 'Confirmed · paragraph 4', fill: C.cardSage },
+    { key: 'modern', tag: 'UNCLEAR', tagFg: C.vague, tagBg: C.vagueBg, quote: 'modern and premium', foot: 'Vague · needs a clear meaning', fill: C.cardAmber },
+  ].map((s) => ({ ...s, obj: makeCard(s, renderer) }));
+  CARDS.forEach((c) => scene.add(c.obj));
+  const claim = makeCard({ tag: 'NO QUOTE', tagFg: C.review, tagBg: C.reviewBg, quote: 'Includes an iOS and Android app', foot: 'Not found in the request', fill: C.cardLav }, renderer);
+  scene.add(claim);
+  const notFound = decal(stampImpression('NOT FOUND', '#b3202c', { size: 46 }), 0.07, renderer, { rough: 0.6 });
+  notFound.position.set(0.012, CARD.t / 2 + 0.0002, 0.004);
+  notFound.rotation.z = deg(9);
+  notFound.material.opacity = 0;
+  claim.add(notFound);
+  const reviewLabel = decal(pill('NEEDS REVIEW', '#f6ecff', C.review, { size: 26, h: 48, pad: 20, radius: 6 }), 0.07, renderer, { rough: 0.5 });
+  reviewLabel.position.set(0.47, 0.0058, 0.385);
+  scene.add(reviewLabel);
+
+  const conflicts = [
+    { key: 'c3', quote: 'It must be live within 3 days', side: -1 },
+    { key: 'c14', quote: 'Every page goes through our 2-week approval process', side: 1 },
+  ].map((s) => {
+    const obj = makeCard({ tag: 'CONFLICT', tagFg: '#fff', tagBg: C.conflict, quote: s.quote, foot: 'Held open · both sides shown', fill: C.cardRed, border: C.conflict }, renderer);
+    scene.add(obj);
+    return { ...s, obj };
+  });
+  const cordMat = new THREE.MeshStandardMaterial({ color: '#b3121f', roughness: 0.55, emissive: '#5a0008', emissiveIntensity: 0 });
+  const cords = conflicts.map(() => {
+    const m = new THREE.Mesh(new THREE.BufferGeometry(), cordMat);
+    m.castShadow = true;
+    scene.add(m);
+    return m;
+  });
+  const pulse = new THREE.Mesh(new THREE.RingGeometry(0.02, 0.026, 48), new THREE.MeshBasicMaterial({ color: '#ff3b4a', transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
+  pulse.rotation.x = -Math.PI / 2;
+  scene.add(pulse);
+
+  // --- the final brief
+  const brief = drawBrief();
+  const briefSheet = makeSheet(BRIEF.w, BRIEF.h, texture(brief.canvas, renderer), renderer);
+  scene.add(briefSheet);
+  const bLocal = (r, dx = 0) => new THREE.Vector3((r.x + dx) / brief.cw * BRIEF.w - BRIEF.w / 2, PAPER_T / 2 + 0.0002, (r.y + r.h / 2) / brief.ch * BRIEF.h - BRIEF.h / 2);
+  const bPx = BRIEF.w / brief.cw;
+  const pills = [];
+  const addPill = (rowKey, canvasP, widthM, dx = 0) => {
+    const d = decal(canvasP, widthM, renderer, { rough: 0.7 });
+    d.position.copy(bLocal(brief.rows[rowKey], dx));
+    d.position.x += widthM / 2;
+    d.material.opacity = 0;
+    briefSheet.add(d);
+    pills.push({ row: rowKey, d });
+    return d;
+  };
+  const okPill = pill('CONFIRMED', C.ok, C.okBg, { size: 26, h: 48, pad: 18 });
+  ['r_menu', 'r_order', 'r_gallery', 'r_budget'].forEach((k) => addPill(k, okPill, 0.036, 120));
+  addPill('r_modern', pill('NEEDS CLARIFICATION', C.vague, C.vagueBg, { size: 22, h: 44, pad: 16 }), 0.052, 40);
+  addPill('r_asap', pill('NEEDS CLARIFICATION', C.vague, C.vagueBg, { size: 22, h: 44, pad: 16 }), 0.052, 40);
+  addPill('r_app', pill('NEEDS REVIEW', C.review, C.reviewBg, { size: 22, h: 44, pad: 16 }), 0.04, 100);
+  addPill('r_conflict', pill('CONFLICT', '#fff', C.conflict, { size: 22, h: 44, pad: 16 }), 0.032, 130);
+  const tbcCanvas = stampImpression('TO BE CONFIRMED', '#8a5a12', { size: 30 });
+  const tbc = ['r_m1', 'r_m2', 'r_m3'].map((k, i) => {
+    const d = decal(tbcCanvas, 0.062, renderer, { rough: 0.6 });
+    d.position.copy(bLocal(brief.rows[k], 60));
+    d.position.x += 0.031;
+    d.rotation.z = deg([-3, 2, -1.5][i]);
+    d.material.opacity = 0;
+    briefSheet.add(d);
+    return d;
+  });
+  // Readiness score: its own small texture, redrawn only when the number changes.
+  const scoreCanvas = canvasOf(460, 220);
+  const scoreTex = texture(scoreCanvas, renderer);
+  const scoreMesh = new THREE.Mesh(new THREE.PlaneGeometry(brief.rows.score.w * bPx * 1.0, brief.rows.score.w * bPx * 220 / 460),
+    new THREE.MeshStandardMaterial({ map: scoreTex, transparent: true, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -2 }));
+  scoreMesh.rotation.x = -Math.PI / 2;
+  scoreMesh.position.copy(bLocal(brief.rows.score, brief.rows.score.w / 2));
+  briefSheet.add(scoreMesh);
+  let shownScore = -1;
+  const drawScore = (n) => {
+    if (n === shownScore) return;
+    shownScore = n;
+    const ctx = scoreCanvas.getContext('2d');
+    ctx.clearRect(0, 0, 460, 220);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = C.ink;
+    ctx.font = `600 120px ${F.serif}`;
+    ctx.fillText(String(n), 330, 128);
+    ctx.font = `500 40px ${F.mono}`;
+    ctx.fillStyle = C.muted;
+    ctx.fillText('/100', 452, 128);
+    ctx.fillStyle = '#e3d8c3';
+    ctx.fillRect(20, 168, 432, 14);
+    ctx.fillStyle = n < 40 ? '#b7792a' : '#5b8c4a';
+    ctx.fillRect(20, 168, 432 * n / 100, 14);
+    scoreTex.needsUpdate = true;
+  };
+  drawScore(14);
+
+  // ------------------------------------------------------------------ timeline
+  // Chapter ranges (shared with the captions in desk3d.js).
+  const REQ_REST = { p: [-0.18, PAPER_T / 2, 0.02], r: [0, deg(6), 0] };
+  const reqTrack = track([
+    { t: 0.0, p: [-0.95, 0.07, 0.5], r: [deg(-4), deg(28), deg(3)] },
+    { t: 0.065, p: [-0.2, 0.012, 0.03], r: [0, deg(8), 0], e: 'out' },
+    { t: 0.085, ...REQ_REST, e: 'sine' },
+    { t: 0.765, ...REQ_REST },
+    { t: 0.81, p: [-0.56, PAPER_T / 2, 0.01], r: [0, deg(14), 0] },
+  ]);
+  const reqCurl = (p) => (p < 0.065 ? lerp(1.2, 0, E.out(seg(p, 0, 0.065))) : p < 0.085 ? -0.35 * Math.sin(Math.PI * seg(p, 0.065, 0.085)) : p > 0.765 && p < 0.81 ? 0.4 * Math.sin(Math.PI * seg(p, 0.765, 0.81)) : 0);
+
+  // Where a phrase on the request sits in the world (the request is at rest during chapters 1–4).
+  const reqMatrix = new THREE.Matrix4().compose(new THREE.Vector3(...REQ_REST.p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...REQ_REST.r)), new THREE.Vector3(1, 1, 1));
+  const phraseWorld = (k) => reqLocal(req.rects[k][0]).applyMatrix4(reqMatrix);
+
+  // Chapter 3: cards lift off the page and land in a grid at the middle right of the desk.
+  const grid = [[0.1, -0.13], [0.23, -0.12], [0.11, -0.04], [0.24, -0.03], [0.17, 0.06]];
+  const BRIEF_REST = { p: [0.1, PAPER_T / 2, 0.0], r: [0, 0, 0] };
+  CARDS.forEach((c, i) => {
+    const from = phraseWorld(c.key);
+    const t0 = 0.385 + i * 0.016;
+    const [gx, gz] = grid[i];
+    const yaw = deg([-4, 3, 2, -3, 5][i]);
+    const row = { menu: 'r_menu', order: 'r_order', gallery: 'r_gallery', budget: 'r_budget', modern: 'r_modern' }[c.key];
+    // Shingled column beside the brief, in the brief's order (confirmed first, then the unclear one).
+    const rowZ = -0.135 + i * 0.05;
+    const tuckX = BRIEF_REST.p[0] - BRIEF.w / 2 - CARD.w / 2 - 0.014;
+    const tuckY = CARD.t / 2 + i * (CARD.t + 0.0004);
+    const t1 = 0.768 + i * 0.01;
+    c.pose = track([
+      { t: 0, p: [from.x, from.y + 0.0004, from.z], r: [0, deg(6), 0], s: 0.35 },
+      { t: t0, p: [from.x, from.y + 0.0004, from.z], r: [0, deg(6), 0], s: 0.35 },
+      { t: t0 + 0.03, p: [lerp(from.x, gx, 0.45), 0.09, lerp(from.z, gz, 0.45)], r: [deg(16), yaw * 2, deg(5)], s: 1, e: 'out' },
+      { t: t0 + 0.065, p: [gx, CARD.t / 2, gz], r: [0, yaw, 0], s: 1, e: 'inOut' },
+      { t: t1, p: [gx, CARD.t / 2, gz], r: [0, yaw, 0] },
+      { t: t1 + 0.03, p: [lerp(gx, tuckX, 0.5), 0.07, lerp(gz, rowZ, 0.5)], r: [deg(8), yaw, 0], e: 'out' },
+      { t: t1 + 0.055, p: [tuckX, tuckY, rowZ], r: [0, deg(1.5 - i), 0], e: 'inOut' },
+    ]);
+    c.hidden = (p) => p < t0 - 0.002;
+  });
+
+  // The unverified claim: rises from the page with no quote under it, drops into the tray, gets stamped.
+  const trayCard = [0.47, 0.0058 + CARD.t / 2, 0.29];
+  const claimPose = track([
+    { t: 0.47, p: [-0.16, 0.002, 0.02], r: [0, deg(6), 0], s: 0.3 },
+    { t: 0.495, p: [0.05, 0.1, 0.12], r: [deg(18), deg(-10), deg(-6)], s: 1, e: 'out' },
+    { t: 0.52, p: [0.4, 0.07, 0.27], r: [deg(10), deg(-4), deg(4)], e: 'inOut' },
+    { t: 0.532, p: trayCard, r: [0, deg(-4), 0], e: 'in' },
+  ]);
+  const claimSettle = (p) => (p > 0.532 && p < 0.542 ? 0.004 * Math.sin(Math.PI * seg(p, 0.532, 0.542)) : 0);
+
+  // The stamp: chapter 3 press on the claim, chapter 5 three presses on the missing-information rows.
+  const stampAbove = (x, z, h = 0.11) => [x, h, z];
+  const rowWorld = (k) => {
+    const r = brief.rows[k];
+    return [BRIEF_REST.p[0] + ((r.x + 60) / brief.cw * BRIEF.w - BRIEF.w / 2) + 0.031, BRIEF_REST.p[2] + (r.y + r.h / 2) / brief.ch * BRIEF.h - BRIEF.h / 2];
+  };
+  const rest = [stampRest.x, stampRest.y, stampRest.z];
+  const pressKeys = (t, x, z, surf) => [
+    { t, p: stampAbove(x, z), r: [0, 0, 0], e: 'inOut' },
+    { t: t + 0.008, p: [x, surf, z], r: [0, 0, 0], e: 'in' },
+    { t: t + 0.011, p: [x, surf + 0.012, z], r: [0, 0, deg(1)], e: 'out' },
+    { t: t + 0.014, p: [x, surf + 0.0005, z], r: [0, 0, 0], e: 'in' },
+    { t: t + 0.022, p: stampAbove(x, z), r: [0, 0, 0], e: 'out' },
+  ];
+  const claimSurf = trayCard[1] + CARD.t / 2;
+  const briefSurf = PAPER_T + 0.0002;
+  const presses = [['r_m1', 0.892], ['r_m2', 0.917], ['r_m3', 0.942]];
+  const stampPose = track([
+    { t: 0, p: rest, r: [0, 0, 0] },
+    { t: 0.538, p: rest, r: [0, 0, 0] },
+    { t: 0.55, p: stampAbove(trayCard[0], trayCard[2], 0.13), r: [deg(4), 0, deg(-3)], e: 'inOut' },
+    ...pressKeys(0.552, trayCard[0], trayCard[2], claimSurf).slice(1),
+    { t: 0.6, p: rest, r: [0, 0, 0], e: 'inOut' },
+    { t: 0.87, p: rest, r: [0, 0, 0] },
+    ...presses.flatMap(([k, t]) => { const [x, z] = rowWorld(k); return pressKeys(t, x, z, briefSurf); }),
+    { t: 0.982, p: rest, r: [0, 0, 0], e: 'inOut' },
+  ]);
+  const contact = (p, t) => seg(p, t + 0.007, t + 0.009);
+
+  // Chapter 4: the two conflicting statements rise apart; a pin drops between them; cords pull taut.
+  const PIN = new THREE.Vector3(0.0, 0, -0.25);
+  conflicts.forEach((c, i) => {
+    const from = phraseWorld(c.key);
+    const t0 = 0.6 + i * 0.012;
+    const hover = [c.side * 0.17, 0.12, -0.2];
+    const settle = [0.34 + i * 0.05, CARD.t / 2, -0.26 + i * 0.085];
+    c.pose = track([
+      { t: 0, p: [from.x, from.y + 0.0004, from.z], r: [0, deg(6), 0], s: 0.35 },
+      { t: t0, p: [from.x, from.y + 0.0004, from.z], r: [0, deg(6), 0], s: 0.35 },
+      { t: t0 + 0.035, p: [lerp(from.x, hover[0], 0.6), 0.1, lerp(from.z, hover[2], 0.6)], r: [deg(35), c.side * deg(-8), 0], s: 1, e: 'out' },
+      { t: t0 + 0.06, p: hover, r: [deg(58), c.side * deg(-14), c.side * deg(3)], e: 'inOut' },
+      { t: 0.8, p: hover, r: [deg(58), c.side * deg(-14), c.side * deg(3)] },
+      { t: 0.84 + i * 0.01, p: settle, r: [0, deg(-6 + i * 9), 0], e: 'inOut' },
+    ]);
+    c.hidden = (p) => p < t0 - 0.002;
+    c.anchor = new THREE.Vector3(-c.side * CARD.w * 0.42, 0, -CARD.h * 0.2); // card corner nearest the pin
+  });
+  const pinPose = (p) => {
+    const t = seg(p, 0.665, 0.7);
+    const y = t < 1 ? lerp(0.32, 0, E.in(t)) : 0;
+    const wob = p > 0.7 && p < 0.72 ? Math.sin(seg(p, 0.7, 0.72) * Math.PI * 2) * deg(6) * (1 - seg(p, 0.7, 0.72)) : 0;
+    return { p: [PIN.x, y, PIN.z], r: [deg(8) + wob, 0, deg(-6)] };
+  };
+  const pinHead = new THREE.Vector3(PIN.x, 0.03, PIN.z);
+  const tmpV = new THREE.Vector3();
+  function updateCord(i, p) {
+    const grow = seg(p, 0.695 + i * 0.006, 0.725 + i * 0.006);
+    const mesh = cords[i];
+    if (grow <= 0) { mesh.visible = false; return; }
+    mesh.visible = true;
+    const card = conflicts[i].obj;
+    const a = tmpV.copy(conflicts[i].anchor).applyMatrix4(card.matrixWorld).clone();
+    const slack = lerp(0.06, 0.0, E.out(seg(p, 0.715, 0.75)));
+    const mid = a.clone().lerp(pinHead, 0.5);
+    mid.y -= slack;
+    const curve = new THREE.QuadraticBezierCurve3(a, mid, pinHead);
+    const pts = [];
+    for (let k = 0; k <= 24; k++) pts.push(curve.getPoint((k / 24) * grow));
+    mesh.geometry.dispose();
+    mesh.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, 0.0011, 6, false);
+  }
+
+  const briefTrack = track([
+    { t: 0.0, p: [1.3, 0.05, -0.04], r: [0, deg(-18), 0] },
+    { t: 0.82, p: [1.3, 0.05, -0.04], r: [0, deg(-18), 0] },
+    { t: 0.86, p: [0.13, 0.01, 0.0], r: [0, deg(-2), 0], e: 'out' },
+    { t: 0.872, ...BRIEF_REST, e: 'sine' },
+  ]);
+  const briefCurl = (p) => (p < 0.86 ? 0.9 * (1 - E.out(seg(p, 0.82, 0.86))) : p < 0.872 ? -0.3 * Math.sin(Math.PI * seg(p, 0.86, 0.872)) : 0);
+
+  // Camera: keyframes with a position and a point to look at. Smooth (Catmull-Rom) through the keys,
+  // eased inside each segment so the camera settles while each chapter's action plays.
+  const CAM = [
+    { t: 0.0, pos: [0.02, 1.38, 1.12], look: [0.0, 0, -0.02] },
+    { t: 0.05, pos: [-0.04, 1.2, 0.98], look: [-0.06, 0, 0.0] },
+    { t: 0.15, pos: [-0.27, 0.66, 0.56], look: [-0.28, 0, 0.02] },
+    { t: 0.22, pos: [-0.29, 0.56, 0.42], look: [-0.29, 0, 0.07] },
+    { t: 0.33, pos: [-0.31, 0.5, 0.38], look: [-0.3, 0, 0.09] },
+    { t: 0.4, pos: [-0.02, 0.6, 0.5], look: [0.03, 0, -0.04] },
+    { t: 0.5, pos: [0.12, 0.46, 0.36], look: [0.1, 0, -0.05] },
+    { t: 0.56, pos: [0.36, 0.44, 0.66], look: [0.42, 0, 0.24] },
+    { t: 0.63, pos: [0.0, 0.46, 0.46], look: [0.0, 0.07, -0.19] },
+    { t: 0.73, pos: [0.04, 0.4, 0.4], look: [0.0, 0.07, -0.2] },
+    { t: 0.81, pos: [0.0, 0.98, 0.86], look: [0.0, 0, -0.02] },
+    { t: 0.875, pos: [-0.02, 0.6, 0.46], look: [-0.03, 0, -0.02] },
+    { t: 0.955, pos: [0.0, 0.47, 0.37], look: [-0.02, 0, 0.0] },
+    { t: 1.0, pos: [0.04, 1.08, 0.92], look: [0.04, 0, -0.03] },
+  ];
+  const camPos = new THREE.CatmullRomCurve3(CAM.map((k) => new THREE.Vector3(...k.pos)), false, 'centripetal');
+  const camLook = new THREE.CatmullRomCurve3(CAM.map((k) => new THREE.Vector3(...k.look)), false, 'centripetal');
+  const camU = (p) => {
+    for (let i = 1; i < CAM.length; i++) {
+      if (p <= CAM[i].t) return (i - 1 + E.sine(seg(p, CAM[i - 1].t, CAM[i].t))) / (CAM.length - 1);
+    }
+    return 1;
+  };
+  const lookV = new THREE.Vector3();
+
+  let aspect = 16 / 9;
+  function setSize(w, h) {
+    renderer.setSize(w, h, false);
+    aspect = w / h;
+    camera.aspect = aspect;
+    // Keep about the same horizontal view on narrow screens (up to a limit), so the desk still fits.
+    const hfov = deg(54);
+    const vfov = 2 * Math.atan(Math.tan(hfov / 2) / aspect);
+    camera.fov = THREE.MathUtils.radToDeg(Math.min(Math.max(vfov, deg(30)), deg(72)));
+    camera.updateProjectionMatrix();
+  }
+
+  function update(p) {
+    p = clamp01(p);
+    // Camera; on portrait screens pull back a little further along the view line.
+    const u = camU(p);
+    camPos.getPoint(u, camera.position);
+    camLook.getPoint(u, lookV);
+    if (aspect < 1) camera.position.lerp(lookV, -0.18 * (1 - aspect));
+    camera.lookAt(lookV);
+
+    // Chapter 1: the request lands; marker highlights sweep across stated, vague and conflicting phrases.
+    apply(reqSheet, reqTrack(p));
+    reqSheet.userData.uniforms.uCurl.value = reqCurl(p);
+    const order = { ok: 0, vague: 1, conflict: 2 };
+    for (const h of highlights) {
+      const t0 = 0.095 + order[h.tone] * 0.022;
+      h.mesh.scale.x = Math.max(0.0001, E.out(seg(p, t0, t0 + 0.03)));
+      h.mesh.visible = p > t0;
+    }
+
+    // Chapter 2: brass frames find the contact details; charcoal strips slide over them; labels appear.
+    masks.forEach((m, i) => {
+      const f = seg(p, 0.205 + i * 0.012, 0.24 + i * 0.012);
+      m.frame.material.opacity = Math.sin(Math.PI * f) * 0.95;
+      m.frame.scale.setScalar(lerp(1.25, 1.0, f));
+      const s = seg(p, 0.245 + i * 0.022, 0.29 + i * 0.022);
+      const k = E.out(s);
+      m.strip.visible = s > 0;
+      m.strip.position.set(m.target.x - (1 - k) * 0.22, m.target.y + 0.012 * Math.sin(Math.PI * s), m.target.z + (1 - k) * 0.03);
+      m.strip.rotation.set(0, (1 - k) * deg(-10), 0);
+      m.tag.material.opacity = seg(p, 0.29 + i * 0.022, 0.315 + i * 0.022);
+    });
+    notes.forEach((n, i) => {
+      const s = seg(p, 0.3 + i * 0.02, 0.35 + i * 0.02);
+      const k = E.inOut(s);
+      n.mesh.position.set(lerp(n.rest[0], n.side[0], k), lerp(n.rest[1], n.side[1], k) + Math.sin(Math.PI * s) * 0.035, lerp(n.rest[2], n.side[2], k));
+      n.mesh.rotation.set(Math.sin(Math.PI * s) * deg(-12), lerp(n.ry, n.sry, k), Math.sin(Math.PI * s) * deg(6));
+    });
+
+    // Chapter 3: cards lift out; the unverified claim lands in the tray and is stamped NOT FOUND.
+    for (const c of CARDS) {
+      c.obj.visible = !c.hidden(p);
+      apply(c.obj, c.pose(p));
+    }
+    claim.visible = p > 0.468;
+    const cp = claimPose(p);
+    apply(claim, cp);
+    claim.position.y += claimSettle(p);
+    notFound.material.opacity = contact(p, 0.552);
+    apply(props.Stamp, stampPose(p));
+
+    // Chapter 4: conflicts rise; the pin drops; cords reach the pin and pull taut; a red pulse.
+    for (const c of conflicts) {
+      c.obj.visible = !c.hidden(p);
+      apply(c.obj, c.pose(p));
+      c.obj.updateMatrixWorld();
+    }
+    props.Pin.visible = p > 0.665;
+    apply(props.Pin, pinPose(p));
+    cords.forEach((_, i) => updateCord(i, p));
+    const pz = seg(p, 0.72, 0.76);
+    const wave = pz > 0 && pz < 1 ? Math.sin(pz * Math.PI * 2) : 0;
+    pulse.position.set(PIN.x, 0.0008, PIN.z);
+    pulse.scale.setScalar(1 + pz * 2.2);
+    pulse.material.opacity = Math.max(0, wave) * 0.85 * (1 - pz * 0.5);
+    cordMat.emissiveIntensity = Math.max(0, wave) * 2.2;
+
+    // Chapter 5: the brief slides in; cards settle beside their rows; stamps land; the score counts up.
+    apply(briefSheet, briefTrack(p));
+    briefSheet.userData.uniforms.uCurl.value = briefCurl(p);
+    briefSheet.visible = p > 0.815;
+    pills.forEach((pl, i) => {
+      const t = 0.874 + i * 0.0035; // the brief has landed; each row is marked in turn
+      pl.d.material.opacity = seg(p, t, t + 0.006);
+    });
+    tbc.forEach((d, i) => { d.material.opacity = contact(p, presses[i][1]); });
+    const score = p < 0.875 ? 14 : p < 0.89 ? Math.round(lerp(14, 22, seg(p, 0.875, 0.89))) : p < 0.955 ? Math.round(lerp(22, 35, seg(p, 0.89, 0.952))) : Math.round(lerp(35, 46, seg(p, 0.955, 0.985)));
+    drawScore(score);
+  }
+
+  return {
+    renderer, scene, camera, update, setSize,
+    render: () => renderer.render(scene, camera),
+    dispose: () => renderer.dispose(),
+  };
+}

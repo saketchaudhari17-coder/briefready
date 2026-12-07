@@ -1,0 +1,164 @@
+/* BriefReady 3D desk section (desk3d.js): sticky WebGL stage with five chapter captions. */
+body { overflow-x: clip; }
+/* The desk replaces the app's own illustrated "How it works" story. */
+main > section#how { display: none !important; }
+
+.br-desk {
+  --d-ivory: #f4ede0;
+  --d-stone: #b8ab96;
+  --d-gold: #e5b869;
+  --d-hair: rgba(229, 184, 105, 0.25);
+  --d-bg: #14100c;
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: 640vh;
+  color: var(--d-ivory);
+  font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+.br-desk-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--d-bg);
+}
+.br-desk-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.br-desk.is-ready .br-desk-canvas { opacity: 1; }
+.br-desk-loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font: 500 13px/1 "JetBrains Mono Variable", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  color: var(--d-stone);
+}
+.br-desk.is-ready .br-desk-loading { display: none; }
+
+/* Soft vignette so captions stay readable over the warm desk. */
+.br-desk-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(20, 16, 12, 0.78) 0%, rgba(20, 16, 12, 0.35) 30%, rgba(20, 16, 12, 0) 48%),
+    linear-gradient(0deg, rgba(20, 16, 12, 0.55) 0%, rgba(20, 16, 12, 0) 22%);
+}
+
+.br-desk-cap {
+  position: absolute;
+  z-index: 2;
+  left: clamp(20px, 5vw, 72px);
+  top: 50%;
+  width: min(380px, 34vw);
+  transform: translateY(calc(-50% + 14px));
+  opacity: 0;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  pointer-events: none;
+}
+.br-desk-cap.is-on {
+  opacity: 1;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+.br-desk-num {
+  margin: 0 0 14px;
+  font: 600 12px/1 "JetBrains Mono Variable", ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  color: var(--d-gold);
+}
+.br-desk-cap h3 {
+  margin: 0 0 14px;
+  font-family: "Cinzel Variable", Cinzel, Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.15;
+  color: var(--d-ivory);
+}
+.br-desk-body {
+  margin: 0;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.6;
+  color: #d9cfbf;
+}
+.br-desk-cta {
+  margin-top: 22px;
+  padding: 12px 20px;
+  border: 1px solid var(--d-gold);
+  border-radius: 8px;
+  background: var(--d-gold);
+  color: #191612;
+  font: 600 15px/1 "Inter Variable", Inter, sans-serif;
+  cursor: pointer;
+}
+.br-desk-cta:hover { background: #f0cc8a; }
+.br-desk-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Chapter rail, top right. */
+.br-desk-rail {
+  position: absolute;
+  z-index: 2;
+  right: clamp(16px, 3vw, 44px);
+  top: clamp(84px, 12vh, 120px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  font: 500 11px/1 "JetBrains Mono Variable", ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(244, 237, 224, 0.42);
+}
+.br-desk-rail li { display: flex; gap: 10px; align-items: center; justify-content: flex-end; transition: color 0.3s; }
+.br-desk-rail .n { order: 2; width: 26px; text-align: right; }
+.br-desk-rail li.is-done { color: rgba(229, 184, 105, 0.65); }
+.br-desk-rail li.is-on { color: var(--d-gold); }
+.br-desk-progress {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(229, 184, 105, 0.15);
+}
+.br-desk-progress span {
+  display: block;
+  height: 100%;
+  background: var(--d-gold);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* Phones: captions sit at the bottom over a darker band; the rail hides. */
+@media (max-width: 760px) {
+  .br-desk { height: 560vh; }
+  .br-desk-stage::after {
+    background: linear-gradient(0deg, rgba(20, 16, 12, 0.94) 0%, rgba(20, 16, 12, 0.7) 30%, rgba(20, 16, 12, 0) 52%);
+  }
+  .br-desk-cap {
+    top: auto;
+    bottom: 22px;
+    left: 18px;
+    right: 18px;
+    width: auto;
+    transform: translateY(14px);
+  }
+  .br-desk-cap.is-on { transform: none; }
+  .br-desk-cap h3 { font-size: 23px; margin-bottom: 8px; }
+  .br-desk-body { font-size: 14.5px; line-height: 1.5; }
+  .br-desk-num { margin-bottom: 8px; }
+  .br-desk-rail { display: none; }
+}

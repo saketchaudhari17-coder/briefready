@@ -12,3 +12,4 @@ coverage/
 .env*
 blender/engine_scene.log
 *.blend1
+blender/_bake/
