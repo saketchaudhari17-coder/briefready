@@ -129,6 +129,8 @@
       priority: str(q.priority || 'medium', 20),
       relatedIds: Array.isArray(q.relatedIds) ? q.relatedIds.map((r) => str(r, 80)).filter(Boolean) : [],
       fieldTitle: str(q.fieldTitle, 200),
+      previousAnswer: str(q.previousAnswer, 600),
+      isFollowUp: Boolean(q.isFollowUp),
     })).filter((q) => q.text);
 
     if (!cleanQ.length) throw new Error('Select at least one open question first.');
@@ -423,14 +425,143 @@
     pollTimer = setInterval(() => checkNow(false), POLL_MS);
   }
 
+  // Keep freelancer's in-progress follow-up edits across React re-renders (keyed by change key).
+  const followUpDrafts = new Map();
+
+  const VAGUE_RE = /\b(soon|asap|quick(?:ly)?|jaldi|maybe|not sure|flexible|approx|around|roughly|modern|simple|basic|clean|nice|good|few|some|several|etc\.?|later|depends|whatever|cheap|affordable)\b/i;
+
+  /** Build a detailed, category-aware follow-up question based on the rejected answer and requirement. */
+  function buildDetailedFollowUp({ fieldTitle, prevAns, category, clarificationNeeded, reason }) {
+    const quote = prevAns ? `Earlier you wrote “${prevAns}” for ${fieldTitle}.` : `Regarding ${fieldTitle}:`;
+    const vagueHit = prevAns ? VAGUE_RE.exec(prevAns)?.[0] : null;
+    const vagueNote = vagueHit ? ` “${vagueHit}” is still too open to lock into the brief.` : '';
+
+    if (reason === 'scope') {
+      return `${quote} This expands the original scope. Please confirm: (1) whether you want to adjust the budget or deadline to include it, (2) if something else should be moved to Phase 2 instead, and (3) the exact details if we keep it.`;
+    }
+    if (reason === 'numbers') {
+      return `${quote}${vagueNote} Please share exact numbers or dates: (1) how many items/pages/units in total, (2) the exact target date, and (3) any hard limit or budget ceiling we must respect.`;
+    }
+    if (reason === 'examples') {
+      return `${quote}${vagueNote} Please share: (1) 2–3 links, screenshots, or reference examples you like, (2) what specifically you like about them (layout, colours, or features), and (3) anything you definitely want to avoid.`;
+    }
+
+    const cat = String(category || '').toLowerCase();
+    const titleLow = String(fieldTitle || '').toLowerCase();
+    const isTimeline = cat === 'timeline' || /\b(date|deadline|launch|timeline|schedule|turnaround|week|month|quick|asap)\b/.test(titleLow);
+    const isBudget = cat === 'budget' || /\b(budget|price|cost|fee|payment|advance|pay)\b/.test(titleLow);
+    const isDesign = cat === 'design' || /\b(design|look|style|brand|logo|colour|color|modern|aesthetic|theme)\b/.test(titleLow);
+    const isContent = cat === 'content' || cat === 'client_responsibility' || /\b(content|copy|photo|image|text|asset|media|footage)\b/.test(titleLow);
+    const isTech = cat === 'technical' || /\b(host|domain|login|auth|stack|platform|integrat|api|cms|database)\b/.test(titleLow);
+    const isAccept = cat === 'acceptance' || /\b(revision|approval|sign[- ]?off|done|criteria|test)\b/.test(titleLow);
+
+    if (isTimeline) {
+      return `${quote}${vagueNote} To lock the schedule, please confirm: (1) the exact target date you need this ready, (2) whether that date is a hard deadline or flexible, and (3) when you can send any materials we depend on.`;
+    }
+    if (isBudget) {
+      return `${quote}${vagueNote} To avoid surprises, please confirm: (1) your exact budget or range, (2) whether third-party costs (hosting, domain, paid tools) are separate, and (3) how payment milestones/advance should work.`;
+    }
+    if (isDesign) {
+      return `${quote}${vagueNote} To match what you picture, please share: (1) 2–3 example links or screenshots you like (and why), (2) any existing logo, colours, or fonts we must use, and (3) any style you want to avoid.`;
+    }
+    if (isContent) {
+      return `${quote}${vagueNote} Please confirm: (1) who is providing the text, photos, and assets, (2) whether they are ready now or the exact date you'll send them, and (3) whether we should write or source anything ourselves.`;
+    }
+    if (isTech) {
+      return `${quote}${vagueNote} Please confirm: (1) any specific platform, hosting, or existing system this must work with, (2) whether users need logins or accounts, and (3) who owns the domain and hosting accounts.`;
+    }
+    if (isAccept) {
+      return `${quote}${vagueNote} Please confirm: (1) what must be working for you to sign off as complete, (2) how many revision rounds are expected, and (3) who gives final approval.`;
+    }
+    if (clarificationNeeded) {
+      return `${quote}${vagueNote} Specifically: ${clarificationNeeded} Please include concrete details (exact count, scope, or examples) so we can mark this Confirmed.`;
+    }
+    return `${quote}${vagueNote} Before we start, please specify: (1) the exact deliverables or user actions required, (2) what is must-have for v1 vs. can wait for later, and (3) any example or constraint we should follow.`;
+  }
+
+  /** Rejected changes in the latest scopeCheck that need a follow-up question. */
+  function getRejectedItems(ctx) {
+    const sc = ctx?.session?.scopeChecks?.[0];
+    if (!sc?.response?.changes) return [];
+    const reqMap = new Map((ctx.result?.analysis?.requirements || []).map((r) => [r.id, r]));
+    const out = [];
+    for (const ch of sc.response.changes) {
+      if (sc.decisions?.[ch.id] !== 'rejected') continue;
+      const key = `${sc.response.id}:${ch.id}`;
+      const req = (ch.baselineIds || []).map((id) => reqMap.get(id)).find(Boolean);
+      const fieldTitle = req?.title || ch.title || 'Open decision';
+      const prevAns = ch.detail || ch.evidence?.[0]?.quote || '';
+      const defaultText = buildDetailedFollowUp({
+        fieldTitle,
+        prevAns,
+        category: req?.category,
+        clarificationNeeded: req?.clarificationNeeded,
+      });
+      out.push({
+        key,
+        id: `FU-${ch.id}`,
+        fieldTitle,
+        category: req?.category || '',
+        clarificationNeeded: req?.clarificationNeeded || '',
+        previousAnswer: prevAns,
+        relatedIds: ch.baselineIds || [],
+        defaultText,
+      });
+    }
+    return out;
+  }
+
+  async function createFollowUpLink(items) {
+    const ctx = w.__brAnswerCtx;
+    if (!ctx || !items.length) return;
+    const qs = items.map((it) => ({
+      id: it.id,
+      text: (followUpDrafts.get(it.key) ?? it.defaultText).trim(),
+      group: 'critical',
+      priority: 'high',
+      relatedIds: it.relatedIds,
+      fieldTitle: it.fieldTitle,
+      previousAnswer: it.previousAnswer,
+      isFollowUp: true,
+    })).filter((q) => q.text);
+
+    if (!qs.length) {
+      toast('Enter at least one follow-up question first.', 'warn');
+      return;
+    }
+
+    const prevRound = Number(ctx.session?.answerLink?.round || 1);
+    const nextRound = prevRound + 1;
+    try {
+      const created = await createLink({
+        projectTitle: ctx.result?.analysis?.projectTitle || 'Project brief',
+        questions: qs,
+      });
+      ctx.update(() => ({
+        answerLink: { ...created, status: 'open', imported: false, round: nextRound, isFollowUp: true },
+      }));
+      try {
+        await w.navigator?.clipboard?.writeText(created.url);
+        toast(`Follow-up link (Round ${nextRound}) copied! Send it to your client — answers will appear here automatically.`, 'ok');
+      } catch {
+        toast(`Follow-up link (Round ${nextRound}) created. Copy it from the card below.`, 'ok');
+      }
+      renderCard();
+      startPolling();
+    } catch (e) {
+      toast(e?.message || 'Could not create follow-up link.', 'warn');
+    }
+  }
+
   function renderCard() {
     const d = w.document;
     if (!d) return;
     const existing = d.getElementById('br-answer-link-card');
     const ctx = w.__brAnswerCtx;
     const link = ctx?.session?.answerLink;
+    const rejected = getRejectedItems(ctx);
 
-    if (!link?.url) {
+    if (!link?.url && rejected.length === 0) {
       existing?.remove();
       return;
     }
@@ -439,82 +570,171 @@
     const plateG = d.getElementById('plate-g');
     if (!plateG || !plateG.parentElement) return;
 
+    // Avoid wiping an actively focused follow-up textarea while the user is typing.
+    if (existing && d.activeElement && existing.contains(d.activeElement) && d.activeElement.classList?.contains('br-al-fu-input')) {
+      return;
+    }
+
     const card = existing || d.createElement('div');
     card.id = 'br-answer-link-card';
     card.className = 'br-al-card no-print';
     card.replaceChildren();
 
-    const head = d.createElement('div');
-    head.className = 'br-al-head';
+    if (link?.url) {
+      const roundLabel = link.round > 1 ? ` · Follow-up #${link.round - 1}` : '';
+      const head = d.createElement('div');
+      head.className = 'br-al-head';
 
-    const titleWrap = d.createElement('div');
-    const badge = d.createElement('span');
-    badge.className = `br-al-badge ${link.imported ? 'is-done' : 'is-wait'}`;
-    badge.textContent = link.imported ? 'Answers received' : 'Waiting for client';
-    const title = d.createElement('strong');
-    title.className = 'br-al-title';
-    title.textContent = link.imported
-      ? `Client answered ${link.questionCount} ${link.questionCount === 1 ? 'question' : 'questions'}${link.clientName ? ` (${link.clientName})` : ''} — review pending changes below.`
-      : `Private answer link ready (${link.questionCount} ${link.questionCount === 1 ? 'question' : 'questions'})`;
-    titleWrap.append(badge, title);
-    head.appendChild(titleWrap);
+      const titleWrap = d.createElement('div');
+      const badge = d.createElement('span');
+      badge.className = `br-al-badge ${link.imported ? 'is-done' : 'is-wait'}`;
+      badge.textContent = link.imported ? `Answers received${roundLabel}` : `Waiting for client${roundLabel}`;
+      const title = d.createElement('strong');
+      title.className = 'br-al-title';
+      title.textContent = link.imported
+        ? `Client answered ${link.questionCount} ${link.questionCount === 1 ? 'question' : 'questions'}${link.clientName ? ` (${link.clientName})` : ''} — review pending changes below.`
+        : `Private answer link ready (${link.questionCount} ${link.questionCount === 1 ? 'question' : 'questions'})`;
+      titleWrap.append(badge, title);
+      head.appendChild(titleWrap);
 
-    if (link.storage === 'local') {
-      const mode = d.createElement('span');
-      mode.className = 'br-al-local';
-      mode.textContent = 'Local preview mode · set up Firestore to share across devices';
-      head.appendChild(mode);
+      if (link.storage === 'local') {
+        const mode = d.createElement('span');
+        mode.className = 'br-al-local';
+        mode.textContent = 'Local preview mode · set up Firestore to share across devices';
+        head.appendChild(mode);
+      }
+      card.appendChild(head);
+
+      const row = d.createElement('div');
+      row.className = 'br-al-row';
+
+      const input = d.createElement('input');
+      input.type = 'text';
+      input.readOnly = true;
+      input.value = link.url;
+      input.className = 'br-al-url';
+      input.setAttribute('aria-label', 'Private client answer link');
+      input.onclick = () => input.select();
+
+      const btnCopy = d.createElement('button');
+      btnCopy.type = 'button';
+      btnCopy.className = 'br-al-btn';
+      btnCopy.textContent = 'Copy link';
+      btnCopy.onclick = async () => {
+        try { await w.navigator.clipboard.writeText(link.url); btnCopy.textContent = 'Copied'; }
+        catch { input.select(); btnCopy.textContent = 'Select & copy'; }
+        setTimeout(() => { btnCopy.textContent = 'Copy link'; }, 1600);
+      };
+
+      const btnOpen = d.createElement('a');
+      btnOpen.href = link.url;
+      btnOpen.target = '_blank';
+      btnOpen.rel = 'noopener';
+      btnOpen.className = 'br-al-btn';
+      btnOpen.textContent = 'Open page';
+
+      const waText = link.isFollowUp
+        ? `Hi! Quick follow-up on ${link.questionCount} ${link.questionCount === 1 ? 'point' : 'points'} so we can finalise the brief:\n${link.url}`
+        : `Hi! Could you answer ${link.questionCount} quick questions so we can lock in the brief? No login needed:\n${link.url}`;
+      const btnWa = d.createElement('a');
+      btnWa.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+      btnWa.target = '_blank';
+      btnWa.rel = 'noopener';
+      btnWa.className = 'br-al-btn';
+      btnWa.textContent = 'WhatsApp';
+
+      row.append(input, btnCopy, btnOpen, btnWa);
+
+      if (!link.imported) {
+        const btnCheck = d.createElement('button');
+        btnCheck.type = 'button';
+        btnCheck.className = 'br-al-btn is-primary';
+        btnCheck.textContent = 'Check for answers';
+        btnCheck.onclick = () => checkNow(true);
+        row.appendChild(btnCheck);
+      }
+
+      card.appendChild(row);
     }
-    card.appendChild(head);
 
-    const row = d.createElement('div');
-    row.className = 'br-al-row';
+    // Follow-up composer: appears whenever the freelancer has rejected one or more answers
+    // (and hasn't already sent a waiting follow-up link for them).
+    if (rejected.length > 0 && (!link || link.imported)) {
+      const fu = d.createElement('div');
+      fu.className = 'br-al-fu';
 
-    const input = d.createElement('input');
-    input.type = 'text';
-    input.readOnly = true;
-    input.value = link.url;
-    input.className = 'br-al-url';
-    input.setAttribute('aria-label', 'Private client answer link');
-    input.onclick = () => input.select();
+      const fuHead = d.createElement('div');
+      fuHead.className = 'br-al-fu-head';
+      const fuTitle = d.createElement('strong');
+      fuTitle.textContent = `Follow-up questions (${rejected.length} rejected ${rejected.length === 1 ? 'answer' : 'answers'})`;
+      const fuHint = d.createElement('span');
+      fuHint.className = 'br-al-local';
+      fuHint.textContent = 'Edit what you want to ask, then send a fresh follow-up link to the client.';
+      fuHead.append(fuTitle, fuHint);
+      fu.appendChild(fuHead);
 
-    const btnCopy = d.createElement('button');
-    btnCopy.type = 'button';
-    btnCopy.className = 'br-al-btn';
-    btnCopy.textContent = 'Copy link';
-    btnCopy.onclick = async () => {
-      try { await w.navigator.clipboard.writeText(link.url); btnCopy.textContent = 'Copied'; }
-      catch { input.select(); btnCopy.textContent = 'Select & copy'; }
-      setTimeout(() => { btnCopy.textContent = 'Copy link'; }, 1600);
-    };
+      const list = d.createElement('div');
+      list.className = 'br-al-fu-list';
 
-    const btnOpen = d.createElement('a');
-    btnOpen.href = link.url;
-    btnOpen.target = '_blank';
-    btnOpen.rel = 'noopener';
-    btnOpen.className = 'br-al-btn';
-    btnOpen.textContent = 'Open page';
+      for (const it of rejected) {
+        const item = d.createElement('div');
+        item.className = 'br-al-fu-item';
 
-    const waText = `Hi! Could you answer ${link.questionCount} quick questions so we can lock in the brief? No login needed:\n${link.url}`;
-    const btnWa = d.createElement('a');
-    btnWa.href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
-    btnWa.target = '_blank';
-    btnWa.rel = 'noopener';
-    btnWa.className = 'br-al-btn';
-    btnWa.textContent = 'WhatsApp';
+        const meta = d.createElement('div');
+        meta.className = 'br-al-fu-meta';
+        meta.textContent = `${it.fieldTitle} · Client answered: “${it.previousAnswer}”`;
 
-    row.append(input, btnCopy, btnOpen, btnWa);
+        const ta = d.createElement('textarea');
+        ta.className = 'br-al-fu-input';
+        ta.rows = 3;
+        ta.value = followUpDrafts.has(it.key) ? followUpDrafts.get(it.key) : it.defaultText;
+        ta.setAttribute('aria-label', `Follow-up question for ${it.fieldTitle}`);
+        ta.addEventListener('input', () => followUpDrafts.set(it.key, ta.value));
 
-    if (!link.imported) {
-      const btnCheck = d.createElement('button');
-      btnCheck.type = 'button';
-      btnCheck.className = 'br-al-btn is-primary';
-      btnCheck.textContent = 'Check for answers';
-      btnCheck.onclick = () => checkNow(true);
-      row.appendChild(btnCheck);
+        const chips = d.createElement('div');
+        chips.className = 'br-al-fu-chips';
+        const presets = [
+          ['Detailed default', null],
+          ['Ask for exact dates / numbers', 'numbers'],
+          ['Ask for examples', 'examples'],
+          ['Flag scope / budget impact', 'scope'],
+        ];
+        for (const [label, reason] of presets) {
+          const chip = d.createElement('button');
+          chip.type = 'button';
+          chip.className = 'br-al-chip';
+          chip.textContent = label;
+          chip.onclick = () => {
+            const next = buildDetailedFollowUp({
+              fieldTitle: it.fieldTitle,
+              prevAns: it.previousAnswer,
+              category: it.category,
+              clarificationNeeded: it.clarificationNeeded,
+              reason,
+            });
+            followUpDrafts.set(it.key, next);
+            ta.value = next;
+          };
+          chips.appendChild(chip);
+        }
+
+        item.append(meta, chips, ta);
+        list.appendChild(item);
+      }
+      fu.appendChild(list);
+
+      const actions = d.createElement('div');
+      actions.className = 'br-al-row';
+      const btnSend = d.createElement('button');
+      btnSend.type = 'button';
+      btnSend.className = 'br-al-btn is-primary';
+      btnSend.textContent = `Create follow-up link (${rejected.length})`;
+      btnSend.onclick = () => createFollowUpLink(rejected);
+      actions.appendChild(btnSend);
+      fu.appendChild(actions);
+
+      card.appendChild(fu);
     }
-
-    card.appendChild(row);
 
     if (!existing) plateG.parentElement.insertBefore(card, plateG);
   }
@@ -542,5 +762,7 @@
     fetchLink,
     submitAnswers,
     buildScopeCheck,
+    getRejectedItems,
+    buildDetailedFollowUp,
   };
 })();

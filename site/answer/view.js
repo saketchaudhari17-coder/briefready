@@ -62,8 +62,9 @@
     document.title = `${doc.projectTitle} · Answer questions · BriefReady`;
     root.replaceChildren();
 
+    const isFollowUp = doc.questions.some((q) => q.isFollowUp);
     const mins = Math.max(1, Math.min(3, Math.ceil(doc.questions.length * 0.5)));
-    root.appendChild(el('p', 'eyebrow', 'Quick questions · no account needed'));
+    root.appendChild(el('p', 'eyebrow', isFollowUp ? 'Quick follow-up · no account needed' : 'Quick questions · no account needed'));
     root.appendChild(el('h1', null, doc.projectTitle));
     root.appendChild(el('p', 'sub', `${doc.questions.length} ${doc.questions.length === 1 ? 'question' : 'questions'} · takes about ${mins} ${mins === 1 ? 'minute' : 'minutes'}. Your answers go straight back to the brief.`));
 
@@ -78,10 +79,15 @@
 
     doc.questions.forEach((q, idx) => {
       const card = el('div', 'q-card');
-      const num = el('span', 'q-num', `Question ${idx + 1} of ${doc.questions.length}`);
+      const num = el('span', 'q-num', `${q.isFollowUp ? 'Follow-up' : 'Question'} ${idx + 1} of ${doc.questions.length}`);
       const label = el('label', 'q-label', q.text);
       const id = `q-${idx}`;
       label.setAttribute('for', id);
+
+      card.append(num, label);
+      if (q.previousAnswer) {
+        card.appendChild(el('p', 'muted', `Your earlier answer: “${q.previousAnswer}”`));
+      }
 
       const ta = el('textarea');
       ta.id = id;
@@ -90,7 +96,7 @@
       ta.rows = 3;
       ta.addEventListener('input', updateProgress);
 
-      card.append(num, label, ta);
+      card.appendChild(ta);
       form.appendChild(card);
       boxes.push({ q, input: ta });
     });

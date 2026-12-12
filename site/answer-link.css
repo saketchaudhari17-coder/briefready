@@ -101,3 +101,68 @@
   background: var(--t-vague-bg, #fbe5bd);
   color: var(--t-vague, #8f5400);
 }
+.br-al-fu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--t-line, #d4c8b4);
+}
+.br-al-fu-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 14px;
+}
+.br-al-fu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.br-al-fu-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--t-line, #d4c8b4);
+  background: var(--t-bg, #f6f1e7);
+}
+.br-al-fu-meta {
+  font-size: 12.5px;
+  color: var(--t-muted, #52493d);
+}
+.br-al-fu-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.br-al-chip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--t-line, #d4c8b4);
+  background: var(--t-paper, #fdfaf4);
+  color: var(--t-muted, #52493d);
+  font: 500 12px/1.2 "IBM Plex Sans", system-ui, sans-serif;
+  cursor: pointer;
+}
+.br-al-chip:hover {
+  border-color: var(--t-accent, #8a5a12);
+  color: var(--t-ink, #191612);
+}
+.br-al-fu-input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--t-line, #d4c8b4);
+  background: var(--t-paper, #fdfaf4);
+  color: var(--t-ink, #191612);
+  font: 400 14px/1.45 "IBM Plex Sans", system-ui, sans-serif;
+  resize: vertical;
+}
+.br-al-fu-input:focus {
+  outline: 2px solid var(--t-accent, #8a5a12);
+  outline-offset: 1px;
+}

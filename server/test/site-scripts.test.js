@@ -264,6 +264,21 @@ test('answer-link.js: falls back to localStorage on localhost when Firestore is 
   const after = JSON.parse(JSON.stringify(await L.fetchLink(created.id)));
   assert.equal(after.status, 'submitted');
   assert.equal(after.answers[0].text, '15 January');
+
+  const rejected = JSON.parse(JSON.stringify(L.getRejectedItems({
+    session: {
+      scopeChecks: [{
+        response: { id: 'AL:abc', changes: [{ id: 'AL-1', title: 'Deadline', detail: 'maybe soon', baselineIds: ['R2'], evidence: [{ quote: 'maybe soon', spans: [] }] }] },
+        decisions: { 'AL-1': 'rejected' },
+      }],
+    },
+    result: { analysis: { requirements: [{ id: 'R2', title: 'Target launch date', category: 'timeline' }] } },
+  })));
+  assert.equal(rejected.length, 1);
+  assert.equal(rejected[0].fieldTitle, 'Target launch date');
+  assert.equal(rejected[0].previousAnswer, 'maybe soon');
+  assert.match(rejected[0].defaultText, /maybe soon/);
+  assert.match(rejected[0].defaultText, /\(1\).*\(2\).*\(3\)/, 'detailed multi-part follow-up');
 });
 
 test('the Stage 2 answer-link patch is present in the bundle and site/index.html loads answer-link.js', () => {
