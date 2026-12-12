@@ -279,6 +279,11 @@ test('answer-link.js: falls back to localStorage on localhost when Firestore is 
   assert.equal(rejected[0].previousAnswer, 'maybe soon');
   assert.match(rejected[0].defaultText, /maybe soon/);
   assert.match(rejected[0].defaultText, /\(1\).*\(2\).*\(3\)/, 'detailed multi-part follow-up');
+
+  assert.equal(L.cleanBriefLabel('“quickly” needs a definition', 'timeline'), 'Target timeline');
+  assert.equal(L.cleanBriefLabel('“soon” needs a clear meaning', 'timeline'), 'Target timeline');
+  assert.equal(L.cleanBriefLabel('“modern” needs examples', 'design'), 'Design direction');
+  assert.equal(L.cleanBriefLabel('Number of pages', 'page'), 'Number of pages');
 });
 
 test('the Stage 2 answer-link patch is present in the bundle and site/index.html loads answer-link.js', () => {

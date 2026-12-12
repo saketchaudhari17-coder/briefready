@@ -58,6 +58,17 @@ const reps = [
    '(0,x.jsx)(kn,{label:`Copy Questions`,getText:()=>Sn(o,ue)}),(0,x.jsx)(`button`,{type:`button`,onClick:()=>window.__brCreateAnswerLink?.(),disabled:le.length===0,className:`btn-brass no-print px-3.5 py-1.5 text-[13px]`,children:`Create answer link`})]}),children:'],
   ['g=[...e.checklist.filter(e=>!e.sourceId||!l.has(e.sourceId)),...[...c,...d].map(e=>{let t=o.get(e);return{id:`T:${e}`,description:t.title,detail:t.detail,sourceQuote:t.evidence[0]?.quote??``,fromReply:!t.addedFromSuggestion,fromSuggestion:!!t.addedFromSuggestion}})]',
    'g=[...e.checklist.filter(e=>!e.sourceId||!l.has(e.sourceId)),...[...c,...d,...[...s].filter(z=>{let q=o.get(z);return q&&[`objective`,`feature`,`page`,`deliverable`].includes(q.category)&&!e.checklist.some(k=>k.sourceId===z)})].map(e=>{let t=o.get(e);return{id:`T:${e}`,sourceId:e,description:t.title,detail:t.detail,sourceQuote:t.evidence[0]?.quote??``,fromReply:!t.addedFromSuggestion,fromSuggestion:!!t.addedFromSuggestion}})]'],
+  // Clean up vague/missing titles in Stage 4 Final Brief once a client answer confirms them (e.g. "Target timeline: Launch by Jan 20").
+  ['i&&(i.status=`confirmed`,i.detail=xd(t),i.evidence=[...i.evidence,...r],i.clarificationNeeded=``,',
+   'i&&(i.status=`confirmed`,t.cleanTitle&&(i.title=t.cleanTitle),i.detail=xd(t),i.evidence=[...i.evidence,...r],i.clarificationNeeded=``,'],
+  ['...r.map(e=>({id:`rev-${e}`,text:gn({text:t.get(e).title,detail:t.get(e).detail}),fromReply:!0}))',
+   '...r.map(e=>{let q=t.get(e);return{id:`rev-${e}`,text:q.detail&&q.detail!==q.title?`${q.title}: ${q.detail}`:q.title,fromReply:!0}})'],
+  // Stage 3: hide the italicized source quote when it repeats the summary line verbatim.
+  ['e.sourceQuote&&(0,x.jsxs)(`span`,{className:`mt-0.5 block text-[12.5px] italic text-faint`,children:[`“`,e.sourceQuote,`”`]})',
+   'e.sourceQuote&&((a,b)=>a.trim().toLowerCase().replace(/[\\s.!?]+$/g,``)!==b.trim().toLowerCase().replace(/[\\s.!?]+$/g,``))(e.sourceQuote,e.detail||e.description||``)&&(0,x.jsxs)(`span`,{className:`mt-0.5 block text-[12.5px] italic text-faint`,children:[`“`,e.sourceQuote,`”`]})'],
+  // Stage 4: show a clear "Client reply" pill badge instead of only a tiny dot on items confirmed from a later client reply.
+  ['e.fromReply&&(0,x.jsx)(`span`,{className:`mt-1.5 shrink-0 select-none`,title:`Confirmed from a client reply`,children:(0,x.jsx)(T,{tone:`patina`,size:`sm`})})',
+   'e.fromReply&&(0,x.jsxs)(`span`,{className:`mt-0.5 inline-flex shrink-0 select-none items-center gap-1.5 rounded-full border border-patina/40 bg-patina/15 px-2 py-0.5 text-[11px] font-semibold text-patina`,title:`Confirmed from a later client reply`,children:[(0,x.jsx)(T,{tone:`patina`,size:`sm`}),`Client reply`]})'],
   ['Ml.compareScope(e.result,t,', 'Ml.compareScope((q=>({...q,analysis:{...q.analysis,requirements:q.analysis.requirements.filter(z=>!q.revision.removedIds.has(z.id))}}))(wd(e.result,e.scopeChecks,e.suggestions)),t,'],
 ];
 

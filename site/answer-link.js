@@ -252,6 +252,50 @@
     return patch;
   }
 
+  const CATEGORY_LABELS = {
+    timeline: 'Target timeline',
+    budget: 'Budget',
+    design: 'Design direction',
+    content: 'Content and assets',
+    technical: 'Technical setup',
+    acceptance: 'Sign-off and revisions',
+    deliverable: 'Deliverables',
+    feature: 'Key features',
+    page: 'Pages and structure',
+    objective: 'Project goal',
+    constraint: 'Constraints',
+    client_responsibility: 'Client provides',
+    developer_responsibility: 'Builder provides',
+  };
+
+  /**
+   * Turn an unclear/missing requirement title (e.g. '“quickly” needs a definition') into a clean,
+   * readable brief label (e.g. 'Target timeline') so Stage 4 reads clearly once answered.
+   */
+  function cleanBriefLabel(rawTitle, category) {
+    const t = str(rawTitle, 200);
+    const catLabel = CATEGORY_LABELS[String(category || '').toLowerCase()];
+    const looksLikeProblem = /needs a definition|needs a clear meaning|needs clear|needs clarification|needs examples|is vague|vague|missing|unclear|to be confirmed|not stated|unspecified/i.test(t)
+      || /^[“"'‘]/.test(t);
+    if (!t || looksLikeProblem) {
+      if (catLabel) return catLabel;
+      const stripped = t
+        .replace(/^(?:missing|unclear|vague)(?:\s+(?:decision|detail|term))?:\s*/i, '')
+        .replace(/\s*(?:needs a definition|needs clarification|needs examples|is vague|is unclear)$/i, '')
+        .replace(/^[“"'‘]+|[”"'’]+$/g, '')
+        .trim();
+      return stripped ? stripped.charAt(0).toUpperCase() + stripped.slice(1) : 'Confirmed detail';
+    }
+    return t;
+  }
+
+  /** Tidy whitespace/capitalisation of a client's answer without changing their meaning. */
+  function formatBriefAnswer(rawAnswer) {
+    const s = str(rawAnswer, MAX_TEXT).replace(/\s+/g, ' ');
+    if (!s) return '';
+    return /^[a-z]/.test(s) ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+  }
+
   /**
    * Convert submitted client answers into a pending scopeCheck entry matching the app's
    * exact Client's reply schema, so every answer lands on its requirement with Accept / Reject.
@@ -265,13 +309,15 @@
       const ans = linkDoc.answers[i];
       const validIds = (ans.relatedIds || []).filter((rid) => reqMap.has(rid));
       const req = validIds.length ? reqMap.get(validIds[0]) : null;
-      const title = req?.title || ans.fieldTitle || ans.questionText || `Answer ${i + 1}`;
+      const cleanTitle = cleanBriefLabel(req?.title || ans.fieldTitle || ans.questionText, req?.category);
+      const formattedAns = formatBriefAnswer(ans.text);
       changes.push({
         id: `AL-${i + 1}`,
         type: validIds.length ? 'resolves' : 'new',
         status: 'verified',
-        title,
-        detail: ans.text,
+        title: cleanTitle,
+        cleanTitle,
+        detail: formattedAns,
         baselineIds: validIds,
         scopeEffect: 'clarifies',
         evidence: [{ quote: ans.text, spans: [] }],
@@ -764,5 +810,6 @@
     buildScopeCheck,
     getRejectedItems,
     buildDetailedFollowUp,
+    cleanBriefLabel,
   };
 })();
