@@ -21,13 +21,33 @@ site/desk3d.css  the sticky stage and the five chapter captions (real HTML, read
 
 **Why a pure timeline.** Each object's pose is a function of scroll progress only, with no timers. Scrolling back plays everything backwards exactly, and jumping to any point (a link, a refresh mid-page) shows the right state at once. Damping only smooths the progress value itself, so the camera and objects can never drift apart.
 
-**Lighting.** A warm 3200 K spot from the brass lamp casts the one real-time shadow, a cool directional fill comes from the upper left, and a small studio environment map gives the brass and the paper soft reflections. ACES tone mapping. The baked walnut texture already carries the grain and roughness variation, so the desk needs no extra real-time lights.
+**Lighting (baked + live).**
+- **Live lights.** A warm 3200 K spot from the brass lamp, a cool directional fill from the upper left, a hemisphere sky, and a small studio environment map for the brass and paper reflections. ACES tone mapping.
+- **Baked lightmap.** The soft shadows and contact occlusion of every static prop are baked in Blender (Cycles on the GPU) into a lightmap on the desk's second UV channel, `site/desk/desk-lm.webp` (74 KB): the red channel holds the lamp shadow, the green channel ambient occlusion. The bake lamp sits exactly where the three.js spot is.
+- **Shader step.** A small change to the desk material multiplies the baked map into its lighting after three.js has summed the lights: direct light by the shadow, indirect light by the occlusion. So the varnish still gets the live lamp's highlight, and turning the lamp off fades its baked shadows too.
+- **Contact shadows.** There is no real-time shadow map. Everything that moves (papers, cards, the stamp, the pin) gets a soft contact shadow, one blurred footprint per object. It is pushed away from the lamp by the object's height, grows and fades as the object lifts, and dims with the lamp.
 
-**Cost.** The section renders only while it is on screen and the tab is visible (an IntersectionObserver plus `document.hidden`). Pixel ratio is capped at 2 on desktop and 1.5 on phones, there is one shadow map, and the textures are 2K JPEGs. Nothing is allocated per frame: the filaments, cords and dust use buffers made once and rewritten in place. A watchdog averages the first 100 real frames; if they take more than 22 ms each, the scene drops to low quality (pixel ratio 1, a 1024 shadow map, fewer dust motes). Antialiasing cannot change after the WebGL context exists, so low quality lowers the pixel ratio instead. `dispose()` frees every geometry, material, texture and the context on `pagehide`.
+**Cost.**
+- **Loading.** three.js and the desk load only after the page itself has loaded and the browser is idle, and only once the story is within about one screen.
+- **Two model sizes.** `desk-high.glb` is 592 KB with 2K wood textures. `desk-lite.glb` is 282 KB with 1K textures and is used on phones, devices with 4 GB of memory or less or 4 cores or fewer, and with Data Saver. Both use Meshopt geometry and WebP textures, with the decoder vendored in `site/vendor/three/jsm/libs`.
+- **Size.** About 15k triangles in total.
+- **Rendering.** The section renders only while on screen, with the tab visible, and only while something moves: the loop sleeps once the scroll, the camera and every hover or peek animation have settled.
+- **Per frame.** Nothing is allocated, and the layout is never read inside a frame; the section is measured on resize.
+- **Pixel ratio.** Capped at 2 on desktop and 1.5 on phones.
+- **Watchdog.** It drops the pixel ratio if the first 100 frames average over 22 ms.
+- **Measured** (1366×768, 4× CPU throttle, scrolling through the story): desk work per frame has a median of 8.2 ms and a 99th percentile of 15.8 ms. Frames longer than 17.5 ms fell from 630 to 371 against the previous version.
+- **Clean-up.** `dispose()` frees everything on `pagehide`.
 
 **Fallbacks.** If WebGL is unavailable or the visitor prefers reduced motion, the page loads the earlier video section instead.
 
 ## Chapters
+
+The scroll is split into six chapters. The scene keeps its own five-part story time. `desk3d.js` maps scroll progress to story time, and holds the story still during "Questions" (scroll 64–80%), while the camera goes to the phone.
+
+- **01 Request, new opening.** It now begins on a close-up of the phone: the client's chat as it arrived (WhatsApp-style messages and a voice note, drawn in the browser as real text). The camera then pulls back as the request lands on the desk.
+- **05 Questions, new chapter.** The camera returns to the phone, and BriefReady's questions go out as one outgoing WhatsApp reply. The questions are the six listed in the demo brief: the launch-date conflict, "ASAP", "modern and premium", the menu text, order payment, and what counts as done. On portrait screens the phone is framed between the step bar and the caption.
+
+The table below describes the original story time.
 
 | Scroll | Chapter | What happens |
 |---|---|---|
@@ -56,7 +76,19 @@ While a request is analysed, the "Reviewing the request" dialog (`site/reviewing
 ## Rebuilding the assets
 
 ```
-blender --background --factory-startup --python blender/desk_scene.py -- --out site/desk
+blender --background --factory-startup --python blender/desk_scene.py -- --out <tmp> --res 2048
+gltf-transform resize <tmp>/desk.glb r.glb --width 1024 --height 1024 --pattern "T_Desk_R"
+gltf-transform optimize r.glb site/desk/desk-high.glb --compress meshopt --texture-compress webp \
+  --simplify false --instance false --join false --flatten false --prune-attributes false
+gltf-transform resize <tmp>/desk.glb l.glb --width 1024 --height 1024   # then the same optimize -> desk-lite.glb
+copy <tmp>/desk-lm.webp to site/desk/
 ```
+
+**Notes on rebuilding:**
+- `--prune-attributes false` keeps the desk's second UV channel; no glTF material uses it, but the lightmap does.
+- The stamp and the pin are exported under an empty that carries their pivot. Mesh quantisation writes a scale into the mesh node itself, so the browser animates the empty.
+- On Windows with Blender from the Microsoft Store, run Blender through `blender-launcher.exe` with a small wrapper script that writes the output to a log file, because the launcher detaches from the console.
+
+**Asset licences:** every model and texture is procedural (made by `blender/desk_scene.py`); there are no downloaded assets. The Meshopt decoder is from three.js r187 (MIT, © Arseny Kapoulkine). gltf-transform (MIT) is a build-time tool only.
 
 Libraries: Three.js r187 (MIT, `site/vendor/three/LICENSE`). Modelled and baked with Blender 5.3. Written with AI assistance (Claude), like the rest of the project.

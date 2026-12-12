@@ -1,0 +1,342 @@
+{
+ "url": "https://briefready-gamma.vercel.app/",
+ "at": "2026-12-12T22:05:34.001Z",
+ "note": "Playwright + Chrome (installed), CDP CPU/network throttling, cache disabled, 3 runs per profile, median reported. Not Lighthouse.",
+ "report": {
+  "mobile-midrange": {
+   "median": {
+    "fcp": 2928,
+    "lcp": 3720,
+    "cls": 0,
+    "tbt": 639,
+    "scrollP50": 6.1,
+    "scrollP90": 6.2,
+    "scrollP99": 12.2,
+    "heapMB": 11,
+    "requests": 42
+   },
+   "lcpEl": "",
+   "kb": {
+    "html": 2,
+    "css": 40,
+    "js": 692,
+    "font": 359,
+    "other": 1,
+    "image": 34
+   },
+   "scrollHeight": 12512,
+   "runs": [
+    {
+     "loadMs": 2952,
+     "fcp": 2972,
+     "lcp": 4112,
+     "lcpEl": "",
+     "cls": 0,
+     "tbt": 875,
+     "longTasksTotal": 8,
+     "inputFrameMs": 25,
+     "frames": {
+      "n": 743,
+      "p50": 6.1,
+      "p90": 12,
+      "p99": 30.3,
+      "scrollHeight": 12512,
+      "longDuringScroll": 0
+     },
+     "heapMB": 12,
+     "requests": 42,
+     "kb": {
+      "html": 2,
+      "css": 39,
+      "js": 692,
+      "font": 359,
+      "other": 1,
+      "image": 34
+     }
+    },
+    {
+     "loadMs": 2937,
+     "fcp": 2928,
+     "lcp": 3684,
+     "lcpEl": "",
+     "cls": 0,
+     "tbt": 551,
+     "longTasksTotal": 6,
+     "inputFrameMs": 51,
+     "frames": {
+      "n": 737,
+      "p50": 6.1,
+      "p90": 6.2,
+      "p99": 12.2,
+      "scrollHeight": 12512,
+      "longDuringScroll": 0
+     },
+     "heapMB": 11,
+     "requests": 42,
+     "kb": {
+      "html": 2,
+      "css": 40,
+      "js": 692,
+      "font": 359,
+      "other": 1,
+      "image": 34
+     }
+    },
+    {
+     "loadMs": 2849,
+     "fcp": 2848,
+     "lcp": 3720,
+     "lcpEl": "",
+     "cls": 0,
+     "tbt": 639,
+     "longTasksTotal": 6,
+     "inputFrameMs": 21,
+     "frames": {
+      "n": 756,
+      "p50": 6.1,
+      "p90": 6.2,
+      "p99": 12.2,
+      "scrollHeight": 12512,
+      "longDuringScroll": 0
+     },
+     "heapMB": 11,
+     "requests": 42,
+     "kb": {
+      "html": 2,
+      "css": 40,
+      "js": 692,
+      "font": 359,
+      "other": 1,
+      "image": 34
+     }
+    }
+   ]
+  },
+  "laptop-1366-4x": {
+   "median": {
+    "fcp": 816,
+    "lcp": 2720,
+    "cls": 0,
+    "tbt": 1476,
+    "scrollP50": 18.1,
+    "scrollP90": 24.3,
+    "scrollP99": 48.4,
+    "heapMB": 17,
+    "requests": 49
+   },
+   "lcpEl": "",
+   "kb": {
+    "html": 2,
+    "js": 691,
+    "css": 40,
+    "font": 359,
+    "image": 34,
+    "other": 1,
+    "3d-model": 1119
+   },
+   "scrollHeight": 11045,
+   "runs": [
+    {
+     "loadMs": 818,
+     "fcp": 816,
+     "lcp": 2720,
+     "lcpEl": "",
+     "cls": 0,
+     "tbt": 1476,
+     "longTasksTotal": 15,
+     "inputFrameMs": 15,
+     "frames": {
+      "n": 571,
+      "p50": 18.1,
+      "p90": 30.4,
+      "p99": 54.6,
+      "scrollHeight": 11045,
+      "longDuringScroll": 0
+     },
+     "heapMB": 16,
+     "requests": 49,
+     "kb": {
+      "html": 2,
+      "css": 40,
+      "js": 691,
+      "font": 359,
+      "image": 34,
+      "other": 1,
+      "3d-model": 1119
+     }
+    },
+    {
+     "loadMs": 864,
+     "fcp": 856,
+     "lcp": 2848,
+     "lcpEl": "",
+     "cls": 0,
+     "tbt": 1859,
+     "longTasksTotal": 12,
+     "inputFrameMs": 24,
+     "frames": {
+      "n": 581,
+      "p50": 18.1,
+      "p90": 24.3,
+      "p99": 48.4,
+      "scrollHeight": 11045,
+      "longDuringScroll": 0
+     },
+     "heapMB": 17,
+     "requests": 49,
+     "kb": {
+      "html": 2,
+      "js": 691,
+      "css": 40,
+      "font": 359,
+      "image": 34,
+      "other": 1,
+      "3d-model": 1119
+     }
+    },
+    {
+     "loadMs": 765,
+     "fcp": 760,
+     "lcp": 2452,
+     "lcpEl": "",
+     "cls": 0,
+     "tbt": 1128,
+     "longTasksTotal": 11,
+     "inputFrameMs": 16,
+     "frames": {
+      "n": 624,
+      "p50": 12.2,
+      "p90": 18.3,
+      "p99": 36.5,
+      "scrollHeight": 11045,
+      "longDuringScroll": 0
+     },
+     "heapMB": 17,
+     "requests": 49,
+     "kb": {
+      "html": 2,
+      "css": 40,
+      "js": 691,
+      "font": 359,
+      "image": 34,
+      "other": 1,
+      "3d-model": 1119
+     }
+    }
+   ]
+  },
+  "desktop-1920": {
+   "median": {
+    "fcp": 268,
+    "lcp": 380,
+    "cls": 0,
+    "tbt": 367,
+    "scrollP50": 6.1,
+    "scrollP90": 12.2,
+    "scrollP99": 18.3,
+    "heapMB": 17,
+    "requests": 49
+   },
+   "lcpEl": "HEADER.sticky top-0 z-30",
+   "kb": {
+    "html": 2,
+    "css": 40,
+    "js": 691,
+    "font": 359,
+    "other": 1,
+    "image": 34,
+    "3d-model": 1119
+   },
+   "scrollHeight": 14477,
+   "runs": [
+    {
+     "loadMs": 264,
+     "fcp": 268,
+     "lcp": 380,
+     "lcpEl": "HEADER.sticky top-0 z-30",
+     "cls": 0,
+     "tbt": 417,
+     "longTasksTotal": 4,
+     "inputFrameMs": 8,
+     "frames": {
+      "n": 561,
+      "p50": 6.1,
+      "p90": 12.2,
+      "p99": 18.2,
+      "scrollHeight": 14477,
+      "longDuringScroll": 0
+     },
+     "heapMB": 17,
+     "requests": 49,
+     "kb": {
+      "html": 2,
+      "js": 692,
+      "css": 40,
+      "font": 359,
+      "other": 1,
+      "image": 34,
+      "3d-model": 1119
+     }
+    },
+    {
+     "loadMs": 352,
+     "fcp": 360,
+     "lcp": 504,
+     "lcpEl": "HEADER.sticky top-0 z-30",
+     "cls": 0,
+     "tbt": 367,
+     "longTasksTotal": 4,
+     "inputFrameMs": 9,
+     "frames": {
+      "n": 564,
+      "p50": 6.1,
+      "p90": 12.2,
+      "p99": 24.1,
+      "scrollHeight": 14477,
+      "longDuringScroll": 0
+     },
+     "heapMB": 17,
+     "requests": 49,
+     "kb": {
+      "html": 2,
+      "css": 40,
+      "js": 691,
+      "font": 359,
+      "other": 1,
+      "image": 34,
+      "3d-model": 1119
+     }
+    },
+    {
+     "loadMs": 142,
+     "fcp": 144,
+     "lcp": 280,
+     "lcpEl": "HEADER.sticky top-0 z-30",
+     "cls": 0,
+     "tbt": 310,
+     "longTasksTotal": 4,
+     "inputFrameMs": 10,
+     "frames": {
+      "n": 557,
+      "p50": 6.1,
+      "p90": 12.2,
+      "p99": 18.3,
+      "scrollHeight": 14477,
+      "longDuringScroll": 0
+     },
+     "heapMB": 17,
+     "requests": 49,
+     "kb": {
+      "html": 2,
+      "js": 692,
+      "css": 39,
+      "font": 359,
+      "other": 1,
+      "image": 34,
+      "3d-model": 1119
+     }
+    }
+   ]
+  }
+ }
+}

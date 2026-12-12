@@ -1,0 +1,120 @@
+{
+ "url": "http://localhost:5181/",
+ "at": "2026-12-12T22:27:54.812Z",
+ "note": "Playwright + Chrome (installed), CDP CPU/network throttling, cache disabled, 3 runs per profile, median reported. Not Lighthouse.",
+ "report": {
+  "laptop-1366-4x": {
+   "median": {
+    "fcp": 1304,
+    "lcp": 4516,
+    "cls": 0,
+    "tbt": 977,
+    "scrollP50": 12.2,
+    "scrollP90": 18.4,
+    "scrollP99": 36.4,
+    "heapMB": 15,
+    "requests": 53
+   },
+   "lcpEl": "",
+   "kb": {
+    "html": 4,
+    "js": 2999,
+    "css": 153,
+    "font": 359,
+    "image": 106,
+    "other": 1,
+    "3d-model": 579
+   },
+   "scrollHeight": 11045,
+   "runs": [
+    {
+     "loadMs": 1315,
+     "fcp": 1304,
+     "lcp": 4964,
+     "lcpEl": "",
+     "cls": 0,
+     "tbt": 1470,
+     "longTasksTotal": 12,
+     "inputFrameMs": 21,
+     "frames": {
+      "n": 581,
+      "p50": 12.2,
+      "p90": 24.2,
+      "p99": 54.5,
+      "scrollHeight": 11045,
+      "longDuringScroll": 0
+     },
+     "heapMB": 15,
+     "requests": 53,
+     "kb": {
+      "html": 4,
+      "js": 2999,
+      "css": 153,
+      "font": 359,
+      "image": 106,
+      "other": 1,
+      "3d-model": 579
+     }
+    },
+    {
+     "loadMs": 1317,
+     "fcp": 1308,
+     "lcp": 4516,
+     "lcpEl": "",
+     "cls": 0,
+     "tbt": 977,
+     "longTasksTotal": 9,
+     "inputFrameMs": 31,
+     "frames": {
+      "n": 610,
+      "p50": 12.2,
+      "p90": 18.4,
+      "p99": 36.4,
+      "scrollHeight": 11045,
+      "longDuringScroll": 0
+     },
+     "heapMB": 16,
+     "requests": 53,
+     "kb": {
+      "html": 4,
+      "js": 2999,
+      "css": 153,
+      "font": 359,
+      "image": 106,
+      "other": 1,
+      "3d-model": 579
+     }
+    },
+    {
+     "loadMs": 1302,
+     "fcp": 1296,
+     "lcp": 4476,
+     "lcpEl": "",
+     "cls": 0,
+     "tbt": 970,
+     "longTasksTotal": 8,
+     "inputFrameMs": 31,
+     "frames": {
+      "n": 626,
+      "p50": 12.2,
+      "p90": 18.4,
+      "p99": 36.4,
+      "scrollHeight": 11045,
+      "longDuringScroll": 0
+     },
+     "heapMB": 15,
+     "requests": 53,
+     "kb": {
+      "html": 4,
+      "js": 2999,
+      "css": 153,
+      "font": 359,
+      "image": 106,
+      "other": 1,
+      "3d-model": 579
+     }
+    }
+   ]
+  }
+ }
+}

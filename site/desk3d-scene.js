@@ -2,10 +2,11 @@
 //
 // Everything on screen is a pure function of one number, the scroll progress p (0..1): see pose() and
 // update(p). No timers drive the animation, so scrolling back plays it backwards exactly and any point
-// can be shown directly. Static props come from Blender (desk/desk.glb); everything that carries text
+// can be shown directly. Static props come from Blender (desk/desk-high.glb, desk-lite.glb); everything that carries text
 // is built here and drawn with the site's own fonts, so the words stay sharp and real.
 import * as THREE from '/vendor/three/build/three.module.js';
 import { GLTFLoader } from '/vendor/three/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from '/vendor/three/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from '/vendor/three/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from '/vendor/three/jsm/geometries/RoundedBoxGeometry.js';
 
@@ -444,7 +445,7 @@ function makeCard(spec, renderer) {
 }
 
 // ------------------------------------------------------------------ build
-export async function createDesk({ canvas, onProgress } = {}) {
+export async function createDesk({ canvas, onProgress, quality = 'high' } = {}) {
   await Promise.all([
     `600 40px ${F.serif}`, `400 30px ${F.sans}`, `500 30px ${F.sans}`, `600 30px ${F.sans}`, `600 24px ${F.mono}`, `800 30px ${F.mono}`,
   ].map((f) => document.fonts.load(f).catch(() => null)));
@@ -456,8 +457,10 @@ export async function createDesk({ canvas, onProgress } = {}) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // No real-time shadow map: static props' shadows are baked into the desk lightmap (Blender), and moving
+  // papers, cards, the stamp and the pin get soft contact shadows (see blobs below). The shadow pass was
+  // over half of each frame on a throttled laptop.
+  renderer.shadowMap.enabled = false;
 
   const scene = new THREE.Scene();
   // Background: a soft warm glow behind the desk, fading to the page's walnut black at the edges.
@@ -489,7 +492,7 @@ export async function createDesk({ canvas, onProgress } = {}) {
   const spot = new THREE.SpotLight('#ffc993', 2.4, 0, deg(70), 1.0, 1.1);
   spot.position.copy(lampHead);
   spot.target.position.copy(lampAim);
-  spot.castShadow = true;
+  spot.castShadow = false;
   spot.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
   spot.shadow.camera.near = 0.05;
   spot.shadow.camera.far = 2.5;
@@ -503,17 +506,160 @@ export async function createDesk({ canvas, onProgress } = {}) {
   scene.add(new THREE.HemisphereLight('#f3e6d2', '#2a1a10', 0.55));
 
   // Props from Blender.
-  const gltf = await new GLTFLoader().loadAsync('/desk/desk.glb', (e) => onProgress && e.total && onProgress(e.loaded / e.total));
+  // Meshopt geometry and WebP textures (blender/desk_scene.py, then gltf-transform). "lite" has 1K textures.
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const [gltf, lightmap] = await Promise.all([
+    loader.loadAsync(quality === 'lite' ? '/desk/desk-lite.glb' : '/desk/desk-high.glb', (e) => onProgress && e.total && onProgress(e.loaded / e.total)),
+    new THREE.TextureLoader().loadAsync('/desk/desk-lm.webp'),
+  ]);
   const props = {};
+  const aniso = Math.min(quality === 'lite' ? 4 : 8, renderer.capabilities.getMaxAnisotropy());
+  // Static props no longer cast real-time shadows: their soft shadows and contact occlusion are baked into
+  // the desk's lightmap in Blender. Only things that move (stamp, pin, papers, cards) keep a live shadow.
+  const LIVE_SHADOW = new Set(['Stamp', 'Pin']);
   gltf.scene.traverse((o) => {
     if (o.isMesh) {
-      o.castShadow = o.name !== 'Desk';
-      o.receiveShadow = true;
-      for (const m of [].concat(o.material)) for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) m[k].anisotropy = renderer.capabilities.getMaxAnisotropy();
+      const top = o.parent && o.parent !== gltf.scene ? o.parent.name : o.name;
+      o.castShadow = LIVE_SHADOW.has(top) || LIVE_SHADOW.has(o.name);
+      o.receiveShadow = o.name === 'Desk' || top === 'Desk';
+      for (const m of [].concat(o.material)) for (const k of ['map', 'normalMap', 'roughnessMap']) if (m[k]) m[k].anisotropy = aniso;
     }
   });
   for (const o of gltf.scene.children) props[o.name] = o;
   scene.add(gltf.scene);
+
+  // Baked lightmap on the desk (uv1): R = lamp shadow, G = ambient occlusion. Multiplied into the lighting
+  // after three.js has summed it, so the live lamp still gives the varnish its moving highlight.
+  lightmap.flipY = false;
+  lightmap.channel = 1;
+  lightmap.colorSpace = THREE.NoColorSpace;
+  const bakeU = { shadowAmt: { value: 1 }, aoAmt: { value: 0.9 } };
+  props.Desk.traverse((o) => {
+    if (!o.isMesh) return;
+    const m = o.material;
+    m.lightMap = lightmap;
+    m.lightMapIntensity = 0; // only switches on the uv1 varying; nothing is added
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.bakeShadowAmt = bakeU.shadowAmt;
+      sh.uniforms.bakeAoAmt = bakeU.aoAmt;
+      sh.fragmentShader = 'uniform float bakeShadowAmt;\nuniform float bakeAoAmt;\n' + sh.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+        vec4 bakeLM = texture2D( lightMap, vLightMapUv );
+        float bakeSh = mix( 1.0, bakeLM.r, bakeShadowAmt );
+        float bakeAo = mix( 1.0, bakeLM.g, bakeAoAmt );
+        reflectedLight.directDiffuse *= bakeSh * mix( 1.0, bakeAo, 0.35 );
+        reflectedLight.directSpecular *= bakeSh;
+        reflectedLight.indirectDiffuse *= bakeAo;
+        reflectedLight.indirectSpecular *= bakeAo;`);
+    };
+    m.customProgramCacheKey = () => 'desk-baked';
+    m.needsUpdate = true;
+  });
+
+  // Phone screen: the client's chat, drawn in the browser (real text). A second layer shows BriefReady's
+  // questions going back as one WhatsApp reply (the "Questions" chapter; Copy as WhatsApp in the product).
+  const PHONE_W = 512, PHONE_H = 1100;
+  const QUESTIONS = [
+    'Launch: in 3 days, or after your 2-week approval?',
+    '“ASAP”: which date exactly?',
+    '“Modern and premium”: any sites you like?',
+    'Who writes the menu text?',
+    'How will online orders be paid?',
+    'What counts as done for you?',
+  ];
+  function wrapLines(ctx, t, maxW) {
+    const words = t.split(' '); const lines = []; let line = '';
+    for (const w of words) { const tryL = line ? line + ' ' + w : w; if (ctx.measureText(tryL).width > maxW && line) { lines.push(line); line = w; } else line = tryL; }
+    lines.push(line);
+    return lines;
+  }
+  function ticks(ctx, x, y, color) {
+    ctx.strokeStyle = color; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    for (const dx of [0, 8]) { ctx.beginPath(); ctx.moveTo(x + dx, y); ctx.lineTo(x + dx + 5, y + 6); ctx.lineTo(x + dx + 15, y - 6); ctx.stroke(); }
+  }
+  function drawPhone(withReply) {
+    const c = canvasOf(PHONE_W, PHONE_H), ctx = c.getContext('2d');
+    ctx.fillStyle = '#0b141a'; ctx.fillRect(0, 0, PHONE_W, PHONE_H);
+    ctx.fillStyle = '#1f2c34'; ctx.fillRect(0, 0, PHONE_W, 150);
+    ctx.fillStyle = '#d9d9d9'; ctx.beginPath(); ctx.arc(70, 92, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#e9edef'; ctx.font = `600 34px ${F.sans}`; ctx.fillText('Priya (Crumb & Co)', 122, 88);
+    ctx.fillStyle = '#8696a0'; ctx.font = `400 24px ${F.sans}`; ctx.fillText(withReply ? 'online' : 'typing\u2026', 122, 122);
+    const incoming = [
+      ['Hi! We need a new website for our bakery', '10:12'],
+      ['Make it look modern, like the big brands', '10:12'],
+      ['Gallery of our cakes + an order form', '10:13'],
+      ['Need it live in 3 days pls!! Diwali rush', '10:13'],
+    ];
+    // With the reply, the chat has scrolled: only the last messages stay in view.
+    let y = withReply ? -150 : 200;
+    ctx.font = `400 27px ${F.sans}`;
+    for (const [t, time] of incoming) {
+      const lines = wrapLines(ctx, t, 360);
+      const h = 30 + lines.length * 36 + 26;
+      if (y + h > 160) {
+        ctx.fillStyle = '#202c33'; roundRect(ctx, 24, y, 420, h, 18); ctx.fill();
+        ctx.fillStyle = '#e9edef'; lines.forEach((l, i) => ctx.fillText(l, 46, y + 50 + i * 36));
+        ctx.fillStyle = '#8696a0'; ctx.font = `400 20px ${F.sans}`; ctx.fillText(time, 380, y + h - 14); ctx.font = `400 27px ${F.sans}`;
+      }
+      y += h + 18;
+    }
+    if (!withReply) {
+      // Voice note
+      ctx.fillStyle = '#202c33'; roundRect(ctx, 24, y, 420, 96, 18); ctx.fill();
+      ctx.fillStyle = '#00a884'; ctx.beginPath(); ctx.arc(76, y + 48, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#0b141a'; ctx.beginPath(); ctx.moveTo(68, y + 34); ctx.lineTo(90, y + 48); ctx.lineTo(68, y + 62); ctx.fill();
+      ctx.fillStyle = '#8696a0';
+      for (let i = 0; i < 34; i++) { const amp = 6 + 26 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.6)); ctx.fillRect(118 + i * 8, y + 48 - amp / 2, 4, amp); }
+      ctx.font = `400 20px ${F.sans}`; ctx.fillText('0:14', 380, y + 84);
+    } else {
+      // Outgoing reply (right-aligned, WhatsApp green), the questions BriefReady drafted.
+      ctx.font = `400 25px ${F.sans}`;
+      const head = 'Thanks Priya! A few quick questions before we start:';
+      const body = [];
+      wrapLines(ctx, head, 372).forEach((l) => body.push([l, false]));
+      QUESTIONS.forEach((q, i) => wrapLines(ctx, `${i + 1}. ${q}`, 372).forEach((l, j) => body.push([j ? '    ' + l : l, true])));
+      const h = 34 + body.length * 33 + 40;
+      const top = Math.max(y, PHONE_H - 40 - h);
+      ctx.fillStyle = '#005c4b'; roundRect(ctx, 52, top, 432, h, 18); ctx.fill();
+      ctx.fillStyle = '#e9edef';
+      body.forEach(([l], i) => ctx.fillText(l, 72, top + 46 + i * 33));
+      ctx.fillStyle = '#9fd3c7'; ctx.font = `400 20px ${F.sans}`; ctx.fillText('10:24', 372, top + h - 14);
+      ticks(ctx, 432, top + h - 21, '#53bdeb');
+    }
+    // Rounded screen corners (the black glass shows through).
+    const mask = canvasOf(PHONE_W, PHONE_H), mc = mask.getContext('2d');
+    mc.fillStyle = '#000'; roundRect(mc, 0, 0, PHONE_W, PHONE_H, 70); mc.fill();
+    ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(mask, 0, 0); ctx.globalCompositeOperation = 'source-over';
+    return c;
+  }
+  const phoneGeo = new THREE.PlaneGeometry(0.0664, 0.1426);
+  const screenMat = (canvas) => {
+    const tex = texture(canvas, renderer);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false, depthWrite: false });
+  };
+  const phoneScreen = new THREE.Mesh(phoneGeo, screenMat(drawPhone(false)));
+  const phoneReply = new THREE.Mesh(phoneGeo, screenMat(drawPhone(true)));
+  phoneScreen.renderOrder = 2;
+  phoneReply.renderOrder = 3;
+  phoneReply.material.opacity = 0;
+  const phoneCam = { pos: new THREE.Vector3(), look: new THREE.Vector3() };
+  if (props.Phone) {
+    // The phone's node transform holds mesh-quantisation scale, so place the screen in world space from the
+    // phone's bounds instead of parenting it. 14 degrees: the phone's turn in blender/desk_scene.py.
+    gltf.scene.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(props.Phone);
+    const c = bb.getCenter(new THREE.Vector3());
+    for (const [m, dy] of [[phoneScreen, 0.00004], [phoneReply, 0.00006]]) {
+      m.position.set(c.x, bb.max.y + dy, c.z);
+      m.rotateY(deg(14));
+      m.rotateX(-Math.PI / 2);
+      scene.add(m);
+    }
+    // Close-up for the Questions chapter: just above the phone, looking down at the screen, upright.
+    phoneCam.look.set(c.x + 0.004, 0, c.z + 0.012);
+    phoneCam.base = phoneCam.look.clone();
+    phoneCam.dir = new THREE.Vector3(0.03, 0.275, 0.118).normalize();
+  }
   const stampRest = props.Stamp.position.clone();
   props.Pin.visible = false;
 
@@ -1008,6 +1154,69 @@ export async function createDesk({ canvas, onProgress } = {}) {
   const lookV = new THREE.Vector3();
 
   let aspect = 16 / 9;
+  // ---- contact shadows for everything that moves
+  // One soft, blurred footprint per moving object, lying on the desk. It is pushed away from the lamp by the
+  // object's height (as a real shadow would be), grows and fades as the object lifts, and dims with the lamp.
+  const blobTex = (() => {
+    const c = canvasOf(128, 128), ctx = c.getContext('2d');
+    ctx.filter = 'blur(9px)';
+    ctx.fillStyle = '#000';
+    roundRect(ctx, 22, 22, 84, 84, 10);
+    ctx.fill();
+    const t = new THREE.CanvasTexture(c);
+    return t;
+  })();
+  const blobGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+  const blobs = [];
+  {
+    const owners = new Map();
+    const topOf = (o) => { let a = o; while (a.parent && a.parent !== scene && a.parent !== gltf.scene) a = a.parent; return a; };
+    scene.traverse((o) => {
+      if (!o.isMesh || !o.castShadow) return;
+      o.castShadow = false;
+      const owner = topOf(o);
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const bb = o.geometry.boundingBox;
+      const w = (bb.max.x - bb.min.x) * o.scale.x, d = (bb.max.z - bb.min.z) * o.scale.z;
+      const prev = owners.get(owner);
+      owners.set(owner, prev ? { w: Math.max(prev.w, w), d: Math.max(prev.d, d) } : { w, d });
+    });
+    for (const [owner, f] of owners) {
+      // Upright props (stamp, pin) are measured lying down in Blender's axes; use their footprint.
+      const w = Math.max(0.012, f.w), d = Math.max(0.012, Math.min(f.d, 0.5));
+      const mesh = new THREE.Mesh(blobGeo, new THREE.MeshBasicMaterial({
+        map: blobTex, color: '#000', transparent: true, depthWrite: false, toneMapped: false, opacity: 0,
+        polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
+      }));
+      mesh.renderOrder = -1;
+      mesh.matrixAutoUpdate = false;
+      scene.add(mesh);
+      blobs.push({ owner, mesh, w: w / 0.66, d: d / 0.66 });
+    }
+  }
+  const bp = new THREE.Vector3(), bq = new THREE.Quaternion(), be = new THREE.Euler(0, 0, 0, 'YXZ'), bs = new THREE.Vector3();
+  function updateBlobs(lampLevel) {
+    for (const b of blobs) {
+      let vis = b.owner.visible;
+      for (let a = b.owner.parent; vis && a; a = a.parent) vis = a.visible;
+      b.mesh.visible = vis;
+      if (!vis) continue;
+      b.owner.getWorldPosition(bp);
+      b.owner.getWorldQuaternion(bq);
+      be.setFromQuaternion(bq, 'YXZ');
+      const h = Math.max(0, bp.y);
+      const reach = Math.min(0.6, h / Math.max(0.05, lampHead.y - h)); // similar triangles from the bulb
+      const grow = 1 + h * 2.5;
+      bp.x += (bp.x - lampHead.x) * reach;
+      bp.z += (bp.z - lampHead.z) * reach;
+      bp.y = 0.0003;
+      bq.setFromEuler(be.set(0, be.y, 0, 'YXZ'));
+      bs.set(b.w * grow, 1, b.d * grow);
+      b.mesh.matrix.compose(bp, bq, bs);
+      b.mesh.material.opacity = 0.62 * (1 - clamp01(h / 0.2)) * lerp(0.35, 1, lampLevel);
+    }
+  }
+
   function setSize(w, h) {
     renderer.setSize(w, h, false);
     aspect = w / h;
@@ -1017,10 +1226,23 @@ export async function createDesk({ canvas, onProgress } = {}) {
     const vfov = 2 * Math.atan(Math.tan(hfov / 2) / aspect);
     camera.fov = THREE.MathUtils.radToDeg(Math.min(Math.max(vfov, deg(30)), deg(72)));
     camera.updateProjectionMatrix();
+    // Phone close-up: near enough that the phone fills about 80% of whichever side of the screen limits it.
+    // On portrait screens it sits a little smaller and higher, between the step bar and the caption.
+    if (phoneCam.dir) {
+      const tv = Math.tan(deg(camera.fov) / 2), th = tv * aspect;
+      const fill = aspect < 1 ? 0.64 : 0.8;
+      const d = Math.max((0.150 / fill) / 2 / tv, (0.075 / fill) / 2 / th);
+      phoneCam.look.copy(phoneCam.base);
+      if (aspect < 1) phoneCam.look.z += 0.03 * (1 - aspect);
+      phoneCam.pos.copy(phoneCam.look).addScaledVector(phoneCam.dir, d);
+    }
   }
 
-  function update(p) {
+  // p: story time (the original five chapters). ask: progress through the "Questions" chapter, 0..1
+  // (desk3d.js holds p still while it plays): the camera glides to the phone and the reply goes out.
+  function update(p, ask = 0) {
     p = clamp01(p);
+    ask = clamp01(ask);
     // Camera; on portrait screens pull back a little further along the view line.
     const u = camU(p);
     camPos.getPoint(u, camera.position);
@@ -1030,7 +1252,21 @@ export async function createDesk({ canvas, onProgress } = {}) {
       camera.position.lerp(lookV, -0.18 * (1 - aspect));
       camera.position.y += 0.08 * (1 - aspect);
     }
+    // The story opens on the phone (the chat as it arrives), then pulls back to the desk as the request lands;
+    // it returns to the phone for the Questions chapter.
+    const opening = 1 - E.sine(seg(p, 0.015, 0.1));
+    const toPhone = Math.max(opening, ask > 0 ? E.sine(seg(ask, 0, 0.26)) * (1 - E.sine(seg(ask, 0.84, 1))) : 0);
+    if (toPhone > 0) {
+      camera.position.lerp(phoneCam.pos, toPhone);
+      lookV.lerp(phoneCam.look, toPhone);
+    }
     camera.lookAt(lookV);
+    // Phone: lit while the client's message arrives and while the reply goes out, asleep (dim) otherwise.
+    const lit = Math.max(1 - seg(p, 0.12, 0.2), seg(ask, 0.04, 0.2) * (1 - seg(ask, 0.9, 1)));
+    phoneScreen.material.color.setScalar(lerp(0.2, 0.9, lit));
+    phoneReply.material.color.setScalar(lerp(0.2, 0.9, lit));
+    phoneReply.material.opacity = E.sine(seg(ask, 0.3, 0.5));
+    phoneScreen.material.opacity = 1 - 0.85 * phoneReply.material.opacity;
 
     // Chapter 1: the request lands; marker highlights sweep across stated, vague and conflicting phrases.
     apply(reqSheet, reqTrack(p));
@@ -1150,16 +1386,21 @@ export async function createDesk({ canvas, onProgress } = {}) {
     }
     // Cards: hover lift and tilt toward the camera, brass edge glow, the rest dimmed a little;
     // floating cards lean with the scroll speed, as if they had some air resistance.
+    // busy: something is still easing, so the page must keep drawing frames (render on demand otherwise).
+    let busy = false;
     let active = 0;
     for (const it of inspectables) {
       const want = it.obj.visible && (it.id === ui.hover || it.id === ui.focus) ? 1 : 0;
+      if (Math.abs(want - it.hover) > 1e-3) busy = true;
       it.hover += (want - it.hover) * k;
       if (it.hover > 0.01) active = Math.max(active, it.hover);
     }
+    if (Math.abs(active - ui.dim) > 1e-3) busy = true;
     ui.dim += (active - ui.dim) * k;
     const lean = Math.max(-0.35, Math.min(0.35, vel * 0.5));
     for (const it of inspectables) {
       const floating = clamp01((it.obj.position.y - 0.012) / 0.05);
+      if (Math.abs(lean * floating - it.tilt) > 1e-4) busy = true;
       it.tilt += (lean * floating - it.tilt) * k;
       it.obj.position.y += 0.014 * it.hover;
       it.obj.rotation.x += 0.28 * it.hover + it.tilt;
@@ -1170,6 +1411,7 @@ export async function createDesk({ canvas, onProgress } = {}) {
       }
     }
     // Hold to peek: the masking strips slide aside to show what they cover.
+    if (Math.abs((ui.peekOn ? 1 : 0) - ui.peek) > 1e-3) busy = true;
     ui.peek += ((ui.peekOn ? 1 : 0) - ui.peek) * k;
     if (ui.peek > 0.001) masks.forEach((m) => {
       m.strip.position.x += m.w * 1.08 * ui.peek;
@@ -1177,10 +1419,14 @@ export async function createDesk({ canvas, onProgress } = {}) {
       m.tag.material.opacity *= 1 - ui.peek;
     });
     // Desk lamp.
+    if (Math.abs((ui.lampOn ? 1 : 0) - ui.lamp) > 1e-3) busy = true;
     ui.lamp += ((ui.lampOn ? 1 : 0) - ui.lamp) * k;
     spot.intensity = 2.4 * lerp(0.1, 1, ui.lamp);
+    bakeU.shadowAmt.value = ui.lamp; // with the lamp off, its baked shadows fade with it
     dustMat.opacity = 0.55 * ui.lamp;
     updateDust(time);
+    updateBlobs(ui.lamp);
+    return busy;
   }
 
   function pick(x, y) {
@@ -1209,9 +1455,7 @@ export async function createDesk({ canvas, onProgress } = {}) {
     if (level !== 'low') return;
     maxRatio = 1;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, maxRatio));
-    spot.shadow.mapSize.set(1024, 1024);
-    if (spot.shadow.map) { spot.shadow.map.dispose(); spot.shadow.map = null; }
-    spot.shadow.radius = 3;
+
     dustCount = 24;
     dustGeo.setDrawRange(0, dustCount);
   }
@@ -1226,7 +1470,7 @@ export async function createDesk({ canvas, onProgress } = {}) {
       }
     });
     textures.forEach((t) => t.dispose());
-    [bgTex, beamTex, dustTex].forEach((t) => t.dispose());
+    [bgTex, beamTex, dustTex, blobTex].forEach((t) => t.dispose());
     envRT.dispose();
     renderer.dispose();
     renderer.forceContextLoss();

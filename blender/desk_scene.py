@@ -264,6 +264,10 @@ M = {
     'pen_body': mat('M_PenBody', '#121212', 0.2, coat=0.6),
     'glass': mat('M_InkGlass', '#14110f', 0.06, coat=0.5),
     'leather_dark': mat('M_LeatherDark', '#4f2c15', 0.55),
+    # Phone: anodised graphite frame, black glass front (the browser draws the chat screen on top).
+    'phone_frame': mat('M_PhoneFrame', '#4a4845', 0.32, 0.9),
+    'phone_glass': mat('M_PhoneGlass', '#07080a', 0.04, coat=1.0),
+    'phone_button': mat('M_PhoneButton', '#5a5754', 0.28, 0.9),
 }
 
 
@@ -417,6 +421,16 @@ desk = Part('Desk')
 desk.box((W, D, T), (0, 0, -T / 2), 'walnut', bevel=0.004, segments=3)
 desk_ob_bm = desk.bm
 desk_uv(desk_ob_bm, W, D, T)
+# Second UV map for the baked lightmap (glTF TEXCOORD_1, three.js uv1): the top surface fills 0..1;
+# the edges and underside all sample one fully lit texel in the corner.
+lm_layer = desk_ob_bm.loops.layers.uv.new('LM')
+for f in desk_ob_bm.faces:
+    for loop in f.loops:
+        co = loop.vert.co
+        if f.normal.z > 0.5:
+            loop[lm_layer].uv = (0.004 + 0.992 * (co.x + W / 2) / W, 0.004 + 0.992 * (co.y + D / 2) / D)
+        else:
+            loop[lm_layer].uv = (0.9995, 0.9995)
 desk_ob = desk.finish(uv=None)
 
 # Brass desk lamp, upper right. Base, a two-part arm, and a dome shade aimed down-left at the desk.
@@ -528,7 +542,46 @@ ink.box((0.05, 0.05, 0.04), (0, 0, 0.02), 'glass', bevel=0.006, segments=3)
 ink.lathe([(0.0, 0.04), (0.012, 0.04), (0.012, 0.052), (0.0, 0.052)], 'tin', segs=24)
 ink_ob = ink.finish((0.78, 0.02, 0.0))
 
-PROPS = [desk_ob, lamp_ob, cup_ob, dish_ob, pc_ob, tray_ob, stamp_ob, pad_ob, pin_ob, nb_ob, pen_ob, ink_ob]
+# Smartphone lying face up, left of the request sheet: the client's message arrives here (the browser draws the
+# chat screen as a plane on the glass). Body from a rounded-rectangle outline, extruded, with soft top and
+# bottom edges; a glass front inset from the frame; volume and power buttons on the sides.
+PH_W, PH_H, PH_T, PH_R = 0.0716, 0.1466, 0.0080, 0.0118
+
+
+def rounded_rect(bm, w, h, r, z, segs=10):
+    pts = []
+    for cx, cy, a0 in ((w / 2 - r, h / 2 - r, 0), (-w / 2 + r, h / 2 - r, 90), (-w / 2 + r, -h / 2 + r, 180), (w / 2 - r, -h / 2 + r, 270)):
+        for i in range(segs + 1):
+            a = math.radians(a0 + 90 * i / segs)
+            pts.append(bm.verts.new((cx + r * math.cos(a), cy + r * math.sin(a), z)))
+    return bm.faces.new(pts)
+
+
+phone = Part('Phone')
+before = set(phone.bm.faces)
+face = rounded_rect(phone.bm, PH_W, PH_H, PH_R, 0.0)
+ext = bmesh.ops.extrude_face_region(phone.bm, geom=[face])
+top_verts = [v for v in ext['geom'] if isinstance(v, bmesh.types.BMVert)]
+bmesh.ops.translate(phone.bm, verts=top_verts, vec=(0, 0, PH_T))
+bmesh.ops.recalc_face_normals(phone.bm, faces=phone.bm.faces)
+for f_ in phone.bm.faces:
+    f_.normal_update()
+rim = [e for e in phone.bm.edges if all(abs(v.co.z) < 1e-6 or abs(v.co.z - PH_T) < 1e-6 for v in e.verts)
+       and abs(e.verts[0].co.z - e.verts[1].co.z) < 1e-6 and len(e.link_faces) == 2
+       and any(abs(f.normal.z) < 0.5 for f in e.link_faces)]
+bmesh.ops.bevel(phone.bm, geom=rim, offset=0.0026, segments=4, profile=0.5, affect='EDGES', clamp_overlap=True)
+phone._tag(before, 'phone_frame')
+before = set(phone.bm.faces)
+glass = rounded_rect(phone.bm, PH_W - 0.0016, PH_H - 0.0016, PH_R - 0.0008, PH_T + 0.00002)
+glass.normal_update()
+phone._tag(before, 'phone_glass')
+for y0, y1 in ((0.030, 0.048), (0.012, 0.026)):  # volume buttons, left side
+    phone.box((0.0010, y1 - y0, 0.0026), (-PH_W / 2 - 0.0004, y0, PH_T / 2), 'phone_button', bevel=0.0004, segments=2)
+phone.box((0.0010, 0.026, 0.0026), (PH_W / 2 + 0.0004, 0.028, PH_T / 2), 'phone_button', bevel=0.0004, segments=2)  # power
+phone_ob = phone.finish((-0.52, -0.10, 0.0), smooth_angle=50.0, uv=None)
+phone_ob.rotation_euler.z = math.radians(14)
+
+PROPS = [desk_ob, lamp_ob, cup_ob, dish_ob, pc_ob, tray_ob, stamp_ob, pad_ob, pin_ob, nb_ob, pen_ob, ink_ob, phone_ob]
 bpy.context.view_layer.update()
 
 # ---------------------------------------------------------------- bake the procedural materials to textures
@@ -571,6 +624,111 @@ rewire(M['walnut'], 'Desk')
 bake_to_images(tray_ob, 1024, 'Tray')
 rewire(M['leather'], 'Tray')
 
+# ---------------------------------------------------------------- lightmap: lamp shadow + ambient occlusion on the desk
+# The browser keeps the lamp as a live light (for the glossy varnish and the moving papers) but no longer
+# renders shadows of the static props every frame: their soft shadows and contact occlusion are baked here
+# and multiplied into the desk's lighting in a small shader step (site/desk3d-scene.js).
+#   R = lamp shadow (1 = lit), G = ambient occlusion (1 = open). Light placement matches the three.js spot.
+LAMP_HEAD = Vector((0.394, 0.119, 0.403))   # three.js (0.394, 0.403, -0.119), Y up
+LAMP_AIM = Vector((0.11, -0.11, 0.0))       # three.js (0.11, 0, 0.11)
+LM_W, LM_H = (2048, 1024) if args.res >= 2048 else (1024, 512)
+moving = [stamp_ob, pin_ob]                  # animated in the browser: their shadows stay live
+for ob in moving:
+    ob.hide_render = True
+
+sc = scene
+sc.render.engine = 'CYCLES'
+try:
+    prefs = bpy.context.preferences.addons['cycles'].preferences
+    for kind in ('OPTIX', 'CUDA', 'HIP', 'METAL', 'ONEAPI'):
+        try:
+            prefs.compute_device_type = kind
+            prefs.get_devices()
+            if any(d.type == kind for d in prefs.devices):
+                for d in prefs.devices:
+                    d.use = d.type == kind
+                sc.cycles.device = 'GPU'
+                break
+        except TypeError:
+            continue
+except Exception as e:  # CPU fallback
+    print('GPU setup failed, CPU bake', e)
+print('lightmap bake device', sc.cycles.device)
+
+lm_layer_names = [l.name for l in desk_ob.data.uv_layers]
+desk_ob.data.uv_layers.active = desk_ob.data.uv_layers['LM']
+
+
+def bake_pass(kind, samples, name):
+    img = bpy.data.images.new(name, LM_W, LM_H, alpha=False, float_buffer=True)
+    img.colorspace_settings.name = 'Non-Color'
+    nt = M['walnut'].node_tree
+    node = nt.nodes.new('ShaderNodeTexImage')
+    node.image = img
+    nt.nodes.active = node
+    sc.cycles.samples = samples
+    sc.render.bake.margin = 6
+    sc.render.bake.use_clear = True
+    for ob in bpy.data.objects:
+        ob.select_set(ob == desk_ob)
+    bpy.context.view_layer.objects.active = desk_ob
+    with bpy.context.temp_override(object=desk_ob, active_object=desk_ob, selected_objects=[desk_ob], selected_editable_objects=[desk_ob]):
+        r = bpy.ops.object.bake(type=kind, margin=6, use_clear=True)
+    nt.nodes.remove(node)
+    print('bake', kind, r)
+    return img
+
+
+# Lamp only, for the shadow pass. A small bulb radius gives a soft penumbra like the old PCF shadow.
+spot = bpy.data.lights.new('BakeLamp', 'SPOT')
+spot.energy = 40
+spot.spot_size = math.radians(140)
+spot.spot_blend = 1.0
+spot.shadow_soft_size = 0.035
+spot_ob = bpy.data.objects.new('BakeLamp', spot)
+sc.collection.objects.link(spot_ob)
+spot_ob.location = LAMP_HEAD
+spot_ob.rotation_euler = (LAMP_AIM - LAMP_HEAD).to_track_quat('-Z', 'Y').to_euler()
+lamp_ob.hide_render = True          # the shade would block its own light (the bulb sits inside it)
+img_shadow = bake_pass('SHADOW', 192, 'LM_Shadow')
+lamp_ob.hide_render = False
+# Shadow of the lamp itself (stand and arm) from the room light is part of the AO pass below.
+bpy.data.objects.remove(spot_ob, do_unlink=True)
+
+if not sc.world:
+    sc.world = bpy.data.worlds.new('BakeWorld')
+sc.world.light_settings.distance = 0.14   # contact occlusion: cups, tray and books darken the wood around them
+img_ao = bake_pass('AO', 256, 'LM_AO')
+
+desk_ob.data.uv_layers.active = desk_ob.data.uv_layers[lm_layer_names[0]]
+for ob in moving:
+    ob.hide_render = False
+
+# Pack and save as WebP (small: the maps are soft greyscale gradients).
+import numpy as np  # noqa: E402
+n = LM_W * LM_H
+sh = np.empty(n * 4, dtype=np.float32); img_shadow.pixels.foreach_get(sh)
+ao = np.empty(n * 4, dtype=np.float32); img_ao.pixels.foreach_get(ao)
+packed = np.zeros(n * 4, dtype=np.float32)
+packed[0::4] = np.clip(sh[0::4], 0, 1)
+packed[1::4] = np.clip(ao[0::4], 0, 1)
+packed[3::4] = 1.0
+lm = bpy.data.images.new('T_Desk_LM', LM_W, LM_H, alpha=False)
+lm.colorspace_settings.name = 'Non-Color'
+lm.pixels.foreach_set(packed)
+os.makedirs(OUT, exist_ok=True)
+for fmt, ext in (('PNG', 'png'), ('WEBP', 'webp')):
+    path = os.path.join(TEX if fmt == 'PNG' else OUT, f'desk-lm.{ext}')
+    lm.filepath_raw = path
+    lm.file_format = fmt
+    if fmt == 'WEBP':
+        sc.render.image_settings.quality = 88
+    lm.save()
+    print('lightmap', path, os.path.getsize(path))
+print('lightmap stats', 'shadow mean', round(float(sh[0::4].mean()), 3), 'min', round(float(sh[0::4].min()), 3),
+      'ao mean', round(float(ao[0::4].mean()), 3), 'min', round(float(ao[0::4].min()), 3))
+sc.render.engine = 'BLENDER_EEVEE'
+
 # ---------------------------------------------------------------- report
 tris = 0
 for ob in PROPS:
@@ -584,8 +742,24 @@ print('lamp head (blender coords)', tuple(round(x, 3) for x in lamp_head_world),
 # ---------------------------------------------------------------- export
 os.makedirs(OUT, exist_ok=True)
 glb = os.path.join(OUT, 'desk.glb')
+# Animated props (moved by the browser) get an empty parent that carries the pivot: mesh compression
+# (gltf-transform, KHR_mesh_quantization) writes a dequantisation scale and offset into the mesh node's own
+# transform, so the browser must animate the parent, never the mesh node.
+EXPORT = list(PROPS)
+for ob in (stamp_ob, pin_ob):
+    name = ob.name
+    ob.name = name + '_mesh'
+    holder = bpy.data.objects.new(name, None)
+    scene.collection.objects.link(holder)
+    holder.matrix_world = ob.matrix_world.copy()
+    ob.parent = holder
+    ob.matrix_parent_inverse.identity()
+    ob.location = (0, 0, 0)
+    ob.rotation_euler = (0, 0, 0)
+    EXPORT.append(holder)
+bpy.context.view_layer.update()
 for ob in bpy.data.objects:
-    ob.select_set(ob in PROPS)
+    ob.select_set(ob in EXPORT)
 r = bpy.ops.export_scene.gltf(filepath=glb, export_format='GLB', use_selection=True, export_apply=True, export_yup=True,
                               export_image_format='JPEG', export_jpeg_quality=86, export_materials='EXPORT',
                               export_cameras=False, export_lights=False, export_tangents=False)
