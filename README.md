@@ -58,6 +58,7 @@ blender/  Blender sources: the 3D desk models (desk_scene.py) and the older "how
    - `council-fixes.js` and `council-fixes.css`: the council's UI fixes.
    - `workflow.js` and `workflow.css`: dates to confirm, the request timeline and the build prompt. See [docs/request-timeline.md](docs/request-timeline.md).
    - `reviewing.js` and `reviewing.css`: the "Reviewing the request" dialog as a two-column workbench with the live 3D desk. See [docs/desk-3d.md](docs/desk-3d.md).
+   - `email-parse.js`, `email-import.js` and `email-import.css`: import a request from Gmail (read-only, in the browser) or from an .eml file, with quoted history removed and later messages kept as client replies. See [docs/email-import.md](docs/email-import.md).
 3. **Same-origin API.** The bundle calls `/api`, which Vercel routes to `server/`.
 
 ## The engine (`POST /api/analyse`)

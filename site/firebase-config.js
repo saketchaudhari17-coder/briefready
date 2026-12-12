@@ -15,3 +15,10 @@ window.BRIEFREADY_FIRESTORE = {
   apiKey: 'AIzaSyCrYc13Ew_hqjdhvuUuLoJELzVZmIsXiug',
   projectId: 'briefready-answers',
 };
+
+// Gmail import (email-import.js). The OAuth client ID of a "Web application" client in the same
+// Google Cloud project (public: it only names the app). Empty = the Gmail button explains that Gmail
+// import is not switched on and offers the .eml file import instead. Setup: docs/email-import.md.
+window.BRIEFREADY_GMAIL = {
+  clientId: '',
+};

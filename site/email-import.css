@@ -1,0 +1,93 @@
+/* Email import (email-import.js). Theme tokens from theme.css; light and dark follow html[data-theme]. */
+
+/* the row above "Add files" */
+.bri-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 4px 0 14px; }
+.bri-row-label { font: 600 12px/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--t-muted); margin-right: 2px; }
+.bri-chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--t-line); background: var(--t-paper); color: var(--t-ink);
+  font: 500 14px/1 var(--font-sans); cursor: pointer; transition: border-color .15s ease, background-color .15s ease;
+}
+.bri-chip svg { width: 17px; height: 17px; color: var(--t-accent); flex: none; }
+.bri-chip:hover { border-color: var(--t-accent); }
+.bri-chip:focus-visible, .bri-btn:focus-visible, .bri-link:focus-visible, .bri-thread:focus-visible, .bri-x:focus-visible,
+.bri-input:focus-visible, .bri-text:focus-visible, .bri-inc input:focus-visible { outline: 2px solid var(--t-accent); outline-offset: 2px; }
+.bri-notice { flex-basis: 100%; margin: 2px 0 0; font-size: 13.5px; color: var(--t-ok); }
+
+/* dialog */
+.bri-dlg {
+  width: min(680px, calc(100vw - 32px)); max-height: min(86vh, 900px); padding: 0; border: 1px solid var(--t-line); border-radius: 16px;
+  background: var(--t-paper); color: var(--t-ink); box-shadow: 0 30px 80px -30px rgb(0 0 0 / .55);
+  overflow: hidden; display: none; flex-direction: column;
+  position: fixed; inset: 0; margin: auto; height: fit-content; /* the site's CSS reset removes the dialog's own centring */
+}
+.bri-dlg[open] { display: flex; }
+.bri-dlg::backdrop { background: rgb(20 15 10 / .55); }
+.bri-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px 10px; border-bottom: 1px solid var(--t-line); }
+.bri-head h2 { margin: 0; font: 400 1.55rem/1.15 var(--font-display); letter-spacing: -.01em; }
+.bri-x { width: 44px; height: 44px; border: 0; border-radius: 999px; background: transparent; color: var(--t-muted); font-size: 26px; line-height: 1; cursor: pointer; }
+.bri-x:hover { background: var(--t-accent-soft); color: var(--t-ink); }
+.bri-body { padding: 16px 22px 8px; overflow-y: auto; overscroll-behavior: contain; }
+.bri-status { margin: 0; padding: 10px 22px 16px; font-size: 13.5px; color: var(--t-muted); min-height: 1.5em; }
+.bri-status:empty { padding-top: 0; }
+.bri-status.is-error { color: var(--t-conf); }
+.bri-lead { margin: 0 0 12px; font-size: 15px; color: var(--t-ink); }
+.bri-note { margin: 0 0 14px; font-size: 13.5px; color: var(--t-muted); }
+.bri-alt { margin: 14px 0 4px; font-size: 13.5px; color: var(--t-muted); }
+
+.bri-search { margin-bottom: 12px; }
+.bri-label { display: block; margin-bottom: 6px; font: 600 13px var(--font-sans); color: var(--t-ink); }
+.bri-searchrow { display: flex; gap: 8px; }
+.bri-input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border: 1px solid var(--t-line); border-radius: 10px; background: var(--t-bg); color: var(--t-ink); font: 15px var(--font-sans); }
+
+.bri-btn {
+  min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--t-line); background: var(--t-paper);
+  color: var(--t-ink); font: 500 14.5px var(--font-sans); cursor: pointer; white-space: nowrap;
+}
+.bri-btn:hover:not(:disabled) { border-color: var(--t-accent); }
+.bri-btn.is-primary { background: var(--t-btn-bg); color: var(--t-btn-fg); border-color: var(--t-btn-bg); }
+.bri-btn.is-primary:hover:not(:disabled) { background: var(--t-btn-hover); }
+.bri-btn:disabled { opacity: .5; cursor: default; }
+.bri-link { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--t-accent); font: 500 13.5px var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bri-actions { position: sticky; bottom: -8px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding: 12px 0 10px; background: var(--t-paper); }
+
+.bri-threads { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bri-thread {
+  display: grid; gap: 3px; width: 100%; min-height: 44px; padding: 10px 14px; text-align: left; cursor: pointer;
+  border: 1px solid var(--t-line); border-radius: 10px; background: var(--t-bg); color: var(--t-ink); font: 14px/1.4 var(--font-sans);
+}
+.bri-thread:hover { border-color: var(--t-accent); }
+.bri-thread-subj { font-weight: 600; }
+.bri-thread-meta, .bri-msg-meta { font-size: 12.5px; color: var(--t-faint); }
+.bri-thread-snip { font-size: 13px; color: var(--t-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.bri-msgs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.bri-msg { border: 1px solid var(--t-line); border-radius: 12px; padding: 10px 12px 12px; background: var(--t-bg); }
+.bri-msg.is-off { opacity: .6; }
+.bri-msg-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 8px; }
+.bri-inc { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-right: 4px; font: 500 14px var(--font-sans); cursor: pointer; }
+.bri-inc input { width: 20px; height: 20px; accent-color: var(--t-accent); }
+.bri-role { font: 600 11px/1 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; background: var(--t-well); color: var(--t-muted); }
+.bri-role.is-request { background: var(--t-ok-bg); color: var(--t-ok); }
+.bri-msg-note { margin: -2px 0 8px; font-size: 12.5px; color: var(--t-faint); }
+.bri-text { width: 100%; padding: 10px 12px; border: 1px solid var(--t-line); border-radius: 10px; background: var(--t-paper); color: var(--t-ink); font: 14.5px/1.55 var(--font-sans); resize: vertical; }
+
+/* waiting replies in the Client's reply step */
+.bri-replies { margin-bottom: 12px; padding: 12px 14px; border: 1px dashed var(--t-accent); border-radius: 14px; background: var(--t-accent-soft); }
+.bri-replies-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.bri-replies h4 { margin: 0; font: 600 12px var(--font-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--t-accent); }
+.bri-replies ol { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+.bri-replies li { padding-top: 8px; border-top: 1px solid var(--t-line); }
+.bri-replies li:first-child { border-top: 0; padding-top: 0; }
+.bri-replies-text { margin: 4px 0 8px; font-size: 14px; color: var(--t-ink); white-space: pre-line; }
+
+@media (max-width: 639px) {
+  .bri-dlg { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; border: 0; }
+  .bri-head, .bri-body { padding-left: 16px; padding-right: 16px; }
+  .bri-status { padding-left: 16px; padding-right: 16px; }
+  .bri-searchrow { flex-direction: column; }
+  .bri-actions .bri-btn { flex: 1 1 auto; }
+  .bri-chip { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .bri-chip, .bri-btn { transition: none; } }
+@media print { .bri-row, .bri-replies, .bri-dlg { display: none !important; } }
