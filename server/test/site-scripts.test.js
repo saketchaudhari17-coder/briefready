@@ -87,7 +87,7 @@ test('the shipped bundle already carries every council patch (patch script finds
 });
 
 test('the injected site scripts parse', () => {
-  for (const f of ['lens.js', 'engine-scroll.js', 'workspace-fixes.js', 'council-fixes.js', 'brief-link.js', 'brief/view.js']) {
+  for (const f of ['lens.js', 'engine-scroll.js', 'workspace-fixes.js', 'council-fixes.js', 'brief-link.js', 'brief/view.js', 'answer-link.js', 'answer/view.js']) {
     assert.doesNotThrow(() => new vm.Script(fs.readFileSync(site(f), 'utf8'), { filename: f }), f);
   }
 });
@@ -160,6 +160,117 @@ test('the Share button in the bundle hands the brief to brief-link.js first', ()
   const s = fs.readFileSync(site('assets/index-Dt7X07D1.js'), 'utf8');
   assert.ok(s.includes('async function me(){if(window.__brShareBrief)'), 'share patch applied');
   assert.match(fs.readFileSync(site('index.html'), 'utf8'), /<script src="\/brief-link\.js"/);
+});
+
+/** answer-link.js in a stand-in window with configurable fetch and hostname. */
+function loadAnswerLink({ hostname = 'briefready-gamma.vercel.app', fetchImpl } = {}) {
+  const store = new Map();
+  const win = {
+    location: { origin: `https://${hostname}`, hostname },
+    BRIEFREADY_FIREBASE: { projectId: 'briefreadyai-10ab9', apiKey: 'test-key' },
+    localStorage: {
+      getItem: (k) => (store.has(k) ? store.get(k) : null),
+      setItem: (k, v) => store.set(k, String(v)),
+    },
+    fetch: fetchImpl || (async () => ({ ok: false, status: 404, json: async () => ({}) })),
+    URLSearchParams,
+    crypto: globalThis.crypto,
+    btoa,
+    setTimeout,
+    setInterval,
+    clearInterval,
+  };
+  win.window = win;
+  vm.runInNewContext(fs.readFileSync(site('answer-link.js'), 'utf8'), win);
+  return { win, store };
+}
+
+test('answer-link.js: creates, fetches and submits via Firestore REST API', async () => {
+  const docs = new Map();
+  const fetchImpl = async (url, init = {}) => {
+    const u = new URL(url);
+    if (init.method === 'POST') {
+      const id = u.searchParams.get('documentId');
+      docs.set(id, JSON.parse(init.body));
+      return { ok: true, status: 200, json: async () => docs.get(id) };
+    }
+    const id = u.pathname.split('/').pop();
+    if (init.method === 'GET') {
+      if (!docs.has(id)) return { ok: false, status: 404, json: async () => ({}) };
+      return { ok: true, status: 200, json: async () => docs.get(id) };
+    }
+    if (init.method === 'PATCH') {
+      const existing = docs.get(id);
+      const patch = JSON.parse(init.body);
+      docs.set(id, { fields: { ...existing.fields, ...patch.fields } });
+      return { ok: true, status: 200, json: async () => docs.get(id) };
+    }
+    return { ok: false, status: 400, json: async () => ({}) };
+  };
+
+  const { win } = loadAnswerLink({ fetchImpl });
+  const L = win.__brAnswerLink;
+  const created = await L.createLink({
+    projectTitle: 'Acme Bakery',
+    questions: [{ id: 'Q1', text: 'How many pages do you need?', relatedIds: ['R1'], fieldTitle: 'Page count' }],
+  });
+  assert.equal(created.storage, 'firestore');
+  assert.match(created.url, /^https:\/\/briefready-gamma\.vercel\.app\/answer\/#[A-Za-z0-9_-]{12,}$/);
+
+  const opened = JSON.parse(JSON.stringify(await L.fetchLink(created.id)));
+  assert.equal(opened.status, 'open');
+  assert.equal(opened.questions.length, 1);
+  assert.equal(opened.questions[0].text, 'How many pages do you need?');
+
+  await L.submitAnswers(created.id, {
+    answers: [{ questionId: 'Q1', questionText: 'How many pages do you need?', fieldTitle: 'Page count', relatedIds: ['R1'], text: '5 pages total' }],
+    clientName: 'Priya',
+    storage: 'firestore',
+  });
+
+  const submitted = JSON.parse(JSON.stringify(await L.fetchLink(created.id)));
+  assert.equal(submitted.status, 'submitted');
+  assert.equal(submitted.clientName, 'Priya');
+  assert.equal(submitted.answers[0].text, '5 pages total');
+
+  const sc = JSON.parse(JSON.stringify(L.buildScopeCheck(submitted, {
+    analysis: { requirements: [{ id: 'R1', title: 'Number of pages' }] },
+  })));
+  assert.equal(sc.response.changes.length, 1);
+  assert.equal(sc.response.changes[0].type, 'resolves');
+  assert.deepEqual(sc.response.changes[0].baselineIds, ['R1']);
+  assert.equal(sc.response.changes[0].detail, '5 pages total');
+  assert.deepEqual(sc.response.changes[0].flags, [], 'Ad() calls change.flags.map()');
+  assert.deepEqual(sc.response.changes[0].evidence[0].spans, [], 'evidence cards read e.spans[0]?.start');
+  assert.equal(sc.decisions['AL-1'], 'pending');
+});
+
+test('answer-link.js: falls back to localStorage on localhost when Firestore is not set up yet', async () => {
+  const { win } = loadAnswerLink({ hostname: 'localhost' });
+  const L = win.__brAnswerLink;
+  const created = await L.createLink({
+    projectTitle: 'Local Demo',
+    questions: [{ id: 'Q1', text: 'Target launch date?', relatedIds: [], fieldTitle: 'Deadline' }],
+  });
+  assert.equal(created.storage, 'local');
+  const opened = JSON.parse(JSON.stringify(await L.fetchLink(created.id)));
+  assert.equal(opened.status, 'open');
+  assert.equal(opened.storage, 'local');
+
+  await L.submitAnswers(created.id, {
+    answers: [{ questionId: 'Q1', questionText: 'Target launch date?', fieldTitle: 'Deadline', relatedIds: [], text: '15 January' }],
+    storage: 'local',
+  });
+  const after = JSON.parse(JSON.stringify(await L.fetchLink(created.id)));
+  assert.equal(after.status, 'submitted');
+  assert.equal(after.answers[0].text, '15 January');
+});
+
+test('the Stage 2 answer-link patch is present in the bundle and site/index.html loads answer-link.js', () => {
+  const s = fs.readFileSync(site('assets/index-Dt7X07D1.js'), 'utf8');
+  assert.ok(s.includes('window.__brCreateAnswerLink'), 'Create answer link button patched');
+  assert.ok(s.includes('window.__brAnswerCtx='), 'Answer link context hook patched');
+  assert.match(fs.readFileSync(site('index.html'), 'utf8'), /<script src="\/answer-link\.js"/);
 });
 
 test('council-fixes.js: the element helper accepts null attributes (the terms card calls el(tag, null, text))', () => {

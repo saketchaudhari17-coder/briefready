@@ -8,3 +8,10 @@ window.BRIEFREADY_FIREBASE = {
   projectId: 'briefreadyai-10ab9',
   appId: '1:769715548490:web:696b6ecc5beccdf8acd1b3',
 };
+
+// Cloud Firestore project for Client Answer Links (/answer/#<id>).
+// Kept separate from Google sign-in above; access is enforced by Firestore Security Rules.
+window.BRIEFREADY_FIRESTORE = {
+  apiKey: 'AIzaSyCrYc13Ew_hqjdhvuUuLoJELzVZmIsXiug',
+  projectId: 'briefready-answers',
+};

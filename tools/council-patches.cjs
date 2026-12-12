@@ -50,6 +50,14 @@ const reps = [
   // Share sends a read-only brief link (site/brief-link.js -> /brief/#...); copying the text stays as the fallback.
   ['async function me(){let e=yn(re);if(navigator.share)',
    'async function me(){if(window.__brShareBrief)try{if(await window.__brShareBrief(re,{readiness:o.readiness,projectTitle:o.analysis?.projectTitle}))return}catch{}let e=yn(re);if(navigator.share)'],
+  // Round 3 · Improvement 1 (Client Answer Link): expose active report context to site/answer-link.js, add the
+  // "Create answer link" button in Stage 2, and add newly resolved deliverable/feature items to the checklist.
+  ['(0,v.useEffect)(()=>{window.scrollTo({top:0})},[e.id]);async function me()',
+   '(0,v.useEffect)(()=>{window.scrollTo({top:0})},[e.id]);(0,v.useEffect)(()=>{window.__brAnswerCtx={session:e,result:o,selectedQuestions:ue,update:t};window.dispatchEvent(new CustomEvent(`br:answer-ctx`));return()=>{if(window.__brAnswerCtx?.session===e)window.__brAnswerCtx=null}},[e,o,ue,t]);async function me()'],
+  ['(0,x.jsx)(kn,{label:`Copy Questions`,getText:()=>Sn(o,ue)})]}),children:',
+   '(0,x.jsx)(kn,{label:`Copy Questions`,getText:()=>Sn(o,ue)}),(0,x.jsx)(`button`,{type:`button`,onClick:()=>window.__brCreateAnswerLink?.(),disabled:le.length===0,className:`btn-brass no-print px-3.5 py-1.5 text-[13px]`,children:`Create answer link`})]}),children:'],
+  ['g=[...e.checklist.filter(e=>!e.sourceId||!l.has(e.sourceId)),...[...c,...d].map(e=>{let t=o.get(e);return{id:`T:${e}`,description:t.title,detail:t.detail,sourceQuote:t.evidence[0]?.quote??``,fromReply:!t.addedFromSuggestion,fromSuggestion:!!t.addedFromSuggestion}})]',
+   'g=[...e.checklist.filter(e=>!e.sourceId||!l.has(e.sourceId)),...[...c,...d,...[...s].filter(z=>{let q=o.get(z);return q&&[`objective`,`feature`,`page`,`deliverable`].includes(q.category)&&!e.checklist.some(k=>k.sourceId===z)})].map(e=>{let t=o.get(e);return{id:`T:${e}`,sourceId:e,description:t.title,detail:t.detail,sourceQuote:t.evidence[0]?.quote??``,fromReply:!t.addedFromSuggestion,fromSuggestion:!!t.addedFromSuggestion}})]'],
   ['Ml.compareScope(e.result,t,', 'Ml.compareScope((q=>({...q,analysis:{...q.analysis,requirements:q.analysis.requirements.filter(z=>!q.revision.removedIds.has(z.id))}}))(wd(e.result,e.scopeChecks,e.suggestions)),t,'],
 ];
 

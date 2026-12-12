@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="description" content="Answer quick questions about your project brief — no account needed." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Answer questions · BriefReady</title>
+    <script>(function(){var t;try{t=localStorage.getItem("br-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
+    <link rel="stylesheet" href="/answer/answer.css" />
+    <script src="/firebase-config.js"></script>
+    <script src="/answer-link.js"></script>
+    <script src="/answer/view.js" defer></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="/">BriefReady</a>
+      <span class="pill" id="progress" hidden></span>
+    </header>
+    <main id="app" aria-live="polite">
+      <p class="muted">Loading questions…</p>
+    </main>
+    <noscript><main><p>This question page needs JavaScript to open.</p></main></noscript>
+  </body>
+</html>
