@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { generateStructured } from './structured.js';
 import { normalizeBaseline } from './scope.js';
+import { findPiiIn, maskText, maskDeep, unmaskDeep } from './pii.js';
 
 /**
  * Optional feature suggestions ("features the client may have missed").
@@ -77,13 +78,18 @@ export async function suggestFeatures({ baseline, projectTitle, summary }, { pro
   const base = normalizeBaseline(baseline);
   const known = new Set(base.map((r) => r.id));
 
+  const title = clean(projectTitle).slice(0, 200);
+  const brief = clean(summary).slice(0, 1500);
+  // Emails and phone numbers never reach the AI provider (same rule as the main analysis).
+  const pii = findPiiIn(title, brief, base.map((r) => [r.title, r.detail]));
   const out = await generateStructured(provider, {
     system: SUGGEST_SYSTEM,
-    prompt: buildSuggestPrompt({ baseline: base, projectTitle: clean(projectTitle).slice(0, 200), summary: clean(summary).slice(0, 1500) }),
+    prompt: buildSuggestPrompt({ baseline: maskDeep(base, pii), projectTitle: maskText(title, pii), summary: maskText(brief, pii) }),
     schema: SuggestionSchema,
     signal,
     stage: 'feature suggestions',
   });
+  out.data = unmaskDeep(out.data, pii);
 
   const dropped = [];
   const suggestions = [];

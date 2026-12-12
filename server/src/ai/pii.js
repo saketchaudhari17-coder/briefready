@@ -45,6 +45,23 @@ export function maskText(text, pii) {
   return out;
 }
 
+/** Find personal data across several texts at once, so the same value gets the same token everywhere. */
+export function findPiiIn(...texts) {
+  return findPii(texts.flat(Infinity).filter((t) => typeof t === 'string' && t).join('\n'));
+}
+
+/** Mask every string of a JSON-like value (the counterpart of unmaskDeep). */
+export function maskDeep(value, pii) {
+  if (!pii.length) return value;
+  const walk = (v) => {
+    if (typeof v === 'string') return maskText(v, pii);
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+    return v;
+  };
+  return walk(value);
+}
+
 /** Restore tokens in every string of a JSON-like value. */
 export function unmaskDeep(value, pii) {
   if (!pii.length) return value;

@@ -95,7 +95,7 @@ Analyses are rate-limited per user IP: 30 per 10 minutes by default, with a `Ret
 
 ## Privacy, security and human oversight
 
-- **What leaves the browser.** The request text goes to our server and then to Google Gemini, with emails and phone numbers masked first.
+- **What leaves the browser.** The request text, and any client reply you compare, goes to our server and then to Google Gemini, with emails and phone numbers masked first (the same applies to feature suggestions). Attached images, audio and video are sent to Gemini as they are; the upload area says so. Documents are read in the browser.
 - **No server storage.** The server logs only method, path, status, time and body size. It stores no request text.
 - **Browser storage.** Analyses and history are kept in the browser's local storage. The history panel has "Clear history on this browser".
 - **Headers.** `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`; API responses are `no-store`. There is no Content-Security-Policy yet, because Google sign-in loads Firebase scripts.
