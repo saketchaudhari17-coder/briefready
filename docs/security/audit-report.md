@@ -112,7 +112,7 @@ Command: `node scripts/security-check.mjs` (full output in `docs/evidence/securi
 | Secret scan, full history (68 commits) + site files | part of the check | 0 findings (2 public Firebase web keys allow-listed) |
 | Prompt-injection corpus (structural) | `node --test test/injection-corpus.test.js` | 126/126 cases hold all guarantees; 126/126 flagged; 0/8 clean requests flagged |
 | Masking | `pii-extended.test.js` | all types found; no false positives on budgets/dates; offsets exact in 2,000 random cases; no masked value in any AI request |
-| Live model behaviour (sample) | `node --env-file=server/.env scripts/injection-live.mjs 30` | see `docs/evidence/injection-live.md` |
+| Live model behaviour (sample) | `node --env-file=server/.env scripts/injection-live.mjs 30` | Inconclusive: only 1 of 30 cases completed (29 hit Gemini free-tier rate limits or timeouts). The 1 completed case was reported by the model and flagged. A slower rerun also stalled on the quota. Needs a paid key to measure. |
 
 Dev-only test tools: `tests/firestore` reports 1 high and 13 moderate advisories, all inside the latest
 `firebase-tools` (no fixed version yet). They are never deployed.
