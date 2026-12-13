@@ -174,6 +174,7 @@ function loadAnswerLink({ hostname = 'briefready-gamma.vercel.app', fetchImpl } 
     },
     fetch: fetchImpl || (async () => ({ ok: false, status: 404, json: async () => ({}) })),
     URLSearchParams,
+    TextEncoder,
     crypto: globalThis.crypto,
     btoa,
     setTimeout,
@@ -189,10 +190,20 @@ test('answer-link.js: creates, fetches and submits via Firestore REST API', asyn
   const docs = new Map();
   const fetchImpl = async (url, init = {}) => {
     const u = new URL(url);
-    if (init.method === 'POST') {
-      const id = u.searchParams.get('documentId');
-      docs.set(id, JSON.parse(init.body));
-      return { ok: true, status: 200, json: async () => docs.get(id) };
+    if (init.method === 'POST' && u.pathname.endsWith(':commit')) {
+      // documents:commit with one write (create with exists:false, or a masked update), plus server timestamps.
+      const [wr] = JSON.parse(init.body).writes;
+      const id = wr.update.name.split('/').pop();
+      const now = { timestampValue: new Date().toISOString() };
+      const stamps = Object.fromEntries((wr.updateTransforms || []).map((t) => [t.fieldPath, now]));
+      if (wr.currentDocument?.exists === false) {
+        if (docs.has(id)) return { ok: false, status: 409, json: async () => ({}) };
+        docs.set(id, { fields: { ...wr.update.fields, ...stamps } });
+      } else {
+        if (!docs.has(id)) return { ok: false, status: 404, json: async () => ({}) };
+        docs.set(id, { fields: { ...docs.get(id).fields, ...wr.update.fields, ...stamps } });
+      }
+      return { ok: true, status: 200, json: async () => ({}) };
     }
     const id = u.pathname.split('/').pop();
     if (init.method === 'GET') {
@@ -215,7 +226,7 @@ test('answer-link.js: creates, fetches and submits via Firestore REST API', asyn
     questions: [{ id: 'Q1', text: 'How many pages do you need?', relatedIds: ['R1'], fieldTitle: 'Page count' }],
   });
   assert.equal(created.storage, 'firestore');
-  assert.match(created.url, /^https:\/\/briefready-gamma\.vercel\.app\/answer\/#[A-Za-z0-9_-]{12,}$/);
+  assert.match(created.url, /^https:\/\/briefready-gamma\.vercel\.app\/answer\/#[A-Za-z0-9_-]{22}$/);
 
   const opened = JSON.parse(JSON.stringify(await L.fetchLink(created.id)));
   assert.equal(opened.status, 'open');

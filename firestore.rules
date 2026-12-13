@@ -1,0 +1,90 @@
+rules_version = '2';
+
+// Security rules for the Client Answer Link store (Firebase project "briefready-answers").
+//
+// Model: an answer link is a BEARER link. Whoever has the 22-character random ID (128 bits) can read the
+// questions and submit answers once. The rules make the link hard to abuse, not private:
+//   - nobody can list or query the collection (no enumeration),
+//   - create only with exactly the expected fields, types and sizes, a server timestamp, and an expiry
+//     no later than 30 days ahead,
+//   - read only by exact ID, only while not expired and not revoked,
+//   - submit answers exactly once, while open; questions can never be changed,
+//   - revoke with a secret whose SHA-256 hash was stored at creation (the secret stays with the sender),
+//   - no client may delete. Expired documents are removed by a TTL policy on expiresAt (cleanup only;
+//     TTL can lag by about 24 hours, so expiry is ALSO enforced here).
+//
+// Legacy documents (v == 1, written before these rules, with text timestamps and no revoke hash) stay
+// readable and answerable until LEGACY_CUTOFF only; they could live at most 14 days anyway.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function legacyCutoff() { return timestamp.date(2026, 12, 28); }
+    function str(v, max) { return v is string && v.size() <= max; }
+
+    function isLegacy(d) { return d.v == 1; }
+
+    function live(d) {
+      return isLegacy(d)
+        ? request.time < legacyCutoff()
+        : (d.revoked == false && request.time < d.expiresAt);
+    }
+
+    function validNew(d) {
+      return d.keys().hasOnly(['v', 'projectTitle', 'createdAt', 'expiresAt', 'status', 'questionsJson',
+                               'answersJson', 'clientName', 'clientNote', 'submittedAt', 'revoked', 'revokeHash'])
+        && d.keys().hasAll(['v', 'projectTitle', 'createdAt', 'expiresAt', 'status', 'questionsJson',
+                            'answersJson', 'clientName', 'clientNote', 'submittedAt', 'revoked', 'revokeHash'])
+        && d.v == 2
+        && str(d.projectTitle, 200)
+        && d.createdAt == request.time
+        && d.expiresAt is timestamp
+        && d.expiresAt > request.time + duration.value(1, 'h')
+        && d.expiresAt <= request.time + duration.value(30, 'd')
+        && d.status == 'open'
+        && d.questionsJson is string && d.questionsJson.size() >= 2 && d.questionsJson.size() <= 60000
+        && d.answersJson == ''
+        && d.clientName == ''
+        && d.clientNote == ''
+        && d.submittedAt == null
+        && d.revoked == false
+        && d.revokeHash is string && d.revokeHash.matches('^[0-9a-f]{64}$');
+    }
+
+    // Only the answer fields may change, once, from open to submitted, at server time.
+    function validSubmit(before, after) {
+      return before.status == 'open'
+        && live(before)
+        && after.diff(before).affectedKeys().hasOnly(['status', 'answersJson', 'clientName', 'clientNote', 'submittedAt'])
+        && after.status == 'submitted'
+        && after.answersJson is string && after.answersJson.size() >= 2 && after.answersJson.size() <= 120000
+        && str(after.clientName, 120)
+        && str(after.clientNote, 1500)
+        && after.submittedAt == request.time;
+    }
+
+    // The sender proves ownership with the revoke secret; only "revoked" and the proof may change.
+    function validRevoke(before, after) {
+      return !isLegacy(before)
+        && before.revoked == false
+        && after.diff(before).affectedKeys().hasOnly(['revoked', 'revokeKey'])
+        && after.revoked == true
+        && after.revokeKey is string && after.revokeKey.size() >= 32 && after.revokeKey.size() <= 128
+        && hashing.sha256(after.revokeKey).toHexString().lower() == before.revokeHash;
+    }
+
+    match /answerLinks/{linkId} {
+      allow get: if linkId.matches('^[A-Za-z0-9_-]{22}$') && live(resource.data);
+      allow list: if false;
+      allow create: if linkId.matches('^[A-Za-z0-9_-]{22}$') && validNew(request.resource.data);
+      allow update: if validSubmit(resource.data, request.resource.data)
+                    || validRevoke(resource.data, request.resource.data);
+      allow delete: if false;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

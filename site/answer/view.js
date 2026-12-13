@@ -36,7 +36,9 @@
         : 'Answers have already been submitted for this link. If anything needs to change, reply to your freelancer directly.'
     ));
 
-    if (answers.length) {
+    // A reopened link shows only that it was answered: no questions, no answers (anyone with the link
+    // could be reading). The answers are listed only right after sending, on the sender's own screen.
+    if (justSent && answers.length) {
       const ul = el('ul', 'done-list');
       for (const a of answers) {
         const li = el('li');
@@ -53,7 +55,7 @@
       root.appendChild(ul);
     }
 
-    if (clientName) {
+    if (justSent && clientName) {
       root.appendChild(el('p', 'note', `Submitted by ${clientName}`));
     }
   }
@@ -67,6 +69,7 @@
     root.appendChild(el('p', 'eyebrow', isFollowUp ? 'Quick follow-up · no account needed' : 'Quick questions · no account needed'));
     root.appendChild(el('h1', null, doc.projectTitle));
     root.appendChild(el('p', 'sub', `${doc.questions.length} ${doc.questions.length === 1 ? 'question' : 'questions'} · takes about ${mins} ${mins === 1 ? 'minute' : 'minutes'}. Your answers go straight back to the brief.`));
+    root.appendChild(el('p', 'note', 'You can send answers once. Anyone with this link can read these questions, so do not include passwords or bank details.'));
 
     const form = el('form');
     const boxes = [];
@@ -179,7 +182,7 @@
   async function init() {
     const id = (location.hash.slice(1) || new URLSearchParams(location.search).get('id') || '').trim();
     if (!id) {
-      showError('Missing answer link', 'This page needs a private BriefReady question link to open.');
+      showError('Missing answer link', 'This page needs a BriefReady question link to open.');
       return;
     }
     try {
@@ -190,7 +193,7 @@
         renderForm(doc);
       }
     } catch (e) {
-      showError('This link cannot be opened', e?.message || 'The link is invalid or expired.');
+      showError('This link cannot be opened', e?.message || 'The link has expired, was turned off, or does not exist.');
     }
   }
 

@@ -1,0 +1,21 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "answerLinks",
+      "fieldPath": "expiresAt",
+      "ttl": true,
+      "indexes": []
+    },
+    {
+      "collectionGroup": "answerLinks",
+      "fieldPath": "questionsJson",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "answerLinks",
+      "fieldPath": "answersJson",
+      "indexes": []
+    }
+  ]
+}
