@@ -22,4 +22,4 @@ Generated from the finding records. A fix counts only with a check that failed b
 
 ## Numbering correction
 
-From P7 the Lead used the wrong numbers for F-0006, F-0007 and F-0008, and the round 1 commit message `67d9b36` carries them: it says "F-0007" for the env example (filed as F-0006), "F-0006" for mobile load (F-0008) and "F-0008" for the PDF (F-0007). The finding records, written when each finding was filed, are the source of truth. The Referee logged the correction in the event log; the earlier events are kept.
+From P7 the Lead used the wrong numbers for F-0006, F-0007 and F-0008, and two commit messages carry them: round 1 (`67d9b36`) and the mobile-load investigation (`5bda303`, which calls mobile load "F-0006"). Round 1 it says "F-0007" for the env example (filed as F-0006), "F-0006" for mobile load (F-0008) and "F-0008" for the PDF (F-0007). The finding records, written when each finding was filed, are the source of truth. The Referee logged the correction in the event log; the earlier events are kept.

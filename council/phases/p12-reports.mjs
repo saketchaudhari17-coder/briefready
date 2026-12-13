@@ -28,7 +28,7 @@ let fx = `# Fixes and their regression checks\n\nGenerated from the finding reco
 for (const f of findings.filter((x) => x.commit)) fx += `| ${f.id} ${esc(f.title).slice(0, 70)} | \`${f.commit}\` | ${esc(f.regressionTest)} | fresh clone at \`332d6ac\` (docs/evidence/council/finalists/fresh-clone.json) |\n`;
 fx += `\n## Not fixed\n\n`;
 for (const f of findings.filter((x) => !x.commit)) fx += `- **${f.id}** ${esc(f.title)}: ${f.status}. ${esc(f.history?.at(-1)?.note || '')}\n`;
-fx += `\n## Numbering correction\n\nFrom P7 the Lead used the wrong numbers for F-0006, F-0007 and F-0008, and the round 1 commit message \`67d9b36\` carries them: it says "F-0007" for the env example (filed as F-0006), "F-0006" for mobile load (F-0008) and "F-0008" for the PDF (F-0007). The finding records, written when each finding was filed, are the source of truth. The Referee logged the correction in the event log; the earlier events are kept.\n`;
+fx += `\n## Numbering correction\n\nFrom P7 the Lead used the wrong numbers for F-0006, F-0007 and F-0008, and two commit messages carry them: round 1 (\`67d9b36\`) and the mobile-load investigation (\`5bda303\`, which calls mobile load "F-0006"). Round 1 it says "F-0007" for the env example (filed as F-0006), "F-0006" for mobile load (F-0008) and "F-0008" for the PDF (F-0007). The finding records, written when each finding was filed, are the source of truth. The Referee logged the correction in the event log; the earlier events are kept.\n`;
 fs.writeFileSync(path.join(OUT, 'fixes.md'), fx);
 
 const scored = squads.filter((s) => s.score).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
