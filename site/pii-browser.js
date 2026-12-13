@@ -20,7 +20,7 @@
    * Every pattern is linear-time (no nested quantifiers) and runs on input capped by MAX_REQUEST_CHARS.
    */
   const EMAIL = /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
-  const PHONE_CANDIDATE = /(?<![\w.,/-])\+?\(?\d[\d\s().-]{8,18}\d(?![\w,/-])/g;
+  const PHONE_CANDIDATE = /(?<![\w.,/-])\+?\(?\d[\d \t\u00a0\u202f().-]{8,18}\d(?![\w,/-])/g;
 
   // Money, not a phone: a rising range of round numbers ("20000-30000"), or a number right after a currency
   // or budget word ("₹", "Rs", "budget", "between") or right before one ("lakh", "k", "rupees", "/-").

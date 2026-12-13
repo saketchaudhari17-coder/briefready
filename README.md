@@ -26,6 +26,17 @@ Live: https://briefready-gamma.vercel.app
 
 A **project type** (Auto-detect, Web & app, Creator sponsorship, Video editing, Brand & design) adds that trade's checks: for example usage rights for a sponsored reel, or aspect ratio for an edit. See [docs/industry-lens.md](docs/industry-lens.md).
 
+**Client answers are checked before they count.** When the client answers through the answer link, an answer that does not answer its question ("idk", "you decide", "baad mein bataunga", "asdf", "ASAP" for a date, "flexible" for a budget, or the question pasted back) is marked *Doesn't answer the question*. It has no Accept button, so it cannot confirm the point or raise the readiness score; **Ask again** sends it to the follow-up questions. The check blocks only whole non-answers: anything with real content ("Not sure about colours, but 5 pages") goes to the freelancer as usual. Rules: `site/answer-quality.js`.
+
+A **calendar** (the *Calendar* button in the header) keeps deadlines for everything you are working on at once, for example a brand reel for one client and a website for another. See [docs/calendar.md](docs/calendar.md).
+
+- **Workstreams**, one per client or project, each with a colour; tasks with deadlines (or none yet, under *No date yet*).
+- **Six statuses:** Pending, Ongoing, Waiting on client, On hold, Completed, Cancelled. Every change is kept in the task's history.
+- **Month, week, day and agenda views.** Drag a task to another day or time to reschedule it, with Undo. A day where two clients' deadlines meet is marked.
+- **Repeating tasks** (daily, weekdays, weekly, monthly, with an end date). Each repeat keeps its own status and can be moved on its own.
+- **Update notifications:** status changes, reschedules, reminders (2 days, 1 day, 1 hour, 15 minutes before, or at the deadline) and overdue notices, in the app and, if you allow it, on the desktop while BriefReady is open. *Send update* writes a status message for a client (copy, WhatsApp or email).
+- **Export** to `.ics` or *Add to Google Calendar*, so your phone reminds you when BriefReady is closed. *Add the open project* turns the reviewed request into a workstream with its checklist and confirmed deadline.
+
 If the AI is busy or out of quota, the user still gets a **quick check** of their own text:
 
 - vague words, missing decisions and risky terms are found by rules;
@@ -132,6 +143,7 @@ Full details: [threat model](docs/threat-model.md), [audit report](docs/security
 - **Unit and integration tests.** `npm test` in `server/` runs the engine, validation, scope comparison, reply conflicts, trades, the council's fixes, the injected site scripts and every Engine Arena regression. `tests/browser` runs the site in a real browser with the Content-Security-Policy enforced.
 - **Engine Arena.** 10 squads of 10 scripted, seeded attack generators hit the real engine code; a code referee (not a model) scores each attack. Every failure becomes a permanent test. Run `node tools/arena/run.mjs` for one round, `node tools/arena/serve.mjs` for the local live view, and `node tools/arena/report.mjs` for the replay at `docs/evidence/arena/arena-report.html`.
 - **Functionality pass.** Every part of the product, item by item, with evidence and open items: [docs/vendor/FUNCTIONALITY-PASS.md](docs/vendor/FUNCTIONALITY-PASS.md).
+- **Calendar and client-answer check.** `server/test/answer-quality.test.js` (non-answers cannot raise readiness; forged question ids are ignored), `calendar.test.js` and `calendar-edge.test.js` (calendar rules), and `prompt-boundaries.test.js` (accepted client text stays inside untrusted-data markers). Browser checks: `tests/browser/python/`. The engineering review of this work (57 skill runs, 5 reviewers) is in [docs/review-calendar-qa.md](docs/review-calendar-qa.md).
 - **Review council and judges.** Five review panels raised 56 findings, and ten tester personas ran 100 real requests per round. The process, findings, verdicts and results are in [docs/review-council.md](docs/review-council.md).
 - **Round 3 council.** 100 review squads were defined from the Round 3 rubric; 44 of them ran, using logged commands only, and 56 were not started (their areas were not checked by the council). Results: 12 findings, 10 fixed with a regression check each, 2 open: the PDF text corrections (the replacement text is written; the PDF needs re-exporting) and mobile load time. The finalists repeated every check from a fresh clone. Summary: [docs/evidence/council/summary-one-page.md](docs/evidence/council/summary-one-page.md). The council's squads are roles in a scripted process, not separate AI agents; personas such as "first-time user" are simulated.
 
@@ -183,6 +195,8 @@ To try the website locally, serve `site/` with any static server that proxies `/
 - **Accessibility.** Automated checks (axe-core, WCAG 2.1 AA rules) find no serious issue on the landing page or any workspace stage, and keyboard focus is checked; no screen-reader pass with NVDA or VoiceOver has been done.
 - **Mobile load.** On a throttled mid-range phone profile (4x CPU, 1.6 Mbit/s) the landing page's largest paint takes about 4.5 s on the live site. It waits for the main script; see [docs/evidence/council/f-0008/investigation.md](docs/evidence/council/f-0008/investigation.md).
 - **Festival dates.** Only 2026 and 2027 are in the holiday data, from the central government (Delhi) lists. Regional dates and moon-sighting festivals (Eid) can differ; the checker says so and always asks rather than deciding. Festivals not on those lists (for example Onam, Pongal by name) are only flagged as "which date?".
+- **Calendar storage.** The calendar is kept in this browser only (encrypted with your history). It does not sync between devices, and desktop reminders work only while a BriefReady tab is open; export to `.ics` or Google Calendar for reminders elsewhere.
+- **Answer check.** The non-answer check uses English, Hinglish, Hindi and Marathi word lists, so a non-answer phrased another way can still reach the freelancer, who decides.
 - **Client replies.** Each reply is checked against the first request and up to nine earlier replies (40,000 characters in total); older replies are left out first. Reply conflicts are measured on a small synthetic set whose labels were written with AI help and not yet reviewed by a person.
 - **Trades.** Trade detection uses word lists. A trade described only in unusual words is missed; the user can pick it by hand. Photo slips and chat screenshots go through the general image upload, with no trade-specific reading.
 

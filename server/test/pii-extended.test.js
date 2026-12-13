@@ -127,3 +127,9 @@ test('ReDoS: masking 20,000 characters of adversarial input stays fast', () => {
     assert.ok(performance.now() - t < 200, `slow on input starting ${JSON.stringify(s.slice(0, 12))}`);
   }
 });
+
+test('findPiiIn: a phone number at the end of one text does not run into the next text', async () => {
+  const { findPiiIn } = await import('../src/ai/pii.js');
+  const pii = findPiiIn('Reach me at +91 98765 43210.', [['3 pages max', 'Home, About']]);
+  assert.deepEqual(pii.map((p) => p.value), ['+91 98765 43210']);
+});

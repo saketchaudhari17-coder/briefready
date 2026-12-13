@@ -373,40 +373,63 @@
     const changes = [];
     const lines = [];
 
-    for (let i = 0; i < linkDoc.answers.length; i++) {
-      const ans = linkDoc.answers[i];
-      const validIds = (ans.relatedIds || []).filter((rid) => reqMap.has(rid));
-      const req = validIds.length ? reqMap.get(validIds[0]) : null;
-      const cleanTitle = cleanBriefLabel(req?.title || ans.fieldTitle || ans.questionText, req?.category);
+    // Trust the link's own questions (written by the freelancer, immutable in firestore.rules), never the ids,
+    // question text or field title the client sends back: a forged answer could otherwise confirm every point.
+    const asked = Array.isArray(linkDoc.questions) ? new Map(linkDoc.questions.map((q) => [q.id, q])) : null;
+    const QA = w.__brAnswerQuality;
+    const judge = (text, cats, questionText) => {
+      if (!QA) return { ok: false, unchecked: true, reason: 'The answer check did not load, so read this answer yourself before accepting it.' };
+      return QA.assessAnswer(text, { categories: cats, questionText });
+    };
+    let n = 0;
+
+    for (const ans of linkDoc.answers || []) {
+      const q = asked ? asked.get(ans.questionId) : null;
+      if (asked && !q) continue; // an answer to a question that was never asked
+      const questionText = q ? q.text : ans.questionText;
+      const ids = (q ? q.relatedIds : ans.relatedIds) || [];
+      const validIds = ids.filter((rid) => reqMap.has(rid));
+      const reqs = validIds.map((rid) => reqMap.get(rid));
+      const req = reqs[0] || null;
+      // Every point the question covers counts, and an unlinked question is judged by its wording.
+      const cats = [...reqs.map((r) => r.category), ...(QA?.categoryHint(questionText) || [])];
+      const cleanTitle = cleanBriefLabel(req?.title || q?.fieldTitle || ans.fieldTitle || questionText, req?.category);
       const formattedAns = formatBriefAnswer(ans.text);
+      // A non-answer ("idk", "asdf", "ASAP" for a date) must not confirm the point or raise readiness.
+      // The bundle hides Accept for answerQuality 'unusable' and never applies it (tools/council-patches.cjs).
+      const v = judge(ans.text, cats, questionText);
+      n++;
       changes.push({
-        id: `AL-${i + 1}`,
+        id: `AL-${n}`,
         type: validIds.length ? 'resolves' : 'new',
-        status: 'verified',
+        status: v.ok ? 'verified' : 'needs_review',
+        answerQuality: v.ok ? 'ok' : v.unchecked ? 'unchecked' : 'unusable',
         title: cleanTitle,
         cleanTitle,
         detail: formattedAns,
         baselineIds: validIds,
         scopeEffect: 'clarifies',
         evidence: [{ quote: ans.text, spans: [] }],
-        flags: [],
-        clarificationNeeded: '',
-        reason: `Answered by client via BriefReady link: "${ans.questionText}"`,
+        flags: v.ok ? [] : v.unchecked ? [v.reason] : [`${v.reason} It can’t confirm this point or change the readiness score.`],
+        clarificationNeeded: v.ok || v.unchecked ? '' : QA.askInstead(v.code, cleanTitle),
+        reason: `Answered by client via BriefReady link: "${questionText}"`,
       });
-      lines.push(`Q: ${ans.questionText}\nA: ${ans.text}`);
+      lines.push(`Q: ${questionText}\nA: ${ans.text}`);
     }
 
     if (linkDoc.clientNote) {
+      const v = judge(linkDoc.clientNote, [], '');
       changes.push({
         id: `AL-NOTE`,
         type: 'new',
-        status: 'verified',
+        status: v.ok ? 'verified' : 'needs_review',
+        answerQuality: v.ok ? 'ok' : v.unchecked ? 'unchecked' : 'unusable',
         title: 'Additional client note',
         detail: linkDoc.clientNote,
         baselineIds: [],
         scopeEffect: 'expands',
         evidence: [{ quote: linkDoc.clientNote, spans: [] }],
-        flags: [],
+        flags: v.ok ? [] : [v.unchecked ? v.reason : `${v.reason} It can’t be added to the brief.`],
         clarificationNeeded: '',
         reason: 'Extra note added by the client on the answer page.',
       });
@@ -414,8 +437,9 @@
     }
 
     const who = linkDoc.clientName ? ` from ${linkDoc.clientName}` : '';
-    const n = linkDoc.answers.length;
-    const verdict = `${n} client ${n === 1 ? 'answer' : 'answers'} received${who} — review and accept to update the brief.`;
+    const unusable = changes.filter((c) => c.answerQuality === 'unusable').length;
+    const verdict = `${n} client ${n === 1 ? 'answer' : 'answers'} received${who} — review and accept to update the brief.`
+      + (unusable ? ` ${unusable} ${unusable === 1 ? 'doesn’t answer its question and needs' : 'don’t answer their questions and need'} asking again.` : '');
 
     const response = {
       id: `AL:${linkDoc.id}`,

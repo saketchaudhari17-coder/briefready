@@ -45,7 +45,8 @@
     [...(scopeChecks || [])].reverse().forEach((check) => {
       for (const change of check.response?.changes || []) {
         const d = check.decisions?.[change.id];
-        if (d === 'accepted' || d === 'rejected') out.push({ check, change, decision: d, key: `${check.response.id}:${change.id}` });
+        // A client non-answer is never applied, even if it was accepted (same rule as the app bundle).
+        if ((d === 'accepted' && change.answerQuality !== 'unusable') || d === 'rejected') out.push({ check, change, decision: d, key: `${check.response.id}:${change.id}` });
       }
     });
     return out;
