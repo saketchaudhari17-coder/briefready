@@ -167,8 +167,8 @@ function mapGeminiError(err) {
     return new AppError('AI_TIMEOUT', 'The AI provider took too long to respond.', { status: 504, retryable: true });
   }
   const status = Number(err?.status ?? err?.code);
-  // Server-side log only (never sent to the browser) so upstream failures can be diagnosed.
-  console.error(`[gemini] status=${status || 'n/a'}: ${String(err?.message ?? err).slice(0, 500)}`);
+  // Server-side log: status and error class only. The upstream message is not logged (it can echo input).
+  console.error(`[gemini] status=${status || 'n/a'} ${err?.name || 'Error'}`);
   if (status === 400 && /api key/i.test(err?.message || '')) {
     return new AppError('AI_AUTH', 'The Gemini API key was rejected. Check GEMINI_API_KEY on the server.', { status: 502 });
   }

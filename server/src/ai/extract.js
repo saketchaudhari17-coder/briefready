@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { AppError } from '../errors.js';
 import { toGeminiJsonSchema } from './schemas.js';
+import { ALLOWED_KINDS, safeFileName, sniff, stripImageMetadata } from '../security/media.js';
 
 /**
  * Text extraction from client media: OCR for images, verbatim transcripts for audio and video.
@@ -69,19 +70,27 @@ export function checkMedia({ fileName, mimeType, data }) {
   }
   const bytes = Buffer.byteLength(data, 'base64');
   if (bytes > MAX_MEDIA_BYTES) {
-    throw new AppError('FILE_TOO_LARGE', `"${fileName}" is ${(bytes / 1048576).toFixed(1)} MB. The limit is ${MAX_MEDIA_BYTES / 1048576} MB per file; trim or compress it first.`, {
+    throw new AppError('FILE_TOO_LARGE', `"${safeFileName(fileName)}" is ${(bytes / 1048576).toFixed(1)} MB. The limit is ${MAX_MEDIA_BYTES / 1048576} MB per file; trim or compress it first.`, {
       status: 413,
     });
+  }
+  // The real type comes from the file's first bytes, not its name or declared type.
+  const real = sniff(Buffer.from(data.slice(0, 64), 'base64'));
+  if (!real || !ALLOWED_KINDS[String(mimeType).toLowerCase()].includes(real)) {
+    throw new AppError('UNSUPPORTED_FILE', "This file's contents do not match a supported image, audio or video type.", { status: 415 });
   }
   return kind;
 }
 
-export async function extractMedia({ fileName, mimeType, data }, { provider, signal } = {}) {
-  const kind = checkMedia({ fileName, mimeType, data });
+export async function extractMedia({ fileName: rawName, mimeType, data: rawData }, { provider, signal } = {}) {
+  const fileName = safeFileName(rawName);
+  const kind = checkMedia({ fileName, mimeType, data: rawData });
+  // Image metadata (EXIF/GPS, XMP, text chunks) is removed in memory before the AI call.
+  const data = kind === 'image' ? stripImageMetadata(Buffer.from(rawData, 'base64'), sniff(Buffer.from(rawData.slice(0, 64), 'base64'))).toString('base64') : rawData;
   const started = Date.now();
   const jsonSchema = toGeminiJsonSchema(ExtractionOutputSchema);
   const file = { inlineData: { mimeType, data } };
-  const instruction = `File: ${fileName} (${kind}). Extract its text as instructed.`;
+  const instruction = `Attached file type: ${kind}. Extract its text as instructed.`; // the file name is not sent: it is user-controlled text
   let problem = '';
   let used = null;
   for (let attempt = 1; attempt <= 2; attempt++) {

@@ -23,6 +23,22 @@ const EnvSchema = z.object({
   // Serve the built-in BriefReady web page at / (set to false for API-only deployments).
   SERVE_WEB_APP: z.enum(['true', 'false']).default('true'),
   RATE_LIMIT_PER_10MIN: z.coerce.number().int().positive().default(30),
+  // Signed-in users (verified Firebase ID token) get their own, higher limit.
+  USER_RATE_LIMIT_PER_10MIN: z.coerce.number().int().positive().default(60),
+  // All AI calls per UTC day across every caller, so bots cannot spend the whole Gemini quota.
+  GLOBAL_DAILY_AI_CALLS: z.coerce.number().int().positive().default(2000),
+  // Secret used to HMAC-hash client IPs in rate-limit keys (a random one per process if unset).
+  RATE_LIMIT_SALT: z.string().optional(),
+  // Shared rate-limit store (Upstash Redis REST). Vercel Marketplace names are accepted too.
+  UPSTASH_REDIS_REST_URL: z.string().optional(),
+  UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
+  KV_REST_API_URL: z.string().optional(),
+  KV_REST_API_TOKEN: z.string().optional(),
+  // Firebase project whose ID tokens this API accepts (Google sign-in on the website).
+  FIREBASE_PROJECT_ID: z.string().default('briefreadyai-10ab9'),
+  // Which Gemini API tier the key uses. "free": Google may use prompts to improve its products and
+  // human reviewers may read them. "paid": not used to improve products (see docs/security/privacy.md).
+  GEMINI_TIER: z.enum(['free', 'paid']).default('free'),
   // Upper bound on pasted request length (characters).
   MAX_REQUEST_CHARS: z.coerce.number().int().positive().default(20000),
   MIN_REQUEST_CHARS: z.coerce.number().int().positive().default(20),
@@ -54,6 +70,14 @@ export const config = Object.freeze({
   minRequestChars: env.MIN_REQUEST_CHARS,
   engineApiKey: env.ENGINE_API_KEY?.trim() || '',
   rateLimitPer10Min: env.RATE_LIMIT_PER_10MIN,
+  userRateLimitPer10Min: env.USER_RATE_LIMIT_PER_10MIN,
+  globalDailyAiCalls: env.GLOBAL_DAILY_AI_CALLS,
+  rateLimitSalt: env.RATE_LIMIT_SALT?.trim() || '',
+  rateStore: (env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL) && (env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN)
+    ? { url: (env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL).trim(), token: (env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN).trim() }
+    : null,
+  firebaseProjectId: env.FIREBASE_PROJECT_ID.trim(),
+  geminiTier: env.GEMINI_TIER,
   serveWebApp: env.SERVE_WEB_APP === 'true',
   analysisDeadlineMs: env.ANALYSIS_DEADLINE_SECONDS * 1000,
   // Without an API key the server runs in clearly labelled development mode

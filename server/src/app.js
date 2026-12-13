@@ -1,18 +1,40 @@
-import { timingSafeEqual } from 'node:crypto';
+import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { config } from './config.js';
 import { AppError } from './errors.js';
 import { apiRouter } from './routes/analyze.js';
+import { authenticate } from './security/auth.js';
 
-export function createApp() {
+// Paths that may appear in logs. Anything else is logged as "other", so text placed in a URL never reaches a log.
+const KNOWN_PATHS = new Set(['/', '/health', '/analyse', '/analyze', '/compare-scope', '/suggest', '/extract', '/sample-request', '/csp-report']);
+const logPath = (p) => {
+  const bare = p.replace(/^\/(?:api|app)(?=\/)/, '');
+  return KNOWN_PATHS.has(bare) ? p : '/other';
+};
+
+/** Headers on every API response: never cached, never framed, never sniffed. */
+function apiHeaders(_req, res, next) {
+  res.set({
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+    'Cross-Origin-Resource-Policy': 'same-origin',
+    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+  });
+  next();
+}
+
+export function createApp({ accessLog = config.nodeEnv !== 'test' && !process.env.NODE_TEST_CONTEXT } = {}) {
   const app = express();
 
   app.disable('x-powered-by');
-  // On Vercel the request arrives through Vercel's proxy: take the user's IP from X-Forwarded-For so the
-  // rate limit counts each user separately. Locally only loopback proxies are trusted (no spoofing).
-  app.set('trust proxy', process.env.VERCEL ? true : 'loopback');
+  // No proxy header is trusted for req.ip. The rate limiter takes the caller's IP from the header Vercel
+  // itself sets (x-vercel-forwarded-for), never from a client-supplied X-Forwarded-For (security/abuse.js).
+  app.set('trust proxy', false);
+  app.use(apiHeaders);
   app.use(
     cors((req, cb) => {
       const origin = req.get('origin');
@@ -25,18 +47,26 @@ export function createApp() {
   );
   // Room for a request (20k chars) or a baseline analysis plus a new message; rejects anything larger.
   // Only /extract (one media file as base64, max 3 MB decoded) gets a larger limit.
-  const jsonSmall = express.json({ limit: '512kb' });
-  const jsonMedia = express.json({ limit: '4.5mb' });
-  app.use((req, res, next) => (/\/extract$/.test(req.path) ? jsonMedia : jsonSmall)(req, res, next));
+  const jsonSmall = express.json({ limit: '512kb', strict: true });
+  const jsonMedia = express.json({ limit: '4.5mb', strict: true });
+  const cspReport = express.json({ limit: '16kb', type: ['application/csp-report', 'application/reports+json', 'application/json'] });
+  app.use((req, res, next) => {
+    if (/\/csp-report$/.test(req.path)) return cspReport(req, res, next);
+    // Bodies must be JSON: anything else is refused before parsing (415).
+    if (['POST', 'PUT', 'PATCH'].includes(req.method) && !req.is('application/json')) {
+      return res.status(415).json({ error: { code: 'UNSUPPORTED_MEDIA_TYPE', message: 'Send the request body as application/json.' } });
+    }
+    return (/\/extract$/.test(req.path) ? jsonMedia : jsonSmall)(req, res, next);
+  });
 
   // Privacy-preserving access log: method, path, status, timing and body SIZE only.
   // Client request text is never logged or stored by the server.
-  if (config.nodeEnv !== 'test' && !process.env.NODE_TEST_CONTEXT) {
+  if (accessLog) {
     app.use((req, res, next) => {
       const t = Date.now();
       res.on('finish', () => {
         const size = req.headers['content-length'] ?? 0;
-        console.log(`${req.method} ${req.path} ${res.statusCode} ${Date.now() - t}ms body=${size}B`);
+        console.log(`${req.method} ${logPath(req.path)} ${res.statusCode} ${Date.now() - t}ms body=${size}B`);
       });
       next();
     });
@@ -63,6 +93,10 @@ export function createApp() {
     });
   }
 
+  // Firebase ID token check: no header = guest; a header that does not verify = 401 (never guest).
+  const auth = authenticate({ projectId: config.firebaseProjectId });
+  app.use((req, res, next) => (req.method === 'OPTIONS' ? next() : auth(req, res, next)));
+
   if (config.serveWebApp) app.use('/app', apiRouter);
 
   // The engine is usable both at the root (/analyse, /compare-scope, /health) and under /api.
@@ -75,13 +109,16 @@ export function createApp() {
 
   // Central error handler: consistent JSON errors, no stack traces leaked to clients.
   // eslint-disable-next-line no-unused-vars
+  // Server errors get an opaque ID that matches one log line; the log line holds the code only (no
+  // request text, no upstream error bodies, no stack).
   app.use((err, _req, res, _next) => {
     if (res.headersSent) return;
     if (err instanceof AppError) {
-      if (err.status >= 500) console.error(`[${err.code}] ${err.message}`, err.details ?? '');
+      const errorId = err.status >= 500 ? randomUUID().slice(0, 8) : undefined;
+      if (errorId) console.error(`[error ${errorId}] ${err.code}`);
       return res
         .status(err.status)
-        .json({ error: { code: err.code, message: err.message, retryable: err.retryable } });
+        .json({ error: { code: err.code, message: err.message, retryable: err.retryable, ...(errorId ? { errorId } : {}) } });
     }
     if (err?.type === 'entity.too.large') {
       return res.status(413).json({ error: { code: 'PAYLOAD_TOO_LARGE', message: 'Request body is too large.' } });
@@ -90,10 +127,14 @@ export function createApp() {
       return res.status(400).json({ error: { code: 'INVALID_JSON', message: 'Request body is not valid JSON.' } });
     }
     if (err?.message === 'Origin not allowed by CORS') {
-      return res.status(403).json({ error: { code: 'CORS', message: err.message } });
+      return res.status(403).json({ error: { code: 'CORS', message: 'This website is not allowed to call the API.' } });
     }
-    console.error(err);
-    return res.status(500).json({ error: { code: 'INTERNAL', message: 'Unexpected server error.' } });
+    if (err?.status >= 400 && err.status < 500 && err.expose) {
+      return res.status(err.status).json({ error: { code: 'BAD_REQUEST', message: 'The request could not be read.' } });
+    }
+    const errorId = randomUUID().slice(0, 8);
+    console.error(`[error ${errorId}] ${err?.name || 'Error'}`);
+    return res.status(500).json({ error: { code: 'INTERNAL', message: 'Unexpected server error.', errorId } });
   });
 
   return app;

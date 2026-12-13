@@ -2,7 +2,8 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { config } from '../config.js';
 import { AppError } from '../errors.js';
-import { rateLimit } from '../rateLimit.js';
+import { createAbuseGuard, upstashStore } from '../security/abuse.js';
+import { detectInjection, injectionWarning } from '../security/injection.js';
 import { analyzeRequest } from '../ai/pipeline.js';
 import { compareScope, normalizeBaseline } from '../ai/scope.js';
 import { suggestFeatures } from '../ai/suggest.js';
@@ -69,7 +70,28 @@ function abortOnClose(res) {
 
 export const apiRouter = Router();
 
-const aiLimiter = rateLimit({ windowMs: 10 * 60 * 1000, max: config.rateLimitPer10Min });
+// Shared per-caller limits plus a global daily AI budget (security/abuse.js).
+const aiLimiter = createAbuseGuard({
+  store: config.rateStore ? upstashStore(config.rateStore) : null,
+  perIp10Min: config.rateLimitPer10Min,
+  perUser10Min: config.userRateLimitPer10Min,
+  globalDaily: config.globalDailyAiCalls,
+  ...(config.rateLimitSalt ? { salt: config.rateLimitSalt } : {}),
+});
+
+/** Add deterministic prompt-injection flags (with exact spans) to an analysis result. */
+function flagInjection(result, text) {
+  const { hits } = detectInjection(text);
+  if (!hits.length || !result?.analysis) return result;
+  const list = result.analysis.suspiciousInstructions ?? [];
+  for (const h of hits) {
+    const s = h.spans[0];
+    if (!list.some((x) => x.spans?.some((p) => p.start < s.end && p.end > s.start))) list.push({ quote: h.quote, spans: h.spans, detectedBy: 'rules', kind: h.kind });
+  }
+  result.analysis.suspiciousInstructions = list;
+  result.validation?.warnings?.push(injectionWarning(hits));
+  return result;
+}
 
 apiRouter.get('/health', (_req, res) => {
   const model = config.mode === 'live' ? config.geminiModel : null;
@@ -84,7 +106,22 @@ apiRouter.get('/health', (_req, res) => {
     // Same facts in the shape the BriefReady website reads ({ engine: { mode, model, limits } }).
     engine: { mode: config.mode, model, limits },
     endpoints: ['POST /analyse', 'POST /compare-scope', 'POST /suggest', 'POST /extract', 'GET /health'],
+    // What the AI provider's terms allow for this key (shown in the website's privacy note).
+    dataUse: { provider: 'google-gemini', tier: config.geminiTier, usedToImproveProducts: config.geminiTier === 'free' },
   });
+});
+
+// Content-Security-Policy violation reports (browser-sent). Only the directive and the blocked origin are
+// logged: never the page URL with its #fragment, never sample text.
+apiRouter.post('/csp-report', (req, res) => {
+  const reports = Array.isArray(req.body) ? req.body : [req.body?.['csp-report'] ?? req.body?.body ?? req.body];
+  for (const r of reports.slice(0, 5)) {
+    const dir = String(r?.['violated-directive'] ?? r?.effectiveDirective ?? r?.['effective-directive'] ?? '?').slice(0, 60);
+    let blocked = String(r?.['blocked-uri'] ?? r?.blockedURL ?? '?');
+    try { blocked = /^https?:/.test(blocked) ? new URL(blocked).origin : blocked.slice(0, 20); } catch { blocked = '?'; }
+    console.warn(`[csp] ${dir} blocked=${blocked}`);
+  }
+  res.status(204).end();
 });
 
 async function analyseHandler(req, res, next) {
@@ -95,18 +132,18 @@ async function analyseHandler(req, res, next) {
 
     const domain = body.data.domain ?? null;
     // Count only requests that reach the AI (invalid input above does not use up the caller's quota).
-    aiLimiter.consume(req, res);
+    await aiLimiter.consume(req, res);
 
     const quickCheck = async (reason) => {
       const result = await analyzeRequest(text, { provider: createRulesProvider(text, { domain }), mode: 'rules', domain });
-      return res.json({ ...result, notice: RULES_NOTICE, fallbackReason: reason });
+      return res.json(flagInjection({ ...result, notice: RULES_NOTICE, fallbackReason: reason }, text));
     };
     const provider = getProvider();
     if (!provider) return await quickCheck('AI_NOT_CONFIGURED');
     const signal = abortOnClose(res);
     try {
       const result = await analyzeRequest(text, { provider, mode: 'live', signal, deadlineMs: config.analysisDeadlineMs, domain });
-      return res.json(result);
+      return res.json(flagInjection(result, text));
     } catch (err) {
       // The AI is busy, down or too slow: review the user's own text with fixed rules instead of failing.
       if (!signal.aborted && QUICK_CHECK_CODES.has(err?.code)) return await quickCheck(err.code);

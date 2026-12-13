@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { extractMedia, MAX_MEDIA_BYTES } from '../src/ai/extract.js';
 import { createApp } from '../src/app.js';
 
-const tinyPng = Buffer.from('89504e470d0a1a0a', 'hex').toString('base64');
+// Minimal real headers: the server checks a file's first bytes, not its name or declared type.
+const tinyPng = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000049454e44ae426082', 'hex').toString('base64');
+const tinyM4a = Buffer.concat([Buffer.from('00000018', 'hex'), Buffer.from('ftypM4A \0\0\0\0M4A isom', 'latin1')]).toString('base64');
+const tinyMp3 = Buffer.concat([Buffer.from('ID3'), Buffer.alloc(13)]).toString('base64');
 
 function provider(payload, seen = []) {
   return {
@@ -19,7 +22,7 @@ function provider(payload, seen = []) {
 test('media goes to the model as inline data and comes back as verbatim, labelled segments', async () => {
   const seen = [];
   const out = await extractMedia(
-    { fileName: 'voice-note.m4a', mimeType: 'audio/x-m4a', data: tinyPng },
+    { fileName: 'voice-note.m4a', mimeType: 'audio/x-m4a', data: tinyM4a },
     { provider: provider({ segments: [{ label: '00:00', text: 'We need five pages.' }, { label: '00:42', text: '  ' }], visualNotes: ['should be ignored for audio'], language: 'English' }, seen) },
   );
   assert.equal(seen[0].prompt[0].inlineData.mimeType, 'audio/x-m4a');
@@ -50,7 +53,7 @@ test('POST /extract refuses to fake a transcript without an AI key', async () =>
     const r = await fetch(`http://127.0.0.1:${server.address().port}/api/extract`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ fileName: 'n.mp3', mimeType: 'audio/mpeg', data: tinyPng }),
+      body: JSON.stringify({ fileName: 'n.mp3', mimeType: 'audio/mpeg', data: tinyMp3 }),
     });
     if (process.env.GEMINI_API_KEY) return;
     assert.equal(r.status, 503);
