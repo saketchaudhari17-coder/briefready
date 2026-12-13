@@ -12,6 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, mkdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { envValue } from './lib/env-value.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const args = process.argv.slice(2);
@@ -150,7 +151,7 @@ async function checkHeaders(base, required) {
   }
   // The real Gemini key, if this machine has one, must not be anywhere in history or in the site files.
   let geminiKey = '';
-  try { geminiKey = (readFileSync(join(ROOT, 'server/.env'), 'utf8').match(/^GEMINI_API_KEY\s*=\s*['"]?([^'"\s]+)/m) || [])[1] || ''; } catch { /* no .env */ }
+  try { geminiKey = envValue(readFileSync(join(ROOT, 'server/.env'), 'utf8'), 'GEMINI_API_KEY'); } catch { /* no .env */ }
   if (geminiKey && hist.out.includes(geminiKey)) findings.add('the configured Gemini key appears in git history');
   const siteFiles = [];
   const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : siteFiles.push(p); } };

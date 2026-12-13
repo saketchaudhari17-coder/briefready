@@ -53,7 +53,7 @@ export function run(actor, rubric, phase, label, cmd, args = [], { cwd = '.', en
   const logRel = path.posix.join('docs/evidence/council/logs', `${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '')}-${slug(label)}.log`);
   event({ phase, round, actor, type: 'check_started', rubric, summary: `${label}: started`, details: { command: [cmd, ...args].join(' '), cwd } });
   return new Promise((resolve) => {
-    const child = spawn(cmd, args, { cwd: path.join(ROOT, cwd), env: { ...process.env, ...env }, shell: process.platform === 'win32' });
+    const child = spawn(cmd, args, { cwd: path.isAbsolute(cwd) ? cwd : path.join(ROOT, cwd), env: { ...process.env, ...env }, shell: process.platform === 'win32' });
     let out = '';
     child.stdout.on('data', (d) => { out += d; });
     child.stderr.on('data', (d) => { out += d; });

@@ -1,0 +1,37 @@
+{
+  "status": "reproduced",
+  "history": [
+    {
+      "ts": "2026-12-13T11:39:51.231Z",
+      "actor": "S-075",
+      "status": "filed",
+      "note": "filed"
+    },
+    {
+      "ts": "2026-12-13T11:39:51.345Z",
+      "actor": "REFEREE",
+      "status": "reproduced",
+      "note": "reproduced from the fresh clone"
+    }
+  ],
+  "squad": "S-075",
+  "rubric": "R5",
+  "severity": "major",
+  "title": "Security check fails on a fresh README setup: an empty GEMINI_API_KEY is read as the next line",
+  "component": "scripts/security-check.mjs secret scan",
+  "location": "scripts/security-check.mjs:153",
+  "steps": [
+    "git clone",
+    "npm install; cp server/.env.example server/.env (README)",
+    "node scripts/security-check.mjs"
+  ],
+  "expected": "Empty key: the key-in-files check is skipped",
+  "actual": "6a FAIL: the configured Gemini key appears in git history and 36 site files",
+  "evidence": [
+    "docs/evidence/council/finalists/fresh-clone.json"
+  ],
+  "rootCause": "Regex ^GEMINI_API_KEY\\s*=\\s*([^\\s]+): \\s* crosses the newline and captures # from the next comment",
+  "fix": "Same-line parser with a minimum length (scripts/lib/env-value.mjs)",
+  "regressionTest": "server/test/env-value.test.js",
+  "id": "F-0012"
+}

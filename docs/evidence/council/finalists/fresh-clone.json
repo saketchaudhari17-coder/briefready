@@ -1,0 +1,55 @@
+{
+  "commit": "5bda303",
+  "clone": "git clone of the local repository at that commit",
+  "steps": [
+    {
+      "actor": "S-053",
+      "label": "Fresh clone: npm install (README step 1)",
+      "exit": 0,
+      "log": "docs/evidence/council/logs/2026-12-13113459-fresh-clone-npm-install-readme-step-1.log",
+      "tail": "added 171 packages in 15s"
+    },
+    {
+      "actor": "S-053",
+      "label": "Fresh clone: npm test (README step 3)",
+      "exit": 0,
+      "log": "docs/evidence/council/logs/2026-12-13113515-fresh-clone-npm-test-readme-step-3.log",
+      "tail": "ℹ tests 167 | ℹ pass 167 | ℹ fail 0"
+    },
+    {
+      "actor": "S-076",
+      "label": "Fresh clone: install browser test tools",
+      "exit": 0,
+      "log": "docs/evidence/council/logs/2026-12-13113520-fresh-clone-install-browser-test-tools.log",
+      "tail": "added 2 packages in 1s"
+    },
+    {
+      "actor": "S-076",
+      "label": "Fresh clone: browser privacy and XSS suite",
+      "exit": 0,
+      "log": "docs/evidence/council/logs/2026-12-13113522-fresh-clone-browser-privacy-and-xss-suite.log",
+      "tail": "ℹ tests 7 | ℹ pass 7 | ℹ fail 0"
+    },
+    {
+      "actor": "S-076",
+      "label": "Fresh clone: journeys and accessibility",
+      "exit": 1,
+      "log": "docs/evidence/council/logs/2026-12-13113555-fresh-clone-journeys-and-accessibility.log",
+      "tail": "20/21 checks passed"
+    },
+    {
+      "actor": "S-075",
+      "label": "Fresh clone: round 2 browser checks",
+      "exit": 0,
+      "log": "docs/evidence/council/logs/2026-12-13113634-fresh-clone-round-2-browser-checks.log",
+      "tail": "15/15 checks passed"
+    },
+    {
+      "actor": "S-075",
+      "label": "Fresh clone: secret and safety scan",
+      "exit": 1,
+      "log": "docs/evidence/council/logs/2026-12-13113758-fresh-clone-secret-and-safety-scan.log",
+      "tail": "FAILED: 14/16 checks passed. Report: docs/evidence/security-report.md"
+    }
+  ]
+}
