@@ -1,0 +1,26 @@
+// P8 regression: full suites through the logger. Usage: node council/phases/regression.mjs <label>
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, event, run } from '../lib/log.mjs';
+const label = process.argv[2] || 'regression';
+const phase = process.env.PHASE || 'P8';
+const out = `docs/evidence/council/${label}`;
+const res = {};
+const s = await run('LEAD', 'R1', phase, `Server suite (${label})`, 'npm', ['test'], { cwd: 'server' });
+const sm = s.out.match(/ℹ tests (\d+)[\s\S]*?ℹ pass (\d+)[\s\S]*?ℹ fail (\d+)/);
+res.server = { code: s.code, tests: sm?.[1], pass: sm?.[2], fail: sm?.[3], log: s.log };
+event({ phase, actor: 'LEAD', type: 'test_result', rubric: 'R1', summary: `Server tests: ${sm?.[2]}/${sm?.[1]} pass`, details: { exit_code: s.code, log: s.log }, evidence: [s.log] });
+const b = await run('LEAD', 'R3', phase, `Browser privacy/XSS suite (${label})`, 'npm', ['test'], { cwd: 'tests/browser' });
+const bm = b.out.match(/ℹ pass (\d+)[\s\S]*?ℹ fail (\d+)/);
+res.browser = { code: b.code, pass: bm?.[1], fail: bm?.[2], log: b.log };
+event({ phase, actor: 'LEAD', type: 'test_result', rubric: 'R3', summary: `Browser tests: ${bm?.[1]} pass, ${bm?.[2]} fail`, details: { exit_code: b.code, log: b.log }, evidence: [b.log] });
+const j = await run('LEAD', 'R4', phase, `Journeys and accessibility (${label})`, 'node', ['council-journeys.mjs', `../../${out}/journeys`], { cwd: 'tests/browser' });
+const jr = JSON.parse(fs.readFileSync(path.join(ROOT, out, 'journeys', 'journeys.json'), 'utf8')).results;
+res.journeys = { code: j.code, pass: jr.filter((r) => r.pass).length, total: jr.length, failed: jr.filter((r) => !r.pass).map((r) => `${r.id}: ${r.note ?? ''}`), log: j.log };
+event({ phase, actor: 'LEAD', type: 'test_result', rubric: 'R4', summary: `Journeys: ${res.journeys.pass}/${jr.length} pass${res.journeys.failed.length ? `; failing ${res.journeys.failed.map((x) => x.split(':')[0]).join(', ')}` : ''}`, details: { exit_code: j.code, log: `${out}/journeys/journeys.json` }, evidence: [`${out}/journeys/journeys.json`] });
+const a = await run('LEAD', 'R1', phase, `Engine arena round (${label})`, 'node', ['tools/arena/run.mjs']);
+res.arena = { code: a.code, line: a.out.trim().split('\n')[0], log: a.log };
+event({ phase, actor: 'LEAD', type: 'test_result', rubric: 'R1', summary: `Engine arena: ${res.arena.line}`, details: { exit_code: a.code, log: a.log }, evidence: [a.log] });
+fs.mkdirSync(path.join(ROOT, out), { recursive: true });
+fs.writeFileSync(path.join(ROOT, out, 'regression.json'), JSON.stringify(res, null, 2));
+console.log(JSON.stringify(res, null, 1));

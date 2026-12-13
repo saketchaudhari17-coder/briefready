@@ -1,0 +1,41 @@
+{
+  "status": "accepted",
+  "history": [
+    {
+      "ts": "2026-12-13T11:12:38.703Z",
+      "actor": "S-075",
+      "status": "filed",
+      "note": "filed"
+    },
+    {
+      "ts": "2026-12-13T11:13:01.546Z",
+      "actor": "REFEREE",
+      "status": "reproduced",
+      "note": "re-run from the saved script and artefacts"
+    },
+    {
+      "ts": "2026-12-13T11:14:11.324Z",
+      "actor": "REFEREE",
+      "status": "accepted",
+      "note": "survived cross-examination"
+    }
+  ],
+  "squad": "S-075",
+  "rubric": "R4",
+  "severity": "minor",
+  "title": "Accessible names do not contain the visible label (landing steps, History button)",
+  "component": "site/desk3d.js step bar; bundle History button",
+  "location": "site/desk3d.js:90; bundle aria-label Previous requests",
+  "steps": [
+    "Run axe label-content-name-mismatch on the landing page and the workspace"
+  ],
+  "expected": "The visible words are part of the accessible name (WCAG 2.5.3)",
+  "actual": "6 landing step buttons and the History button fail",
+  "evidence": [
+    "docs/evidence/council/baseline/journeys/axe-landing.json"
+  ],
+  "rootCause": "aria-label replaces the visible text with different words",
+  "fix": "Steps: visually hidden Step prefix instead of aria-label; History: aria-label History (previous requests)",
+  "regressionTest": "council-journeys J1.a and J3.axe",
+  "id": "F-0005"
+}

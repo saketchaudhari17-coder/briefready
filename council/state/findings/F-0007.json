@@ -1,0 +1,42 @@
+{
+  "status": "accepted",
+  "history": [
+    {
+      "ts": "2026-12-13T11:12:39.065Z",
+      "actor": "S-092",
+      "status": "filed",
+      "note": "filed"
+    },
+    {
+      "ts": "2026-12-13T11:13:01.633Z",
+      "actor": "REFEREE",
+      "status": "reproduced",
+      "note": "re-run from the saved script and artefacts"
+    },
+    {
+      "ts": "2026-12-13T11:14:11.420Z",
+      "actor": "REFEREE",
+      "status": "accepted",
+      "note": "survived cross-examination"
+    }
+  ],
+  "squad": "S-092",
+  "rubric": "R5",
+  "severity": "major",
+  "title": "How-It-Works PDF: 2 wrong and 11 outdated claims",
+  "component": "docs/reports/BriefReady-How-It-Works.pdf (no source in the repository)",
+  "location": "PDF pages 4-15",
+  "steps": [
+    "pdftotext the PDF",
+    "Compare with docs/evidence/council/claims.csv"
+  ],
+  "expected": "Every claim matches the code and evidence",
+  "actual": "Wrong: C16, C17. Outdated: C06, C08, C13, C15, C18, C20, C21, C23, C27, C34",
+  "evidence": [
+    "docs/evidence/council/claims.csv"
+  ],
+  "rootCause": "The PDF was written before the security work and Improvement 3",
+  "fix": "Exact text replacements in docs/evidence/council/pdf-changes.md for the owner to apply (no editable source here)",
+  "regressionTest": "claims.csv re-checked at P11",
+  "id": "F-0007"
+}

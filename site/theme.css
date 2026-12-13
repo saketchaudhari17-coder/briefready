@@ -447,3 +447,15 @@ body { overflow-x: clip; }
   .brw-btn, main select, main summary, main button[aria-expanded] { min-height: 44px; }
 }
 @media (pointer: coarse) { .br-theme-toggle button { width: 40px; height: 40px; } }
+
+/* Council F-0009: the request box and other text fields show a focus ring (WCAG 2.4.7). The field style removes
+   the browser outline and added nothing on focus. */
+.field:focus-visible, textarea.field:focus, input.field:focus { outline: 2px solid var(--t-accent); outline-offset: 2px; }
+
+/* Council F-0004: small brass labels in light mode use the accent at full strength. At 85 % opacity they measured
+   3.75:1 on paper; at full strength 4.98:1 (WCAG AA needs 4.5:1). Same token, no new colour. */
+html[data-theme="light"] .text-brass-hi\/85, html[data-theme="light"] .text-brass-hi\/80, html[data-theme="light"] .text-brass-hi\/70 { color: var(--t-accent); }
+html[data-theme="light"] .text-ochre\/90, html[data-theme="light"] .text-ochre\/80 { color: var(--t-vague); }
+/* The !important utility lives in Tailwind's "utilities" layer; for !important declarations an EARLIER layer wins,
+   so this override sits in the first layer ("theme") rather than relying on selector weight. */
+@layer theme { html[data-theme="light"] .\!text-ochre\/90 { color: var(--t-vague) !important; } }

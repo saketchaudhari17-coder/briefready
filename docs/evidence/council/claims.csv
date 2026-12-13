@@ -1,0 +1,36 @@
+id,claim,location,status,evidence,correction
+C01,"Every Confirmed point carries a quote that code checks character by character",PDF p2; README,verified,"server/src/validate/invariants.js; server/test/evidence.test.js; Engine Arena S1 (0 unsupported confirmations in 5 rounds)",
+C02,"Only confirmed points reach the brief; everything else reads TO BE CONFIRMED",PDF p2/p8,verified,"invariants.js checks brief and checklist; journeys J3.tbc",
+C03,"API: Node 26, Express 5, Zod; stores nothing",PDF p3,verified,"server/package.json; vercel runtime nodejs26.x in deploy logs; no database code in server/src",
+C04,"POST /api/analyse calls the AI twice, masked",PDF p3,verified,"server/src/ai/pipeline.js (extraction + communication); pii masking in routes/analyze.js",
+C05,"Length gate 20 to 20,000 characters",PDF p4/p5; README,verified,"server/src/config.js MIN/MAX_REQUEST_CHARS; journeys J2.19 chars, J2.limit",
+C06,"Rate limit 30 per IP per 10 minutes, a fixed window held in the server's memory",PDF p4/p6,outdated,"server/src/config.js RATE_LIMIT_PER_10MIN=30; server/src/security/abuse.js uses Upstash Redis when configured, memory otherwise; also USER_RATE_LIMIT 60 and a daily budget","Say: 30 per IP per 10 minutes, in a shared Upstash store when configured (memory fallback), plus a daily AI budget"
+C07,"58-second deadline per analysis",PDF p4/p6,verified,"server/src/config.js ANALYSIS_DEADLINE_SECONDS default 58",
+C08,"Only emails and phone numbers are masked",PDF p4/p6/p13,outdated,"server/src/ai/pii.js masks EMAIL, PHONE, CARD, AADHAAR, GSTIN, PAN, IFSC, UPI, BANK_ACCOUNT, SECRET; server/test/pii-extended.test.js","Say: emails, phone numbers, card, Aadhaar, PAN, GSTIN, IFSC, UPI and bank account numbers, and secrets such as keys and passwords"
+C09,"Overloaded model skipped for 60 s, then gemini-3.5-flash",PDF p6/p15,verified,"server/src/ai/providers/gemini.js COOLDOWN_MS=60000; config fallback models",
+C10,"Prompt v3",PDF p7,verified,"server/src/ai/pipeline.js ENGINE_DEFAULTS.promptVersion='v3'",
+C11,"One corrective retry when the AI answer does not fit the schema; nothing invented otherwise",PDF p7/p15,verified,"server/test/pipeline.test.js 'retries once…', 'fails (never fabricates)…'",
+C12,"Quick check never marks anything Confirmed",PDF p4/p15; README,verified,"Engine Arena S1 quick-never-confirms; journeys J3.quick; manual run 13 Dec",
+C13,"Trade-specific checks come from the project type",PDF p8,outdated,"server/src/analysis/trades.js and data/trades: 12 shop trades detected from the words, independent of the project type","Add: 12 shop trades are detected from the request's words and shown in Stage 2"
+C14,"Festival dates from the 2026 and 2027 central-government holiday lists",PDF p8,verified,"server/src/data/holidays-in.json; server/test/dates.test.js",
+C15,"Client reply compared with the current brief",PDF p10,outdated,"server/src/ai/scope.js now also sends earlier client messages and reports conflicts with them (Improvement 3)","Add: each reply is also checked against earlier client messages; conflicts are quoted on both sides and stay open"
+C16,"Answer link ID is 22 random characters (132 bits)",PDF p10,wrong,"site/answer-link.js: 16 random bytes = 128 bits, encoded as 22 URL-safe characters","Say: 22 characters carrying 128 random bits"
+C17,"Answer link: private link",PDF p10,wrong,"site/answer-link.js header comment: anyone who has it can open it","Say: a bearer link: anyone with the link can read the questions"
+C18,"Answer-link expiry 14 days, recorded not enforced",PDF p10/p14 gap 3,outdated,"firestore.rules refuses reads after expiresAt and when revoked; tests/firestore 18/18; TTL choices in site/answer-link.js; rules still to be deployed by the owner","Say: enforced by Firestore rules (in the repository, tested); TTL cleanup needs the console setting"
+C19,"Freelancer's page checks for answers every 5 seconds",PDF p10,verified,"site/answer-link.js POLL_MS=5000",
+C20,"Browser localStorage keeps requests and results",PDF p12,outdated,"site/secure-store.js encrypts every briefready:v1:* key (AES-GCM, non-extractable key in IndexedDB); tests/browser storage tests","Say: kept in the browser, encrypted at rest"
+C21,"No Content-Security-Policy yet",PDF p14 gap 6,outdated,"vercel.json sends Content-Security-Policy-Report-Only; tests/browser runs the site with it enforced (0 violations); enforcing in production waits for the owner's approval","Say: a CSP is sent in report-only mode and passes with enforcement in tests; switching production to enforce is pending"
+C22,"No screen-reader pass",PDF p14 gap 6,verified,"Still true; docs/vendor/FUNCTIONALITY-PASS.md H",
+C23,"111 of 111 automated tests pass",PDF p15,outdated,"server 166/166, browser 7/7, Firestore rules 18/18 (docs/evidence/council/logs, security-report.md)","Replace with the current counts"
+C24,"Extraction F1 94.9%; unsupported confirmations 0%; question relevance 79% (validation n=30)",PDF p15; README,verified,"server/eval/README.md v3-flash-lite row",
+C25,"Quote verifier: 636/636 real quotes found; 2,486/2,486 near-miss paraphrases rejected",PDF p15,verified,"server/eval/README.md",
+C26,"Judge harness: 99 of 100 passed",PDF p15,verified,"docs/review-council.md (R6-J2 the one failure, kept as a failure); tools/judges/results/round-3/",
+C27,"Locked test split has not been run",PDF p15; README,partly outdated,"Extraction test split: still not run. Reply-scenario test split: run once on 13 Dec (docs/vendor/EVALUATION.md)","Say which split: the extraction split is still unrun; the reply split was run once"
+C28,"Gmail import tested with a mocked Google API only",PDF p15,unverified,"server/test/email-parse.test.js covers parsing; no record of a real-account test in docs/email-import.md","Keep the statement unless the owner has since tested with a real account"
+C29,"Screen sizes 320×568 to 1920×1080: no sideways scroll",PDF p15,verified,"journeys J4.overflow (320 px landing and workspace); FUNCTIONALITY-PASS.md H",
+C30,"Contradictions are only detected in the first request",README Known limitations (before 13 Dec),fixed,"README updated 13 Dec; reply conflicts shipped",
+C31,"Headers: nosniff, strict referrer, no framing, limited permissions",PDF p15,verified,"security-report.md check 4 (production headers present)",
+C32,"Images, audio, video sent to Gemini as is, disclosed on screen",PDF p13,verified,"Landing upload note 'Images, audio and video are read by Google Gemini' (journeys screenshot j1/dbl2)",
+C33,"Speech synthesis 1.0x to 1.5x",PDF p11,verified,"Workspace 'Listen to the brief' with speed control (manual run screenshot)",
+C34,"Sign-in token not checked by the server",PDF p14 gap 2,outdated,"server/src/security/auth.js verifyIdToken: RS256 signature against Google's keys; a bad token is refused; signed-in users get their own limits","Say: the server verifies the Firebase sign-in token and applies per-user limits; history still stays in the browser"
+C35,"Free AI tier content may be used by Google",PDF p14 gap 5,verified,"/api/health dataUse tier free (live, 13 Dec)",

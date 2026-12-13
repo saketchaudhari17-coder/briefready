@@ -1,0 +1,43 @@
+{
+  "status": "accepted",
+  "history": [
+    {
+      "ts": "2026-12-13T11:12:38.532Z",
+      "actor": "S-077",
+      "status": "filed",
+      "note": "filed"
+    },
+    {
+      "ts": "2026-12-13T11:13:01.464Z",
+      "actor": "REFEREE",
+      "status": "reproduced",
+      "note": "re-run from the saved script and artefacts"
+    },
+    {
+      "ts": "2026-12-13T11:14:11.234Z",
+      "actor": "REFEREE",
+      "status": "accepted",
+      "note": "survived cross-examination"
+    }
+  ],
+  "squad": "S-077",
+  "rubric": "R4",
+  "severity": "minor",
+  "title": "Final brief section labels fail AA contrast in light mode (3.75:1)",
+  "component": "Brief section headings, text-brass-hi/85",
+  "location": "site/assets/index-Dt7X07D1.js classes text-brass-hi/85",
+  "steps": [
+    "Light theme",
+    "Open Stage 4",
+    "Run axe color-contrast"
+  ],
+  "expected": "At least 4.5:1 for small text",
+  "actual": "3.75:1 (#997031 on #f1ebdf), 34 nodes",
+  "evidence": [
+    "docs/evidence/council/baseline/journeys/axe-stage4.json"
+  ],
+  "rootCause": "Accent token used at 85% opacity on small labels",
+  "fix": "Light theme: those labels use the accent at full strength (4.98:1)",
+  "regressionTest": "council-journeys J3.axe",
+  "id": "F-0004"
+}

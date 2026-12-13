@@ -37,7 +37,7 @@ const EnvSchema = z.object({
   // Firebase project whose ID tokens this API accepts (Google sign-in on the website).
   FIREBASE_PROJECT_ID: z.string().default('briefreadyai-10ab9'),
   // Which Gemini API tier the key uses. "free": Google may use prompts to improve its products and
-  // human reviewers may read them. "paid": not used to improve products (see docs/security/privacy.md).
+  // human reviewers may read them. "paid": not used to improve products (see docs/security/audit-report.md).
   GEMINI_TIER: z.enum(['free', 'paid']).default('free'),
   // Upper bound on pasted request length (characters).
   MAX_REQUEST_CHARS: z.coerce.number().int().positive().default(20000),

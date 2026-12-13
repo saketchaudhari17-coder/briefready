@@ -1,0 +1,41 @@
+{
+  "status": "accepted",
+  "history": [
+    {
+      "ts": "2026-12-13T11:12:39.248Z",
+      "actor": "S-082",
+      "status": "filed",
+      "note": "filed"
+    },
+    {
+      "ts": "2026-12-13T11:13:01.713Z",
+      "actor": "REFEREE",
+      "status": "reproduced",
+      "note": "re-run from the saved script and artefacts"
+    },
+    {
+      "ts": "2026-12-13T11:14:11.506Z",
+      "actor": "REFEREE",
+      "status": "accepted",
+      "note": "survived cross-examination"
+    }
+  ],
+  "squad": "S-082",
+  "rubric": "R4",
+  "severity": "minor",
+  "title": "Throttled mobile LCP 7.4 s on the landing page (local server)",
+  "component": "Landing page load",
+  "location": "site/index.html and landing assets",
+  "steps": [
+    "node tests/browser/council-journeys.mjs (J7)"
+  ],
+  "expected": "LCP under 4 s on a mid-range phone profile",
+  "actual": "FCP 3.2 s, LCP 7.4 s, CLS 0 (local server, no CDN compression)",
+  "evidence": [
+    "docs/evidence/council/baseline/journeys/mobile-load.json"
+  ],
+  "rootCause": "Unknown yet: needs a live measurement and a waterfall",
+  "fix": "Measure against production first",
+  "regressionTest": "J7 against production",
+  "id": "F-0008"
+}

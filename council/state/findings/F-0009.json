@@ -1,0 +1,43 @@
+{
+  "status": "accepted",
+  "history": [
+    {
+      "ts": "2026-12-13T11:13:01.026Z",
+      "actor": "S-075",
+      "status": "filed",
+      "note": "filed"
+    },
+    {
+      "ts": "2026-12-13T11:13:01.798Z",
+      "actor": "REFEREE",
+      "status": "reproduced",
+      "note": "re-run from the saved script and artefacts"
+    },
+    {
+      "ts": "2026-12-13T11:14:11.592Z",
+      "actor": "REFEREE",
+      "status": "accepted",
+      "note": "survived cross-examination"
+    }
+  ],
+  "squad": "S-075",
+  "rubric": "R4",
+  "severity": "major",
+  "title": "Main request box shows no focus indicator",
+  "component": "Request textarea (.field)",
+  "location": "site/assets/index-*.css .field outline none; no :focus-visible style",
+  "steps": [
+    "Open the landing page",
+    "Press Tab until the request box has focus",
+    "Compare its style with the unfocused state"
+  ],
+  "expected": "A visible focus indicator (WCAG 2.4.7)",
+  "actual": "Border, shadow and outline are identical before and after focus",
+  "evidence": [
+    "docs/evidence/council/baseline/journeys/journeys.json"
+  ],
+  "rootCause": "The field style removes the outline and adds nothing on focus",
+  "fix": "Theme: .field:focus-visible gets a 2px brass outline",
+  "regressionTest": "council-journeys J6.focus",
+  "id": "F-0009"
+}

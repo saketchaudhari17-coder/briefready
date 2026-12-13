@@ -1,0 +1,43 @@
+{
+  "status": "accepted",
+  "history": [
+    {
+      "ts": "2026-12-13T11:12:38.161Z",
+      "actor": "S-076",
+      "status": "filed",
+      "note": "filed"
+    },
+    {
+      "ts": "2026-12-13T11:13:01.285Z",
+      "actor": "REFEREE",
+      "status": "reproduced",
+      "note": "re-run from the saved script and artefacts"
+    },
+    {
+      "ts": "2026-12-13T11:14:11.061Z",
+      "actor": "REFEREE",
+      "status": "accepted",
+      "note": "survived cross-examination"
+    }
+  ],
+  "squad": "S-076",
+  "rubric": "R4",
+  "severity": "major",
+  "title": "Final brief: 12 per-section Copy buttons have no accessible name",
+  "component": "Copy button component kn (bundle), used with label:``",
+  "location": "site/assets/index-Dt7X07D1.js kn(...) section copy",
+  "steps": [
+    "Analyse any synthetic request",
+    "Open Stage 4 Final brief",
+    "Run axe (button-name) or a screen reader over the section headers"
+  ],
+  "expected": "Each button is announced as Copy <section>",
+  "actual": "Announced as button, with no name (axe button-name, critical, 12 nodes)",
+  "evidence": [
+    "docs/evidence/council/baseline/journeys/axe-stage4.json"
+  ],
+  "rootCause": "The section copy button renders only an icon (label and copiedLabel empty) and has no aria-label",
+  "fix": "Give kn an ariaLabel prop and pass Copy section: <title>",
+  "regressionTest": "council-journeys J3.axe (no serious/critical) and a bundle-patch test",
+  "id": "F-0002"
+}

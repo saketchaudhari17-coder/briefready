@@ -1,0 +1,36 @@
+{
+  "url": "https://briefready-gamma.vercel.app/",
+  "profile": "390x844 DPR3, 4x CPU, 150 ms, 1.6 Mbit/s, cache off",
+  "runs": [
+    {
+      "lcp": 4460,
+      "cls": 0,
+      "lcpEl": ". ",
+      "fcp": 3276,
+      "kb": 1204,
+      "requests": 52
+    },
+    {
+      "lcp": 5392,
+      "cls": 0.0693735571577717,
+      "lcpEl": ". ",
+      "fcp": 3968,
+      "kb": 1204,
+      "requests": 53
+    },
+    {
+      "lcp": 4476,
+      "cls": 0,
+      "lcpEl": ". ",
+      "fcp": 3384,
+      "kb": 1204,
+      "requests": 53
+    }
+  ],
+  "median": {
+    "fcp": 3384,
+    "lcp": 4476,
+    "cls": 0,
+    "kb": 1204
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "accepted",
+  "history": [
+    {
+      "ts": "2026-12-13T11:12:38.899Z",
+      "actor": "S-087",
+      "status": "filed",
+      "note": "filed"
+    },
+    {
+      "ts": "2026-12-13T11:13:01.976Z",
+      "actor": "REFEREE",
+      "status": "reproduced",
+      "note": "local only; the Referee keeps it at minor until it is measured on production"
+    },
+    {
+      "ts": "2026-12-13T11:14:11.681Z",
+      "actor": "REFEREE",
+      "status": "accepted",
+      "note": "minor; production LCP 4.5 s; cause to investigate"
+    }
+  ],
+  "squad": "S-087",
+  "rubric": "R5",
+  "severity": "major",
+  "title": "server/.env.example misses 10 of the variables the server reads",
+  "component": "server/.env.example",
+  "location": "server/.env.example vs server/src/config.js",
+  "steps": [
+    "node council/checks/sweep.mjs",
+    "Read env.undocumented"
+  ],
+  "expected": "Every variable documented with its default and purpose",
+  "actual": "Undocumented: USER_RATE_LIMIT_PER_10MIN, GLOBAL_DAILY_AI_CALLS, RATE_LIMIT_SALT, UPSTASH_REDIS_REST_URL/TOKEN, KV_REST_API_URL/TOKEN, FIREBASE_PROJECT_ID, GEMINI_TIER, ANALYSIS_DEADLINE_SECONDS",
+  "evidence": [],
+  "rootCause": "Security work added variables without updating the example",
+  "fix": "Document each with its default and what it changes; keep values empty",
+  "regressionTest": "server test: every config variable appears in .env.example",
+  "id": "F-0006"
+}

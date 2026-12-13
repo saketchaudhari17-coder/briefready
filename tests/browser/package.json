@@ -3,9 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test --test-concurrency=1 privacy.e2e.test.js"
+    "test": "node --test --test-concurrency=1 privacy.e2e.test.js",
+    "journeys": "node council-journeys.mjs ../../docs/evidence/council/latest/journeys",
+    "mobile-load": "node mobile-load.mjs"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "playwright-core": "^1.50.0"
   }
 }

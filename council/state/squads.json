@@ -3,11 +3,11 @@
     "id": "S-001",
     "rubric": "R1",
     "lens": "Canonical feature inventory: code vs PDF vs site; every feature's real status",
-    "status": "not started",
+    "status": "reporting",
     "score": 0,
     "filed": 0,
     "verified": 0,
-    "round": 0
+    "round": 1
   },
   {
     "id": "S-002",
@@ -63,11 +63,11 @@
     "id": "S-007",
     "rubric": "R1",
     "lens": "Core invariants: no quote → no confirmation, contradiction guard, fail-closed checks",
-    "status": "not started",
+    "status": "reporting",
     "score": 0,
     "filed": 0,
     "verified": 0,
-    "round": 0
+    "round": 1
   },
   {
     "id": "S-008",
@@ -233,11 +233,11 @@
     "id": "S-024",
     "rubric": "R1",
     "lens": "Main-journey test coverage",
-    "status": "not started",
+    "status": "reporting",
     "score": 0,
     "filed": 0,
     "verified": 0,
-    "round": 0
+    "round": 1
   },
   {
     "id": "S-025",
@@ -253,11 +253,11 @@
     "id": "S-026",
     "rubric": "R2",
     "lens": "Source of truth: verbatim Round 2 wording",
-    "status": "not started",
+    "status": "done",
     "score": 0,
     "filed": 0,
     "verified": 0,
-    "round": 0
+    "round": 1
   },
   {
     "id": "S-027",
@@ -483,11 +483,11 @@
     "id": "S-049",
     "rubric": "R3",
     "lens": "Repeated attempts: double submit, retry, re-run, re-submit answer link",
-    "status": "not started",
+    "status": "investigating",
     "score": 0,
-    "filed": 0,
+    "filed": 1,
     "verified": 0,
-    "round": 0
+    "round": 1
   },
   {
     "id": "S-050",
@@ -663,11 +663,11 @@
     "id": "S-067",
     "rubric": "R4",
     "lens": "No-walkthrough task test (simulated)",
-    "status": "not started",
+    "status": "reporting",
     "score": 0,
     "filed": 0,
     "verified": 0,
-    "round": 0
+    "round": 1
   },
   {
     "id": "S-068",
@@ -743,31 +743,31 @@
     "id": "S-075",
     "rubric": "R4",
     "lens": "Keyboard navigation and visible focus",
-    "status": "not started",
+    "status": "investigating",
     "score": 0,
-    "filed": 0,
+    "filed": 2,
     "verified": 0,
-    "round": 0
+    "round": 1
   },
   {
     "id": "S-076",
     "rubric": "R4",
     "lens": "Screen readers: labels, landmarks, live regions",
-    "status": "not started",
+    "status": "investigating",
     "score": 0,
-    "filed": 0,
+    "filed": 2,
     "verified": 0,
-    "round": 0
+    "round": 1
   },
   {
     "id": "S-077",
     "rubric": "R4",
     "lens": "Contrast, colour-blind simulation, light and dark modes",
-    "status": "not started",
+    "status": "investigating",
     "score": 0,
-    "filed": 0,
+    "filed": 1,
     "verified": 0,
-    "round": 0
+    "round": 1
   },
   {
     "id": "S-078",
@@ -813,11 +813,11 @@
     "id": "S-082",
     "rubric": "R4",
     "lens": "Performance on weak devices: Lighthouse mobile, LCP / INP / CLS",
-    "status": "not started",
+    "status": "investigating",
     "score": 0,
-    "filed": 0,
+    "filed": 1,
     "verified": 0,
-    "round": 0
+    "round": 1
   },
   {
     "id": "S-083",
@@ -863,11 +863,11 @@
     "id": "S-087",
     "rubric": "R5",
     "lens": "Environment setup: .env.example, keys, free tier vs paid, troubleshooting",
-    "status": "not started",
+    "status": "investigating",
     "score": 0,
-    "filed": 0,
+    "filed": 1,
     "verified": 0,
-    "round": 0
+    "round": 1
   },
   {
     "id": "S-088",
@@ -913,11 +913,11 @@
     "id": "S-092",
     "rubric": "R5",
     "lens": "PDF numbers traceable to docs/evidence/",
-    "status": "not started",
+    "status": "investigating",
     "score": 0,
-    "filed": 0,
+    "filed": 1,
     "verified": 0,
-    "round": 0
+    "round": 1
   },
   {
     "id": "S-093",

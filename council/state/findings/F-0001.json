@@ -1,0 +1,43 @@
+{
+  "status": "accepted",
+  "history": [
+    {
+      "ts": "2026-12-13T11:12:37.984Z",
+      "actor": "S-049",
+      "status": "filed",
+      "note": "filed"
+    },
+    {
+      "ts": "2026-12-13T11:13:01.195Z",
+      "actor": "REFEREE",
+      "status": "reproduced",
+      "note": "re-run from the saved script and artefacts"
+    },
+    {
+      "ts": "2026-12-13T11:14:10.975Z",
+      "actor": "REFEREE",
+      "status": "accepted",
+      "note": "survived cross-examination"
+    }
+  ],
+  "squad": "S-049",
+  "rubric": "R3",
+  "severity": "major",
+  "title": "Double-click on Review request opens and instantly closes the sign-in choice; nothing happens",
+  "component": "Landing sign-in dialog (bundle, backdrop onClick)",
+  "location": "site/assets/index-Dt7X07D1.js, backdrop onClick e.target===e.currentTarget",
+  "steps": [
+    "Open the landing page as a guest",
+    "Paste a synthetic request of 20+ characters",
+    "Double-click Review request"
+  ],
+  "expected": "The sign-in choice stays open (or the review starts)",
+  "actual": "The dialog opens and the second click lands on its backdrop and closes it; no request is sent",
+  "evidence": [
+    "docs/evidence/council/baseline/journeys/journeys.json"
+  ],
+  "rootCause": "The backdrop closes the dialog on any click, including the second click of a double-click",
+  "fix": "Ignore backdrop clicks with event.detail >= 2",
+  "regressionTest": "council-journeys J3.dialog: double-click keeps the sign-in choice open",
+  "id": "F-0001"
+}

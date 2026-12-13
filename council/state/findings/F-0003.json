@@ -1,0 +1,43 @@
+{
+  "status": "accepted",
+  "history": [
+    {
+      "ts": "2026-12-13T11:12:38.356Z",
+      "actor": "S-076",
+      "status": "filed",
+      "note": "filed"
+    },
+    {
+      "ts": "2026-12-13T11:13:01.371Z",
+      "actor": "REFEREE",
+      "status": "reproduced",
+      "note": "re-run from the saved script and artefacts"
+    },
+    {
+      "ts": "2026-12-13T11:14:11.149Z",
+      "actor": "REFEREE",
+      "status": "accepted",
+      "note": "survived cross-examination"
+    }
+  ],
+  "squad": "S-076",
+  "rubric": "R4",
+  "severity": "major",
+  "title": "Closed history drawer is aria-hidden but its controls stay focusable",
+  "component": "History drawer (bundle)",
+  "location": "site/assets/index-Dt7X07D1.js, no-print fixed inset-0 z-50 aria-hidden",
+  "steps": [
+    "Open the workspace",
+    "Do not open History",
+    "Press Tab through the page or run axe aria-hidden-focus"
+  ],
+  "expected": "Nothing inside a hidden drawer can take focus",
+  "actual": "axe aria-hidden-focus (serious) on every stage",
+  "evidence": [
+    "docs/evidence/council/baseline/journeys/axe-stage1.json"
+  ],
+  "rootCause": "aria-hidden without inert",
+  "fix": "Add inert while closed",
+  "regressionTest": "council-journeys J3.axe",
+  "id": "F-0003"
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "aria-hidden-focus",
+    "impact": "serious",
+    "help": "ARIA hidden element must not be focusable or contain focusable elements",
+    "nodes": 1,
+    "sample": [
+      ".z-50"
+    ]
+  },
+  {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "nodes": 12,
+    "sample": [
+      ".rounded-lg.bg-black\\/40.p-3:nth-child(3) > .select-none.justify-between[aria-hidden=\"false\"] > .gap-2.items-center.flex > .btn-quiet.no-print[aria-live=\"polite\"]",
+      ".rounded-lg.bg-black\\/40.p-3:nth-child(4) > .select-none.justify-between[aria-hidden=\"false\"] > .gap-2.items-center.flex > .btn-quiet.no-print[aria-live=\"polite\"]",
+      ".rounded-lg.bg-black\\/40.p-3:nth-child(5) > .select-none.justify-between[aria-hidden=\"false\"] > .gap-2.items-center.flex > .btn-quiet.no-print[aria-live=\"polite\"]"
+    ]
+  },
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "nodes": 34,
+    "sample": [
+      ".rounded-lg.bg-black\\/40.p-3:nth-child(1) > .select-none.justify-between[aria-hidden=\"false\"] > .text-brass-hi\\/85.tracking-wider.text-\\[11\\.5px\\]",
+      ".rounded-lg.bg-black\\/40.p-3:nth-child(2) > .select-none.justify-between[aria-hidden=\"false\"] > .text-brass-hi\\/85.tracking-wider.text-\\[11\\.5px\\]",
+      ".rounded-lg.bg-black\\/40.p-3:nth-child(3) > .select-none.justify-between[aria-hidden=\"false\"] > .text-brass-hi\\/85.tracking-wider.text-\\[11\\.5px\\]"
+    ]
+  },
+  {
+    "id": "label-content-name-mismatch",
+    "impact": "serious",
+    "help": "Elements must have their visible text as part of their accessible name",
+    "nodes": 1,
+    "sample": [
+      ".btn-glass.py-1\\.5[aria-label=\"Previous requests\"]"
+    ]
+  }
+]

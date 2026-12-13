@@ -1,0 +1,35 @@
+{
+  "commit": "4252cedbaafd00d0e94638a764291b0fe409680a",
+  "server": {
+    "code": 0,
+    "log": "docs/evidence/council/logs/2026-12-13110713-server-test-suite-npm-test.log",
+    "counts": [
+      "166",
+      "166",
+      "0"
+    ]
+  },
+  "browser": {
+    "code": 0,
+    "log": "docs/evidence/council/logs/2026-12-13110716-browser-privacy-and-xss-suite-chrome-csp-enforced.log",
+    "counts": [
+      "7",
+      "0"
+    ]
+  },
+  "arena": {
+    "code": 0,
+    "log": "docs/evidence/council/logs/2026-12-13110746-engine-arena-round-tools-arena-run-mjs.log"
+  },
+  "journeys": {
+    "code": 1,
+    "failed": [
+      "J1.a",
+      "J3.dialog",
+      "J3.axe",
+      "J6.focus",
+      "J7.lcp"
+    ],
+    "log": "docs/evidence/council/logs/2026-12-13110748-journeys-accessibility-and-mobile-load-council-journeys-mjs.log"
+  }
+}

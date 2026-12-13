@@ -79,6 +79,22 @@ const reps = [
    'compareScope:(e,t,{token:n,signal:r,priorText:o}={})=>jl(`/compare-scope`,{method:`POST`,body:{baseline:{requirements:e.analysis.requirements.map(({id:e,title:t,status:n,category:r,detail:i})=>({id:e,title:t,status:n,category:r,detail:i}))},text:t,priorText:o}'],
   ['(wd(e.result,e.scopeChecks,e.suggestions)),t,{token:n,signal:h.current.signal});',
    '(wd(e.result,e.scopeChecks,e.suggestions)),t,{token:n,signal:h.current.signal,priorText:[e.analysedText??e.requestText,...[...g].reverse().map(c=>c.message)].filter(z=>typeof z===`string`&&z.trim())});'],
+  // F-0001 (Council R3): a double-click on Review must not open and instantly close the sign-in choice; the second click (detail 2) on the backdrop is ignored.
+  ["\"aria-label\":`Sign in`,onClick:e=>e.target===e.currentTarget&&o(!1)",
+   "\"aria-label\":`Sign in`,onClick:e=>e.target===e.currentTarget&&e.detail<2&&o(!1)"],
+  // F-0002 (Council R4): icon-only section copy buttons get a name ("Copy section: <title>").
+  ["function kn({getText:e,label:t=`Copy`,copiedLabel:n=`Copied`,className:r=`btn-quiet`}){",
+   "function kn({getText:e,label:t=`Copy`,copiedLabel:n=`Copied`,className:r=`btn-quiet`,ariaLabel:u}){"],
+  ["return(0,x.jsxs)(`button`,{type:`button`,onClick:s,className:`${r} no-print`,\"aria-live\":`polite`,children:",
+   "return(0,x.jsxs)(`button`,{type:`button`,onClick:s,className:`${r} no-print`,\"aria-live\":`polite`,\"aria-label\":u?(i===`done`?`Copied: ${u}`:i===`fail`?`Copy failed: ${u}`:`Copy ${u}`):void 0,title:u?`Copy ${u}`:void 0,children:"],
+  [".join(`\n`),label:``,copiedLabel:``})",
+   ".join(`\n`),label:``,copiedLabel:``,ariaLabel:`section: ${e.title}`})"],
+  // F-0003 (Council R4): the closed history drawer is inert (not only aria-hidden), and closing it returns focus to the element that opened it.
+  ["if(!e)return;o.current?.focus();let t=e=>e.key===`Escape`&&a();return window.addEventListener(`keydown`,t),()=>window.removeEventListener(`keydown`,t)},[e,a]),(0,x.jsxs)(`div`,{className:`no-print fixed inset-0 z-50 ${e?``:`pointer-events-none`}`,\"aria-hidden\":!e,",
+   "if(!e)return;let pf=document.activeElement;o.current?.focus();let t=e=>e.key===`Escape`&&a();return window.addEventListener(`keydown`,t),()=>{window.removeEventListener(`keydown`,t);pf&&pf.isConnected&&pf.focus?.()}},[e,a]),(0,x.jsxs)(`div`,{className:`no-print fixed inset-0 z-50 ${e?``:`pointer-events-none`}`,\"aria-hidden\":!e,inert:!e,"],
+  // F-0005 (Council R4): the History button's accessible name contains its visible word (WCAG 2.5.3).
+  ["className:`btn-glass px-3 py-1.5 text-[13px]`,\"aria-label\":`Previous requests`,",
+   "className:`btn-glass px-3 py-1.5 text-[13px]`,\"aria-label\":`History (previous requests)`,"],
 ];
 
 // A patch whose result is already in the file (and whose source is gone) was applied on an earlier run.

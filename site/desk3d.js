@@ -86,8 +86,10 @@ function build() {
     const full = el('span', 'l-full', c.label);
     const short = el('span', 'l-short', c.short);
     short.setAttribute('aria-hidden', 'true');
-    b.append(el('span', 'n', c.n), full, short);
-    b.setAttribute('aria-label', `Step ${c.n}: ${c.label}`);
+    // The name is built from the visible words plus a visually hidden "Step", so it contains what a voice-control
+    // user sees on the button (WCAG 2.5.3; Council F-0005).
+    const sr = el('span', 'br-sr', 'Step ');
+    b.append(sr, el('span', 'n', c.n), full, short);
     nav.append(b);
     return b;
   });

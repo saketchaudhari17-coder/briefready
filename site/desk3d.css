@@ -283,3 +283,6 @@ main > section#how { display: none !important; }
   .br-desk-step { font-size: 11.5px; }
   .br-desk-step .n { display: none; }
 }
+
+/* Council F-0005: visually hidden text that still belongs to the accessible name ("Step 01 Request"). */
+.br-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
