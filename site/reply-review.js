@@ -161,7 +161,14 @@
       actions.setAttribute('role', 'group');
       actions.setAttribute('aria-label', 'Record what was agreed');
       for (const [k, label] of Object.entries(DECISIONS)) {
-        const btn = button(label, () => { writeDecision(session, c.key, c.decision === k ? null : k); render(true); });
+        const btn = button(label, () => {
+          writeDecision(session, c.key, c.decision === k ? null : k);
+          render(true);
+          // The panel is rebuilt: put keyboard focus back on the same button.
+          document.querySelector(`#brr-conflicts [data-rc="${CSS.escape(c.key)}"][data-d="${k}"]`)?.focus();
+        });
+        btn.dataset.rc = c.key;
+        btn.dataset.d = k;
         btn.setAttribute('aria-pressed', String(c.decision === k));
         actions.append(btn);
       }
