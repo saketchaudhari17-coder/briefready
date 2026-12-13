@@ -71,7 +71,7 @@
     if (b.assumptions.length) root.appendChild(bullets(b.assumptions));
     else root.appendChild(el('p', 'muted', 'None proposed.'));
 
-    root.appendChild(el('p', 'note', 'This is a snapshot shared from BriefReady. Items marked “To be confirmed” still need an answer before work starts. Reply to the person who sent you this link with any changes.'));
+    root.appendChild(el('p', 'note', 'Anyone with this link can read this brief. This is a snapshot shared from BriefReady. Items marked “To be confirmed” still need an answer before work starts. Reply to the person who sent you this link with any changes.'));
 
     const copy = document.getElementById('copy');
     const print = document.getElementById('print');
@@ -92,10 +92,51 @@
     root.appendChild(el('p', 'muted', 'Ask the sender to share the brief again from BriefReady, and make sure the whole link was copied.'));
   }
 
+  function showBrief(b) {
+    // Soft expiry set by the sender (inside the link; see brief-link.js).
+    if (b.exp && Date.parse(b.exp) < Date.now()) return fail('The sender set this link to stop opening after ' + new Date(b.exp).toLocaleDateString() + '.');
+    render(b);
+  }
+
+  function askPasscode(token) {
+    root.replaceChildren();
+    root.classList.remove('error');
+    root.appendChild(el('p', 'eyebrow', 'Project brief · locked'));
+    root.appendChild(el('h1', null, 'Enter the passcode'));
+    root.appendChild(el('p', 'muted', 'The sender locked this brief. They should have sent you the passcode separately.'));
+    const form = el('form', 'unlock');
+    const input = el('input');
+    input.type = 'password';
+    input.autocomplete = 'off';
+    input.required = true;
+    input.setAttribute('aria-label', 'Passcode');
+    const btn = el('button', null, 'Open brief');
+    btn.type = 'submit';
+    const msg = el('p', 'muted');
+    msg.setAttribute('role', 'alert');
+    form.append(input, btn);
+    root.append(form, msg);
+    input.focus();
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      msg.textContent = 'Opening…';
+      try {
+        const inner = await window.__brBriefLink.unlock(token, input.value);
+        showBrief(await window.__brBriefLink.decode(inner));
+      } catch (err) {
+        msg.textContent = err?.message === 'Wrong passcode' ? 'That passcode does not open this brief.' : 'The link is damaged or incomplete.';
+        btn.disabled = false;
+        input.select();
+      }
+    };
+  }
+
   async function open() {
     const token = location.hash.slice(1);
     if (!token) return fail('The link has no brief in it.');
-    try { render(await window.__brBriefLink.decode(token)); }
+    if (window.__brBriefLink.isLocked(token)) return askPasscode(token);
+    try { showBrief(await window.__brBriefLink.decode(token)); }
     catch (e) { fail(e?.message || 'The link is damaged or incomplete.'); }
   }
 

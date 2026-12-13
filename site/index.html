@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Encrypted history storage: must run before every other script (see secure-store.js). -->
+    <script src="/secure-store.js"></script>
     <meta name="theme-color" content="#f6f1e7" />
     <!-- Theme before first paint: saved choice, else the system setting (see theme.js / theme.css) -->
     <script>(function(){var t;try{t=localStorage.getItem("br-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
@@ -22,7 +24,12 @@
     <script src="/answer-link.js" defer></script>
     <!-- Three.js (r187, MIT) for the 3D desk; its add-ons import "three" by name. Must precede every module script. -->
     <script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js" } }</script>
-    <script type="module" crossorigin src="/assets/index-Dt7X07D1.js"></script>
+    <link rel="stylesheet" href="/security.css">
+    <script src="/pii-browser.js" defer></script>
+    <script src="/privacy-ui.js" defer></script>
+    <!-- The app bundle starts after saved history is decrypted (boot.js imports /assets/index-Dt7X07D1.js). -->
+    <script type="module" src="/boot.js"></script>
+    <link rel="modulepreload" href="/assets/index-Dt7X07D1.js">
     <link rel="stylesheet" crossorigin href="/assets/index-DaraWL-z.css">
     <link rel="stylesheet" href="/lens.css">
     <!-- 3D desk: real-time, scroll-driven walkthrough inserted before "How it works" (see desk3d.js, docs/desk-3d.md).

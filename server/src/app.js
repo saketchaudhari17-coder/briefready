@@ -14,16 +14,19 @@ const logPath = (p) => {
   return KNOWN_PATHS.has(bare) ? p : '/other';
 };
 
-/** Headers on every API response: never cached, never framed, never sniffed. */
-function apiHeaders(_req, res, next) {
+/** Headers on every response: never framed, never sniffed, no referrer. */
+function baseHeaders(_req, res, next) {
   res.set({
-    'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'no-referrer',
     'Cross-Origin-Resource-Policy': 'same-origin',
-    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
   });
+  next();
+}
+/** API (JSON) responses: never cached, and nothing in them may run as a page. */
+function apiHeaders(_req, res, next) {
+  res.set({ 'Cache-Control': 'no-store', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" });
   next();
 }
 
@@ -34,7 +37,7 @@ export function createApp({ accessLog = config.nodeEnv !== 'test' && !process.en
   // No proxy header is trusted for req.ip. The rate limiter takes the caller's IP from the header Vercel
   // itself sets (x-vercel-forwarded-for), never from a client-supplied X-Forwarded-For (security/abuse.js).
   app.set('trust proxy', false);
-  app.use(apiHeaders);
+  app.use(baseHeaders);
   app.use(
     cors((req, cb) => {
       const origin = req.get('origin');
@@ -54,6 +57,7 @@ export function createApp({ accessLog = config.nodeEnv !== 'test' && !process.en
     if (/\/csp-report$/.test(req.path)) return cspReport(req, res, next);
     // Bodies must be JSON: anything else is refused before parsing (415).
     if (['POST', 'PUT', 'PATCH'].includes(req.method) && !req.is('application/json')) {
+      apiHeaders(req, res, () => {});
       return res.status(415).json({ error: { code: 'UNSUPPORTED_MEDIA_TYPE', message: 'Send the request body as application/json.' } });
     }
     return (/\/extract$/.test(req.path) ? jsonMedia : jsonSmall)(req, res, next);
@@ -76,6 +80,9 @@ export function createApp({ accessLog = config.nodeEnv !== 'test' && !process.en
   if (config.serveWebApp) {
     app.use(express.static(fileURLToPath(new URL('../public/', import.meta.url)), { index: 'index.html', maxAge: '1h' }));
   }
+
+  // Everything after the built-in page is API: JSON only, never cached.
+  app.use(apiHeaders);
 
   // Optional engine access key (ENGINE_API_KEY). /health stays open for uptime checks.
   if (config.engineApiKey) {
@@ -111,8 +118,9 @@ export function createApp({ accessLog = config.nodeEnv !== 'test' && !process.en
   // eslint-disable-next-line no-unused-vars
   // Server errors get an opaque ID that matches one log line; the log line holds the code only (no
   // request text, no upstream error bodies, no stack).
-  app.use((err, _req, res, _next) => {
+  app.use((err, req, res, _next) => {
     if (res.headersSent) return;
+    apiHeaders(req, res, () => {});
     if (err instanceof AppError) {
       const errorId = err.status >= 500 ? randomUUID().slice(0, 8) : undefined;
       if (errorId) console.error(`[error ${errorId}] ${err.code}`);
