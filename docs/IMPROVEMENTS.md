@@ -65,7 +65,8 @@ described as what it is: a bearer link, where anyone who has the link can read t
   checksum. See [vendor/EVALUATION.md](vendor/EVALUATION.md).
 - **Validation result:** conflict recall 87.5% (7 of 8, 95% interval 52.9 to 97.8%), against 0% for the Round 2
   engine.
-- **Locked test result:** see EVALUATION.md. The test split was run once per engine, after all changes.
+- **Locked test result:** conflict recall 86.7% (13 of 15, 95% interval 62.1 to 96.3%), against 0% for the Round 2
+  engine. The test split was run once per engine, after all changes.
 - **Honest caveats:**
   - The labels were written with AI help (Claude) and have not been reviewed by a person.
   - The sets are small, so the intervals are wide.
