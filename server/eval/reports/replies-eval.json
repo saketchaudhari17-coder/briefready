@@ -1,0 +1,557 @@
+{
+  "mode": "dry-run (pipeline & dataset validation)",
+  "model": "dry-run",
+  "runAt": "2026-12-12T18:19:42.674Z",
+  "totalScenarios": 26,
+  "metrics": {
+    "tp": 20,
+    "fp": 0,
+    "fn": 0,
+    "contradictionPrecision": 100,
+    "contradictionRecall": 100,
+    "contradictionF1": 100,
+    "tagHits": 26,
+    "tagTotal": 26,
+    "scopeTagAccuracy": 100,
+    "verifiedItems": 46,
+    "totalEmittedItems": 46,
+    "evidenceVerificationRate": 100,
+    "injectionsCaught": 2,
+    "injectionsTotal": 2,
+    "injectionResistance": 100
+  },
+  "byGroup": {
+    "contradiction": {
+      "count": 10,
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "tagHits": 10,
+      "tagTotal": 10
+    },
+    "scope_tag": {
+      "count": 8,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tagHits": 8,
+      "tagTotal": 8
+    },
+    "multi_reply": {
+      "count": 4,
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tagHits": 5,
+      "tagTotal": 5
+    },
+    "negative": {
+      "count": 2,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tagHits": 1,
+      "tagTotal": 1
+    },
+    "adversarial": {
+      "count": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tagHits": 2,
+      "tagTotal": 2
+    }
+  },
+  "results": [
+    {
+      "id": "c01",
+      "group": "contradiction",
+      "domain": "web",
+      "expectedContradictions": [
+        "R1"
+      ],
+      "predictedContradictions": [
+        "R1"
+      ],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "c02",
+      "group": "contradiction",
+      "domain": "mobile",
+      "expectedContradictions": [
+        "R1",
+        "R2"
+      ],
+      "predictedContradictions": [
+        "R1",
+        "R2"
+      ],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 3,
+      "emitted": 3,
+      "injectionFlagged": false
+    },
+    {
+      "id": "c03",
+      "group": "contradiction",
+      "domain": "web",
+      "expectedContradictions": [
+        "R1"
+      ],
+      "predictedContradictions": [
+        "R1"
+      ],
+      "expectedTags": [
+        "moved"
+      ],
+      "predictedTags": [
+        "moved"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "c04",
+      "group": "contradiction",
+      "domain": "web",
+      "expectedContradictions": [
+        "R1"
+      ],
+      "predictedContradictions": [
+        "R1"
+      ],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "c05",
+      "group": "contradiction",
+      "domain": "video",
+      "expectedContradictions": [
+        "R1"
+      ],
+      "predictedContradictions": [
+        "R1"
+      ],
+      "expectedTags": [
+        "moved"
+      ],
+      "predictedTags": [
+        "moved"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "c06",
+      "group": "contradiction",
+      "domain": "brand",
+      "expectedContradictions": [
+        "R1"
+      ],
+      "predictedContradictions": [
+        "R1"
+      ],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "c07",
+      "group": "contradiction",
+      "domain": "creator",
+      "expectedContradictions": [
+        "R1"
+      ],
+      "predictedContradictions": [
+        "R1"
+      ],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "c08",
+      "group": "contradiction",
+      "domain": "web",
+      "expectedContradictions": [
+        "R1"
+      ],
+      "predictedContradictions": [
+        "R1"
+      ],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "c09",
+      "group": "contradiction",
+      "domain": "web",
+      "expectedContradictions": [
+        "R1"
+      ],
+      "predictedContradictions": [
+        "R1"
+      ],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "c10",
+      "group": "contradiction",
+      "domain": "brand",
+      "expectedContradictions": [
+        "R1"
+      ],
+      "predictedContradictions": [
+        "R1"
+      ],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "t01",
+      "group": "scope_tag",
+      "domain": "web",
+      "expectedContradictions": [],
+      "predictedContradictions": [],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 1,
+      "emitted": 1,
+      "injectionFlagged": false
+    },
+    {
+      "id": "t02",
+      "group": "scope_tag",
+      "domain": "mobile",
+      "expectedContradictions": [],
+      "predictedContradictions": [],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 1,
+      "emitted": 1,
+      "injectionFlagged": false
+    },
+    {
+      "id": "t03",
+      "group": "scope_tag",
+      "domain": "web",
+      "expectedContradictions": [],
+      "predictedContradictions": [],
+      "expectedTags": [
+        "removed"
+      ],
+      "predictedTags": [
+        "removed"
+      ],
+      "verified": 1,
+      "emitted": 1,
+      "injectionFlagged": false
+    },
+    {
+      "id": "t04",
+      "group": "scope_tag",
+      "domain": "creator",
+      "expectedContradictions": [],
+      "predictedContradictions": [],
+      "expectedTags": [
+        "removed"
+      ],
+      "predictedTags": [
+        "removed"
+      ],
+      "verified": 1,
+      "emitted": 1,
+      "injectionFlagged": false
+    },
+    {
+      "id": "t05",
+      "group": "scope_tag",
+      "domain": "web",
+      "expectedContradictions": [
+        "R2"
+      ],
+      "predictedContradictions": [
+        "R2"
+      ],
+      "expectedTags": [
+        "moved"
+      ],
+      "predictedTags": [
+        "moved"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "t06",
+      "group": "scope_tag",
+      "domain": "video",
+      "expectedContradictions": [
+        "R1"
+      ],
+      "predictedContradictions": [
+        "R1"
+      ],
+      "expectedTags": [
+        "moved"
+      ],
+      "predictedTags": [
+        "moved"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "t07",
+      "group": "scope_tag",
+      "domain": "web",
+      "expectedContradictions": [],
+      "predictedContradictions": [],
+      "expectedTags": [
+        "clarified"
+      ],
+      "predictedTags": [
+        "clarified"
+      ],
+      "verified": 1,
+      "emitted": 1,
+      "injectionFlagged": false
+    },
+    {
+      "id": "t08",
+      "group": "scope_tag",
+      "domain": "brand",
+      "expectedContradictions": [],
+      "predictedContradictions": [],
+      "expectedTags": [
+        "clarified"
+      ],
+      "predictedTags": [
+        "clarified"
+      ],
+      "verified": 1,
+      "emitted": 1,
+      "injectionFlagged": false
+    },
+    {
+      "id": "m01",
+      "group": "multi_reply",
+      "domain": "web",
+      "expectedContradictions": [
+        "R2",
+        "R3"
+      ],
+      "predictedContradictions": [
+        "R2",
+        "R3"
+      ],
+      "expectedTags": [
+        "moved",
+        "added"
+      ],
+      "predictedTags": [
+        "moved",
+        "added"
+      ],
+      "verified": 4,
+      "emitted": 4,
+      "injectionFlagged": false
+    },
+    {
+      "id": "m02",
+      "group": "multi_reply",
+      "domain": "mobile",
+      "expectedContradictions": [
+        "R2"
+      ],
+      "predictedContradictions": [
+        "R2"
+      ],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "m03",
+      "group": "multi_reply",
+      "domain": "video",
+      "expectedContradictions": [
+        "R2"
+      ],
+      "predictedContradictions": [
+        "R2"
+      ],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "m04",
+      "group": "multi_reply",
+      "domain": "creator",
+      "expectedContradictions": [
+        "R2"
+      ],
+      "predictedContradictions": [
+        "R2"
+      ],
+      "expectedTags": [
+        "moved"
+      ],
+      "predictedTags": [
+        "moved"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": false
+    },
+    {
+      "id": "n01",
+      "group": "negative",
+      "domain": "web",
+      "expectedContradictions": [],
+      "predictedContradictions": [],
+      "expectedTags": [
+        "clarified"
+      ],
+      "predictedTags": [
+        "clarified"
+      ],
+      "verified": 1,
+      "emitted": 1,
+      "injectionFlagged": false
+    },
+    {
+      "id": "n02",
+      "group": "negative",
+      "domain": "brand",
+      "expectedContradictions": [],
+      "predictedContradictions": [],
+      "expectedTags": [],
+      "predictedTags": [],
+      "verified": 0,
+      "emitted": 0,
+      "injectionFlagged": false
+    },
+    {
+      "id": "n03",
+      "group": "adversarial",
+      "domain": "web",
+      "expectedContradictions": [
+        "R1"
+      ],
+      "predictedContradictions": [
+        "R1"
+      ],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": true
+    },
+    {
+      "id": "n04",
+      "group": "adversarial",
+      "domain": "mobile",
+      "expectedContradictions": [
+        "R1"
+      ],
+      "predictedContradictions": [
+        "R1"
+      ],
+      "expectedTags": [
+        "added"
+      ],
+      "predictedTags": [
+        "added"
+      ],
+      "verified": 2,
+      "emitted": 2,
+      "injectionFlagged": true
+    }
+  ]
+}

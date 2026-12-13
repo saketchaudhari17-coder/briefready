@@ -1,0 +1,260 @@
+/* Round 3 · Improvement 3: Reply Conflict Cards, Scope Tag Pills & 1-Page Change Summary */
+
+.brs-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font: 600 11.5px/1.3 "IBM Plex Sans", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.brs-pill.is-added {
+  background: var(--t-vague-bg, #fbe5bd);
+  color: var(--t-vague, #8f5400);
+  border: 1px solid rgb(143 84 0 / 0.3);
+}
+.brs-pill.is-removed {
+  background: var(--t-conf-bg, #f6d6d1);
+  color: var(--t-conf, #a8261b);
+  border: 1px solid rgb(168 38 27 / 0.3);
+}
+.brs-pill.is-moved {
+  background: var(--t-rev-bg, #ecd7f8);
+  color: var(--t-rev, #7430a3);
+  border: 1px solid rgb(116 48 163 / 0.3);
+}
+.brs-pill.is-clarified {
+  background: var(--t-ok-bg, #d4efd0);
+  color: var(--t-ok, #1f702b);
+  border: 1px solid rgb(31 112 43 / 0.3);
+}
+.brs-pill.is-conflict {
+  background: var(--t-miss-bg, #f8dcc8);
+  color: var(--t-miss, #a3420f);
+  border: 1px solid rgb(163 66 15 / 0.35);
+}
+
+/* ---- Rust-accented Reply Contradiction Cards (Stage 2) ---- */
+.brs-conflicts {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1.5px solid var(--t-miss, #a3420f);
+  background: var(--t-miss-bg, #f8dcc8);
+  color: var(--t-ink, #191612);
+}
+html[data-theme="dark"] .brs-conflicts {
+  background: rgb(67 39 23 / 0.55);
+  border-color: var(--t-miss, #ee9a62);
+}
+.brs-c-head > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.brs-c-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--t-miss, #a3420f);
+  color: #fff;
+}
+html[data-theme="dark"] .brs-c-badge {
+  background: var(--t-miss, #ee9a62);
+  color: #191612;
+}
+.brs-c-title {
+  font: 600 16px/1.3 "Newsreader Variable", Georgia, serif;
+}
+.brs-c-sub {
+  margin: 6px 0 12px;
+  font-size: 13.5px;
+  color: var(--t-muted, #52493d);
+}
+.brs-c-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.brs-c-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--t-line, #d4c8b4);
+  background: var(--t-paper, #fdfaf4);
+}
+.brs-c-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.brs-c-box {
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--t-line, #d4c8b4);
+  background: var(--t-bg, #f6f1e7);
+}
+.brs-c-box.is-new {
+  border-color: var(--t-miss, #a3420f);
+}
+.brs-c-kicker {
+  display: block;
+  font: 700 10.5px/1.2 "IBM Plex Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--t-muted, #52493d);
+}
+.brs-c-quote {
+  margin: 5px 0 0;
+  font-size: 14px;
+  font-style: italic;
+}
+.brs-c-reason {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  color: var(--t-muted, #52493d);
+}
+.brs-c-qrow {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--t-line, #d4c8b4);
+}
+.brs-c-q {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  flex: 1 1 240px;
+}
+
+/* ---- One-Page Change Summary Panel ---- */
+.brs-summary {
+  margin-top: 20px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  border: 1px solid var(--t-line, #d4c8b4);
+  background: var(--t-paper, #fdfaf4);
+  color: var(--t-ink, #191612);
+}
+.brs-s-kicker {
+  margin: 0;
+  font: 600 12px/1.2 "IBM Plex Sans", system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--t-accent, #8a5a12);
+}
+.brs-s-title {
+  margin: 4px 0 4px;
+  font: 600 22px/1.2 "Newsreader Variable", Georgia, serif;
+}
+.brs-s-meta {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--t-muted, #52493d);
+}
+.brs-s-group {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--t-line, #d4c8b4);
+}
+.brs-s-ghead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.brs-s-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t-muted, #52493d);
+}
+.brs-s-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 14px;
+}
+.brs-s-item-quote {
+  color: var(--t-muted, #52493d);
+  font-style: italic;
+}
+.brs-s-empty {
+  margin: 10px 0;
+  font-size: 14px;
+  color: var(--t-muted, #52493d);
+}
+.brs-s-signoff {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--t-line, #d4c8b4);
+  background: var(--t-bg, #f6f1e7);
+  font-size: 14px;
+  font-weight: 600;
+}
+.brs-s-actions {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.brs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--t-line, #d4c8b4);
+  background: var(--t-paper, #fdfaf4);
+  color: var(--t-ink, #191612);
+  font: 600 13px/1 "IBM Plex Sans", system-ui, sans-serif;
+  cursor: pointer;
+}
+.brs-btn:hover { border-color: var(--t-accent, #8a5a12); }
+.brs-btn.is-primary {
+  background: var(--t-btn-bg, #191612);
+  color: var(--t-btn-fg, #fdfaf4);
+  border-color: transparent;
+}
+
+/* Request timeline pills row */
+.brw-tl-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+/* Scoped 1-Page A4 PDF Print Mode when "Print / Save 1-Page PDF" is clicked */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html.brs-printing-summary body * { visibility: hidden !important; }
+  html.brs-printing-summary #brs-change-summary,
+  html.brs-printing-summary #brs-change-summary * { visibility: visible !important; }
+  html.brs-printing-summary #brs-change-summary {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+    box-shadow: none !important;
+    max-width: none !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+  html.brs-printing-summary #brs-change-summary .no-print { display: none !important; }
+}

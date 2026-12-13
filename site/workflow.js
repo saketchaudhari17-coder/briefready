@@ -219,6 +219,26 @@
       const d = [`${dec('accepted')} accepted`, `${dec('rejected')} rejected`];
       if (dec('pending')) d.push(`${dec('pending')} waiting for your decision`);
       li.appendChild(el('p', 'brw-tl-meta', `${bits.join(', ')}${changes.length ? ` · ${d.join(', ')}` : ''}`));
+
+      // Explicit scope tag pills (Added / Removed / Moved / Clarified + Conflicts)
+      const inferTag = window.__brScopeSummary?.inferScopeTag;
+      const reqMap = new Map(reqs.map((r) => [r.id, r]));
+      const tagCounts = { added: 0, removed: 0, moved: 0, clarified: 0 };
+      for (const ch of changes) {
+        const tg = inferTag ? inferTag(ch, reqMap) : (ch.scopeTag || (ch.type === 'removed' ? 'removed' : ch.type === 'new' ? 'added' : 'clarified'));
+        if (tg in tagCounts) tagCounts[tg]++;
+      }
+      const confCount = (c.response?.contradictions || []).length;
+      if (changes.length || confCount) {
+        const pills = el('div', 'brw-tl-pills');
+        if (tagCounts.added) pills.appendChild(el('span', 'brs-pill is-added', `Added scope ×${tagCounts.added}`));
+        if (tagCounts.removed) pills.appendChild(el('span', 'brs-pill is-removed', `Removed scope ×${tagCounts.removed}`));
+        if (tagCounts.moved) pills.appendChild(el('span', 'brs-pill is-moved', `Moved scope ×${tagCounts.moved}`));
+        if (tagCounts.clarified) pills.appendChild(el('span', 'brs-pill is-clarified', `Clarified ×${tagCounts.clarified}`));
+        if (confCount) pills.appendChild(el('span', 'brs-pill is-conflict', `Conflicts ×${confCount}`));
+        li.appendChild(pills);
+      }
+
       if (c.response?.summary?.scopeExpansion) li.appendChild(el('p', 'brw-note', 'This reply adds to the agreed scope.'));
       list.appendChild(li);
     });

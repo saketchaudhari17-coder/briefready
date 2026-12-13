@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compareScope, normalizeBaseline } from '../src/ai/scope.js';
+import { compareScope, normalizeBaseline, classifyScopeTag } from '../src/ai/scope.js';
 import { createApp } from '../src/app.js';
 
 const baseline = {
@@ -39,6 +39,7 @@ test('scope changes are verified, never auto-approved, and unchanged items are c
       change({ type: 'modified', title: 'Ghost', evidence: ['Can you also add'], baselineIds: ['R99'] }), // unknown baseline id
       change({ type: 'resolves', title: 'Listings', evidence: ['Login stays as planned'], baselineIds: ['R1'] }), // R1 already confirmed
     ],
+    contradictions: [],
     suspiciousInstructions: [],
   });
   const r = await compareScope({ baseline, newText: NEW_TEXT }, { provider });
@@ -50,7 +51,79 @@ test('scope changes are verified, never auto-approved, and unchanged items are c
   assert.equal(byTitle('Ghost').status, 'needs_review');
   assert.equal(byTitle('Listings').type, 'modified', 'cannot "resolve" an already-confirmed item');
   assert.equal(byTitle('Blog').status, 'pending');
+  assert.equal(byTitle('Live delivery tracking').scopeTag, 'added');
+  assert.equal(byTitle('Blog').scopeTag, 'removed');
+  assert.equal(byTitle('Launch date').scopeTag, 'clarified');
+  assert.equal(r.summary.added, 2);
+  assert.equal(r.summary.removed, 1);
+  assert.equal(r.summary.moved, 0);
+  assert.equal(r.summary.contradictions, 0);
   assert.deepEqual(r.unchanged, []);
+});
+
+test('compareScope masks PII before calling AI, verifies contradictions, and computes moved scopeTag', async () => {
+  const baseWithDeadline = {
+    analysis: {
+      requirements: [
+        { id: 'R1', title: '3 pages max', status: 'confirmed', category: 'page', detail: 'Home, About, Contact (3 pages)' },
+        { id: 'R2', title: 'Launch date', status: 'confirmed', category: 'timeline', detail: 'Launch on 10 Jan' },
+        { id: 'R3', title: 'Logo files', status: 'missing', category: 'content', detail: '' },
+      ],
+    },
+  };
+  const replyWithPii = 'Please move launch to 25 Jan and add a blog plus 4 extra pages. Reach me at priya@bakery.in or +91 98765 43210.';
+  let seenPrompt = '';
+  const provider = {
+    name: 'test',
+    model: 'test',
+    async generateJson({ prompt }) {
+      seenPrompt = prompt;
+      return {
+        text: JSON.stringify({
+          changes: [
+            change({ type: 'modified', title: 'Launch date moved', detail: 'Push launch to 25 Jan', evidence: ['move launch to 25 Jan'], baselineIds: ['R2'], scopeEffect: 'neutral' }),
+            change({ type: 'new', title: 'Blog + 4 extra pages', detail: 'Contact EMAIL_1 for blog copy', evidence: ['add a blog plus 4 extra pages', 'Reach me at EMAIL_1 or PHONE_1'], scopeEffect: 'expands' }),
+          ],
+          contradictions: [
+            { baselineId: 'R1', baselineQuote: '3 pages', replyQuote: 'add a blog plus 4 extra pages', reason: 'Exceeds agreed 3-page limit.', clarificationNeeded: 'Earlier we agreed on 3 pages — should we expand the budget for the blog and 4 extra pages?' },
+            { baselineId: 'R1', baselineQuote: '3 pages', replyQuote: 'non-existent fabricated quote', reason: 'Should be dropped', clarificationNeeded: 'Drop me' },
+            { baselineId: 'R3', baselineQuote: 'Logo', replyQuote: 'move launch to 25 Jan', reason: 'R3 is missing, not confirmed', clarificationNeeded: 'Drop me' },
+          ],
+          suspiciousInstructions: [],
+        }),
+        usage: {},
+      };
+    },
+  };
+
+  const r = await compareScope({ baseline: baseWithDeadline, newText: replyWithPii }, { provider });
+  assert.ok(!seenPrompt.includes('priya@bakery.in'), 'email must be masked before sending to AI');
+  assert.ok(!seenPrompt.includes('98765 43210'), 'phone must be masked before sending to AI');
+  assert.ok(seenPrompt.includes('EMAIL_1') && seenPrompt.includes('PHONE_1'), 'mask tokens sent to AI');
+  assert.equal(r.meta.piiMasked, 2);
+
+  // Restored PII matches original text in evidence
+  const blogChange = r.changes.find((c) => c.title === 'Blog + 4 extra pages');
+  assert.equal(blogChange.scopeTag, 'added');
+  assert.ok(blogChange.detail.includes('priya@bakery.in'), 'tokens restored in detail');
+  assert.equal(blogChange.evidence.length, 2, 'restored PII quote located in original newText');
+
+  const movedChange = r.changes.find((c) => c.title === 'Launch date moved');
+  assert.equal(movedChange.scopeTag, 'moved');
+  assert.equal(r.summary.moved, 1);
+  assert.equal(r.summary.added, 1);
+  assert.equal(r.summary.contradictions, 1, 'only the 1 verified confirmed-baseline contradiction survives');
+  assert.equal(r.contradictions[0].baselineId, 'R1');
+  assert.equal(r.contradictions[0].replyQuote, 'add a blog plus 4 extra pages');
+  assert.ok(r.contradictions[0].spans.length > 0);
+});
+
+test('classifyScopeTag handles added, removed, moved and clarified deterministically', () => {
+  assert.equal(classifyScopeTag({ type: 'removed' }, []), 'removed');
+  assert.equal(classifyScopeTag({ type: 'new', title: 'Blog', detail: 'Add a blog', scopeEffect: 'expands' }, []), 'added');
+  assert.equal(classifyScopeTag({ type: 'modified', title: 'Deadline', detail: 'Shift to next month', scopeEffect: 'neutral' }, [{ category: 'timeline' }]), 'moved');
+  assert.equal(classifyScopeTag({ type: 'modified', title: 'Phase 2', detail: 'Defer checkout to Phase 2', scopeEffect: 'neutral' }, [{ category: 'feature' }]), 'moved');
+  assert.equal(classifyScopeTag({ type: 'resolves', title: 'Budget', detail: '₹50,000', scopeEffect: 'neutral' }, [{ category: 'budget' }]), 'clarified');
 });
 
 test('POST /compare-scope validates input and refuses to fake results without a key', { skip: !!process.env.GEMINI_API_KEY }, async () => {

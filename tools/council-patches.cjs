@@ -69,6 +69,9 @@ const reps = [
   // Stage 4: show a clear "Client reply" pill badge instead of only a tiny dot on items confirmed from a later client reply.
   ['e.fromReply&&(0,x.jsx)(`span`,{className:`mt-1.5 shrink-0 select-none`,title:`Confirmed from a client reply`,children:(0,x.jsx)(T,{tone:`patina`,size:`sm`})})',
    'e.fromReply&&(0,x.jsxs)(`span`,{className:`mt-0.5 inline-flex shrink-0 select-none items-center gap-1.5 rounded-full border border-patina/40 bg-patina/15 px-2 py-0.5 text-[11px] font-semibold text-patina`,title:`Confirmed from a later client reply`,children:[(0,x.jsx)(T,{tone:`patina`,size:`sm`}),`Client reply`]})'],
+  // Round 3 · Improvement 3: show color-coded Added/Removed/Moved/Clarified scopeTag pill on every Stage 2 change card.
+  ['(0,x.jsx)(An,{tone:i.tone,children:i.label}),e.status===`needs_review`',
+   '(0,x.jsx)(An,{tone:i.tone,children:i.label}),(()=>{let q=window.__brScopeSummary?.inferScopeTag?.(e,t)||e.scopeTag;let m=window.__brScopeSummary?.TAG_META?.[q];return m?(0,x.jsx)(`span`,{className:`brs-pill ${m.cls}`,children:m.label}):null})(),e.status===`needs_review`'],
   ['Ml.compareScope(e.result,t,', 'Ml.compareScope((q=>({...q,analysis:{...q.analysis,requirements:q.analysis.requirements.filter(z=>!q.revision.removedIds.has(z.id))}}))(wd(e.result,e.scopeChecks,e.suggestions)),t,'],
 ];
 

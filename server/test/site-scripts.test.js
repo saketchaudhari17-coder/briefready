@@ -87,7 +87,7 @@ test('the shipped bundle already carries every council patch (patch script finds
 });
 
 test('the injected site scripts parse', () => {
-  for (const f of ['lens.js', 'engine-scroll.js', 'workspace-fixes.js', 'council-fixes.js', 'brief-link.js', 'brief/view.js', 'answer-link.js', 'answer/view.js']) {
+  for (const f of ['lens.js', 'engine-scroll.js', 'workspace-fixes.js', 'council-fixes.js', 'brief-link.js', 'brief/view.js', 'answer-link.js', 'answer/view.js', 'scope-summary.js']) {
     assert.doesNotThrow(() => new vm.Script(fs.readFileSync(site(f), 'utf8'), { filename: f }), f);
   }
 });
@@ -302,6 +302,44 @@ test('the Stage 2 answer-link patch is present in the bundle and site/index.html
   assert.ok(s.includes('window.__brCreateAnswerLink'), 'Create answer link button patched');
   assert.ok(s.includes('window.__brAnswerCtx='), 'Answer link context hook patched');
   assert.match(fs.readFileSync(site('index.html'), 'utf8'), /<script src="\/answer-link\.js"/);
+});
+
+test('scope-summary.js: infers scope tags and builds the one-page client approval summary', () => {
+  const win = { document: null, addEventListener() {} };
+  win.window = win;
+  vm.runInNewContext(fs.readFileSync(site('scope-summary.js'), 'utf8'), win);
+  const S = win.__brScopeSummary;
+  const reqMap = new Map([['R1', { id: 'R1', category: 'timeline' }]]);
+  assert.equal(S.inferScopeTag({ type: 'new', title: 'Blog', detail: 'Add blog', scopeEffect: 'expands' }, reqMap), 'added');
+  assert.equal(S.inferScopeTag({ type: 'removed', title: 'Chat' }, reqMap), 'removed');
+  assert.equal(S.inferScopeTag({ type: 'modified', title: 'Launch', detail: 'Move launch', baselineIds: ['R1'] }, reqMap), 'moved');
+  assert.equal(S.inferScopeTag({ type: 'resolves', title: 'Budget', detail: '₹40,000', scopeEffect: 'neutral' }, reqMap), 'clarified');
+
+  const data = S.collectSummaryData({
+    result: { analysis: { projectTitle: 'Acme Bakery', requirements: [{ id: 'R1', category: 'timeline' }] } },
+    scopeChecks: [{
+      decisions: { S1: 'accepted', S2: 'accepted' },
+      response: {
+        id: 'sc1',
+        createdAt: '2026-12-12T10:00:00Z',
+        changes: [
+          { id: 'S1', type: 'new', scopeTag: 'added', title: 'Blog', detail: 'Add a blog', evidence: [{ quote: 'add a blog' }] },
+          { id: 'S2', type: 'modified', scopeTag: 'moved', title: 'Launch date', detail: 'Shift to 25 Jan', evidence: [{ quote: 'move launch to 25 Jan' }] },
+        ],
+        contradictions: [
+          { id: 'SC1', baselineId: 'R1', baselineTitle: '3 pages', baselineQuote: '3 pages', replyQuote: 'add a blog', reason: 'Exceeds 3 pages', clarificationNeeded: 'Should we expand budget?' },
+        ],
+      },
+    }],
+  });
+  assert.equal(data.accepted.added.length, 1);
+  assert.equal(data.accepted.moved.length, 1);
+  assert.equal(data.conflicts.length, 1);
+  const wa = S.formatChangeSummaryText(data, 'whatsapp');
+  assert.match(wa, /Added Scope/);
+  assert.match(wa, /Moved Scope/);
+  assert.match(wa, /Open conflicts needing sign-off/);
+  assert.match(wa, /Please reply 'Approved' to lock these changes/);
 });
 
 test('council-fixes.js: the element helper accepts null attributes (the terms card calls el(tag, null, text))', () => {
