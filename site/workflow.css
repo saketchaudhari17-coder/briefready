@@ -69,10 +69,26 @@
 .brr-print { display: none; }
 @media (max-width: 560px) { .brr-pair { grid-template-columns: 1fr; } }
 @media print {
-  body.brr-printing > *:not(#brr-print) { display: none !important; }
+  body.brr-printing > *:not(.brr-print) { display: none !important; }
   body.brr-printing .brr-print { display: block; color: #000; background: #fff; font: 12pt/1.5 Georgia, serif; }
   .brr-print h1 { font-size: 18pt; margin: 0 0 4pt; }
   .brr-print pre { white-space: pre-wrap; font: 11pt/1.5 Georgia, serif; }
   .brr-print-date { color: #444; margin: 0 0 12pt; }
   .brr-print-sign { margin-top: 28pt; }
 }
+/* trade checks (trades.js) */
+.brt-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; }
+.brt-chip { margin: 0; padding: 4px 12px; border-radius: 999px; background: var(--t-accent-soft); color: var(--t-ink, #191612); font-size: 14px; }
+.brt-chip-k { color: var(--t-muted, #52493d); }
+.brt-select { min-height: 36px; padding: 4px 8px; border: 1px solid var(--t-line, #d4c8b4); border-radius: 4px; background: var(--t-paper, #fdfaf4); color: var(--t-ink, #191612); font: 500 13px/1.3 "IBM Plex Sans", system-ui, sans-serif; }
+.brt-select:focus-visible { outline: 2px solid var(--t-accent, #8a5a12); outline-offset: 2px; }
+.brt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.brt-next { margin: 12px 0 0; font-weight: 600; }
+.brt-q { padding: 8px 0; border-top: 1px solid var(--t-line, #d4c8b4); overflow-wrap: anywhere; }
+.brt-q:first-child { border-top: 0; }
+.brt-q-label { font-weight: 600; }
+.brt-panel:not(.show-more) .brt-q.is-more { display: none; }
+.brt-slip-table { width: 100%; border-collapse: collapse; margin: 8pt 0 14pt; }
+.brt-slip-table th, .brt-slip-table td { border: 1px solid #999; padding: 5pt 8pt; text-align: left; vertical-align: top; font-size: 11pt; }
+.brt-slip-table th { width: 32%; background: #f3f0ea; }
+.brt-tbc { font-weight: 700; letter-spacing: .04em; }

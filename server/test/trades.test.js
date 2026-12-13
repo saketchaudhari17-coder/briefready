@@ -96,3 +96,13 @@ test('generated browser copy and JSON Schema are current (node tools/build-brows
   const fresh = z.toJSONSchema(TradeSchema, { target: 'draft-2020-12' });
   assert.deepEqual(schema.properties, JSON.parse(JSON.stringify(fresh.properties)));
 });
+
+test('terms guard: price left for later, free delivery, and one flag per piece of text', async () => {
+  const { findRiskFlags } = await import('../src/analysis/riskFlags.js');
+  const ids = findRiskFlags('Rate baad mein batana. Free home delivery chahiye. Unlimited changes.').map((f) => f.id);
+  assert.deepEqual(ids.sort(), ['free_delivery', 'price_later', 'unlimited_revisions']);
+  const caterer = TRADES.find((t) => t.id === 'caterer');
+  const { tradeTerms } = await import('../src/analysis/trades.js');
+  assert.equal(tradeTerms('Around 2-3 meter lining', [caterer]).length, 0, 'a cloth length is not a headcount');
+  assert.equal(tradeTerms('Around 200 log aayenge', [caterer])[0].quote, 'Around 200 log');
+});

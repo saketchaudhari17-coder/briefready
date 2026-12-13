@@ -34,6 +34,12 @@ const RULES = [
   ['copy_competitor', '(?:exact(?:ly)?|same as|copy|clone of|replica of|just like) (?:the |our )?(?:competitor|their (?:website|site|app|design|logo))',
     'Copying another brand', 'Copying someone else\'s site or design can infringe their rights.',
     'I can take inspiration from what you like about it and design something original for your brand.'],
+  ['price_later', 'rate baad mein(?: batana| bata dena| batayenge)?|price (?:later|baad mein)|(?:rate|price|charges?) (?:we will|we\'ll|will) (?:decide|discuss|fix) later|baad mein (?:rate|price) (?:fix|decide|tay)',
+    'Price left for later', 'Work started without an agreed price is the most common order dispute.',
+    'Before I start, the price is [amount] for [what is included]. Please reply OK to confirm.'],
+  ['free_delivery', 'free (?:home )?delivery|delivery (?:free|included free)|delivery charges? (?:nahi|nahin|no)',
+    'Free delivery assumed', 'Delivery costs time and fuel; if it is free, say up to which distance.',
+    'Delivery is free within [distance]. Beyond that it is [amount].'],
   ['no_contract', 'no (?:contract|agreement|advance|deposit)|without (?:a )?(?:contract|agreement|advance)',
     'No contract or advance', 'Without written terms there is nothing to point to if scope or payment is disputed.',
     'I will send a short agreement with the scope, timeline and payment terms so we are both covered.'],
@@ -41,13 +47,16 @@ const RULES = [
 
 const COMPILED = RULES.map(([id, src, label, why, reply]) => ({ id, re: new RegExp(`(?<![\\p{L}\\p{N}])(?:${src})(?![\\p{L}\\p{N}])`, 'giu'), label, why, reply }));
 
-/** Quote-backed risk flags for a request (empty when none). One flag per rule, first occurrence. */
+/** Quote-backed risk flags for a request (empty when none). One flag per rule, first occurrence, no two on the same words. */
 export function findRiskFlags(text) {
   const out = [];
   for (const r of COMPILED) {
     r.re.lastIndex = 0;
     const m = r.re.exec(text);
-    if (m) out.push({ id: r.id, label: r.label, quote: m[0], spans: [{ start: m.index, end: m.index + m[0].length }], why: r.why, suggestedReply: r.reply });
+    // One flag per piece of text: rules can overlap ("unlimited changes" is both revisions and support).
+    if (m && !out.some((o) => o.spans[0].start < m.index + m[0].length && m.index < o.spans[0].end)) {
+      out.push({ id: r.id, label: r.label, quote: m[0], spans: [{ start: m.index, end: m.index + m[0].length }], why: r.why, suggestedReply: r.reply });
+    }
   }
   return out;
 }

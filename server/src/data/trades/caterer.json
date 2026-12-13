@@ -110,7 +110,7 @@
   "risky_terms": [
     {
       "id": "headcount_open",
-      "pattern": "around \\d+|lagbhag \\d+|\\d+\\s*-\\s*\\d+\\s*(?:log|people)|zyada bhi ho sakte",
+      "pattern": "(?:around|about|lagbhag|approx\\.?|kareeb)\\s+\\d+(?:\\s*[-–]\\s*\\d+)?\\s*(?:log|people|guests?|pax|persons?|plates?)|\\d+\\s*[-–]\\s*\\d+\\s*(?:log|people|guests?|pax|persons?|plates?)|zyada bhi ho sakte",
       "label": "Headcount not fixed",
       "why": "Food is cooked by headcount; extra guests on the day are the most common dispute.",
       "reply": "Please confirm the final count 3 days before. Plates above that are charged at [rate] each."
