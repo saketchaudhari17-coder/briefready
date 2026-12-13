@@ -24,7 +24,7 @@ node tools/arena/run.mjs                                 # one Engine Arena roun
 | Journeys (`council-journeys.mjs`) | Landing and workspace with axe-core (WCAG 2.1 AA rules), bad inputs, length limit, double-click, quick check, trades, history, drawer focus, 320 px, keyboard focus, mobile load | 20 / 21 (J7 mobile load fails: known limitation) |
 | Round 2 checks (`council-round2.mjs`) | Reduced motion, 200 % zoom, 4K, offline, API 503 and retry, refresh mid-review, two tabs, empty history, share link in a fresh browser, print scope, damaged files, no microphone, no-key wording, dark mode, Microsoft Edge | 16 / 16 |
 | Security check | Headers, CSP with scripted flows, audits, SBOM, licences, secret scan of history and site, injection corpus (126), rate limits | 16 / 16 locally; 17 / 17 against production on 12 Dec (before the council's fixes were deployed) |
-| Engine Arena | 10 squads of seeded attack generators against the real engine code with simulated models | 8 rounds × 300 attacks; 2 real faults in round 1, fixed; 7 clean rounds since |
+| Engine Arena | 10 squads of seeded attack generators against the real engine code with simulated models | 9 rounds × 300 attacks; 2 real faults in round 1, fixed; 8 clean rounds since |
 | Extraction evaluation | 120-request gold set, validation split n = 30 | F1 94.9 %, 0 % unsupported confirmations; test split not run |
 | Reply-scenario evaluation | 60 synthetic scenarios, locked test split | Conflict recall 86.7 % (13 / 15) |
 

@@ -1,0 +1,133 @@
+{
+  "ranAt": "2026-12-13T11:59:33.863Z",
+  "results": [
+    {
+      "id": "R2.motion",
+      "squad": "S-078",
+      "rubric": "R4",
+      "name": "Reduced motion: landing loads without errors and Review still works",
+      "pass": true,
+      "note": "console errors 0; canvases 0"
+    },
+    {
+      "id": "R2.zoom200",
+      "squad": "S-074",
+      "rubric": "R4",
+      "name": "1366×820 at 200 % zoom (683 CSS px): workspace has no sideways scroll",
+      "pass": true,
+      "note": "overflow 0 px"
+    },
+    {
+      "id": "R2.4k",
+      "squad": "S-074",
+      "rubric": "R4",
+      "name": "4K 3840×2160: workspace has no sideways scroll",
+      "pass": true,
+      "note": "overflow 0 px"
+    },
+    {
+      "id": "R2.offline",
+      "squad": "S-055",
+      "rubric": "R3",
+      "name": "Offline at Review: an honest message within 8 s, not an endless spinner",
+      "pass": true,
+      "note": "Offline"
+    },
+    {
+      "id": "R2.api503",
+      "squad": "S-052",
+      "rubric": "R3",
+      "name": "Simulated 503 from the API: a clear message is shown",
+      "pass": true,
+      "note": "The AI model is busy"
+    },
+    {
+      "id": "R2.retry",
+      "squad": "S-049",
+      "rubric": "R3",
+      "name": "After the outage, trying again succeeds without reloading",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "R2.refresh",
+      "squad": "S-050",
+      "rubric": "R3",
+      "name": "Refresh while the review runs: the page comes back usable, no crash",
+      "pass": true,
+      "note": "errors 0"
+    },
+    {
+      "id": "R2.twotabs",
+      "squad": "S-059",
+      "rubric": "R3",
+      "name": "Two tabs analysing at once: both projects are in History afterwards",
+      "pass": true,
+      "note": "A true, B true"
+    },
+    {
+      "id": "R2.empty",
+      "squad": "S-051",
+      "rubric": "R1",
+      "name": "History with nothing saved shows an explanation, not a blank panel",
+      "pass": true,
+      "note": "Previous requests Saved in this browser only. Clear history on this browser Analysed requests will appear here, with your edits and checklist progress."
+    },
+    {
+      "id": "R2.share",
+      "squad": "S-017",
+      "rubric": "R1",
+      "name": "Share link opens the brief read-only in a browser with no history",
+      "pass": true,
+      "note": "link http://127.0.0.1:65055/brief/#b1.nZNNTwIxEIb_SjPnYlwMSHqUj8S; opened in a fresh browser: brief readable, no edit fields"
+    },
+    {
+      "id": "R2.print",
+      "squad": "S-019",
+      "rubric": "R1",
+      "name": "Stage 4 Export PDF prints the brief only: no header, no other stages, no controls",
+      "pass": true,
+      "note": "print called 1, scope brief; header false; stage 1 false; brief true; controls 0"
+    },
+    {
+      "id": "R2.files",
+      "squad": "S-010",
+      "rubric": "R4",
+      "name": "Damaged DOCX and fake PDF: a plain message (no library text); a text file is read; no page error (F-0011)",
+      "pass": true,
+      "note": "text file read true; library text shown false; plain messages true"
+    },
+    {
+      "id": "R2.nokey",
+      "squad": "S-053",
+      "rubric": "R1",
+      "name": "Without an AI key the page says every review is a quick check, not a built-in sample (F-0010)",
+      "pass": true,
+      "note": "The server has no AI key configured, so every review is a quick check of your own text with fixed rules: vague wording and missing decisions are listed, and nothing is marked Confirmed. Add GEMINI_API"
+    },
+    {
+      "id": "R2.dark",
+      "squad": "S-077",
+      "rubric": "R4",
+      "name": "Dark mode: no serious or critical axe violations on the landing page and the four stages",
+      "pass": true,
+      "note": "theme dark; none"
+    },
+    {
+      "id": "R2.mic",
+      "squad": "S-012",
+      "rubric": "R1",
+      "name": "Dictation with the microphone blocked: a clear message, no page error",
+      "pass": true,
+      "note": "Microphone access is needed for voice mode. You can still type, paste or upload files."
+    },
+    {
+      "id": "R2.edge",
+      "squad": "S-063",
+      "rubric": "R3",
+      "name": "Microsoft Edge: full review in the workspace, no page errors",
+      "pass": true,
+      "note": "errors 0"
+    }
+  ]
+}

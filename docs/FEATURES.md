@@ -8,7 +8,7 @@ Live site: https://briefready-gamma.vercel.app
 | Feature | Where | Tested by |
 |---|---|---|
 | Paste a request (20 to 20,000 characters), or type, dictate, drop files or import an email | Landing and "New request" | journeys J2 (bad inputs, length limit), round 2 R2.files, R2.mic |
-| Every point labelled Confirmed, Unclear or Missing; Confirmed and Unclear points quote the client's words, highlighted in the original text | Stage 1 | `server/test/evidence.test.js`, invariants, Engine Arena (8 rounds: one quote-offset fault found in round 1 and fixed, none since) |
+| Every point labelled Confirmed, Unclear or Missing; Confirmed and Unclear points quote the client's words, highlighted in the original text | Stage 1 | `server/test/evidence.test.js`, invariants, Engine Arena (9 rounds: one quote-offset fault found in round 1 and fixed, none since) |
 | Vague words ("modern", "ASAP", "jaldi") and decisions the request does not settle, ordered by impact | Stage 2 | engine tests, extraction evaluation (`server/eval/README.md`) |
 | Contradictions inside the request, both sides quoted and left open | Stages 1 and 2 | `server/test/pipeline.test.js`, `server/test/validation.test.js` |
 | Questions for the client, prioritised, copyable as email, WhatsApp or a plain list | Stages 2 and 4 | journeys J3, `server/test/council-fixes.test.js` |
