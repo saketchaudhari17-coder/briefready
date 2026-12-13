@@ -1,0 +1,26 @@
+// Captures the client-reply comparison (Improvement 3) on the live site. Synthetic request and reply, guest.
+import { chromium } from '../../../tests/browser/node_modules/playwright-core/index.mjs';
+const dir = new URL('./shots/', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
+const REQ = `Hi, I run a small bakery in Pune (Sweet Crumbs). Need a modern website asap, 3-4 pages: home, menu, about, contact. Customers should be able to order cakes online. Budget around 40k. My nephew will send the photos. Please make it like the Theobroma site. Launch before Diwali if possible.`;
+const REPLY = `Thanks! Payments through Razorpay please. And yes, so the 6 pages: home, menu, about, contact, gallery and a blog. My sister will write all the text.`;
+const b = await chromium.launch({ channel: 'chrome', headless: true });
+const p = await (await b.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2 })).newPage();
+await p.goto('https://briefready-gamma.vercel.app/', { waitUntil: 'networkidle' });
+await p.getByPlaceholder(/Paste any client request here/).fill(REQ);
+await p.getByRole('button', { name: /Review request/ }).click();
+const g = p.getByRole('button', { name: 'Continue without signing in' });
+if (await g.isVisible({ timeout: 3000 }).catch(() => false)) await g.click();
+await p.getByText(/Readiness/).first().waitFor({ timeout: 90000 });
+await p.getByRole('button', { name: /Clarify/ }).first().click();
+await p.waitForTimeout(800);
+await p.addStyleTag({ content: 'header,.sticky,[class*="sticky"]{position:static!important}' });
+const box = p.getByLabel('Client reply');
+await box.fill(REPLY);
+await p.getByRole('button', { name: 'Compare with the brief' }).click();
+await p.waitForFunction(() => /Conflicts with earlier messages|changes? found|Accept|No changes/i.test(document.body.innerText) && !/Comparing/i.test(document.body.innerText), null, { timeout: 90000 }).catch(() => {});
+await p.waitForTimeout(2500);
+const sec = await p.locator('section[aria-labelledby="stage-2-title"]').first().boundingBox();
+const top = await box.evaluate((el) => el.getBoundingClientRect().top + scrollY - 150);
+await p.screenshot({ path: `${dir}reply.png`, fullPage: true, clip: { x: sec.x - 6, y: top, width: sec.width + 12, height: 1750 } });
+console.log((await p.evaluate(() => document.body.innerText)).match(/Conflicts with earlier messages[\s\S]{0,600}/)?.[0] ?? 'no conflict panel text');
+await b.close();

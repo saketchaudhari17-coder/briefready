@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BriefReady: 3-minute pitch and demo guide</title>
+<style>
+@font-face { font-family: "Newsreader"; font-weight: 200 800; src: url(../../../site/fonts/newsreader-latin-opsz-normal.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; src: url(../../../site/fonts/newsreader-latin-opsz-italic.woff2) format("woff2"); }
+@font-face { font-family: "Plex"; font-weight: 400; src: url(../../../site/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plex"; font-style: italic; font-weight: 400; src: url(../../../site/fonts/ibm-plex-sans-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Plex"; font-weight: 500; src: url(../../../site/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plex"; font-weight: 600 700; src: url(../../../site/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Mono"; font-weight: 400; src: url(../../../site/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Mono"; font-weight: 500 700; src: url(../../../site/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); }
+@page { size: A4 landscape; margin: 0; }
+:root { --bg:#f6f1e7; --band:#ede6d8; --paper:#fdfaf4; --ink:#191612; --muted:#52493d; --faint:#6b6153; --line:#d4c8b4; --brass:#8a5a12; --walnut:#3a2a1d; --ok:#1f702b; --ok-bg:#d4efd0; --vague:#8f5400; --vague-bg:#fbe5bd; --miss:#a3420f; --miss-bg:#f8dcc8; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--ink); font: 400 10.4pt/1.5 "Plex", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 297mm; height: 210mm; padding: 14mm 16mm 14mm; position: relative; overflow: hidden; break-after: page; background: var(--bg); }
+.page:last-child { break-after: auto; }
+.page::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3mm; background: linear-gradient(90deg,#2c1f15,#5a4029 40%,#3a2a1d); }
+.page::after { content: ""; position: absolute; left: 0; right: 0; top: 3mm; height: .6mm; background: #b8873a; opacity: .7; }
+.foot { position: absolute; left: 16mm; right: 16mm; bottom: 7mm; display: flex; justify-content: space-between; font: 500 6.8pt/1 "Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.kicker { font: 500 7.6pt/1 "Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--brass); margin-bottom: 2.5mm; }
+h1 { font: 400 34pt/1.05 "Newsreader", serif; letter-spacing: -.01em; }
+h2 { font: 400 21pt/1.1 "Newsreader", serif; margin-bottom: 3mm; }
+h3 { font: 500 12pt/1.25 "Newsreader", serif; margin: 3.5mm 0 1.5mm; }
+p { margin-bottom: 2mm; }
+.muted { color: var(--muted); } .small { font-size: 8.6pt; line-height: 1.45; }
+code, .mono { font: 400 8.4pt/1.4 "Mono", monospace; }
+.beat { display: grid; grid-template-columns: 158mm 1fr; gap: 9mm; height: 160mm; }
+.shot { border: .3mm solid var(--line); border-radius: 2mm; overflow: hidden; background: var(--paper); box-shadow: 0 .6mm 3mm rgb(60 40 15 / .14); }
+.crop { overflow: hidden; } .crop img, .shot img { display: block; width: 100%; }
+.time { display: inline-block; font: 500 8pt/1 "Mono", monospace; letter-spacing: .08em; background: var(--walnut); color: #f3e6cf; padding: 1.6mm 2.4mm; border-radius: 1mm; margin-bottom: 3mm; }
+.say { font: 400 12.4pt/1.5 "Newsreader", serif; border-left: .9mm solid var(--brass); padding: .5mm 0 .5mm 4mm; margin: 2mm 0 4mm; }
+.say p { margin-bottom: 2.4mm; }
+.do { background: var(--paper); border: .3mm solid var(--line); border-radius: 2mm; padding: 3mm 3.6mm; font-size: 8.8pt; line-height: 1.45; }
+.do b.l { display: block; font: 500 6.8pt/1.2 "Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); margin-bottom: 1.4mm; }
+.do ol { padding-left: 4.5mm; } .do li { margin-bottom: 1mm; }
+.point { font-size: 8.6pt; color: var(--muted); margin-top: 3mm; }
+.point b { color: var(--ink); }
+table { width: 100%; border-collapse: collapse; font-size: 8.8pt; line-height: 1.4; }
+th { text-align: left; font: 500 6.9pt/1.3 "Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); border-bottom: .4mm solid var(--walnut); padding: 1.6mm 3mm 1.4mm 0; }
+td { border-bottom: .25mm solid var(--line); padding: 2mm 3mm 2mm 0; vertical-align: top; }
+td.t { font: 500 8.4pt/1.4 "Mono", monospace; white-space: nowrap; color: var(--brass); }
+.thumb { width: 34mm; border: .3mm solid var(--line); border-radius: 1mm; overflow: hidden; }
+.thumb img { display: block; width: 100%; }
+.copy { background: var(--paper); border: .3mm dashed var(--brass); border-radius: 2mm; padding: 3mm 4mm; font: 400 9.2pt/1.5 "Plex", sans-serif; }
+.copy b { display: block; font: 500 6.8pt/1.2 "Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); margin-bottom: 1.4mm; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; }
+ul.list { list-style: none; }
+ul.list li { position: relative; padding-left: 4.4mm; margin-bottom: 1.4mm; }
+ul.list li::before { content: ""; position: absolute; left: .4mm; top: 2.2mm; width: 1.5mm; height: 1.5mm; background: var(--brass); transform: rotate(45deg); }
+.check li::before { content: ""; background: none; border: .35mm solid var(--brass); width: 2.4mm; height: 2.4mm; top: 1.6mm; transform: none; border-radius: .4mm; }
+.cover { padding: 0; display: grid; grid-template-columns: 112mm 1fr; }
+.cover .left { background: linear-gradient(160deg,#2a1d14,#4a3322 60%,#3a2a1d); color: #f3e6cf; padding: 22mm 14mm 16mm 16mm; position: relative; }
+.cover .left .mark { font: 400 16pt/1 "Newsreader", serif; }
+.cover .left .q { position: absolute; left: 16mm; right: 14mm; bottom: 18mm; font: italic 400 15pt/1.4 "Newsreader", serif; color: #efe2c9; }
+.cover .right { padding: 22mm 18mm 16mm 14mm; }
+</style>
+</head>
+<body>
+
+<!-- COVER + SETUP -->
+<section class="page cover">
+  <div class="left">
+    <div class="mark">BriefReady</div>
+    <div class="kicker" style="color:#d9b77a;margin-top:6mm">Team Kaizen · Round 3 pitch</div>
+    <div class="q">“Don't assume. Understand before you build.”</div>
+  </div>
+  <div class="right">
+    <div class="kicker">2 to 3 minutes · live demo</div>
+    <h1>Pitch and demo guide</h1>
+    <p class="muted" style="margin:3mm 0 5mm;font:400 12pt/1.5 'Newsreader',serif">Six beats, each with what to say and exactly what to have on screen. Read the script once out loud with a timer; it runs about 2 minutes 45 seconds at a normal pace.</p>
+    <h3>Open these before you start</h3>
+    <ul class="list check small" style="margin-bottom:3mm">
+      <li><b>Tab 1:</b> https://briefready-gamma.vercel.app, on the landing page, light theme, browser zoom 110 to 125 % so the room can read it.</li>
+      <li><b>Tab 2:</b> the same site with the bakery request already reviewed (paste it, review, leave it on Stage 1). An analysis takes 7 to 17 seconds; this tab is your backup if the live one is slow.</li>
+      <li><b>Tab 3:</b> the repository, https://github.com/saketchaudhari17-coder/briefready, for questions.</li>
+      <li><b>Clipboard ready:</b> the request and the client reply below, in a notes app you can copy from.</li>
+      <li>Check https://briefready-gamma.vercel.app/api/health shows <code>"mode":"live"</code>. If the free AI quota is used up, the site runs the labelled quick check; say so and use Tab 2.</li>
+    </ul>
+    <div class="grid2" style="gap:5mm">
+      <div class="copy"><b>1 · The client request (paste in beat 2)</b>Hi, I run a small bakery in Pune (Sweet Crumbs). Need a modern website asap, 3-4 pages: home, menu, about, contact. Customers should be able to order cakes online. Budget around 40k. My nephew will send the photos. Please make it like the Theobroma site. Launch before Diwali if possible.</div>
+      <div class="copy"><b>2 · The client's reply (paste in beat 4)</b>Thanks! Payments through Razorpay please. And yes, so the 6 pages: home, menu, about, contact, gallery and a blog. My sister will write all the text.</div>
+    </div>
+  </div>
+  <div class="foot" style="left:126mm"><span>BriefReady · Pitch guide</span><span>01</span></div>
+</section>
+
+<!-- RUN OF SHOW -->
+<section class="page">
+  <div class="kicker">Run of show</div>
+  <h2>The whole pitch on one page</h2>
+  <table>
+    <tr><th style="width:20mm">Time</th><th style="width:38mm">On screen</th><th style="width:44mm">Beat</th><th>The one thing the judges should remember</th><th style="width:36mm">Do</th></tr>
+    <tr><td class="t">0:00</td><td><div class="thumb"><img src="shots/01-landing.png" alt=""></div></td><td><b>1 · The problem</b></td><td>Client requests leave out what matters, and guessing causes disputes.</td><td>Landing page, Tab 1</td></tr>
+    <tr><td class="t">0:25</td><td><div class="thumb" style="height:20mm"><img src="shots/s1.png" style="margin-top:-8%" alt=""></div></td><td><b>2 · Paste and review</b></td><td>Confirmed points quote the client word for word, and code checks every quote.</td><td>Paste request, Review</td></tr>
+    <tr><td class="t">0:55</td><td><div class="thumb" style="height:20mm"><img src="shots/s2.png" style="margin-top:-7%" alt=""></div></td><td><b>3 · What to ask</b></td><td>Vague words and missing decisions become questions, ordered by impact.</td><td>Click Clarify</td></tr>
+    <tr><td class="t">1:25</td><td><div class="thumb" style="height:20mm"><img src="shots/reply.png" style="margin-top:-31%" alt=""></div></td><td><b>4 · The client replies</b></td><td>It catches the client contradicting themselves, and never picks a side.</td><td>Paste reply, Compare</td></tr>
+    <tr><td class="t">2:05</td><td><div class="thumb" style="height:20mm"><img src="shots/s4.png" style="margin-top:-28%" alt=""></div></td><td><b>5 · The brief</b></td><td>Only confirmed points reach the brief; the rest reads TO BE CONFIRMED.</td><td>Click Final brief</td></tr>
+    <tr><td class="t">2:30</td><td><div class="thumb" style="height:20mm;background:var(--walnut);display:flex;align-items:center;justify-content:center;color:#f3e6cf;font:400 11pt 'Newsreader',serif">Close</div></td><td><b>6 · Why trust it, and close</b></td><td>Tested, honest about its limits, and built for real Indian small businesses.</td><td>Stay on the brief</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:3mm">If you are cut to 2 minutes: shorten beat 3 to one sentence and skip the second half of beat 6.</p>
+  <div class="foot"><span>BriefReady · Pitch guide</span><span>02</span></div>
+</section>
+
+<!-- BEAT 1 -->
+<section class="page">
+  <div class="kicker">Beat 1 · The problem</div>
+  <div class="beat">
+    <div><div class="shot"><img src="shots/01-landing.png" alt="BriefReady landing page"></div></div>
+    <div>
+      <span class="time">0:00 – 0:25</span>
+      <div class="say">
+        <p>“Every freelancer and small shop in India gets work like this: a WhatsApp message saying <i>build a modern website, asap</i>.</p>
+        <p>How many pages? Who writes the text? What does asap mean? If you guess, the client and you expect different things, and someone loses money.</p>
+        <p>BriefReady reads the request and shows what the client actually said, what is vague, and what they haven't decided.”</p>
+      </div>
+      <div class="do"><b class="l">On screen</b>Tab 1, the landing page. Point at the three coloured lines under the headline: confirmed, vague, missing.</div>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady · Pitch guide</span><span>03</span></div>
+</section>
+
+<!-- BEAT 2 -->
+<section class="page">
+  <div class="kicker">Beat 2 · Paste and review</div>
+  <div class="beat">
+    <div><div class="shot crop" style="aspect-ratio:1628/1060"><img src="shots/s1.png" style="margin-top:calc(-1000/1628*100%)" alt="Stage 1"></div></div>
+    <div>
+      <span class="time">0:25 – 0:55</span>
+      <div class="say">
+        <p>“Here's a real-looking request from a bakery. I paste it and press Review.</p>
+        <p>Five things are confirmed, and each one quotes the client word for word. Our code checks every quote is really in the message, character by character. The AI can suggest, but it can't confirm anything on its own.</p>
+        <p>‘Modern’, ‘asap’ and ‘like the Theobroma site’ stay unclear. We never fill them in with a guess.”</p>
+      </div>
+      <div class="do"><b class="l">Do</b><ol><li>Click in the request box, paste request 1, press <b>Review request</b> (Ctrl + Enter).</li><li>Choose <b>Continue without signing in</b>.</li><li>While it works (7 to 17 s), keep talking. If it takes longer than 20 s, switch to Tab 2.</li><li>Scroll to <b>Already clear</b> and <b>Still to settle</b>.</li></ol></div>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady · Pitch guide</span><span>04</span></div>
+</section>
+
+<!-- BEAT 3 -->
+<section class="page">
+  <div class="kicker">Beat 3 · What to ask the client</div>
+  <div class="beat">
+    <div>
+      <div class="shot crop" style="aspect-ratio:1628/720"><img src="shots/s2.png" style="margin-top:calc(-330/1628*100%)" alt="Stage 2"></div>
+      <div class="shot crop" style="aspect-ratio:1628/620;margin-top:4mm"><img src="shots/s2.png" style="margin-top:calc(-2690/1628*100%)" alt="Dates to confirm"></div>
+    </div>
+    <div>
+      <span class="time">0:55 – 1:25</span>
+      <div class="say">
+        <p>“Stage 2 turns the gaps into questions, most important first. Online ordering can't be built until they choose a payment provider, so that's a key decision.</p>
+        <p>‘Before Diwali’ becomes a real date from the government holiday list, as a question, not a fact.</p>
+        <p>The questions copy straight into WhatsApp or email.”</p>
+      </div>
+      <div class="do"><b class="l">Do</b><ol><li>Click <b>2 Clarify</b>.</li><li>Point at <b>Key decision: Payment provider</b>.</li><li>Scroll a little to <b>Dates to confirm</b> and point at the suggested date.</li></ol></div>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady · Pitch guide</span><span>05</span></div>
+</section>
+
+<!-- BEAT 4 -->
+<section class="page">
+  <div class="kicker">Beat 4 · The client replies (Improvement 3)</div>
+  <div class="beat">
+    <div><div class="shot crop" style="aspect-ratio:1620/1080"><img src="shots/reply.png" style="margin-top:calc(-505/1620*100%)" alt="Reply comparison with a conflict"></div></div>
+    <div>
+      <span class="time">1:25 – 2:05</span>
+      <div class="say">
+        <p>“Now the client replies. This is where projects usually go wrong.</p>
+        <p>They answered two questions: Razorpay for payments, and their sister writes the text. But they also said ‘so the 6 pages’, and earlier they said 3 to 4.</p>
+        <p>BriefReady shows both quotes side by side, warns that this is extra work with no change in budget or deadline, and doesn't pick a side. Nothing reaches the brief until I accept it.”</p>
+      </div>
+      <div class="do"><b class="l">Do</b><ol><li>Still in Stage 2, scroll to <b>Client's reply</b>.</li><li>Paste reply 2, press <b>Compare with the brief</b>.</li><li>Point at <b>Conflicts with what the client said earlier</b> and the orange scope warning.</li><li>Click <b>Accept</b> on the Razorpay change to show the brief updating.</li></ol></div>
+      <p class="point"><b>If asked:</b> on 60 synthetic reply scenarios it found 13 of 15 conflicts on the locked test set; the Round 2 version found none.</p>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady · Pitch guide</span><span>06</span></div>
+</section>
+
+<!-- BEAT 5 -->
+<section class="page">
+  <div class="kicker">Beat 5 · The brief</div>
+  <div class="beat">
+    <div><div class="shot crop" style="aspect-ratio:1628/1150"><img src="shots/s4.png" style="margin-top:calc(-449/1628*100%)" alt="Final brief"></div></div>
+    <div>
+      <span class="time">2:05 – 2:30</span>
+      <div class="say">
+        <p>“And this is the brief. Only confirmed points go in. Everything else says TO BE CONFIRMED, so nobody mistakes a guess for an agreement.</p>
+        <p>Every field is editable. Export it as a PDF, share a read-only link, or send the client an answer link so they answer on their phone.”</p>
+      </div>
+      <div class="do"><b class="l">Do</b><ol><li>Click <b>4 Final brief</b>.</li><li>Point at one <b>TO BE CONFIRMED</b> field.</li><li>Click into a field and type a word to show it is editable.</li></ol></div>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady · Pitch guide</span><span>07</span></div>
+</section>
+
+<!-- BEAT 6 -->
+<section class="page">
+  <div class="kicker">Beat 6 · Why trust it, and close</div>
+  <div class="beat" style="grid-template-columns: 1fr 1fr">
+    <div>
+      <span class="time">2:30 – 2:55</span>
+      <div class="say">
+        <p>“Client messages hold phone numbers, Aadhaar and UPI IDs, so we mask them before anything reaches the AI, and we store nothing on our server.</p>
+        <p>It's tested: 170 server tests, 16 security checks, accessibility checks in light and dark mode, and we repeated all of it from a fresh copy of the code.</p>
+        <p>And it says what it hasn't done yet: no real-user study so far, and that's first on our roadmap.</p>
+        <p>BriefReady. Don't assume. Understand before you build. Thank you.”</p>
+      </div>
+      <div class="do"><b class="l">On screen</b>Stay on the brief. Optionally click the <b>Privacy</b> button, bottom right, to show the masking and wipe controls.</div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Numbers to have ready</h3>
+      <table>
+        <tr><td>Server tests</td><td style="text-align:right">170 / 170</td></tr>
+        <tr><td>Security checks</td><td style="text-align:right">16 / 16</td></tr>
+        <tr><td>Firestore rules (answer links)</td><td style="text-align:right">18 / 18</td></tr>
+        <tr><td>Browser journeys</td><td style="text-align:right">20 / 21 (mobile load)</td></tr>
+        <tr><td>Extraction F1 (validation, n = 30)</td><td style="text-align:right">94.9 %</td></tr>
+        <tr><td>Unsupported confirmations</td><td style="text-align:right">0 %</td></tr>
+        <tr><td>Reply conflicts found (locked test)</td><td style="text-align:right">13 of 15</td></tr>
+        <tr><td>Typical analysis time</td><td style="text-align:right">7 to 17 s</td></tr>
+      </table>
+      <p class="small muted">Say these only if asked; the demo carries the pitch.</p>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady · Pitch guide</span><span>08</span></div>
+</section>
+
+<!-- BACKUP AND Q&A -->
+<section class="page">
+  <div class="kicker">If something goes wrong, and likely questions</div>
+  <h2>Backup plan and short answers</h2>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">If something goes wrong</h3>
+      <table>
+        <tr><th>Problem</th><th>What to do and say</th></tr>
+        <tr><td>Review takes over 20 s</td><td>Switch to Tab 2. “The free AI tier can be slow; here's the same request, reviewed a minute ago.”</td></tr>
+        <tr><td>Page says “Quick check only”</td><td>“The AI quota is used up, so it falls back to rules and confirms nothing. That's on purpose: it never invents an answer.” Then use Tab 2.</td></tr>
+        <tr><td>The reply finds different changes</td><td>The AI's wording varies run to run. Point at whichever conflict or tag appears; the both-quotes rule is the same every time.</td></tr>
+        <tr><td>No internet</td><td>Open <code>docs/reports/BriefReady-Final-Report.pdf</code>, pages 5 to 7, and walk through the screenshots.</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Likely questions</h3>
+      <table>
+        <tr><th>Question</th><th>Short answer</th></tr>
+        <tr><td>How do you stop the AI making things up?</td><td>Code finds every quote in the original. No quote found, no Confirmed.</td></tr>
+        <tr><td>What happens to client data?</td><td>Masked before the AI, nothing stored on our server, history encrypted in the browser.</td></tr>
+        <tr><td>Did real users test it?</td><td>Not yet; our testers were simulated. A five-person test is first on the roadmap.</td></tr>
+        <tr><td>Which AI?</td><td>Google Gemini, not fine-tuned. We built the checks around it, and Claude helped us write much of the code; it's disclosed.</td></tr>
+        <tr><td>What's weak?</td><td>Mobile load is about 4.5 s, Gmail import is limited to test users, and we've had no screen-reader pass yet.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady · Pitch guide</span><span>09</span></div>
+</section>
+</body>
+</html>
