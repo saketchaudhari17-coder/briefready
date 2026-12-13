@@ -35,6 +35,9 @@ test('joinPrior keeps the first request and the latest replies when there are to
   assert.equal(p.messages[0], 'first');
   assert.equal(p.messages.at(-1), 'reply 14');
   assert.equal(p.text.slice(p.bounds[1].start, p.bounds[1].end), p.messages[1]);
+  assert.equal(p.bounds[1].index, 6, 'the second kept message is client reply 6 (replies 1-5 were left out)');
+  const hits = numericReplyConflicts(joinPrior(['Site, 3 pages.', ...Array.from({ length: 12 }, (_, i) => `Reply ${i + 1}: ok.`), 'Reply 13: 7 pages.']), 'So 9 pages then?');
+  assert.equal(hits[0].earlier.messageIndex, 13, 'points at reply 13 in the conversation, not at its position in the kept list');
   assert.deepEqual(joinPrior(undefined).messages, []);
   assert.equal(joinPrior('only one').messages.length, 1);
 });

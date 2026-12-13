@@ -29,7 +29,7 @@ export function scoreScenario(s, result) {
   // Conflicts: earlier spans in joined-prior coordinates.
   const goldConf = s.conflicts.map((k) => ({ now: at(s.reply, k.now), earlier: at(prior.text, k.earlier), raw: k }));
   const predConf = (result.contradictions ?? []).map((c) => {
-    const off = c.earlier?.messageIndex != null ? prior.bounds[c.earlier.messageIndex]?.start ?? null : null;
+    const off = c.earlier?.messageIndex != null ? prior.bounds.find((b) => b.index === c.earlier.messageIndex)?.start ?? null : null;
     return {
       now: c.now?.spans ?? [],
       earlier: off == null ? [] : (c.earlier.spans ?? []).map((x) => ({ start: x.start + off, end: x.end + off })),

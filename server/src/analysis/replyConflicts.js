@@ -40,19 +40,21 @@ const SEP = '\n\n';
  * The first message (the original request) is always kept; if the total is too long, the oldest replies go first.
  */
 export function joinPrior(priorText) {
+  // Keep each message's position in the conversation (0 = first request, n = client reply n), so a conflict
+  // still points at the right message after older replies were left out.
   let list = (Array.isArray(priorText) ? priorText : priorText ? [priorText] : [])
     .filter((t) => typeof t === 'string' && t.trim())
-    .map((t) => t.slice(0, 20_000));
+    .map((t, index) => ({ text: t.slice(0, 20_000), index }));
   if (list.length > MAX_PRIOR_MESSAGES) list = [list[0], ...list.slice(-(MAX_PRIOR_MESSAGES - 1))];
-  const total = () => list.reduce((n, t) => n + t.length + SEP.length, 0);
+  const total = () => list.reduce((n, m) => n + m.text.length + SEP.length, 0);
   while (list.length > 1 && total() > MAX_PRIOR_CHARS) list.splice(1, 1);
   const bounds = [];
   let at = 0;
-  for (const t of list) {
-    bounds.push({ start: at, end: at + t.length });
-    at += t.length + SEP.length;
+  for (const m of list) {
+    bounds.push({ start: at, end: at + m.text.length, index: m.index });
+    at += m.text.length + SEP.length;
   }
-  return { text: list.join(SEP), messages: list, bounds };
+  return { text: list.map((m) => m.text).join(SEP), messages: list.map((m) => m.text), bounds };
 }
 
 const messageOf = (bounds, pos) => Math.max(0, bounds.findIndex((b) => pos >= b.start && pos < b.end));
@@ -61,7 +63,7 @@ const messageOf = (bounds, pos) => Math.max(0, bounds.findIndex((b) => pos >= b.
 function inMessage(prior, spans) {
   const m = messageOf(prior.bounds, spans[0]?.start ?? 0);
   const off = prior.bounds[m]?.start ?? 0;
-  return { messageIndex: m, spans: spans.map((s) => ({ start: s.start - off, end: s.end - off })) };
+  return { messageIndex: prior.bounds[m]?.index ?? m, spans: spans.map((s) => ({ start: s.start - off, end: s.end - off })) };
 }
 
 const overlaps = (a, b) => a.some((x) => b.some((y) => x.start < y.end && y.start < x.end));

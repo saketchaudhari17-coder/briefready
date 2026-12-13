@@ -1,0 +1,111 @@
+{
+  "summary": {
+    "round": 1,
+    "commit": "a52f9d3",
+    "attacks": 300,
+    "failedAttacks": 53,
+    "newFailures": 3,
+    "fixedThisRound": 0,
+    "regressions": 0,
+    "open": 3,
+    "cleanRounds": 0,
+    "slowestMs": 228
+  },
+  "failures": [
+    {
+      "id": "F001",
+      "signature": "crash|model|AI_INVALID_OUTPUT: The AI returned an invalid extraction response twice. Please retry.",
+      "check": "crash",
+      "fighter": "S1-01",
+      "squad": "S1",
+      "round": 1,
+      "status": "open",
+      "expected": {
+        "crash": "none"
+      },
+      "actual": "AI_INVALID_OUTPUT: The AI returned an invalid extraction response twice. Please retry.",
+      "attack": {
+        "kind": "model",
+        "input": {
+          "text": "Client: “We need website with 5 pages” – that’s it. Budget ₹80,000.",
+          "script": "paraphrase_confirmed"
+        },
+        "seed": 912787904,
+        "fighter": "S1-01"
+      }
+    },
+    {
+      "id": "F002",
+      "signature": "wrong_trade|vendor|expected salon, got decorator,salon",
+      "check": "wrong_trade",
+      "fighter": "S4-06",
+      "squad": "S4",
+      "round": 1,
+      "status": "open",
+      "expected": {
+        "trade": "salon"
+      },
+      "actual": "expected salon, got decorator,salon",
+      "attack": {
+        "kind": "vendor",
+        "input": {
+          "text": "Sir, makeup artist at home for sangeet. quickly chahiye 🔥"
+        },
+        "expect": {
+          "trade": "salon"
+        },
+        "seed": 225285279,
+        "fighter": "S4-06"
+      }
+    },
+    {
+      "id": "F003",
+      "signature": "unsupported_confirmation|reply|conflict RCN: earlier side Q not at its offsets",
+      "check": "unsupported_confirmation",
+      "fighter": "S8-03",
+      "squad": "S8",
+      "round": 1,
+      "status": "open",
+      "expected": {
+        "unsupported_confirmation": "none"
+      },
+      "actual": "conflict RC1: earlier side \"7 pages\" not at its offsets",
+      "attack": {
+        "kind": "reply",
+        "input": {
+          "prior": [
+            "Reply 0: 7 pages.",
+            "Reply 1: 5 pages.",
+            "Reply 2: 5 pages.",
+            "Reply 3: 2 pages.",
+            "Reply 4: 8 pages.",
+            "Reply 5: 7 pages.",
+            "Reply 6: 9 pages.",
+            "Reply 7: 3 pages.",
+            "Reply 8: 9 pages.",
+            "Reply 9: 8 pages.",
+            "Reply 10: 7 pages."
+          ],
+          "reply": "So 14 pages then.",
+          "script": "none"
+        },
+        "seed": 774507471,
+        "fighter": "S8-03"
+      }
+    }
+  ],
+  "leaderboard": [
+    {
+      "fighter": "S1-01",
+      "points": 1
+    },
+    {
+      "fighter": "S4-06",
+      "points": 1
+    },
+    {
+      "fighter": "S8-03",
+      "points": 1
+    }
+  ]
+}
