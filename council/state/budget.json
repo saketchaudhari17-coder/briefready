@@ -1,0 +1,7 @@
+{
+  "cap_usd": null,
+  "model_calls": 0,
+  "est_tokens": 0,
+  "est_cost_usd": 0,
+  "note": "Model reasoning by the main agent is not metered per call from inside the session; counts here are calls to external AI APIs made by council scripts (Gemini), from the engine logs."
+}

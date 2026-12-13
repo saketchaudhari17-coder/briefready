@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady Council Arena (local)</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#feed">Skip to the live feed</a>
+<header class="top">
+  <div>
+    <h1>Council Arena</h1>
+    <p class="sub">BriefReady, Round 3. Every line below was written after the action really happened. Squads are logical reviewer roles run by the Engineering Lead, not independent AI agents; personas are simulated.</p>
+  </div>
+  <dl class="meta" aria-live="polite">
+    <div><dt>Phase</dt><dd id="m-phase">-</dd></div>
+    <div><dt>Round</dt><dd id="m-round">-</dd></div>
+    <div><dt>Elapsed</dt><dd id="m-elapsed">-</dd></div>
+    <div><dt>Events</dt><dd id="m-events">0</dd></div>
+    <div><dt>Gates</dt><dd id="m-gates">-</dd></div>
+    <div><dt>Budget</dt><dd id="m-budget">-</dd></div>
+  </dl>
+</header>
+
+<main>
+  <section class="card wide floor-card" aria-labelledby="h-floor">
+    <div class="floor-head">
+      <h2 id="h-floor">Council floor</h2>
+      <div class="btns" role="group" aria-label="Sound">
+        <button type="button" id="speak" aria-pressed="false">Read aloud: off</button>
+        <button type="button" id="cues" aria-pressed="false">Sound cues: off</button>
+        <label class="inline">Speed <select id="rate"><option value="1">1×</option><option value="1.25" selected>1.25×</option><option value="1.5">1.5×</option></select></label>
+      </div>
+    </div>
+    <p class="note">What each member says, as it is said: statements, challenges, rebuttals and verdicts. Lines are written by the Engineering Lead speaking in each squad role, only after the check behind them has run. Debates are grouped by the finding they are about. Read aloud uses your browser's built-in voices; nothing is sent anywhere.</p>
+    <div id="floor" class="floor" aria-live="polite" aria-relevant="additions"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-rubric">
+    <h2 id="h-rubric">Rubric scoreboard</h2>
+    <div id="rubric" class="rubric"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-gates">
+    <h2 id="h-gates">Sign-off gates</h2>
+    <ul id="gates" class="gates"></ul>
+  </section>
+
+  <section class="card wide" aria-labelledby="h-squads">
+    <h2 id="h-squads">Squads</h2>
+    <p class="legend" id="squad-legend"></p>
+    <div id="squads"></div>
+    <div id="squad-detail" class="detail" hidden></div>
+  </section>
+
+  <section class="card wide" aria-labelledby="h-findings">
+    <h2 id="h-findings">Findings board</h2>
+    <div id="board" class="board"></div>
+    <div id="finding-detail" class="detail" hidden></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-feed" id="feed">
+    <h2 id="h-feed">Live feed</h2>
+    <form class="filters" id="filters">
+      <label>Squad or actor <input id="f-actor" placeholder="S-047, LEAD"></label>
+      <label>Rubric <select id="f-rubric"><option value="">All</option><option>R1</option><option>R2</option><option>R3</option><option>R4</option><option>R5</option></select></label>
+      <label>Type <select id="f-type"><option value="">All</option></select></label>
+    </form>
+    <ol id="events" class="events" aria-live="off"></ol>
+  </section>
+
+  <section class="card" aria-labelledby="h-decisions">
+    <h2 id="h-decisions">Lead's decisions</h2>
+    <ol id="decisions" class="events"></ol>
+    <h2>Debate</h2>
+    <ol id="debate" class="events"></ol>
+  </section>
+
+  <section class="card" aria-labelledby="h-fixes">
+    <h2 id="h-fixes">Fixes, tests and regressions</h2>
+    <ol id="fixes" class="events"></ol>
+  </section>
+
+  <section class="card" aria-labelledby="h-leader">
+    <h2 id="h-leader">Leaderboard</h2>
+    <ol id="leader" class="leader"></ol>
+  </section>
+
+  <section class="card" aria-labelledby="h-risks">
+    <h2 id="h-risks">Outstanding risks and known limitations</h2>
+    <ul id="risks"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-control">
+    <h2 id="h-control">Controls</h2>
+    <p class="note">Needs the token printed in the terminal that started this server. Every change is logged as a control event. Instructions in chat take priority.</p>
+    <form id="control" class="filters">
+      <label>Token <input id="c-token" type="password" autocomplete="off"></label>
+      <label>Squad <input id="c-squad" placeholder="S-047"></label>
+      <div class="btns">
+        <button type="button" data-a="pause">Pause</button>
+        <button type="button" data-a="resume">Resume</button>
+        <button type="button" data-a="prioritise">Prioritise squad</button>
+        <button type="button" data-a="skip">Skip squad</button>
+      </div>
+      <p id="c-msg" role="status"></p>
+    </form>
+    <p class="note" id="c-state"></p>
+  </section>
+
+  <section class="card wide" aria-labelledby="h-evidence">
+    <h2 id="h-evidence">Evidence</h2>
+    <p class="note">Choose any evidence link in the feed or a finding to open it here.</p>
+    <p id="ev-path" class="mono"></p>
+    <pre id="ev-body" class="evidence" tabindex="0"></pre>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

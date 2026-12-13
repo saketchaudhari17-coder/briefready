@@ -1,0 +1,51 @@
+[
+  {
+    "key": "security",
+    "label": "No critical security vulnerability or data leak",
+    "status": "open",
+    "note": "not checked yet",
+    "evidence": []
+  },
+  {
+    "key": "journeys",
+    "label": "No broken main journey or dead core button",
+    "status": "open",
+    "note": "not checked yet",
+    "evidence": []
+  },
+  {
+    "key": "confirmations",
+    "label": "No false or unsupported confirmation",
+    "status": "open",
+    "note": "not checked yet",
+    "evidence": []
+  },
+  {
+    "key": "improvements",
+    "label": "Three Round 2 improvements delivered, or clearly labelled",
+    "status": "open",
+    "note": "not checked yet",
+    "evidence": []
+  },
+  {
+    "key": "tests",
+    "label": "All tests pass, production build succeeds, no console errors on main journeys",
+    "status": "open",
+    "note": "not checked yet",
+    "evidence": []
+  },
+  {
+    "key": "claims",
+    "label": "No unverified or wrong claim in the PDF, README or site",
+    "status": "open",
+    "note": "not checked yet",
+    "evidence": []
+  },
+  {
+    "key": "readme",
+    "label": "A stranger can run the project from the README",
+    "status": "open",
+    "note": "not checked yet",
+    "evidence": []
+  }
+]

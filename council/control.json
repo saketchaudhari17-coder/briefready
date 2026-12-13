@@ -1,0 +1,11 @@
+{
+  "paused": false,
+  "skip_squads": [],
+  "priority_squads": [],
+  "budget_cap": null,
+  "require_approval_for": [
+    "deploy",
+    "push",
+    "tag"
+  ]
+}

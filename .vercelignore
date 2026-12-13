@@ -9,3 +9,6 @@ server/eval
 server/test
 blender
 tools
+
+# Council Arena (local dev tooling, never deployed)
+council

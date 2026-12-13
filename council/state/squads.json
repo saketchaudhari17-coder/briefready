@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "S-001",
+    "rubric": "R1",
+    "lens": "Canonical feature inventory: code vs PDF vs site; every feature's real status",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-002",
+    "rubric": "R1",
+    "lens": "Stage 1 · Understood (Confirmed / Unclear / Missing)",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-003",
+    "rubric": "R1",
+    "lens": "Stage 2 · Clarify (questions, client replies, counter-replies)",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-004",
+    "rubric": "R1",
+    "lens": "Stage 3 · Scope & Ideas (commitments vs optional ideas, Accept/Reject diffs)",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-005",
+    "rubric": "R1",
+    "lens": "Stage 4 · Final Brief (assembly, TO BE CONFIRMED fields, Build Prompt)",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-006",
+    "rubric": "R1",
+    "lens": "Quote verifier and exact character offsets",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-007",
+    "rubric": "R1",
+    "lens": "Core invariants: no quote → no confirmation, contradiction guard, fail-closed checks",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-008",
+    "rubric": "R1",
+    "lens": "Readiness score: math, transparency, honesty",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-009",
+    "rubric": "R1",
+    "lens": "Input path: paste and built-in sample requests",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-010",
+    "rubric": "R1",
+    "lens": "Input path: in-browser PDF / DOCX / PPTX / TXT readers",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-011",
+    "rubric": "R1",
+    "lens": "Input path: media extract (/api/extract)",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-012",
+    "rubric": "R1",
+    "lens": "Input path: voice dictation; speech synthesis",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-013",
+    "rubric": "R1",
+    "lens": "Input path: .eml and Gmail read-only import",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-014",
+    "rubric": "R1",
+    "lens": "Vendor workflow: trade detection, trade checks, Hinglish orders",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-015",
+    "rubric": "R1",
+    "lens": "Live client preview drawer and Request Timeline",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-016",
+    "rubric": "R1",
+    "lens": "History: save, reopen, rename, delete; persistence across reloads",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-017",
+    "rubric": "R1",
+    "lens": "Share links /brief/#…",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-018",
+    "rubric": "R1",
+    "lens": "Answer links /answer/#…",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-019",
+    "rubric": "R1",
+    "lens": "Exports: Print-to-PDF; WhatsApp / Email / List copy formats",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-020",
+    "rubric": "R1",
+    "lens": "Landing page → workspace handoff",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-021",
+    "rubric": "R1",
+    "lens": "Security gaps from the PDF's open-gaps list",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-022",
+    "rubric": "R1",
+    "lens": "Privacy controls: encrypted history, private mode, auto-lock, wipe everything",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-023",
+    "rubric": "R1",
+    "lens": "Open ends: TODOs, dead buttons, placeholder text, dead code, missing sources",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-024",
+    "rubric": "R1",
+    "lens": "Main-journey test coverage",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-025",
+    "rubric": "R1",
+    "lens": "\"Did you say so?\": completeness of the known-limitations list",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-026",
+    "rubric": "R2",
+    "lens": "Source of truth: verbatim Round 2 wording",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-027",
+    "rubric": "R2",
+    "lens": "Anti-substitution audit: scope-creep vs scope-swap",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-028",
+    "rubric": "R2",
+    "lens": "Improvement #1: definition of done from the exact wording",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-029",
+    "rubric": "R2",
+    "lens": "Improvement #1: implementation completeness",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-030",
+    "rubric": "R2",
+    "lens": "Improvement #1: edge cases and failure modes",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-031",
+    "rubric": "R2",
+    "lens": "Improvement #1: before/after evidence",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-032",
+    "rubric": "R2",
+    "lens": "Improvement #1: visible and discoverable to a judge",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-033",
+    "rubric": "R2",
+    "lens": "Improvement #1: documented in PDF and README",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-034",
+    "rubric": "R2",
+    "lens": "Improvement #2: definition of done from the exact wording",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-035",
+    "rubric": "R2",
+    "lens": "Improvement #2: implementation completeness",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-036",
+    "rubric": "R2",
+    "lens": "Improvement #2: edge cases and failure modes",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-037",
+    "rubric": "R2",
+    "lens": "Improvement #2: before/after evidence",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-038",
+    "rubric": "R2",
+    "lens": "Improvement #2: visible and discoverable to a judge",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-039",
+    "rubric": "R2",
+    "lens": "Improvement #2: documented in PDF and README",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-040",
+    "rubric": "R2",
+    "lens": "Improvement #3: definition of done from the exact wording",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-041",
+    "rubric": "R2",
+    "lens": "Improvement #3: implementation completeness",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-042",
+    "rubric": "R2",
+    "lens": "Improvement #3: edge cases and failure modes",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-043",
+    "rubric": "R2",
+    "lens": "Improvement #3: before/after evidence",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-044",
+    "rubric": "R2",
+    "lens": "Improvement #3: visible and discoverable to a judge",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-045",
+    "rubric": "R2",
+    "lens": "Improvement #3: documented in PDF and README",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-046",
+    "rubric": "R3",
+    "lens": "Bad input: empty, whitespace, emoji, numbers, gibberish, one word",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-047",
+    "rubric": "R3",
+    "lens": "Length bounds at the real limits; huge pasted documents",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-048",
+    "rubric": "R3",
+    "lens": "Languages and scripts: Hindi, Hinglish, Devanagari, RTL, curly quotes, zero-width",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-049",
+    "rubric": "R3",
+    "lens": "Repeated attempts: double submit, retry, re-run, re-submit answer link",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-050",
+    "rubric": "R3",
+    "lens": "Refresh mid-flow, back/forward, two tabs, deep links",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-051",
+    "rubric": "R3",
+    "lens": "Empty states on every screen",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-052",
+    "rubric": "R3",
+    "lens": "Loading and error states: clear, honest, recoverable",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-053",
+    "rubric": "R3",
+    "lens": "AI failure: missing key, quota, delay, malformed JSON, time limit",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-054",
+    "rubric": "R3",
+    "lens": "Dependency failure: Firestore, Firebase Auth, Gmail, permissions denied",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-055",
+    "rubric": "R3",
+    "lens": "Network: offline, slow 3G, flaky, cold start",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-056",
+    "rubric": "R3",
+    "lens": "Prompt-injection corpus",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-057",
+    "rubric": "R3",
+    "lens": "XSS corpus and malicious files",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-058",
+    "rubric": "R3",
+    "lens": "Rate limits and bursts; the message a throttled judge sees",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-059",
+    "rubric": "R3",
+    "lens": "Race conditions: polling overlap, rapid re-submission, concurrent tabs",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-060",
+    "rubric": "R3",
+    "lens": "Memory leaks and long sessions",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-061",
+    "rubric": "R3",
+    "lens": "Consistency of AI output across repeated runs",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-062",
+    "rubric": "R3",
+    "lens": "Evaluation harness: flaky cases and remaining failures",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-063",
+    "rubric": "R3",
+    "lens": "Browser matrix: Chrome, Edge, Firefox, Safari; blockers and tracking protection",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-064",
+    "rubric": "R3",
+    "lens": "Data persistence and migration",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-065",
+    "rubric": "R3",
+    "lens": "Deployment reliability: live = repo, env vars, headers, health",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-066",
+    "rubric": "R4",
+    "lens": "5-second first impression",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-067",
+    "rubric": "R4",
+    "lens": "No-walkthrough task test (simulated)",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-068",
+    "rubric": "R4",
+    "lens": "Persona (simulated): freelancer in a hurry on a laptop",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-069",
+    "rubric": "R4",
+    "lens": "Persona (simulated): tailor / print-shop owner on a basic Android phone",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-070",
+    "rubric": "R4",
+    "lens": "Persona (simulated): student, small agency, creator",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-071",
+    "rubric": "R4",
+    "lens": "Guest access: no login wall before value",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-072",
+    "rubric": "R4",
+    "lens": "Real paste sources: WhatsApp, Word, Gmail, PDFs",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-073",
+    "rubric": "R4",
+    "lens": "Mobile 320–430 px: touch targets, no sideways scroll",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-074",
+    "rubric": "R4",
+    "lens": "Tablet to 4K; browser zoom 125 % and 200 %",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-075",
+    "rubric": "R4",
+    "lens": "Keyboard navigation and visible focus",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-076",
+    "rubric": "R4",
+    "lens": "Screen readers: labels, landmarks, live regions",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-077",
+    "rubric": "R4",
+    "lens": "Contrast, colour-blind simulation, light and dark modes",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-078",
+    "rubric": "R4",
+    "lens": "Reduced motion and the calm landing",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-079",
+    "rubric": "R4",
+    "lens": "Microcopy: buttons, errors, empty states, privacy notes",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-080",
+    "rubric": "R4",
+    "lens": "Visual hierarchy and consistency",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-081",
+    "rubric": "R4",
+    "lens": "Landing experience and the move into the workspace",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-082",
+    "rubric": "R4",
+    "lens": "Performance on weak devices: Lighthouse mobile, LCP / INP / CLS",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-083",
+    "rubric": "R4",
+    "lens": "Time to first useful result; network waterfall; bundle size",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-084",
+    "rubric": "R4",
+    "lens": "Privacy understandability",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-085",
+    "rubric": "R4",
+    "lens": "Practical output: sendable WhatsApp reply, usable brief and order slip",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-086",
+    "rubric": "R5",
+    "lens": "README clean-machine run",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-087",
+    "rubric": "R5",
+    "lens": "Environment setup: .env.example, keys, free tier vs paid, troubleshooting",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-088",
+    "rubric": "R5",
+    "lens": "Architecture and implementation summary",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-089",
+    "rubric": "R5",
+    "lens": "Complete feature list",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-090",
+    "rubric": "R5",
+    "lens": "Testing details",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-091",
+    "rubric": "R5",
+    "lens": "PDF vs live site",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-092",
+    "rubric": "R5",
+    "lens": "PDF numbers traceable to docs/evidence/",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-093",
+    "rubric": "R5",
+    "lens": "PDF layout and overclaiming",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-094",
+    "rubric": "R5",
+    "lens": "Links open for judges",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-095",
+    "rubric": "R5",
+    "lens": "Improvements section",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-096",
+    "rubric": "R5",
+    "lens": "Known limitations document",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-097",
+    "rubric": "R5",
+    "lens": "Roadmap credibility",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-098",
+    "rubric": "R5",
+    "lens": "Code-level docs, licence, SECURITY.md, CONTRIBUTING",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-099",
+    "rubric": "R5",
+    "lens": "Commit history, CHANGELOG, release tag readiness",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  },
+  {
+    "id": "S-100",
+    "rubric": "R5",
+    "lens": "Judge-day pack: demo scripts, likely questions, backup plan",
+    "status": "not started",
+    "score": 0,
+    "filed": 0,
+    "verified": 0,
+    "round": 0
+  }
+]
