@@ -1,5 +1,5 @@
 /**
- * Vendor trades (Round 3 addition beyond the plan): deterministic help for orders that local businesses take
+ * Vendor trades (Round 3 · Improvement 3, "Offline Vendor Mode"): deterministic help for orders that local businesses take
  * by WhatsApp, phone or a handwritten slip (printing, tailoring, catering, decoration, carpentry, ...).
  *
  * Everything here is rules over the trade data files (server/src/data/trades/*.json). No AI call, so it runs

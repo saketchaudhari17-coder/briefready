@@ -50,11 +50,13 @@ Full version with diagram: `docs/ARCHITECTURE.md`; report Sections 05 and 06.
 > 1. Client answer link: the client answers open questions on their phone with no account; answers return as
 > pending changes the freelancer approves; links expire, accept one answer and can be turned off (Firestore rules,
 > 18/18 tests). 2. Email import from Gmail: read-only, in the browser, quoted history and signatures removed; also
-> .eml files for everyone. 3. Scope changes across replies: each reply checked against the first request and up
-> to nine earlier replies; conflicts shown with both quotes and left open; every accepted change tagged added,
-> removed, moved or clarified; one-page change summary. Measured on 60 synthetic reply scenarios: conflict recall
-> 86.7% on the locked test split, against 0% for the Round 2 engine and a 66.7% target. Also after Round 2: trade
-> checks for 12 small businesses, wider masking (Aadhaar, PAN, GSTIN, UPI, bank and card numbers, secrets),
+> .eml files for everyone. 3. Offline Vendor Mode: checks for 12 local trades (printing, tailor, caterer, bakery,
+> salon and others): the trade is detected with its trigger words shown and can be changed; questions ordered by what
+> blocks the price or the date, copied in English or Hinglish; notes on local units, risky order terms and busy
+> seasons; an order slip filled only from confirmed points. Works without the AI; 11/11 trade tests. Also delivered
+> and measured: scope changes across replies, with conflicts shown with both quotes and left open, changes tagged
+> added, removed, moved or clarified, and a one-page change summary; conflict recall 86.7% on a locked test split
+> of synthetic reply scenarios, against 0% for the Round 2 engine. Also after Round 2: wider masking (Aadhaar, PAN, GSTIN, UPI, bank and card numbers, secrets),
 > encrypted history, server-side sign-in checks and rate limits, security headers, 10 faults found and fixed in
 > the final review, and a production crash fixed the same day.
 

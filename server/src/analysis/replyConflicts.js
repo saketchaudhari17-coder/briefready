@@ -1,5 +1,5 @@
 /**
- * Round 3 · Improvement 3 (scope changes across replies): deterministic parts.
+ * Round 3 · extra improvement (scope changes across replies): deterministic parts.
  *
  *  - scopeTagFor(change): every reply change gets one tag (added / removed / moved / clarified), computed in code
  *    from its verified type and scope effect. The model never sets it.

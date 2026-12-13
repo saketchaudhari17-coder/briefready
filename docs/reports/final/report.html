@@ -292,7 +292,7 @@ td.num, th.num { text-align: right; white-space: nowrap; }
         <li>Readiness score with an explanation of how it is calculated.</li>
         <li>Terms to agree: risky wording (unlimited revisions, payment after launch, “exposure”) with the quote and a polite reply.</li>
         <li>Dates to confirm: festival and relative dates turned into a suggested date and a question.</li>
-        <li>Trade checks for 12 small-business trades (printing, tailor, caterer, decorator, carpenter, garage, installer, photographer, bakery, gifting, movers, salon), with an order slip.</li>
+        <li>Trade checks for 12 small-business trades (printing, tailoring, catering, bakery, salon and others), with an order slip.</li>
         <li>Quick check without the AI, clearly labelled, nothing Confirmed.</li>
       </ul>
     </div>
@@ -410,31 +410,35 @@ td.num, th.num { text-align: right; white-space: nowrap; }
 <section class="page">
   <div class="kicker">07 · The three improvements named at Round 2</div>
   <h2>What we promised, and what was delivered</h2>
-  <p class="small muted" style="margin-bottom:3mm">The Round 2 wording is quoted from our Round 2 submission. The full word-by-word mapping is in <code>docs/IMPROVEMENTS.md</code>.</p>
+  <p class="small muted" style="margin-bottom:3mm">Improvements 1 and 2 are quoted from our Round 2 submission. Improvement 3 is the one named on our Round 2 form. The full mapping is in <code>docs/IMPROVEMENTS.md</code>.</p>
 
-  <div class="card" style="margin-bottom:3.5mm">
+  <div class="card" style="margin-bottom:2.2mm;padding-top:2.6mm;padding-bottom:2.6mm">
     <span class="tag t-ok">1 · Delivered</span><h4 style="font:500 12pt/1.2 'Newsreader',serif">Client answer link</h4>
     <p class="small"><i>Round 2:</i> “One click creates a private link where the client answers the open questions on their phone, with no account. Each answer returns as a pending change on its question; the freelancer approves it and the brief, checklist and readiness score update.”</p>
     <p class="small"><b>Delivered:</b> the link opens a page where the client answers without signing in. Answers come back as pending changes; once the user approves them, the brief, checklist and readiness score update. A rejected answer gets a follow-up question and a new link. Firestore security rules make each link expire (1 to 30 days), accept one submission, refuse listing, and let the sender turn it off: 18 of 18 rule tests pass.</p>
     <p class="small"><b>One change of wording:</b> Round 2 called the link “private”. It is a bearer link: anyone who has it can read those questions. The product now says this. The “under 3 minutes” success target was not measured with real clients.</p>
   </div>
 
-  <div class="card" style="margin-bottom:3.5mm">
+  <div class="card" style="margin-bottom:2.2mm;padding-top:2.6mm;padding-bottom:2.6mm">
     <span class="tag t-ok">2 · Delivered</span><h4 style="font:500 12pt/1.2 'Newsreader',serif">Email import from Gmail</h4>
     <p class="small"><i>Round 2:</i> “Pick one email thread and import it in two clicks. Quoted history and signatures are removed, details are masked as usual, read-only access is used once and nothing is stored.”</p>
     <p class="small"><b>Delivered:</b> a Gmail button (read-only permission, asked for only when pressed; the token stays in the page and is revoked when the dialog closes) and an .eml file option for everyone. The parser removes quoted history, signatures and forwarding headers, and turns later messages into client replies. The text is masked on the server like pasted text. Nothing is stored on our server. Tested by parsing tests and a cross-site-scripting test for imported email. <b>Limitation:</b> while the Google app is in testing, Gmail import works only for accounts on its test-user list; the .eml option works for everyone.</p>
   </div>
 
-  <div class="card">
-    <span class="tag t-ok">3 · Delivered and measured</span><h4 style="font:500 12pt/1.2 'Newsreader',serif">Scope changes across replies</h4>
-    <p class="small"><i>Round 2:</i> “Check every client reply against everything agreed so far: flag new contradictions, tag each accepted change as added, removed or moved scope, and produce a one-page change summary for the client to approve. Success: measured on a labelled set of reply scenarios in our evaluation suite.”</p>
-    <p class="small"><b>Delivered:</b> each reply is checked against the first request and up to nine earlier replies. A conflict is shown only when both quotes are found in the original messages, and it stays open until the user records which wording holds. Every accepted change gets a tag (added, removed, moved, or clarified), set by code rules, not by the AI. A one-page change summary can be copied or printed with a signature line.</p>
+  <div class="card" style="margin-bottom:2.2mm;padding-top:2.6mm;padding-bottom:2.6mm">
+    <span class="tag t-ok">3 · Delivered</span><h4 style="font:500 12pt/1.2 'Newsreader',serif">Offline Vendor Mode</h4>
+    <p class="small"><i>Round 2:</i> “Offline Vendor Mode: help shops and local vendors understand vague customer requests.”</p>
+    <p class="small"><b>Delivered:</b> checks for 12 local trades (printing, tailor, caterer, decorator, carpenter, garage, installer, photographer, bakery, gifting, movers, salon). The trade is detected from the order, with the trigger words shown, and the user can change it. Questions are ordered by what they block (price, then date, then risk) and copy in English or in Hinglish with A)/B) options. Notes cover local units (gaz, dozen, tola, sizes like 6x4), risky order terms (“rate baad mein”, “free delivery”) and busy seasons. A printable order slip fills only from confirmed points; every other field reads TO BE CONFIRMED. It runs without the AI and never marks anything as confirmed. Tested by 11 trade tests and the Arena's trade-detection squad. <b>Limitations:</b> detection uses word lists, photo slips use the general image upload, and no real vendor has tried it yet.</p>
+  </div>
+
+  <div class="card" style="padding-top:2.6mm;padding-bottom:2.6mm">
+    <span class="tag t-ok">Also delivered and measured</span><h4 style="font:500 12pt/1.2 'Newsreader',serif">Scope changes across replies</h4>
+    <p class="small">Each client reply is checked against all earlier messages. A conflict is shown only with both quotes found, and stays open until the user decides. Changes are tagged added, removed, moved or clarified, with a one-page summary.</p>
     <table style="margin-bottom:0">
-      <tr><th>Measured on 60 synthetic reply scenarios</th><th class="num">Round 2 engine</th><th class="num">Final engine</th><th class="num">Target</th></tr>
-      <tr><td>Conflict recall, validation split</td><td class="num">0 %</td><td class="num">87.5 % (7 of 8)</td><td class="num">66.7 %</td></tr>
+      <tr><th>60 synthetic reply scenarios</th><th class="num">Round 2 engine</th><th class="num">Final engine</th><th class="num">Target</th></tr>
       <tr><td>Conflict recall, locked test split (run once)</td><td class="num">0 of 15</td><td class="num">86.7 % (13 of 15)</td><td class="num">66.7 %</td></tr>
     </table>
-    <p class="small faint" style="margin-top:1.6mm">The target is the first-request contradiction recall from Round 2. The labels were written with AI help and not yet reviewed by a person; the sets are small, so the intervals are wide (locked test 62.1 to 96.3 %).</p>
+    <p class="small faint" style="margin-top:1.6mm">Validation 87.5 % (7 of 8). Labels written with AI help, not reviewed by a person; wide intervals (62.1 to 96.3 %).</p>
   </div>
   <div class="foot"><span>BriefReady · Final product report</span><span>11</span></div>
 </section>
@@ -447,7 +451,7 @@ td.num, th.num { text-align: right; white-space: nowrap; }
     <div>
       <h3 style="margin-top:0">Added beyond the plan</h3>
       <ul class="list small">
-        <li><b>Trade checks</b> for 12 small-business trades: trigger words shown, blocking questions in English and Hinglish, local units, order terms, busy seasons, a printable order slip. Not one of the three improvements; an addition.</li>
+        <li><b>Scope changes across replies:</b> conflicts with earlier messages, scope tags and a change summary (see Section 07).</li>
         <li><b>Dates to confirm</b> from the 2026 and 2027 central government holiday lists.</li>
         <li><b>Request timeline</b> and a build prompt that follows every decision.</li>
         <li><b>Shareable brief links</b> with an optional passcode and expiry.</li>

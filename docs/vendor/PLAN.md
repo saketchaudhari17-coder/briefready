@@ -1,4 +1,8 @@
-# Round 3 plan: Improvement 3 (scope changes across replies) and the vendor-trade addition
+# Round 3 plan: scope changes across replies and the vendor trades
+
+> **Update, 13 December 2026:** the team confirmed that the Round 2 form named Improvement 3 as "Offline Vendor Mode".
+> The vendor trades below are therefore Improvement 3, and the reply work is an extra. This plan was written before
+> that was known, and is kept as it was.
 
 Written 13 December 2026, before implementation. The verbatim Round 2 commitments are in
 [`docs/round2-commitments.md`](../round2-commitments.md).

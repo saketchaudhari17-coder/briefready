@@ -1,0 +1,16 @@
+{
+  "name": "briefready-pitch-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "voice": "node tools/voice.mjs",
+    "studio": "remotion studio src/index.jsx",
+    "render": "remotion render src/index.jsx Pitch out/BriefReady-Pitch.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  }
+}

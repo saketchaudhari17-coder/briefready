@@ -1,8 +1,8 @@
 # Trade checks: how they work and how to add a trade
 
 BriefReady recognises 12 small-business trades in a pasted order. It then lists the decisions that trade needs
-before a price or a date can be given. This is an addition beyond the Round 2 plan, not one of the three named
-improvements (see [../round2-commitments.md](../round2-commitments.md)).
+before a price or a date can be given. This is Improvement 3, "Offline Vendor Mode", as named on the Round 2 form
+(see [../round2-commitments.md](../round2-commitments.md)).
 
 **The 12 trades:** printing, tailor, caterer, decorator, carpenter, garage, installer, photographer, bakery,
 gifting, movers, salon.

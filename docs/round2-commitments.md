@@ -45,8 +45,11 @@ the form answer; the Project PDF wording follows, including its "Done when" test
 - The word "private" in Improvement 1 is Round 2 wording. Since the security work in December 2026, answer links are
   described as bearer links ("anyone with this link can read these questions"), because that is what they are.
   The Round 3 documents say so where Improvement 1 is described.
-- An "Offline Vendor Mode" was not named at Round 2. The vendor-trade work done in Round 3 is presented as an
-  addition beyond the plan, not as one of the three improvements (decision recorded on 13 December 2026).
-- The bar for Improvement 3: first-request contradiction recall on the validation split was **66.7 %**
-  (`server/eval/README.md`, all configurations). Reply-scenario contradiction detection must reach at least that,
+- **Improvement 3 on the Round 2 form.** The team confirmed on 13 December 2026 that the Round 2 submission form named
+  Improvement 3 as "Offline Vendor Mode: help shops and local vendors understand vague customer requests". The two
+  PDFs quoted above name "Scope changes across replies" instead. Round 3 therefore claims **Offline Vendor Mode** as
+  Improvement 3, to match the form, and presents the reply work as an extra improvement that was also delivered and
+  measured. Both are built; see [IMPROVEMENTS.md](IMPROVEMENTS.md).
+- The bar set for the reply work: first-request contradiction recall on the validation split was **66.7 %**
+  (`server/eval/README.md`, all configurations). Reply-scenario contradiction detection had to reach at least that,
   measured by `server/eval` on a labelled reply set.

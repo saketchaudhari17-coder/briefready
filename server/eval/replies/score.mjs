@@ -1,4 +1,4 @@
-// Scoring for reply scenarios (Improvement 3). Pure functions; unit-tested in test/eval-replies.test.js.
+// Scoring for reply scenarios (scope changes across replies). Pure functions; unit-tested in test/eval-replies.test.js.
 //
 // Changes:        predicted changes with an exact quote are matched one-to-one to gold changes when their reply
 //                 spans overlap by >= 50 % of the shorter span (lib/match.js). Predicted changes without a

@@ -1,6 +1,6 @@
 /* BriefReady reply review (companion script; the app bundle has no source in this repo).
  *
- * Round 3 · Improvement 3, "Scope changes across replies". For the client replies checked in Stage 3 it adds:
+ * Round 3 · extra improvement, "Scope changes across replies". For the client replies checked in Stage 3 it adds:
  *  1. Conflicts with earlier messages: every reply contradiction the server verified, with the client's earlier words
  *     and the new words side by side. Nothing is resolved automatically; the user records what was agreed.
  *  2. Change summary: every accepted change, tagged added / removed / moved / clarified, with the client's words,

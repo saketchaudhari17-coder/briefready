@@ -1,4 +1,4 @@
-// Tests for site/reply-review.js (Improvement 3): conflicts with earlier messages, scope tags and the change
+// Tests for site/reply-review.js (scope changes across replies): conflicts with earlier messages, scope tags and the change
 // summary for the client, plus how the build prompt (site/workflow.js) treats open and settled conflicts.
 // Both scripts run in a small stub of the browser.
 import test from 'node:test';

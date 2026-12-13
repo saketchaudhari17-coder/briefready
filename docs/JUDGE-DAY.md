@@ -17,7 +17,9 @@ smoke test passed: docs/evidence/council/logs/*production-smoke-after-deploying*
 2. **Stage 1.** Point at one Confirmed item and its highlighted quote in the original. Point at "modern" and
    "asap" as Unclear, and at the missing deadline and definition of done.
 3. **Stage 2.** The questions, ordered by impact; copy as WhatsApp. Paste a client reply that contradicts an
-   earlier message ("so the 5 pages") to show the conflict, both quotes, left open (Improvement 3).
+   earlier message ("so the 5 pages") to show the conflict, both quotes, left open (the reply check).
+   Then paste a shop order (for example a tailor or caterer order) to show Offline Vendor Mode (Improvement 3):
+   the detected trade, blocking questions in English or Hinglish, and the order slip.
 4. **Stage 4.** The brief with TO BE CONFIRMED fields; edit one field; Export PDF prints the brief only; Share
    makes a read-only link and says who can read it.
 5. **Honesty without the AI.** Mention the quick check: if the AI is down, nothing is marked Confirmed and the

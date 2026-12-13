@@ -1,4 +1,4 @@
-# Evaluation: scope changes across replies (Improvement 3)
+# Evaluation: scope changes across replies (extra improvement; Improvement 3 is Offline Vendor Mode)
 
 **Question:** when a client sends a reply, does BriefReady find the places where the reply contradicts what the
 client said earlier, and does it tag each change correctly? Is this at least as good as first-request

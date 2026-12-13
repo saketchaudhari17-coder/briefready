@@ -8,12 +8,36 @@ the evidence.
 |---|---|---|---|
 | 1 | Client answer link | `site/answer-link.js`, `site/answer/`, [../SECURITY.md](../SECURITY.md) | Firestore rules tests (`tests/firestore`), browser XSS corpus for answer links |
 | 2 | Email import from Gmail | [email-import.md](email-import.md) | `server/test/email-parse.test.js`, browser XSS corpus for .eml import |
-| 3 | Scope changes across replies | this page | reply-scenario evaluation, `server/test/reply-conflicts.test.js`, `server/test/reply-review.test.js`, Engine Arena |
+| 3 | Offline Vendor Mode | [vendor/TRADES.md](vendor/TRADES.md) | `server/test/trades.test.js` (11 tests), Engine Arena squad S4 (trade detection), browser journeys |
+| Extra | Scope changes across replies | this page | reply-scenario evaluation, `server/test/reply-conflicts.test.js`, `server/test/reply-review.test.js`, Engine Arena |
 
 One wording change, for Improvement 1. Round 2 called the answer link "private". Since the security work it is
 described as what it is: a bearer link, where anyone who has the link can read those questions.
 
-## Improvement 3: scope changes across replies
+## Improvement 3: Offline Vendor Mode
+
+Round 2 form wording: "Offline Vendor Mode: help shops and local vendors understand vague customer requests."
+See [round2-commitments.md](round2-commitments.md) for why this differs from the Round 2 PDFs.
+
+What was delivered:
+
+- Checks for 12 local trades: printing, tailor, caterer, decorator, carpenter, garage, installer, photographer,
+  bakery, gifting, movers and salon. Each trade is a data file, so adding one needs no new code.
+- Detection that shows the words it matched ("Found from"). The user can pick another trade or "Not a shop order".
+- Questions ordered by what they block: price first, then date, then risk. Copy in English, or in Hinglish with
+  A)/B) options.
+- Notes on local units (gaz, dozen, tola, sizes like 6x4), risky order terms ("rate baad mein", "free delivery",
+  "unlimited changes") and busy seasons (wedding season and festivals from the holiday file).
+- A printable order slip that fills only from Confirmed points. Every other field reads TO BE CONFIRMED.
+- It runs without the AI, so it also works in the quick check. It never marks anything as Confirmed.
+
+Evidence: 11 of 11 trade tests (`server/test/trades.test.js`), the Engine Arena trade-detection squad (S4) and
+corrupted-trade cases (S8), and the trades browser journey. Limitations: detection uses word lists; photo slips and
+chat screenshots go through the general image upload; no real vendor has tried it yet.
+
+## Also delivered: scope changes across replies
+
+This was named as Improvement 3 in the Round 2 PDFs. It is built and measured, and presented here as an extra.
 
 ### The Round 2 wording, word by word
 
@@ -84,14 +108,4 @@ The Engine Arena attacks the reply checks every round (Squads S6 and S8):
 Round 1 found one real bug. A conflict pointed at the wrong earlier message once older replies had been left out
 (Arena F003). It was fixed and is now a permanent test. Rounds 2 to 5 found nothing new.
 
-## Added beyond the plan: trade checks for small businesses
-
-These were not named at Round 2. They are an addition, not one of the three improvements.
-
-- 12 trades, defined as data.
-- Detection that shows its trigger words, and that the user can change.
-- Questions ordered by what they block, in English and Hinglish.
-- Notes on local units, order terms and busy seasons.
-- A printable order slip where every open field reads TO BE CONFIRMED.
-
-All of it works without the AI and never confirms anything. See [vendor/TRADES.md](vendor/TRADES.md).
+Offline Vendor Mode (Improvement 3) is described above and in [vendor/TRADES.md](vendor/TRADES.md).

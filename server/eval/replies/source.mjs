@@ -1,4 +1,4 @@
-// Reply scenarios for Improvement 3 (scope changes across replies).
+// Reply scenarios for the reply check (scope changes across replies).
 //
 // SYNTHETIC. Written and labelled with AI assistance (Claude) on 13 December 2026, for BriefReady's evaluation.
 // No real client content. Labels are checked by build-replies.js (every quote must be an exact substring), not yet

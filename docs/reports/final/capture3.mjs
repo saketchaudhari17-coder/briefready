@@ -1,4 +1,4 @@
-// Captures the client-reply comparison (Improvement 3) on the live site. Synthetic request and reply, guest.
+// Captures the client-reply comparison (the reply check) on the live site. Synthetic request and reply, guest.
 import { chromium } from '../../../tests/browser/node_modules/playwright-core/index.mjs';
 const dir = new URL('./shots/', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
 const REQ = `Hi, I run a small bakery in Pune (Sweet Crumbs). Need a modern website asap, 3-4 pages: home, menu, about, contact. Customers should be able to order cakes online. Budget around 40k. My nephew will send the photos. Please make it like the Theobroma site. Launch before Diwali if possible.`;
