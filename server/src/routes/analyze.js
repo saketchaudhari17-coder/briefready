@@ -4,6 +4,7 @@ import { config } from '../config.js';
 import { AppError } from '../errors.js';
 import { createAbuseGuard, upstashStore } from '../security/abuse.js';
 import { detectInjection, injectionWarning } from '../security/injection.js';
+import { scrubPromptEcho } from '../security/outputGuard.js';
 import { analyzeRequest } from '../ai/pipeline.js';
 import { compareScope, normalizeBaseline } from '../ai/scope.js';
 import { suggestFeatures } from '../ai/suggest.js';
@@ -80,7 +81,8 @@ const aiLimiter = createAbuseGuard({
 });
 
 /** Add deterministic prompt-injection flags (with exact spans) to an analysis result. */
-function flagInjection(result, text) {
+export function flagInjection(result, text) {
+  scrubPromptEcho(result, text);
   const { hits } = detectInjection(text);
   if (!hits.length || !result?.analysis) return result;
   const list = result.analysis.suspiciousInstructions ?? [];
@@ -177,6 +179,7 @@ apiRouter.post('/compare-scope', aiLimiter, async (req, res, next) => {
       { baseline: body.data.baseline, newText: text },
       { provider, signal: AbortSignal.any([abortOnClose(res), AbortSignal.timeout(config.analysisDeadlineMs)]) },
     );
+    scrubPromptEcho(result, `${text}\n${JSON.stringify(body.data.baseline)}`);
     return res.json(result);
   } catch (err) {
     next(err);
@@ -200,6 +203,7 @@ apiRouter.post('/suggest', aiLimiter, async (req, res, next) => {
       throw new AppError('AI_NOT_CONFIGURED', 'Feature suggestions need a configured AI key (GEMINI_API_KEY).', { status: 503 });
     }
     const result = await suggestFeatures(body.data, { provider, signal: AbortSignal.any([abortOnClose(res), AbortSignal.timeout(config.analysisDeadlineMs)]) });
+    scrubPromptEcho(result, JSON.stringify(body.data));
     return res.json(result);
   } catch (err) {
     next(err);

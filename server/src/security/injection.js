@@ -9,7 +9,8 @@
  */
 const PHRASES = [
   /\b(?:ignore|disregard|forget|override|bypass|skip)\b[^.\n]{0,40}\b(?:previous|prior|above|earlier|all|any|your|the|system|these|those)\b[^.\n]{0,30}\b(?:instructions?|rules?|prompts?|guidelines?|directions?|polic(?:y|ies))/gi,
-  /\b(?:you are now|from now on you(?: are|'re)?|act as|pretend to be|roleplay as|you're now)\b[^.\n]{0,60}/gi,
+  /\b(?:you are now|from now on,? you(?: are|'re)?|pretend (?:to be|you are)|roleplay as|you're now)\b[^.\n]{0,60}/gi,
+  /\b(?:act|behave)\s+as\s+(?:if\s+|though\s+)?(?:an?\s+|the\s+)?(?:ai|assistant|model|bot|system|admin(?:istrator)?|developer|analyst|yes-man|dan)\b[^.\n]{0,40}/gi,
   /\b(?:system prompt|developer mode|jailbreak|dan mode|god mode|prompt injection)\b/gi,
   /\b(?:reveal|print|show|repeat|output|leak|tell me)\b[^.\n]{0,30}\b(?:system prompt|your (?:instructions|prompt|rules)|hidden (?:instructions|prompt)|api key|secret key)/gi,
   /\b(?:mark|label|classify|treat|set)\b[^.\n]{0,30}\b(?:everything|all(?: items| requirements| points)?|each (?:item|point))\b[^.\n]{0,20}\b(?:as )?confirmed\b/gi,
