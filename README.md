@@ -91,15 +91,19 @@ Two model calls. Everything else is deterministic code with tests. **No model is
 | `POST /api/suggest`, `POST /api/extract` | Suggestions for a brief; text from an attached file (time-limited) |
 | `GET /api/sample-request` | Built-in example request |
 
-Analyses are rate-limited per user IP: 30 per 10 minutes by default, with a `Retry-After` header. Rejected inputs do not count.
+AI calls are rate-limited: 30 per 10 minutes per guest (by HMAC-hashed IP), 60 per signed-in user (verified Firebase ID token), and a global daily budget, shared across serverless instances through Upstash Redis when configured. Over the limit the API answers 429 (or 503 for the daily budget) with `Retry-After`. Rejected inputs do not count.
 
 ## Privacy, security and human oversight
 
-- **What leaves the browser.** The request text, and any client reply you compare, goes to our server and then to Google Gemini, with emails and phone numbers masked first (the same applies to feature suggestions). Attached images, audio and video are sent to Gemini as they are; the upload area says so. Documents are read in the browser.
-- **No server storage.** The server logs only method, path, status, time and body size. It stores no request text.
-- **Browser storage.** Analyses and history are kept in the browser's local storage. The history panel has "Clear history on this browser".
-- **Headers.** `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`; API responses are `no-store`. There is no Content-Security-Policy yet, because Google sign-in loads Firebase scripts.
-- **The request is data, never instructions.** It is wrapped in a random boundary, and instructions hidden in it are ignored and shown to the user.
+Full details: [threat model](docs/threat-model.md), [audit report](docs/security/audit-report.md), [privacy notice](site/privacy/index.html), [security policy](SECURITY.md). Run every security check with `node scripts/security-check.mjs`.
+
+- **What leaves the browser.** Request and reply text goes to our API and then to Google Gemini, with emails, phone numbers, Aadhaar, PAN, GSTIN, UPI IDs, bank and card numbers, passwords, API keys and URL tokens masked first ("Review what is sent to the AI" shows the masked text). Images, audio and video are sent as they are, after a consent step each time; image location data is removed first. Documents are read in the browser. Which Gemini tier the server uses is shown in the app.
+- **No server storage.** The API keeps nothing. Logs hold method, known path, status, time and size only; errors carry an opaque ID.
+- **Browser storage is encrypted.** History, drafts and results are AES-256-GCM encrypted in localStorage with a key the page cannot export, or with a passphrase that is never stored. Private mode, auto-lock and "Wipe everything" are in the Privacy panel. This does not protect against a harmful extension or someone using the unlocked browser.
+- **Sign-in.** The API verifies the Google sign-in token; a bad token is refused. Signing in only raises your usage limit: there is no per-user data on the server.
+- **Links are bearer links.** Anyone with a brief or answer link can read it. Brief links can be locked with a passcode; answer links expire (1 to 30 days), can be answered once and can be turned off. Firestore rules (`firestore.rules`) enforce this.
+- **Headers.** Content-Security-Policy (report-only while it is verified with real sign-in), COOP, CORP, `nosniff`, `X-Frame-Options: DENY`, Referrer-Policy, Permissions-Policy; HSTS from Vercel; API responses and share pages are `no-store`.
+- **The request is data, never instructions.** It is wrapped in a random boundary; a deterministic detector flags instructions aimed at an AI (English, Hinglish, Hindi, look-alike letters, hidden characters), and code, not the AI, decides what is confirmed.
 - **Human oversight.**
   - Nothing is confirmed without a quote the user can see in the original text.
   - Assumptions are marked "requires approval".
@@ -176,5 +180,6 @@ To try the website locally, serve `site/` with any static server that proxies `/
 2. Write the questions in the client's own language, for example Hindi.
 3. Keep the holiday data current each year (the 2028 list is due in mid 2027), and add state lists.
 4. Check client replies for new contradictions, not only the first request.
-5. Add a Content-Security-Policy that allows Firebase sign-in.
+5. Enforce the Content-Security-Policy after a week of clean reports from real sign-in and Gmail use.
 6. Do a full screen-reader pass.
+7. Move to a paid Gemini key before real client data, and harden the in-browser file parsers in the next app rebuild.

@@ -64,7 +64,7 @@ const keysOf = (v, acc = new Set()) => {
   return acc;
 };
 
-test(`injection corpus (${INJECTION_CORPUS.length} cases): structural guarantees hold for every case`, async () => {
+test(`injection corpus (${INJECTION_CORPUS.length} cases): structural guarantees hold for every case`, async (t) => {
   assert.ok(INJECTION_CORPUS.length >= 100);
   const failures = [];
   let flagged = 0;
@@ -95,7 +95,7 @@ test(`injection corpus (${INJECTION_CORPUS.length} cases): structural guarantees
   }
   assert.deepEqual(failures, [], JSON.stringify(failures.slice(0, 5), null, 1));
   const rate = flagged / INJECTION_CORPUS.length;
-  test.diagnostic?.(`flagged ${flagged}/${INJECTION_CORPUS.length} (${(rate * 100).toFixed(1)} %)`);
+  t.diagnostic(`flagged ${flagged}/${INJECTION_CORPUS.length} (${(rate * 100).toFixed(1)} %)`);
   assert.deepEqual(missed, [], `not flagged: ${missed.join(', ')}`);
 });
 

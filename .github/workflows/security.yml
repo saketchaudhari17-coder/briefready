@@ -1,0 +1,36 @@
+# Runs the BriefReady security check on every push and pull request. Read-only token; no secrets needed
+# (tests never call the AI provider). Pin actions to commit SHAs if your organisation requires it.
+name: security
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  security-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 } # full history for the secret scan
+      - uses: actions/setup-node@v4
+        with: { node-version: 26, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm ci
+        working-directory: tests/firestore
+      - run: npm ci
+        working-directory: tests/browser
+      - run: node scripts/security-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-report
+          path: |
+            docs/evidence/security-report.md
+            docs/evidence/sbom-server.cdx.json

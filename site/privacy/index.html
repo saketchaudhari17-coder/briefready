@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="What BriefReady collects, where it is kept, what is sent to the AI, and how to delete it." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Privacy · BriefReady</title>
+    <script>(function(){var t;try{t=localStorage.getItem("br-theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;})();</script>
+    <link rel="stylesheet" href="/brief/brief.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="/">BriefReady</a>
+    </header>
+    <main>
+      <p class="eyebrow">Privacy notice · updated 13 December 2026</p>
+      <h1>Your data in BriefReady</h1>
+      <p>BriefReady turns a client's message into a draft brief. It has no database of your requests: most of the
+        work happens in your browser, and the server keeps nothing after it answers. This page says exactly what goes
+        where, and what the protections do not cover.</p>
+
+      <h2>What is collected, and where it is kept</h2>
+      <ul>
+        <li><strong>Requests, results, edits and history</strong> are saved only in this browser, encrypted
+          (AES-256-GCM). Up to 30 requests are kept until you delete them.</li>
+        <li><strong>The BriefReady server</strong> receives the request to analyse it and forgets it when it replies.
+          Its logs hold only the address called, the status, the time taken and the size: never your text, never
+          your IP address in plain form.</li>
+        <li><strong>Google sign-in (optional)</strong>: Firebase Authentication (Google) keeps your account name and
+          email. Signing in only gives you a higher usage limit; nothing of yours is stored on our server.</li>
+        <li><strong>Client answer links</strong>: the questions you choose, and your client's answers, are stored in
+          Google Cloud Firestore until the link expires (1 to 30 days, your choice). Expired links are deleted
+          automatically, usually within a day.</li>
+      </ul>
+
+      <h2>What is sent to the AI</h2>
+      <ul>
+        <li>Requests are analysed by <strong>Google Gemini</strong>. Before the text leaves our server, email
+          addresses, phone numbers, Aadhaar, PAN, GSTIN, UPI IDs, bank account and IFSC codes, card numbers,
+          passwords and API keys are replaced with placeholders such as <code>EMAIL_1</code>. Use "Review what is sent
+          to the AI" under the request box to see exactly what goes.</li>
+        <li>Names, street addresses and numbers in unusual formats are <strong>not</strong> masked. Masking lowers
+          the risk; it is not a guarantee.</li>
+        <li>The app shows which Gemini plan the server uses. On Google's <strong>free plan</strong>, Google may use
+          what is sent to improve its products and human reviewers may read it, and Google asks people not to send
+          sensitive, confidential or personal information. On a <strong>paid plan</strong>, Google does not use it
+          to improve its products and keeps it for a limited time only to detect abuse. Source:
+          Gemini API Additional Terms of Service (effective 23 March 2026), checked 13 December 2026.</li>
+        <li><strong>Images, audio and video</strong> cannot be masked. Each time, the app asks before sending one, and
+          says that the original file is sent. Location and camera details are removed from images first.</li>
+        <li><strong>PDF, Word, PowerPoint and text files</strong> are read in your browser; the files themselves are
+          not uploaded, only the text you then choose to analyse.</li>
+        <li><strong>Voice input</strong> uses your browser's speech recognition. In Chrome and Edge, the audio is sent
+          to Google or Microsoft to be turned into text.</li>
+        <li><strong>Gmail import</strong> asks Google for read-only access, keeps the access token in memory only,
+          and gives it back to Google when you close the import window.</li>
+      </ul>
+
+      <h2>Links you share</h2>
+      <ul>
+        <li><strong>Anyone with a link can read it.</strong> Brief links carry the brief inside the link itself (after
+          the #, which browsers do not send to servers); there is no copy on our side.</li>
+        <li>You can <strong>lock a brief link with a passcode</strong>. It is encrypted in your browser; the passcode
+          never leaves it. Send the passcode separately. A brief link's expiry date is checked by the page only: it
+          cannot be taken back sooner, and someone who saved the link may still read it.</li>
+        <li><strong>Answer links</strong> stop working when they expire or when you turn them off, and can be answered
+          once.</li>
+      </ul>
+
+      <h2>Encryption, private mode, auto-lock and wipe</h2>
+      <ul>
+        <li>By default the encryption key is created in your browser and cannot be exported by the page. This protects
+          saved files, copies of the browser profile and casual inspection.</li>
+        <li>On shared or work computers, turn on <strong>passphrase lock</strong> in the Privacy panel. Then history
+          cannot be read without the passphrase. <strong>There is no recovery</strong>: a forgotten passphrase means the
+          history is lost.</li>
+        <li><strong>Private mode</strong> saves nothing in the browser; history disappears when you close the tab.</li>
+        <li><strong>Auto-lock</strong> hides the page after a period without activity (30 minutes unless you change it).</li>
+        <li><strong>Wipe everything</strong> deletes all BriefReady data in this browser, the key, and your sign-in, and
+          can turn off the answer links you created.</li>
+      </ul>
+
+      <h2>What these protections do not cover</h2>
+      <ul>
+        <li>A harmful browser extension, malware on your device, or someone using your browser while it is unlocked.</li>
+        <li>A client or colleague who forwards a link, or copies what it shows.</li>
+        <li>What Google does with data under its own terms (Gemini, Firebase, Gmail).</li>
+      </ul>
+
+      <h2>Delete your data</h2>
+      <p>Open <strong>Privacy</strong> (bottom right of the app) and choose <strong>Wipe everything</strong>. To remove a
+        single request, use History. To stop an answer link early, use <strong>Turn off link</strong> on its card.
+        To report a security problem, see <a href="https://github.com/saketchaudhari17-coder/briefready/security/policy">our security policy</a>.</p>
+    </main>
+  </body>
+</html>
