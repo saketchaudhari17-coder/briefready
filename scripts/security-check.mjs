@@ -184,7 +184,8 @@ async function checkHeaders(base, required) {
 
 // Report
 const commit = run('git', ['rev-parse', '--short', 'HEAD'], ROOT).out.trim();
-const dirty = run('git', ['status', '--porcelain', '--untracked-files=no'], ROOT).out.trim() ? ' (with uncommitted changes)' : '';
+// Local editor settings (.claude/) are not part of the product.
+const dirty = run('git', ['status', '--porcelain', '--untracked-files=no'], ROOT).out.split('\n').some((l) => l.trim() && !l.includes('.claude/')) ? ' (with uncommitted changes)' : '';
 const failed = results.filter((r) => r.required && !r.ok);
 const md = [
   '# Security check report',
