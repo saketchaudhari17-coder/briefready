@@ -21,6 +21,7 @@
     <script src="/brief-link.js" defer></script>
     <!-- Client answer link: private question link (/answer/#...) syncing answers back into Stage 2 (see answer-link.js) -->
     <link rel="stylesheet" href="/answer-link.css">
+    <script src="/answer-quality.js" defer></script>
     <script src="/answer-link.js" defer></script>
     <!-- Three.js (r187, MIT) for the 3D desk; its add-ons import "three" by name. Must precede every module script. -->
     <script type="importmap">{ "imports": { "three": "/vendor/three/build/three.module.js" } }</script>
@@ -57,8 +58,12 @@
     <script src="/reviewing.js" defer></script>
     <!-- Email import: Gmail (read-only, in the browser) or an .eml file (see email-import.js) -->
     <link rel="stylesheet" href="/email-import.css">
+    <!-- Calendar: deadlines across parallel workstreams (calendar-core.js = rules, calendar.js = UI) -->
+    <link rel="stylesheet" href="/calendar.css">
     <script src="/email-parse.js" defer></script>
     <script src="/email-import.js" defer></script>
+    <script src="/calendar-core.js" defer></script>
+    <script src="/calendar.js" defer></script>
   </head>
   <body>
     <div id="root"></div>
