@@ -62,3 +62,8 @@
   @keyframes br-sec-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 }
 @media print { .br-sec-fab, .br-sec-lock { display: none !important; } }
+@media (max-width: 560px) {
+  .br-sec-fab { min-width: 44px; min-height: 44px; padding: 0; justify-content: center; right: 10px; bottom: 10px; }
+  .br-sec-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .br-sec-fab svg { width: 18px; height: 18px; }
+}

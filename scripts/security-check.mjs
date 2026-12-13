@@ -123,6 +123,7 @@ async function checkHeaders(base, required) {
   const DENY = /\b(?:AGPL|GPL|SSPL|LGPL|CC-BY-NC|BUSL)\b/i;
   const bad = [];
   for (const c of comps) {
+    if (/^(?:server|client|briefready(?:-\w+)?)$/.test(c.name)) continue; // our own workspace packages
     const lic = (c.licenses || []).map((l) => l.license?.id || l.license?.name || l.expression || '').join(' ') || 'UNKNOWN';
     if (DENY.test(lic) || lic === 'UNKNOWN') bad.push(`${c.name}@${c.version} (${lic})`);
   }

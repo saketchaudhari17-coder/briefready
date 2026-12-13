@@ -238,7 +238,7 @@
     path.setAttribute('d', 'M8 10V7a4 4 0 0 1 8 0v3');
     svg.append(rect, path);
     b.append(svg);
-    b.append(d.createTextNode('Privacy'));
+    b.append(el('span', { text: 'Privacy' }));
     d.body.appendChild(b);
   }
 
