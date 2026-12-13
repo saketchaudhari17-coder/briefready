@@ -133,6 +133,9 @@ async function checkHeaders(base, required) {
 // 6. Secret scan: full git history + site files; no source maps
 {
   const PUBLIC_FIREBASE_KEYS = new Set(['AIzaSyBwKLzWI8hHb5mIBf6kCiv763WcnaS0St8', 'AIzaSyCrYc13Ew_hqjdhvuUuLoJELzVZmIsXiug']); // web config, public by design
+  // Synthetic placeholders that the first Engine Arena rounds planted to test masking (sequential alphabet, never
+  // issued keys). Later rounds use the AIzaFAKE/TESTONLY marker below; these two exact values stay in history.
+  const ARENA_PLACEHOLDERS = new Set(['AIzaSyA1234567890abcdefghijklmnopqrstuv', 'sk-test-abcdefghijklmnopqrstuvwxyz123456']);
   const PATTERNS = [
     /AIza[0-9A-Za-z_-]{35}/g, /\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{24,}/g, /\bgh[pousr]_[A-Za-z0-9]{36,}/g, /\bgithub_pat_[A-Za-z0-9_]{40,}/g,
     /-----BEGIN [A-Z ]*PRIVATE KEY-----/g, /\bAKIA[0-9A-Z]{16}\b/g, /\bxox[abprs]-[A-Za-z0-9-]{10,}/g, /"private_key"\s*:\s*"-----BEGIN/g,
@@ -141,7 +144,7 @@ async function checkHeaders(base, required) {
   const hist = run('git', ['log', '--all', '-p', '--no-color', '--no-ext-diff'], ROOT);
   const findings = new Set();
   for (const re of PATTERNS) for (const m of hist.out.matchAll(re)) {
-    if (PUBLIC_FIREBASE_KEYS.has(m[0])) continue;
+    if (PUBLIC_FIREBASE_KEYS.has(m[0]) || ARENA_PLACEHOLDERS.has(m[0])) continue;
     if (/AIzaFAKE|TESTONLY|TestKeyOnly|not-real/.test(hist.out.slice(m.index, m.index + 60))) continue;
     findings.add(`${m[0].slice(0, 8)}… (history)`);
   }
@@ -162,7 +165,7 @@ async function checkHeaders(base, required) {
     for (const re of PATTERNS) for (const m of text.matchAll(re)) if (!PUBLIC_FIREBASE_KEYS.has(m[0]) && !/TESTONLY|FAKE/.test(m[0])) findings.add(`${m[0].slice(0, 8)}… in ${relative(ROOT, f)}`);
   }
   const commits = run('git', ['rev-list', '--all', '--count'], ROOT).out.trim();
-  record('6a. Secret scan (full git history + deployed site files)', findings.size === 0, findings.size ? [...findings].join('; ') : `0 findings in ${commits} commits and ${siteFiles.length} site files${geminiKey ? '; Gemini key absent' : ''} (2 public Firebase web keys allow-listed)`);
+  record('6a. Secret scan (full git history + deployed site files)', findings.size === 0, findings.size ? [...findings].join('; ') : `0 findings in ${commits} commits and ${siteFiles.length} site files${geminiKey ? '; Gemini key absent' : ''} (2 public Firebase web keys and 2 synthetic Arena placeholders allow-listed)`);
   record('6b. No source maps published', maps === 0, `${maps} source maps / sourceMappingURL comments in site/`);
   const envTracked = run('git', ['ls-files'], ROOT).out.split('\n').filter((f) => /(^|\/)\.env($|\.)/.test(f) && !f.endsWith('.example'));
   record('6c. No .env files tracked', envTracked.length === 0, envTracked.join(', ') || 'none');

@@ -42,7 +42,8 @@ const FAKE_PII = {
   aadhaar: ['2345 6789 0124'],
   upi: ['ravi@okhdfcbank', 'shop@ybl'],
   card: ['4111 1111 1111 1111'],
-  key: ['AIzaSyA1234567890abcdefghijklmnopqrstuv', 'sk-test-abcdefghijklmnopqrstuvwxyz123456'],
+  // Fake keys carry the repository's TESTONLY marker so the secret scan can tell them from real ones.
+  key: ['AIzaFAKE0TESTONLY0000000000000000000000', 'sk-test-TESTONLY000000000000000000000000'],
 };
 const TRADE_ORDERS = {
   printing: ['flex banner {n}x{m} feet chahiye shop opening ke liye', '{n} visiting cards matte lamination', 'wedding cards {n} piece Hindi English'],

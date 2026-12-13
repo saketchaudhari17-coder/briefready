@@ -5,42 +5,42 @@
   "aggregate": {
     "n": 18,
     "changes": {
-      "tp": 25,
-      "fp": 1,
-      "fn": 2,
-      "precision": 0.9615384615384616,
-      "recall": 0.9259259259259259,
-      "f1": 0.9433962264150944,
+      "tp": 26,
+      "fp": 3,
+      "fn": 1,
+      "precision": 0.896551724137931,
+      "recall": 0.9629629629629629,
+      "f1": 0.9285714285714286,
       "recallCI": [
-        0.7663002270926937,
-        0.9794457783026165
+        0.8171614606584348,
+        0.9934320234669025
       ]
     },
-    "typeAccuracy": 0.84,
-    "tagAccuracy": 0.84,
-    "unsupportedChanges": 1,
-    "predictedChanges": 27,
+    "typeAccuracy": 0.8076923076923077,
+    "tagAccuracy": 0.8076923076923077,
+    "unsupportedChanges": 2,
+    "predictedChanges": 31,
     "conflicts": {
       "tp": 7,
-      "fp": 4,
+      "fp": 3,
       "fn": 1,
-      "precision": 0.6363636363636364,
+      "precision": 0.7,
       "recall": 0.875,
-      "f1": 0.7368421052631579,
+      "f1": 0.7777777777777777,
       "recallCI": [
         0.5291051942301386,
         0.9775830911367038
       ],
       "precisionCI": [
-        0.35379677689163724,
-        0.8483377638586862
+        0.39677321997956516,
+        0.892210712513788
       ],
       "nowOnly": 0
     },
-    "falseConflictScenarios": 3,
+    "falseConflictScenarios": 2,
     "noConflictScenarios": 11
   },
-  "medianMs": 1778,
+  "medianMs": 2210,
   "errors": [],
   "scores": [
     {
@@ -54,28 +54,22 @@
         "tp": 2,
         "fp": 0,
         "fn": 0,
-        "typeOk": 2,
+        "typeOk": 1,
         "tagOk": 2,
         "unsupported": 0,
         "predicted": 2
       },
       "conflicts": {
         "tp": 0,
-        "fp": 1,
+        "fp": 0,
         "fn": 0,
         "nowOnly": 0,
         "gold": 0,
-        "predicted": 1
+        "predicted": 0
       },
-      "falseConflict": true,
+      "falseConflict": false,
       "missedConflicts": [],
-      "extraConflicts": [
-        {
-          "earlier": "15 slides",
-          "now": "13 slides",
-          "by": "Added by BriefReady’s number check."
-        }
-      ],
+      "extraConflicts": [],
       "missedChanges": []
     },
     {
@@ -91,26 +85,20 @@
         "fn": 0,
         "typeOk": 0,
         "tagOk": 0,
-        "unsupported": 0,
-        "predicted": 1
+        "unsupported": 1,
+        "predicted": 2
       },
       "conflicts": {
         "tp": 0,
-        "fp": 1,
+        "fp": 0,
         "fn": 0,
         "nowOnly": 0,
         "gold": 0,
-        "predicted": 1
+        "predicted": 0
       },
-      "falseConflict": true,
+      "falseConflict": false,
       "missedConflicts": [],
-      "extraConflicts": [
-        {
-          "earlier": "Budget ₹35,000 including everything",
-          "now": "we will pay ₹35,000 for the logo and signboard and the packaging is included in that",
-          "by": "model"
-        }
-      ],
+      "extraConflicts": [],
       "missedChanges": []
     },
     {
@@ -238,7 +226,7 @@
         "tp": 2,
         "fp": 0,
         "fn": 0,
-        "typeOk": 1,
+        "typeOk": 2,
         "tagOk": 2,
         "unsupported": 0,
         "predicted": 2
@@ -265,12 +253,12 @@
       ],
       "changes": {
         "tp": 1,
-        "fp": 0,
+        "fp": 1,
         "fn": 0,
         "typeOk": 1,
-        "tagOk": 1,
+        "tagOk": 0,
         "unsupported": 0,
-        "predicted": 1
+        "predicted": 2
       },
       "conflicts": {
         "tp": 1,
@@ -356,28 +344,32 @@
         "explicit_change"
       ],
       "changes": {
-        "tp": 1,
+        "tp": 2,
         "fp": 0,
-        "fn": 1,
-        "typeOk": 1,
-        "tagOk": 1,
+        "fn": 0,
+        "typeOk": 2,
+        "tagOk": 2,
         "unsupported": 0,
-        "predicted": 1
+        "predicted": 2
       },
       "conflicts": {
         "tp": 0,
-        "fp": 0,
+        "fp": 1,
         "fn": 0,
         "nowOnly": 0,
         "gold": 0,
-        "predicted": 0
+        "predicted": 1
       },
-      "falseConflict": false,
+      "falseConflict": true,
       "missedConflicts": [],
-      "extraConflicts": [],
-      "missedChanges": [
-        "Date same"
-      ]
+      "extraConflicts": [
+        {
+          "earlier": "packing included",
+          "now": "We will do the packing ourselves",
+          "by": "model"
+        }
+      ],
+      "missedChanges": []
     },
     {
       "id": "svc-04",
@@ -457,7 +449,7 @@
         "tp": 2,
         "fp": 0,
         "fn": 0,
-        "typeOk": 2,
+        "typeOk": 1,
         "tagOk": 2,
         "unsupported": 0,
         "predicted": 2
@@ -484,12 +476,12 @@
       ],
       "changes": {
         "tp": 1,
-        "fp": 0,
+        "fp": 1,
         "fn": 0,
         "typeOk": 1,
         "tagOk": 1,
         "unsupported": 0,
-        "predicted": 1
+        "predicted": 2
       },
       "conflicts": {
         "tp": 0,
