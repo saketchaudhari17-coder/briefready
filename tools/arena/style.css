@@ -1,0 +1,12 @@
+body { margin: 0; padding: 24px; background: #fdfaf4; color: #191612; font: 15px/1.5 system-ui, sans-serif; }
+h1 { font: 500 26px/1.2 Georgia, serif; margin: 0 0 4px; }
+.note { color: #52493d; max-width: 75ch; }
+.card { margin: 16px 0; padding: 16px 18px; border: 1px solid #d4c8b4; border-radius: 6px; background: #fff; overflow-x: auto; }
+.card h2 { margin: 0 0 8px; font: 600 16px/1.3 system-ui, sans-serif; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #ece4d6; }
+.fail { padding: 8px 0; border-top: 1px solid #ece4d6; }
+.fid { font: 600 13px/1.4 ui-monospace, monospace; margin: 0; }
+.fail.is-fixed .fid { color: #1f702b; } .fail.is-open .fid, .fail.is-regressed .fid { color: #a3420f; } .fail.is-invalid .fid { color: #6b6153; }
+pre { white-space: pre-wrap; word-break: break-word; background: #f6f1e7; padding: 6px 8px; font-size: 12.5px; margin: 4px 0 0; }
+@media (prefers-color-scheme: dark) { body { background: #17130f; color: #f3eadb; } .card { background: #211c17; border-color: #3a3128; } th, td, .fail { border-color: #3a3128; } pre { background: #2a231c; } .note { color: #b9ad9a; } }

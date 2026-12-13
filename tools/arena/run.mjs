@@ -22,7 +22,15 @@ fs.mkdirSync(dir, { recursive: true });
 const file = (p) => new URL(p, dir);
 const readJson = (p, d) => { try { return JSON.parse(fs.readFileSync(file(p), 'utf8')); } catch { return d; } };
 const writeJson = (p, v) => fs.writeFileSync(file(p), `${JSON.stringify(v, null, 2)}\n`);
-const head = (() => { try { return execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim(); } catch { return 'unknown'; } })();
+// The commit the round ran on, with "-dirty" when tracked files differ from it (local editor settings in .claude/
+// and the Arena's own evidence files do not count), so a round run before its fixes were committed says so.
+const head = (() => {
+  try {
+    const sha = execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
+    const dirty = execSync('git status --porcelain --untracked-files=no -- . ":(exclude).claude" ":(exclude)docs/evidence/arena"', { encoding: 'utf8' }).trim();
+    return dirty ? `${sha}-dirty` : sha;
+  } catch { return 'unknown'; }
+})();
 
 const state = readJson('state.json', { round: 0, cleanRounds: 0, fighters: {}, points: {}, retired: [] });
 const regressions = readJson('regressions.json', []);
