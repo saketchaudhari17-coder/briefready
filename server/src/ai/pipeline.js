@@ -16,7 +16,7 @@ import { buildBrief, buildChecklist } from '../analysis/brief.js';
 import { validateAssumptions, validateQuestions } from '../analysis/questions.js';
 import { assessReadiness } from '../analysis/readiness.js';
 import { LENS_IDS, describeLens, detectDomainByKeywords, lensPromptBlock } from './lenses.js';
-import { findPii, maskText, unmaskDeep } from './pii.js';
+import { describeMasked, findPii, maskText, unmaskDeep } from './pii.js';
 import { applyHonesty } from '../analysis/honesty.js';
 import { findRiskFlags } from '../analysis/riskFlags.js';
 import { findDateHints } from '../analysis/dates.js';
@@ -77,7 +77,7 @@ CLIENT WORDING (questions are sent to the client as written):
 - One question per decision; keep each question short (one sentence where possible).`;
 
 async function runPipeline(originalText, { provider, mode, signal, fewShotExamples, engine, domain }) {
-  // Emails and phone numbers never reach the AI provider: masked here, restored before verification.
+  // Personal data and secrets never reach the AI provider: masked here, restored before verification.
   const pii = findPii(originalText);
   const aiText = maskText(originalText, pii);
   const opts = { ...ENGINE_DEFAULTS, ...engine };
@@ -203,7 +203,7 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
     },
   };
 
-  if (pii.length) result.validation.warnings.push(`${pii.length} email address(es) or phone number(s) were masked before the AI call.`);
+  if (pii.length) result.validation.warnings.push(describeMasked(pii));
   applyHonesty(result);
 
   // Stage 6

@@ -4,7 +4,7 @@ import { SCOPE_SYSTEM, buildScopePrompt } from './prompts.js';
 import { generateStructured } from './structured.js';
 import { createEvidenceIndex, locateQuote } from '../validate/evidence.js';
 import { computeImpact, compareImpact } from '../analysis/impact.js';
-import { findPiiIn, maskText, maskDeep, unmaskDeep } from './pii.js';
+import { describeMasked, findPiiIn, maskText, maskDeep, unmaskDeep } from './pii.js';
 
 const clean = (s) => String(s ?? '').trim();
 const UNRESOLVED = new Set(['unclear', 'missing', 'needs_review']);
@@ -37,7 +37,7 @@ export async function compareScope({ baseline, newText }, { provider, signal } =
   const base = normalizeBaseline(baseline);
   const byId = new Map(base.map((r) => [r.id, r]));
 
-  // Emails and phone numbers never reach the AI provider: masked here, restored before verification
+  // Personal data and secrets never reach the AI provider: masked here, restored before verification
   // (the same rule as the main analysis, ai/pipeline.js).
   const pii = findPiiIn(newText, base.map((r) => [r.title, r.detail]));
   const out = await generateStructured(provider, {
@@ -51,7 +51,7 @@ export async function compareScope({ baseline, newText }, { provider, signal } =
 
   const index = createEvidenceIndex(newText);
   const warnings = [];
-  if (pii.length) warnings.push(`${pii.length} email address(es) or phone number(s) were masked before the AI call.`);
+  if (pii.length) warnings.push(describeMasked(pii));
   const changes = [];
 
   for (const raw of out.data.changes.slice(0, 60)) {
