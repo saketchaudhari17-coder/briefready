@@ -1,0 +1,190 @@
+{
+  "id": "tailor",
+  "name": "Tailor and boutique",
+  "aliases": [
+    "tailor",
+    "boutique",
+    "stitching",
+    "stitched",
+    "silai",
+    "silaai",
+    "darzi",
+    "alteration",
+    "blouse",
+    "kurta",
+    "kurti",
+    "lehenga",
+    "sherwani",
+    "salwar",
+    "सिलाई",
+    "दर्जी",
+    "ब्लाउज",
+    "kapda",
+    "curtain",
+    "curtains",
+    "parda",
+    "parde"
+  ],
+  "units_and_terms": [
+    "inch",
+    "gaz",
+    "meter",
+    "mtr",
+    "boat neck",
+    "princess cut",
+    "lining",
+    "fall",
+    "pico",
+    "trial",
+    "fitting",
+    "measurement"
+  ],
+  "must_ask": [
+    {
+      "id": "fabric",
+      "label": "Who supplies the fabric",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\bfabric\\b|\\bkapda\\b|\\bcloth\\b|\\bsilk\\b|\\bcotton\\b|\\bgeorgette\\b|कपड़ा",
+      "question": {
+        "en": "Will you give the fabric, or should I arrange it?",
+        "hinglish": "Kapda aap denge ya main laun?",
+        "options": [
+          "I will give it",
+          "Please arrange (budget?)"
+        ]
+      }
+    },
+    {
+      "id": "measurements",
+      "label": "Measurements",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\bmeasure(?:ment)?s?\\b|\\bnaap\\b|\\bsize\\b|\\b\\d+\\s*(?:inch|in)\\b|\\bsample (?:piece|blouse)\\b|\\b\\d+ years\\b",
+      "question": {
+        "en": "Can you come for measurements, or send a well-fitting sample?",
+        "hinglish": "Naap dene aayenge ya fitting ka sample bhejenge?",
+        "options": [
+          "Will come",
+          "Will send a sample"
+        ]
+      }
+    },
+    {
+      "id": "style",
+      "label": "Style and neck design",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\bneck\\b|\\bsleeve|\\bdesign\\b|\\bstyle\\b|\\bcut\\b",
+      "question": {
+        "en": "Which style or neck design? A photo helps.",
+        "hinglish": "Kaunsa design ya neck chahiye? Photo bhej dijiye.",
+        "options": [
+          "Send a photo",
+          "Simple / regular"
+        ]
+      }
+    },
+    {
+      "id": "trial",
+      "label": "Trial fitting",
+      "weight": 1,
+      "blocks": "date",
+      "detect": "\\btrial\\b|\\bfitting\\b",
+      "question": {
+        "en": "Do you want a trial fitting before final stitching?",
+        "hinglish": "Final silai se pehle trial chahiye?",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    },
+    {
+      "id": "date",
+      "label": "Ready-by date",
+      "weight": 3,
+      "blocks": "date",
+      "detect": "\\b(?:by|till|tak|before|pehle|within)\\b|\\b\\d+\\s*(?:din|days?)\\b|\\b\\d+\\s*weeks?\\b|\\btareekh\\b",
+      "question": {
+        "en": "By which date do you need it ready?",
+        "hinglish": "Kis tareekh tak chahiye?",
+        "options": [
+          "Date (tell me)"
+        ]
+      }
+    }
+  ],
+  "risky_terms": [
+    {
+      "id": "tailor_rush",
+      "pattern": "kal tak|aaj hi|turant|same day|[1-3] din mein",
+      "label": "Rush stitching",
+      "why": "Rush stitching leaves no time for a trial and usually costs extra.",
+      "reply": "I can do it by [date]. For an earlier date there is a rush charge of [amount], and no trial fitting."
+    },
+    {
+      "id": "tailor_buys_fabric",
+      "pattern": "aap hi le aana|aap le aao|you buy the fabric|arrange the fabric",
+      "label": "Tailor buys the fabric",
+      "why": "Fabric bought on the customer’s behalf needs a budget and an advance first.",
+      "reply": "Sure. Please share the fabric budget; I will take it as an advance and send photos before buying."
+    }
+  ],
+  "season_pressure": [
+    {
+      "name": "Wedding season",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        4,
+        5
+      ],
+      "note": "Most bookings cluster in these months; confirm the date early and expect rush pricing."
+    },
+    {
+      "name": "Diwali",
+      "festivals": [
+        "diwali"
+      ],
+      "daysBefore": 21,
+      "note": "Orders pile up in the three weeks before Diwali (Dhanteras falls two days before it)."
+    },
+    {
+      "name": "Eid",
+      "festivals": [
+        "eid_ul_fitr",
+        "eid_ul_zuha"
+      ],
+      "daysBefore": 14,
+      "note": "Stitching orders peak before Eid; the date can move by a day with the moon."
+    }
+  ],
+  "example_vague_requests": [
+    "Blouse achhe se silna hai, shaadi hai.",
+    "Need a kurta stitched nicely, urgent."
+  ],
+  "deliverable_checklist": [
+    "Fabric source agreed",
+    "Measurements taken or sample received",
+    "Style confirmed with a photo",
+    "Trial date (if any)",
+    "Ready-by date"
+  ],
+  "will_not_do": [
+    "Fix a fit that changed after delivery without a re-measure",
+    "Buy fabric without an advance"
+  ],
+  "order_slip": [
+    "Item",
+    "Fabric (who supplies)",
+    "Measurements",
+    "Style / neck",
+    "Trial date",
+    "Ready-by date",
+    "Price",
+    "Advance paid"
+  ]
+}

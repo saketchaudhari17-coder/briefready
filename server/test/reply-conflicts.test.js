@@ -18,7 +18,8 @@ const FIRST = 'We need a simple website with 3 pages: home, menu, contact. Budge
 
 test('scope tags are computed from type and scope effect, never taken from the model', () => {
   assert.equal(scopeTagFor({ type: 'new', scopeEffect: 'expands' }), 'added');
-  assert.equal(scopeTagFor({ type: 'new', scopeEffect: 'neutral' }), 'added');
+  assert.equal(scopeTagFor({ type: 'new', scopeEffect: 'neutral' }), 'clarified', 'a start date or a name adds no work');
+  assert.equal(scopeTagFor({ type: 'new', scopeEffect: 'unclear' }), 'added');
   assert.equal(scopeTagFor({ type: 'removed', scopeEffect: 'reduces' }), 'removed');
   assert.equal(scopeTagFor({ type: 'modified', scopeEffect: 'expands' }), 'added');
   assert.equal(scopeTagFor({ type: 'modified', scopeEffect: 'reduces' }), 'removed');
@@ -54,6 +55,12 @@ test('number check: an explicit change, a range or the same number is not a cont
   assert.equal(numericReplyConflicts(prior, 'Maybe 4-5 pages in total.').length, 0);
   assert.equal(numericReplyConflicts(prior, 'Yes, the 3 pages are fine.').length, 0);
   assert.equal(numericReplyConflicts(joinPrior([]), 'We need 5 pages.').length, 0, 'nothing earlier to conflict with');
+});
+
+test('number check: the same counted word on both sides, but not units or money', () => {
+  assert.equal(numericReplyConflicts(joinPrior(['Product shoot for 20 kurtas.']), 'We have 35 kurtas ready.').length, 1);
+  assert.equal(numericReplyConflicts(joinPrior(['Product shoot for 20 kurtas.']), 'We have 35 sarees ready.').length, 0, 'a different thing');
+  assert.equal(numericReplyConflicts(joinPrior(['Shoot takes 3 hours.']), 'It takes 5 hours.').length, 0, 'hours are not a deliverable count');
 });
 
 test('number check: Hinglish units and days only around a deadline', () => {

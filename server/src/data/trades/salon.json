@@ -1,0 +1,163 @@
+{
+  "id": "salon",
+  "name": "Salon, beauty and bridal makeup",
+  "aliases": [
+    "salon",
+    "parlour",
+    "parlor",
+    "makeup",
+    "bridal makeup",
+    "mehendi artist",
+    "hairstyle",
+    "facial",
+    "beautician",
+    "nail art",
+    "saree draping",
+    "पार्लर",
+    "मेकअप"
+  ],
+  "units_and_terms": [
+    "bridal",
+    "party makeup",
+    "hd",
+    "airbrush",
+    "trial",
+    "hairstyle",
+    "draping",
+    "people"
+  ],
+  "must_ask": [
+    {
+      "id": "people",
+      "label": "How many people",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\b\\d+\\s*(?:people|log|persons?|ladies|girls|bridesmaids)\\b|\\bonly (?:the )?bride\\b",
+      "question": {
+        "en": "How many people need makeup?",
+        "hinglish": "Kitne logon ka makeup?",
+        "options": [
+          "Only the bride",
+          "Bride + family (how many?)"
+        ]
+      }
+    },
+    {
+      "id": "type",
+      "label": "Type of makeup",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\bhd\\b|\\bairbrush\\b|\\bbridal\\b|\\bparty\\b|\\bnatural\\b|\\bnude\\b",
+      "question": {
+        "en": "Which type: party, HD or airbrush?",
+        "hinglish": "Kaunsa makeup: party, HD ya airbrush?",
+        "options": [
+          "Party",
+          "HD",
+          "Airbrush"
+        ]
+      }
+    },
+    {
+      "id": "venue",
+      "label": "At the salon or at the venue",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\bvenue\\b|\\bat home\\b|\\bghar\\b|\\bhotel\\b|\\bat (?:the )?salon\\b|\\bparlou?r (?:mein|pe)\\b",
+      "question": {
+        "en": "At the salon, or should we come to the venue?",
+        "hinglish": "Parlour mein ya venue pe aayein?",
+        "options": [
+          "At the salon",
+          "At the venue"
+        ]
+      }
+    },
+    {
+      "id": "time",
+      "label": "Ready-by time",
+      "weight": 3,
+      "blocks": "date",
+      "detect": "\\b\\d+\\s*(?:baje|am|pm)\\b|\\bmorning\\b|\\bsubah\\b|\\bready by\\b",
+      "question": {
+        "en": "By what time must everyone be ready?",
+        "hinglish": "Kitne baje tak ready hona hai?",
+        "options": [
+          "Time (tell me)"
+        ]
+      }
+    },
+    {
+      "id": "trial",
+      "label": "Trial session",
+      "weight": 1,
+      "blocks": "risk",
+      "detect": "\\btrial\\b",
+      "question": {
+        "en": "Do you want a trial before the day?",
+        "hinglish": "Pehle trial chahiye?",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    }
+  ],
+  "risky_terms": [
+    {
+      "id": "early_start",
+      "pattern": "(?:[3-5]|teen|chaar|paanch) baje (?:subah|morning)|[3-5] ?am",
+      "label": "Very early start",
+      "why": "Very early slots are usually charged extra and need travel planned the night before.",
+      "reply": "For a start before 6 am there is an early-morning charge of [amount]."
+    }
+  ],
+  "season_pressure": [
+    {
+      "name": "Wedding season",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        4,
+        5
+      ],
+      "note": "Most bookings cluster in these months; confirm the date early and expect rush pricing."
+    },
+    {
+      "name": "Karva Chauth",
+      "festivals": [
+        "karva_chauth"
+      ],
+      "daysBefore": 7,
+      "note": "Mehendi and makeup slots fill up the week before Karva Chauth."
+    }
+  ],
+  "example_vague_requests": [
+    "Shaadi ke liye makeup chahiye, achha sa natural look.",
+    "Need a beautician at home for a function."
+  ],
+  "deliverable_checklist": [
+    "Number of people",
+    "Makeup type",
+    "Salon or venue",
+    "Ready-by time",
+    "Trial"
+  ],
+  "will_not_do": [
+    "Add people on the day at the same rate",
+    "Wait beyond the agreed time without a charge"
+  ],
+  "order_slip": [
+    "Event",
+    "Date",
+    "People",
+    "Makeup type",
+    "Salon / venue",
+    "Ready-by time",
+    "Trial",
+    "Price",
+    "Advance paid"
+  ]
+}

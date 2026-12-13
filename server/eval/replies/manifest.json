@@ -1,0 +1,95 @@
+{
+  "builtAt": "2026-12-13T07:03:34.367Z",
+  "origin": "Synthetic. Scenarios and labels written with AI assistance (Claude) on 13 December 2026; machine-checked (exact quotes). Not yet reviewed by a person.",
+  "total": 60,
+  "rule": "Stratified by category; within a category ordered by SHA-256(id): 4 train, 3 validation, rest test.",
+  "humanReview": {
+    "test": "pending"
+  },
+  "splits": {
+    "train": {
+      "count": 24,
+      "conflicts": 11,
+      "changes": 40,
+      "ids": [
+        "brd-02",
+        "brd-10",
+        "brd-04",
+        "brd-01",
+        "cre-02",
+        "cre-03",
+        "cre-07",
+        "cre-05",
+        "evt-05",
+        "evt-08",
+        "evt-09",
+        "evt-02",
+        "svc-09",
+        "svc-08",
+        "svc-03",
+        "svc-07",
+        "trd-07",
+        "trd-10",
+        "trd-01",
+        "trd-08",
+        "web-02",
+        "web-01",
+        "web-04",
+        "web-06"
+      ],
+      "sha256": "0d9cc32b6121051b951f3379e6836325f288a035e45772665711decd48ae0ee1"
+    },
+    "validation": {
+      "count": 18,
+      "conflicts": 8,
+      "changes": 27,
+      "ids": [
+        "brd-06",
+        "brd-09",
+        "brd-08",
+        "cre-09",
+        "cre-01",
+        "cre-04",
+        "evt-01",
+        "evt-04",
+        "evt-10",
+        "svc-10",
+        "svc-05",
+        "svc-04",
+        "trd-04",
+        "trd-03",
+        "trd-09",
+        "web-07",
+        "web-08",
+        "web-05"
+      ],
+      "sha256": "28e6d18697aaee3eb884c6a83fe074970b3f877adc956ed2e24d01e2b8a97cca"
+    },
+    "test": {
+      "count": 18,
+      "conflicts": 15,
+      "changes": 30,
+      "ids": [
+        "brd-07",
+        "brd-05",
+        "brd-03",
+        "cre-10",
+        "cre-08",
+        "cre-06",
+        "evt-03",
+        "evt-06",
+        "evt-07",
+        "svc-01",
+        "svc-02",
+        "svc-06",
+        "trd-02",
+        "trd-05",
+        "trd-06",
+        "web-09",
+        "web-10",
+        "web-03"
+      ],
+      "sha256": "6e11e940fa36216e4f3571012f7e018cb5442c9305cd533526ed08687403196e"
+    }
+  }
+}

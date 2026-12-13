@@ -1,0 +1,173 @@
+{
+  "id": "carpenter",
+  "name": "Carpenter and interior work",
+  "aliases": [
+    "carpenter",
+    "wardrobe",
+    "almirah",
+    "modular kitchen",
+    "furniture",
+    "cupboard",
+    "shelf",
+    "shelves",
+    "interior",
+    "false ceiling",
+    "tv unit",
+    "mistri",
+    "badhai",
+    "बढ़ई",
+    "अलमारी",
+    "फर्नीचर",
+    "modular",
+    "kitchen modular"
+  ],
+  "units_and_terms": [
+    "ft",
+    "feet",
+    "inch",
+    "sq ft",
+    "mm",
+    "plywood",
+    "ply",
+    "laminate",
+    "veneer",
+    "mdf",
+    "hinged",
+    "sliding",
+    "granite",
+    "quartz"
+  ],
+  "must_ask": [
+    {
+      "id": "dimensions",
+      "label": "Measurements",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\d+\\s*(?:x|×|by)\\s*\\d+|\\b\\d+\\s*(?:ft|feet|foot|inch|mm)\\b",
+      "question": {
+        "en": "What are the exact measurements? I can come and measure.",
+        "hinglish": "Exact naap kya hai? Main aake naap sakta hoon.",
+        "options": [
+          "Please come and measure",
+          "Sending measurements"
+        ]
+      }
+    },
+    {
+      "id": "material",
+      "label": "Material grade",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\bply(?:wood)?\\b|\\bmdf\\b|\\bboard\\b|\\bteak\\b|\\bsheesham\\b|\\bmarine\\b",
+      "question": {
+        "en": "Which material: plywood (which grade), MDF or solid wood?",
+        "hinglish": "Kaunsa material: ply (kaunsa grade), MDF ya lakdi?",
+        "options": [
+          "Plywood",
+          "MDF",
+          "Solid wood"
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "label": "Finish",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\blaminate\\b|\\bveneer\\b|\\bpaint\\b|\\bpu\\b|\\bpolish\\b|\\bacrylic\\b|\\bgranite\\b|\\bquartz\\b",
+      "question": {
+        "en": "Which finish: laminate, veneer or paint?",
+        "hinglish": "Finish kaunsa: laminate, veneer ya paint?",
+        "options": [
+          "Laminate",
+          "Veneer",
+          "Paint"
+        ]
+      }
+    },
+    {
+      "id": "hardware",
+      "label": "Hardware",
+      "weight": 1,
+      "blocks": "price",
+      "detect": "\\bhinges?\\b|\\bhinged\\b|\\bsliding\\b|\\bchannels?\\b|\\bhandles?\\b|\\bsoft close\\b",
+      "question": {
+        "en": "Any preference for hinges and channels (brand, soft close)?",
+        "hinglish": "Hinges aur channel ka brand?",
+        "options": [
+          "Standard",
+          "Soft close (brand?)"
+        ]
+      }
+    },
+    {
+      "id": "timeline",
+      "label": "Start and finish date",
+      "weight": 2,
+      "blocks": "date",
+      "detect": "\\bbefore\\b|\\bpehle\\b|\\bby\\b|\\btak\\b|\\bweeks?\\b|\\bdays?\\b|\\bdin\\b",
+      "question": {
+        "en": "When can work start, and by when must it finish?",
+        "hinglish": "Kaam kab shuru aur kab tak khatam?",
+        "options": [
+          "Dates (tell me)"
+        ]
+      }
+    }
+  ],
+  "risky_terms": [
+    {
+      "id": "price_before_measuring",
+      "pattern": "baad mein naap|approx(?:imate)? size|lagbhag \\d+",
+      "label": "Price quoted before measuring",
+      "why": "A price given before measuring changes once the real size is known.",
+      "reply": "This is an estimate. The final price comes after I measure on site."
+    }
+  ],
+  "season_pressure": [
+    {
+      "name": "Diwali",
+      "festivals": [
+        "diwali"
+      ],
+      "daysBefore": 21,
+      "note": "Orders pile up in the three weeks before Diwali (Dhanteras falls two days before it)."
+    },
+    {
+      "name": "Housewarming season",
+      "months": [
+        10,
+        11,
+        12
+      ],
+      "note": "Many families finish interiors before Diwali and winter griha pravesh dates."
+    }
+  ],
+  "example_vague_requests": [
+    "Achha sa wardrobe banwana hai bedroom mein.",
+    "Kitchen modular karna hai, budget friendly."
+  ],
+  "deliverable_checklist": [
+    "Measurements taken on site",
+    "Material grade",
+    "Finish",
+    "Hardware",
+    "Start and finish dates",
+    "Advance and payment stages"
+  ],
+  "will_not_do": [
+    "Electrical or plumbing changes unless agreed",
+    "Civil work (breaking walls) unless agreed"
+  ],
+  "order_slip": [
+    "Item",
+    "Measurements",
+    "Material",
+    "Finish",
+    "Hardware",
+    "Start date",
+    "Finish date",
+    "Price",
+    "Advance paid"
+  ]
+}

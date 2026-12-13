@@ -20,14 +20,14 @@
     added: 'adds work to what was agreed',
     removed: 'takes work out of what was agreed',
     moved: 'changes an agreed point without clearly adding or removing work',
-    clarified: 'answers an open point or repeats something already agreed',
+    clarified: 'answers an open point, repeats something already agreed, or adds a detail that does not change the work',
   };
   const DECISIONS = { earlier: 'Earlier wording holds', new: 'New wording holds', asked: 'Asked the client' };
 
   // Same rule as server/src/analysis/replyConflicts.js (for replies checked before tags existed).
   function tagOf(c) {
     if (c.scopeTag) return c.scopeTag;
-    if (c.type === 'new') return c.scopeEffect === 'reduces' ? 'removed' : 'added';
+    if (c.type === 'new') return c.scopeEffect === 'reduces' ? 'removed' : c.scopeEffect === 'neutral' ? 'clarified' : 'added';
     if (c.type === 'removed') return 'removed';
     if (c.type === 'modified') return c.scopeEffect === 'expands' ? 'added' : c.scopeEffect === 'reduces' ? 'removed' : 'moved';
     return 'clarified';

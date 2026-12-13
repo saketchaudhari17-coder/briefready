@@ -1,0 +1,603 @@
+{
+  "config": "r2-baseline",
+  "split": "validation",
+  "model": "gemini-3.5-flash-lite",
+  "aggregate": {
+    "n": 18,
+    "changes": {
+      "tp": 26,
+      "fp": 3,
+      "fn": 1,
+      "precision": 0.896551724137931,
+      "recall": 0.9629629629629629,
+      "f1": 0.9285714285714286,
+      "recallCI": [
+        0.8171614606584348,
+        0.9934320234669025
+      ]
+    },
+    "typeAccuracy": 0.8076923076923077,
+    "tagAccuracy": 0.8846153846153846,
+    "unsupportedChanges": 1,
+    "predictedChanges": 30,
+    "conflicts": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 8,
+      "precision": null,
+      "recall": 0,
+      "f1": null,
+      "recallCI": [
+        0,
+        0.3244156195108769
+      ],
+      "precisionCI": null,
+      "nowOnly": 0
+    },
+    "falseConflictScenarios": 0,
+    "noConflictScenarios": 11
+  },
+  "medianMs": 1914,
+  "errors": [],
+  "scores": [
+    {
+      "id": "brd-06",
+      "category": "brand",
+      "traits": [
+        "removal",
+        "explicit_change"
+      ],
+      "changes": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 1,
+        "tagOk": 2,
+        "unsupported": 0,
+        "predicted": 2
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "nowOnly": 0,
+        "gold": 0,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "brd-09",
+      "category": "brand",
+      "traits": [
+        "multi_reply",
+        "scope_pressure"
+      ],
+      "changes": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 0,
+        "tagOk": 0,
+        "unsupported": 0,
+        "predicted": 1
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "nowOnly": 0,
+        "gold": 0,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "brd-08",
+      "category": "brand",
+      "traits": [
+        "clean"
+      ],
+      "changes": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 1,
+        "tagOk": 1,
+        "unsupported": 0,
+        "predicted": 1
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "nowOnly": 0,
+        "gold": 0,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "cre-09",
+      "category": "creator",
+      "traits": [
+        "terms_conflict"
+      ],
+      "changes": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 1,
+        "tagOk": 0,
+        "unsupported": 0,
+        "predicted": 1
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "nowOnly": 0,
+        "gold": 1,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [
+        {
+          "earlier": "no other finance app for 30 days",
+          "now": "exclusivity must be 6 months for any finance brand"
+        }
+      ],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "cre-01",
+      "category": "creator",
+      "traits": [
+        "usage_rights_conflict"
+      ],
+      "changes": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 2,
+        "tagOk": 2,
+        "unsupported": 0,
+        "predicted": 2
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "nowOnly": 0,
+        "gold": 1,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [
+        {
+          "earlier": "Usage rights for 3 months",
+          "now": "use the reels in ads for one year"
+        }
+      ],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "cre-04",
+      "category": "creator",
+      "traits": [
+        "removal",
+        "clean"
+      ],
+      "changes": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 1,
+        "tagOk": 1,
+        "unsupported": 0,
+        "predicted": 2
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "nowOnly": 0,
+        "gold": 0,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "evt-01",
+      "category": "events",
+      "traits": [
+        "hinglish",
+        "count_conflict",
+        "exclusion_conflict"
+      ],
+      "changes": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 2,
+        "tagOk": 2,
+        "unsupported": 0,
+        "predicted": 2
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "nowOnly": 0,
+        "gold": 2,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [
+        {
+          "earlier": "200 log",
+          "now": "300 log"
+        },
+        {
+          "earlier": "veg only",
+          "now": "ek non-veg counter bhi lagana hai"
+        }
+      ],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "evt-04",
+      "category": "events",
+      "traits": [
+        "hinglish",
+        "payment_terms_conflict"
+      ],
+      "changes": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 1,
+        "tagOk": 1,
+        "unsupported": 0,
+        "predicted": 1
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "nowOnly": 0,
+        "gold": 1,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [
+        {
+          "earlier": "Advance 30%",
+          "now": "Advance hum event ke baad hi denge, pehle kuch nahi"
+        }
+      ],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "evt-10",
+      "category": "events",
+      "traits": [
+        "clean",
+        "no_change"
+      ],
+      "changes": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "typeOk": 0,
+        "tagOk": 0,
+        "unsupported": 0,
+        "predicted": 2
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "nowOnly": 0,
+        "gold": 0,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "svc-10",
+      "category": "services",
+      "traits": [
+        "explicit_change"
+      ],
+      "changes": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 1,
+        "tagOk": 1,
+        "unsupported": 0,
+        "predicted": 1
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "nowOnly": 0,
+        "gold": 0,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "svc-05",
+      "category": "services",
+      "traits": [
+        "removal",
+        "explicit_change"
+      ],
+      "changes": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 2,
+        "tagOk": 2,
+        "unsupported": 0,
+        "predicted": 2
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "nowOnly": 0,
+        "gold": 0,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "svc-04",
+      "category": "services",
+      "traits": [
+        "count_conflict"
+      ],
+      "changes": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 3,
+        "tagOk": 3,
+        "unsupported": 0,
+        "predicted": 3
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "nowOnly": 0,
+        "gold": 1,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [
+        {
+          "earlier": "300 edited photos",
+          "now": "500 edited photos"
+        }
+      ],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "trd-04",
+      "category": "trades",
+      "traits": [
+        "delivery_conflict"
+      ],
+      "changes": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "typeOk": 1,
+        "tagOk": 2,
+        "unsupported": 0,
+        "predicted": 3
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "nowOnly": 0,
+        "gold": 1,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [
+        {
+          "earlier": "Pickup Sunday 5 pm",
+          "now": "Please deliver it to our house by 5 pm"
+        }
+      ],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "trd-03",
+      "category": "trades",
+      "traits": [
+        "hinglish",
+        "explicit_change"
+      ],
+      "changes": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 1,
+        "tagOk": 2,
+        "unsupported": 0,
+        "predicted": 2
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "nowOnly": 0,
+        "gold": 0,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "trd-09",
+      "category": "trades",
+      "traits": [
+        "hinglish",
+        "clean"
+      ],
+      "changes": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 1,
+        "tagOk": 1,
+        "unsupported": 0,
+        "predicted": 1
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "nowOnly": 0,
+        "gold": 0,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "web-07",
+      "category": "web",
+      "traits": [
+        "multi_reply",
+        "removal"
+      ],
+      "changes": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "typeOk": 1,
+        "tagOk": 1,
+        "unsupported": 1,
+        "predicted": 2
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "nowOnly": 0,
+        "gold": 0,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [],
+      "extraConflicts": [],
+      "missedChanges": [
+        "Table booking is not needed anymore"
+      ]
+    },
+    {
+      "id": "web-08",
+      "category": "web",
+      "traits": [
+        "multi_reply",
+        "page_count_conflict",
+        "conflict_with_earlier_reply"
+      ],
+      "changes": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 1,
+        "tagOk": 1,
+        "unsupported": 0,
+        "predicted": 1
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "nowOnly": 0,
+        "gold": 1,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [
+        {
+          "earlier": "That makes it 5 pages",
+          "now": "the 4 pages"
+        }
+      ],
+      "extraConflicts": [],
+      "missedChanges": []
+    },
+    {
+      "id": "web-05",
+      "category": "web",
+      "traits": [
+        "removal",
+        "clean"
+      ],
+      "changes": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "typeOk": 1,
+        "tagOk": 1,
+        "unsupported": 0,
+        "predicted": 1
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "nowOnly": 0,
+        "gold": 0,
+        "predicted": 0
+      },
+      "falseConflict": false,
+      "missedConflicts": [],
+      "extraConflicts": [],
+      "missedChanges": []
+    }
+  ]
+}

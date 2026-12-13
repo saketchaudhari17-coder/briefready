@@ -19,7 +19,9 @@ import { LENS_IDS, describeLens, detectDomainByKeywords, lensPromptBlock } from 
 import { describeMasked, findPii, maskText, unmaskDeep } from './pii.js';
 import { applyHonesty } from '../analysis/honesty.js';
 import { findRiskFlags } from '../analysis/riskFlags.js';
-import { findDateHints } from '../analysis/dates.js';
+import { findDateHints, istToday } from '../analysis/dates.js';
+import { analyseVendor } from '../analysis/trades.js';
+import { FESTIVAL_DATES, TRADES } from '../analysis/tradeData.js';
 import { addBudgetConflict, addCurrencyQuestion, addMissingDecisions, addVagueWordGuard, asQuestions } from '../analysis/completeness.js';
 
 // With the auto-detect lens the model also names the project's domain (same call, no extra latency).
@@ -160,6 +162,7 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
   const usage = [...extraction.usage, ...communication.usage];
   const modelsUsed = [...new Set(usage.map((u) => u.model))];
 
+  const dateHints = findDateHints(originalText, { requirements });
   const result = {
     id: randomUUID(),
     createdAt: new Date().toISOString(),
@@ -182,7 +185,13 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
     readiness,
     riskFlags: findRiskFlags(originalText),
     // Festival and relative dates as questions to confirm (never confirmed dates). Deterministic; prompts unchanged.
-    dateHints: findDateHints(originalText, { requirements }),
+    dateHints,
+    // Vendor trade checks (deterministic, data-driven): suggestions only, never confirmed items. null when no trade.
+    vendor: analyseVendor(originalText, TRADES, {
+      dates: dateHints.map((h) => h.suggestedDate).filter(Boolean),
+      today: todayIso(),
+      festivalDates: FESTIVAL_DATES,
+    }),
     validation: {
       warnings: [...validated.warnings, ...questionWarnings],
       stats: {
@@ -216,4 +225,9 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
     });
   }
   return result;
+}
+
+function todayIso() {
+  const t = istToday();
+  return typeof t === 'string' ? t : new Date(t).toISOString().slice(0, 10);
 }

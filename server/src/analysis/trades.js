@@ -1,0 +1,226 @@
+/**
+ * Vendor trades (Round 3 addition beyond the plan): deterministic help for orders that local businesses take
+ * by WhatsApp, phone or a handwritten slip (printing, tailoring, catering, decoration, carpentry, ...).
+ *
+ * Everything here is rules over the trade data files (server/src/data/trades/*.json). No AI call, so it runs
+ * the same in the live analysis, in the rules-only quick check and in the browser (site/trades-browser.js is
+ * generated from this file by tools/build-browser-trades.cjs).
+ *
+ * Nothing here confirms anything. Detection says which trade the words point to and quotes them; open
+ * decisions become questions; units, terms and season notes are advice. The brief's Confirmed items still
+ * come only from verified client quotes.
+ *
+ * This module has no imports and no file access on purpose (it is copied into the browser).
+ */
+
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const isLatin = (s) => /^[\x00-\x7F’]+$/.test(s);
+function aliasRe(alias) {
+  // Latin words need word boundaries ("print" must not match "blueprint"); Devanagari is matched as written.
+  return isLatin(alias) ? new RegExp(`(?<![\\p{L}\\p{N}])${esc(alias).replace(/\s+/g, '\\s+')}(?![\\p{L}\\p{N}])`, 'iu') : new RegExp(esc(alias), 'u');
+}
+const firstMatch = (re, text) => {
+  const m = re.exec(text);
+  return m ? { quote: m[0], spans: [{ start: m.index, end: m.index + m[0].length }] } : null;
+};
+
+/**
+ * Which trade(s) the request points to, with the words that triggered each.
+ * score = 2 per distinct alias found + 1 per distinct trade term found (terms only count with an alias).
+ * confidence: high when the score is at least 4 or two aliases match; otherwise low.
+ * ambiguous: the top two trades are within one point of each other.
+ */
+export function detectTrades(text, trades) {
+  const found = [];
+  for (const t of trades) {
+    const triggers = [];
+    let aliases = 0;
+    for (const a of t.aliases) {
+      const hit = firstMatch(aliasRe(a), text);
+      if (hit && !triggers.some((x) => x.spans[0].start < hit.spans[0].end && hit.spans[0].start < x.spans[0].end)) {
+        triggers.push({ ...hit, kind: 'alias' });
+        aliases++;
+      }
+    }
+    if (!aliases) continue;
+    let terms = 0;
+    for (const u of t.units_and_terms) {
+      const hit = firstMatch(aliasRe(u), text);
+      if (hit && !triggers.some((x) => x.spans[0].start < hit.spans[0].end && hit.spans[0].start < x.spans[0].end)) {
+        triggers.push({ ...hit, kind: 'term' });
+        terms++;
+      }
+    }
+    const score = aliases * 2 + terms;
+    found.push({ id: t.id, name: t.name, score, confidence: score >= 4 || aliases >= 2 ? 'high' : 'low', triggers: triggers.sort((a, b) => a.spans[0].start - b.spans[0].start).slice(0, 6) });
+  }
+  found.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+  // A mixed request (a caterer and a decorator for one wedding) keeps every trade named by at least one alias;
+  // the user can remove one on the chip.
+  const kept = found.filter((f, i) => i === 0 || f.score >= 2);
+  return { trades: kept, ambiguous: kept.length > 1 && kept[0].score - kept[1].score <= 1 && kept[0].confidence === 'low' };
+}
+
+const BLOCK_ORDER = { price: 0, date: 1, risk: 2, other: 3 };
+
+/**
+ * The trade's must-ask decisions, split into those the request already mentions (with the words) and those
+ * it does not. Open ones are ranked: blocks price, then delivery date, then risk, then the rest; then weight.
+ * "Mentioned" is not "confirmed": the analysis decides that from the client's exact words.
+ */
+export function tradeDecisions(text, trade) {
+  const mentioned = [];
+  const open = [];
+  for (const d of trade.must_ask) {
+    const hit = firstMatch(new RegExp(d.detect, 'iu'), text);
+    if (hit) mentioned.push({ trade: trade.id, id: d.id, label: d.label, ...hit });
+    else open.push({ trade: trade.id, id: d.id, label: d.label, weight: d.weight, blocks: d.blocks, question: d.question });
+  }
+  open.sort((a, b) => BLOCK_ORDER[a.blocks] - BLOCK_ORDER[b.blocks] || b.weight - a.weight);
+  return { mentioned, open };
+}
+
+/** A WhatsApp-ready question: one decision, easy reply options. */
+export function formatQuestion(d, lang = 'en') {
+  const text = lang === 'hinglish' ? d.question.hinglish : d.question.en;
+  const opts = d.question.options ?? [];
+  return opts.length ? `${text} ${opts.map((o, i) => `${String.fromCharCode(65 + i)}) ${o}`).join('  ')}` : text;
+}
+
+/** Order-specific terms from the trade files (quote-backed, like the general terms guard). */
+export function tradeTerms(text, trades) {
+  const out = [];
+  for (const t of trades) {
+    for (const r of t.risky_terms) {
+      const hit = firstMatch(new RegExp(`(?<![\\p{L}\\p{N}])(?:${r.pattern})(?![\\p{L}\\p{N}])`, 'iu'), text);
+      if (hit && !out.some((o) => o.id === r.id)) out.push({ id: r.id, trade: t.id, label: r.label, why: r.why, suggestedReply: r.reply, ...hit });
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Local units. A unit with a number is noted (with an optional conversion hint); a unit without a number, a
+// range or an approximation is something to confirm. Conversions are hints only and never enter the brief.
+// ---------------------------------------------------------------------------------------------------------------
+const UNITS = [
+  { id: 'gaz', re: 'gaz|गज', name: 'gaz', hint: '1 gaz ≈ 0.91 m (36 inches)' },
+  { id: 'ft', re: 'feet|foot|ft|fit|फीट', name: 'feet', hint: '1 ft ≈ 0.30 m' },
+  { id: 'sqft', re: 'sq\\.?\\s?ft|sqft|square feet|sq feet', name: 'square feet', hint: '1 sq ft ≈ 0.093 m²' },
+  { id: 'inch', re: 'inch(?:es)?|inches|in\\.|इंच', name: 'inch', hint: '1 inch = 2.54 cm' },
+  { id: 'meter', re: 'met(?:er|re)s?|mtrs?|मीटर', name: 'metre', hint: null },
+  { id: 'thaan', re: 'thaan|थान', name: 'thaan', hint: 'A thaan (bolt of cloth) has no fixed length: ask how many metres.' },
+  { id: 'dozen', re: 'dozen|darjan|दर्जन', name: 'dozen', hint: '1 dozen = 12' },
+  { id: 'plate', re: '(?:half|full|aadhi|poori)\\s+plates?|plates?', name: 'plate', hint: 'Half and full plate sizes differ between caterers: agree the portion.' },
+  { id: 'kg', re: 'kg|kgs|kilo(?:gram)?s?|किलो', name: 'kilogram', hint: null },
+  { id: 'seer', re: 'seer|ser|सेर', name: 'seer', hint: 'A seer differs by region (often about 0.93 kg): ask for kilograms.' },
+  { id: 'bigha', re: 'bigha|बीघा', name: 'bigha', hint: 'A bigha differs by state: ask for square feet or metres.' },
+  { id: 'tola', re: 'tola|तोला', name: 'tola', hint: '1 tola ≈ 11.66 g' },
+];
+const NUM = '(\\d+(?:\\.\\d+)?|ek|do|teen|chaar|paanch|one|two|three|four|five|six|half|aadha|dedh|dhai)';
+const APPROX = /\b(?:around|about|approx(?:imately)?|roughly|lagbhag|takreeban|kareeb|upto|up to|max)\b|\d\s*[-–]\s*\d|\bya\b/i;
+
+export function localUnits(text) {
+  const out = [];
+  const taken = [];
+  const overlapsTaken = (s, e) => taken.some(([a, b]) => s < b && a < e);
+  for (const u of UNITS) {
+    // "5 gaz", "5-6 gaz", "5x8 feet", "around 5 gaz"
+    const withNum = new RegExp(`(?:\\b(?:around|about|approx|lagbhag|kareeb|upto|up to)\\s+)?${NUM}(?:\\s*(?:[-–]|x|×|by|ya)\\s*${NUM})?\\s*(?:${u.re})(?![\\p{L}])`, 'giu');
+    for (const m of text.matchAll(withNum)) {
+      const s = m.index;
+      const e = s + m[0].length;
+      if (overlapsTaken(s, e)) continue;
+      taken.push([s, e]);
+      const approx = APPROX.test(m[0]);
+      out.push({ unit: u.id, quote: m[0], spans: [{ start: s, end: e }], status: approx ? 'range' : 'stated', note: approx ? `A range or estimate (“${m[0]}”): agree the exact ${u.name} before pricing.` : null, hint: u.hint });
+    }
+    const bare = new RegExp(`(?<![\\p{L}\\p{N}])(?:kuch|thoda|some|few|kitna|kitne)?\\s*(?:${u.re})(?![\\p{L}])`, 'giu');
+    for (const m of text.matchAll(bare)) {
+      const lead = m[0].match(/^\s*/)[0].length;
+      const s = m.index + lead;
+      const e = m.index + m[0].length;
+      if (overlapsTaken(s, e) || e - s < 2) continue;
+      // "in" as a word is too common; only flag units that are unmistakable on their own.
+      if (['inch', 'ft', 'meter', 'kg', 'plate'].includes(u.id) && !/^(?:kuch|thoda|some|few|kitna|kitne)/i.test(m[0].trim())) continue;
+      taken.push([s, e]);
+      out.push({ unit: u.id, quote: text.slice(s, e), spans: [{ start: s, end: e }], status: 'no_number', note: `“${text.slice(s, e)}” has no number: ask how many ${u.name}.`, hint: u.hint });
+    }
+  }
+  // "size 4x6" with no unit at all
+  for (const m of text.matchAll(/(?<![\p{L}\p{N}])(\d+(?:\.\d+)?\s*[x×]\s*\d+(?:\.\d+)?)(?!\s*(?:feet|foot|ft|fit|inch|inches|in\b|cm|mm|m\b|met|mtr|gaz))/giu)) {
+    const s = m.index;
+    const e = s + m[0].length;
+    if (overlapsTaken(s, e)) continue;
+    taken.push([s, e]);
+    out.push({ unit: null, quote: m[0], spans: [{ start: s, end: e }], status: 'no_unit', note: `“${m[0]}” has no unit: feet, inches or metres?`, hint: null });
+  }
+  return out.sort((a, b) => a.spans[0].start - b.spans[0].start);
+}
+
+/**
+ * Rush-season warnings for the detected trades. dates: suggested or stated ISO dates from the request
+ * (date hints); today: ISO date; festivalDates: { key: ['YYYY-MM-DD', ...] }.
+ * A warning is advice ("expect a rush"), never a change to a date.
+ */
+export function seasonWarnings(trades, { dates = [], today, festivalDates = {} } = {}) {
+  const out = [];
+  const days = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
+  const check = dates.length ? dates : today ? [today] : [];
+  for (const t of trades) {
+    for (const sp of t.season_pressure) {
+      for (const d of check) {
+        const month = Number(d.slice(5, 7));
+        let hit = sp.months?.includes(month) ? `${sp.name}` : null;
+        if (!hit && sp.festivals) {
+          for (const key of sp.festivals) {
+            const fd = (festivalDates[key] ?? []).find((x) => { const n = days(d, x); return n >= 0 && n <= (sp.daysBefore ?? 14); });
+            if (fd) { hit = `${sp.name} (${fd})`; break; }
+          }
+        }
+        if (hit && !out.some((o) => o.trade === t.id && o.season === sp.name)) {
+          out.push({ trade: t.id, season: sp.name, date: d, fromRequest: dates.length > 0, note: `${hit}: ${sp.note}` });
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Everything for one request. Returns null when no vendor trade is detected (software and creator requests
+ * keep the existing project-type checks only). forcedTrades: ids the user picked on the chip.
+ */
+export function analyseVendor(text, trades, { forcedTrades = null, dates = [], today = null, festivalDates = {} } = {}) {
+  const det = detectTrades(text, trades);
+  const ids = forcedTrades?.length ? forcedTrades : det.trades.map((t) => t.id);
+  const chosen = ids.map((id) => trades.find((t) => t.id === id)).filter(Boolean);
+  if (!chosen.length) return null;
+  const mentioned = [];
+  let open = [];
+  for (const t of chosen) {
+    const d = tradeDecisions(text, t);
+    mentioned.push(...d.mentioned);
+    open.push(...d.open);
+  }
+  open = open.sort((a, b) => BLOCK_ORDER[a.blocks] - BLOCK_ORDER[b.blocks] || b.weight - a.weight);
+  const total = chosen.reduce((n, t) => n + t.must_ask.reduce((m, d) => m + d.weight, 0), 0);
+  const covered = mentioned.reduce((n, m) => n + (chosen.find((t) => t.id === m.trade).must_ask.find((d) => d.id === m.id)?.weight ?? 0), 0);
+  return {
+    detected: det.trades,
+    ambiguous: det.ambiguous,
+    trades: chosen.map((t) => ({ id: t.id, name: t.name })),
+    chosenBy: forcedTrades?.length ? 'user' : 'detected',
+    mentioned,
+    openDecisions: open.map((d) => ({ ...d, text: formatQuestion(d, 'en'), textHinglish: formatQuestion(d, 'hinglish') })),
+    // Share of the trade's must-ask weight the request at least mentions (not a readiness score).
+    coverage: total ? Math.round((covered / total) * 100) : 0,
+    units: localUnits(text),
+    terms: tradeTerms(text, chosen),
+    season: seasonWarnings(chosen, { dates, today, festivalDates }),
+    orderSlip: [...new Set(chosen.flatMap((t) => t.order_slip))],
+    checklist: [...new Set(chosen.flatMap((t) => t.deliverable_checklist))],
+    willNotDo: [...new Set(chosen.flatMap((t) => t.will_not_do))],
+    note: 'Suggestions from BriefReady’s trade checks. Nothing here is confirmed by the client.',
+  };
+}

@@ -1,0 +1,153 @@
+{
+  "id": "movers",
+  "name": "Packers, movers and courier",
+  "aliases": [
+    "packers",
+    "movers",
+    "shifting",
+    "house shifting",
+    "relocation",
+    "courier",
+    "tempo",
+    "truck",
+    "parcel",
+    "shift karna",
+    "सामान शिफ्ट"
+  ],
+  "units_and_terms": [
+    "1 bhk",
+    "2 bhk",
+    "3 bhk",
+    "km",
+    "floor",
+    "lift",
+    "tempo",
+    "truck",
+    "insurance",
+    "packing"
+  ],
+  "must_ask": [
+    {
+      "id": "route",
+      "label": "From and to",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\bfrom\\b.{1,30}\\bto\\b|\\bse\\b.{1,30}\\b(?:tak|ko)\\b|\\b\\d+\\s*km\\b",
+      "question": {
+        "en": "From where to where?",
+        "hinglish": "Kahan se kahan tak?",
+        "options": [
+          "Cities / areas (tell me)"
+        ]
+      }
+    },
+    {
+      "id": "volume",
+      "label": "How much to move",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\b\\d\\s*bhk\\b|\\bboxes\\b|\\bfurniture\\b|\\bfridge\\b|\\bbike\\b",
+      "question": {
+        "en": "How much: 1, 2 or 3 BHK, or a list of items?",
+        "hinglish": "Kitna samaan: 1, 2 ya 3 BHK?",
+        "options": [
+          "1 BHK",
+          "2 BHK",
+          "3 BHK"
+        ]
+      }
+    },
+    {
+      "id": "floors",
+      "label": "Floors and lift",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\bfloor\\b|\\blift\\b|\\bmanzil\\b|\\bground\\b",
+      "question": {
+        "en": "Which floor at both ends, and is there a lift?",
+        "hinglish": "Dono jagah kaunsi floor, lift hai?",
+        "options": [
+          "Lift at both",
+          "No lift (floors?)"
+        ]
+      }
+    },
+    {
+      "id": "packing",
+      "label": "Packing included or not",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\bpacking\\b|\\bpack\\b|\\bourselves\\b|\\bkhud\\b",
+      "question": {
+        "en": "Should we pack, or will you pack yourselves?",
+        "hinglish": "Packing hum karein ya aap khud?",
+        "options": [
+          "You pack",
+          "We pack ourselves"
+        ]
+      }
+    },
+    {
+      "id": "date",
+      "label": "Moving date",
+      "weight": 3,
+      "blocks": "date",
+      "detect": "\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*|\\btareekh\\b|\\bdate\\b|\\bnext week\\b",
+      "question": {
+        "en": "Which date?",
+        "hinglish": "Kis tareekh ko?",
+        "options": [
+          "Date (tell me)"
+        ]
+      }
+    }
+  ],
+  "risky_terms": [
+    {
+      "id": "no_insurance",
+      "pattern": "no insurance|insurance (?:nahi|not needed)|without insurance",
+      "label": "No transit insurance",
+      "why": "Without insurance, a broken item becomes a dispute about who pays.",
+      "reply": "Transit insurance costs about [percent] of the declared value. Without it, damage is not covered."
+    }
+  ],
+  "season_pressure": [
+    {
+      "name": "Month-end and school-year moves",
+      "months": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "note": "Moves cluster at month ends and before the school year."
+    }
+  ],
+  "example_vague_requests": [
+    "Ghar shift karna hai Pune se Nashik, sasta mein.",
+    "Need movers next week, 2BHK."
+  ],
+  "deliverable_checklist": [
+    "Route",
+    "Volume",
+    "Floors and lift",
+    "Packing",
+    "Date",
+    "Insurance"
+  ],
+  "will_not_do": [
+    "Carry items up stairs beyond the agreed floors at the same price",
+    "Move cash, jewellery or documents"
+  ],
+  "order_slip": [
+    "From",
+    "To",
+    "Volume",
+    "Floors / lift",
+    "Packing",
+    "Date",
+    "Insurance",
+    "Price",
+    "Advance paid"
+  ]
+}

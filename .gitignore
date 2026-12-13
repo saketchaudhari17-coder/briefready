@@ -13,3 +13,6 @@ coverage/
 blender/engine_scene.log
 *.blend1
 blender/_bake/
+
+# Round 2 engine extracted for the reply evaluation baseline (git archive 5da63bc server/src)
+server/eval/replies/.baseline-5da63bc/

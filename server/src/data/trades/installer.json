@@ -1,0 +1,169 @@
+{
+  "id": "installer",
+  "name": "Electrician, plumber and installer",
+  "aliases": [
+    "electrician",
+    "plumber",
+    "wiring",
+    "ac installation",
+    "installation",
+    "geyser",
+    "exhaust fan",
+    "switchboard",
+    "leakage",
+    "inverter",
+    "cctv",
+    "water purifier",
+    "split ac",
+    "बिजली",
+    "प्लंबर",
+    "वायरिंग",
+    "electrical",
+    "plumbing",
+    "bijli",
+    "nal",
+    "ac lagwana",
+    "ac lagana"
+  ],
+  "units_and_terms": [
+    "point",
+    "metre",
+    "meter",
+    "ft",
+    "ton",
+    "amp",
+    "mcb",
+    "copper pipe",
+    "cpvc",
+    "pvc"
+  ],
+  "must_ask": [
+    {
+      "id": "points",
+      "label": "Number of points or units",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\b\\d+\\s*(?:points?|lights?|fans?|acs?|split acs?|taps?|cameras?|switch(?:es)?|units?)\\b|\\b(?:1|one|2|two) (?:geyser|exhaust)",
+      "question": {
+        "en": "How many points or units exactly?",
+        "hinglish": "Kitne point ya unit?",
+        "options": [
+          "Number (tell me)"
+        ]
+      }
+    },
+    {
+      "id": "material",
+      "label": "Who buys the material",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\bmaterial\\b|\\bsamaan\\b|\\bwires?\\b|\\bpipe\\b|\\bwe will buy\\b|\\bhum laayenge\\b",
+      "question": {
+        "en": "Will you buy the material, or should I bring it and add it to the bill?",
+        "hinglish": "Samaan aap laayenge ya main laun aur bill mein jodun?",
+        "options": [
+          "I will buy",
+          "Please bring it"
+        ]
+      }
+    },
+    {
+      "id": "site",
+      "label": "Site access and visit",
+      "weight": 2,
+      "blocks": "date",
+      "detect": "\\bvisit\\b|\\bsite\\b|\\bcome and see\\b|\\bdekh (?:lo|lijiye)\\b",
+      "question": {
+        "en": "Can I visit first to check the site?",
+        "hinglish": "Pehle aake dekh loon?",
+        "options": [
+          "Yes",
+          "Not needed"
+        ]
+      }
+    },
+    {
+      "id": "time_slot",
+      "label": "Date and time slot",
+      "weight": 2,
+      "blocks": "date",
+      "detect": "\\bmorning\\b|\\bevening\\b|\\bsubah\\b|\\bshaam\\b|\\b\\d+\\s*(?:baje|am|pm)\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b",
+      "question": {
+        "en": "Which day and time slot suits you?",
+        "hinglish": "Kaunsa din aur time?",
+        "options": [
+          "Morning",
+          "Evening"
+        ]
+      }
+    },
+    {
+      "id": "warranty",
+      "label": "Warranty on work",
+      "weight": 1,
+      "blocks": "risk",
+      "detect": "\\bwarranty\\b|\\bguarantee\\b",
+      "question": {
+        "en": "Do you need a warranty on the work?",
+        "hinglish": "Kaam ki warranty chahiye?",
+        "options": [
+          "Yes (how long?)",
+          "No"
+        ]
+      }
+    }
+  ],
+  "risky_terms": [
+    {
+      "id": "extra_length_free",
+      "pattern": "pipe (?:included|free)|free pipe|extra pipe free|wire (?:included|free)",
+      "label": "Extra pipe or wire assumed free",
+      "why": "AC and geyser jobs often need more pipe or wire than the free length.",
+      "reply": "Up to [length] is included. Extra length is charged at [rate] per metre."
+    }
+  ],
+  "season_pressure": [
+    {
+      "name": "Summer AC rush",
+      "months": [
+        3,
+        4,
+        5
+      ],
+      "note": "AC installation and servicing waits are longest in March to May."
+    },
+    {
+      "name": "Monsoon leaks",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "note": "Leakage and seepage jobs peak in the monsoon."
+    }
+  ],
+  "example_vague_requests": [
+    "Bathroom mein kuch electrical kaam hai, aa jao.",
+    "AC lagwana hai jaldi."
+  ],
+  "deliverable_checklist": [
+    "Points or units counted",
+    "Material supply agreed",
+    "Site visit",
+    "Date and slot",
+    "Warranty"
+  ],
+  "will_not_do": [
+    "Civil or masonry work unless agreed",
+    "Work on a live main line without shutdown"
+  ],
+  "order_slip": [
+    "Job",
+    "Points / units",
+    "Material by",
+    "Date and slot",
+    "Warranty",
+    "Price",
+    "Advance paid"
+  ]
+}

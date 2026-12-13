@@ -1,0 +1,172 @@
+{
+  "id": "photographer",
+  "name": "Photographer and videographer",
+  "aliases": [
+    "photographer",
+    "photography",
+    "photoshoot",
+    "photo shoot",
+    "videographer",
+    "videography",
+    "album",
+    "pre-wedding",
+    "candid",
+    "drone shot",
+    "फोटोग्राफर",
+    "शूट"
+  ],
+  "units_and_terms": [
+    "hours",
+    "days",
+    "edited photos",
+    "raw",
+    "album pages",
+    "sheets",
+    "highlight",
+    "teaser",
+    "drone",
+    "4k"
+  ],
+  "must_ask": [
+    {
+      "id": "coverage",
+      "label": "Hours or days of coverage",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\b\\d+\\s*(?:hours?|hrs?|days?|din|ghante)\\b|\\bfull day\\b|\\bhalf day\\b",
+      "question": {
+        "en": "How many hours or days of coverage?",
+        "hinglish": "Kitne ghante ya din ka shoot?",
+        "options": [
+          "Half day",
+          "Full day",
+          "Days (tell me)"
+        ]
+      }
+    },
+    {
+      "id": "deliverables",
+      "label": "Edited photos, video and album",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\b\\d+\\s*(?:edited )?(?:photos?|pics?)\\b|\\balbum\\b|\\bhighlight\\b|\\bvideo\\b|\\breels?\\b",
+      "question": {
+        "en": "What do you need delivered: how many edited photos, which videos, an album?",
+        "hinglish": "Kya chahiye: kitni edited photos, video, album?",
+        "options": [
+          "Photos only",
+          "Photos + video",
+          "Photos + video + album"
+        ]
+      }
+    },
+    {
+      "id": "crew",
+      "label": "Number of photographers",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\b\\d+\\s*(?:photographers?|cameras?|camera ?men)\\b|\\bteam\\b",
+      "question": {
+        "en": "How many photographers or cameras?",
+        "hinglish": "Kitne photographer chahiye?",
+        "options": [
+          "1",
+          "2",
+          "More"
+        ]
+      }
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery time",
+      "weight": 2,
+      "blocks": "date",
+      "detect": "\\bwithin\\b|\\b\\d+\\s*(?:days?|weeks?)\\b|\\bby\\b",
+      "question": {
+        "en": "By when do you need the edited files?",
+        "hinglish": "Edited files kab tak chahiye?",
+        "options": [
+          "2 weeks",
+          "1 month",
+          "Other"
+        ]
+      }
+    },
+    {
+      "id": "raw",
+      "label": "Raw files and usage",
+      "weight": 1,
+      "blocks": "risk",
+      "detect": "\\braw\\b|\\ball photos\\b|\\bunedited\\b|\\busage\\b",
+      "question": {
+        "en": "Do you need the raw files too?",
+        "hinglish": "Raw files bhi chahiye?",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    }
+  ],
+  "risky_terms": [
+    {
+      "id": "all_raw",
+      "pattern": "all (?:raw|photos)|saari photos|raw (?:files|footage) (?:also|bhi)",
+      "label": "All raw files",
+      "why": "Raw files take extra storage and transfer time and are often priced separately.",
+      "reply": "Edited photos are included. Raw files are available for [amount] on a drive."
+    }
+  ],
+  "season_pressure": [
+    {
+      "name": "Wedding season",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        4,
+        5
+      ],
+      "note": "Most bookings cluster in these months; confirm the date early and expect rush pricing."
+    },
+    {
+      "name": "Pre-wedding shoots",
+      "months": [
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "note": "Pre-wedding slots in good light fill up early."
+    }
+  ],
+  "example_vague_requests": [
+    "Shaadi ki photography, achhi quality, candid style.",
+    "Need a photographer for a small event."
+  ],
+  "deliverable_checklist": [
+    "Coverage hours or days",
+    "Edited photo count",
+    "Videos and lengths",
+    "Album pages",
+    "Delivery time",
+    "Raw files"
+  ],
+  "will_not_do": [
+    "Unlimited edits",
+    "Re-shoot for weather or venue delays"
+  ],
+  "order_slip": [
+    "Event",
+    "Dates and hours",
+    "Crew",
+    "Edited photos",
+    "Videos",
+    "Album",
+    "Delivery time",
+    "Price",
+    "Advance paid"
+  ]
+}

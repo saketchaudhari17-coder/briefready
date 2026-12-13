@@ -1,0 +1,170 @@
+{
+  "id": "garage",
+  "name": "Garage and vehicle repair",
+  "aliases": [
+    "garage",
+    "car service",
+    "bike service",
+    "bike repair",
+    "car repair",
+    "servicing",
+    "mechanic",
+    "denting",
+    "brake pads",
+    "clutch",
+    "tyre",
+    "puncture",
+    "swift",
+    "activa",
+    "splendor",
+    "गाड़ी",
+    "मैकेनिक",
+    "gaadi",
+    "gaddi",
+    "gadi",
+    "bike",
+    "scooty",
+    "scooter"
+  ],
+  "units_and_terms": [
+    "km",
+    "service",
+    "oil change",
+    "brake pads",
+    "chain",
+    "alignment",
+    "balancing",
+    "genuine parts",
+    "local parts"
+  ],
+  "must_ask": [
+    {
+      "id": "vehicle",
+      "label": "Vehicle model and year",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\b(?:swift|alto|i10|i20|city|creta|nexon|activa|splendor|pulsar|bullet|innova|wagon ?r|baleno)\\b|\\b20\\d\\d model\\b",
+      "question": {
+        "en": "Which vehicle and which year?",
+        "hinglish": "Kaunsi gaadi aur kaunsa model saal?",
+        "options": [
+          "Model and year (tell me)"
+        ]
+      }
+    },
+    {
+      "id": "problem",
+      "label": "The problem or service",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\bservice\\b|\\bnoise\\b|\\bawaaz\\b|\\bbrake|\\bclutch\\b|\\bac check\\b|\\bstart nahi\\b|\\bdent|\\bchain\\b",
+      "question": {
+        "en": "What exactly is the problem, or which service?",
+        "hinglish": "Problem kya hai ya kaunsi service?",
+        "options": [
+          "General service",
+          "A problem (tell me)"
+        ]
+      }
+    },
+    {
+      "id": "parts",
+      "label": "Genuine or local parts",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\bgenuine\\b|\\blocal parts?\\b|\\boriginal\\b|\\bcompany ka\\b",
+      "question": {
+        "en": "Genuine (company) parts or local parts?",
+        "hinglish": "Company ke parts ya local?",
+        "options": [
+          "Genuine",
+          "Local"
+        ]
+      }
+    },
+    {
+      "id": "pickup",
+      "label": "Pickup and drop",
+      "weight": 1,
+      "blocks": "other",
+      "detect": "\\bpick ?up\\b|\\bdrop\\b|\\bghar se\\b|\\bcollect\\b",
+      "question": {
+        "en": "Should we pick up the vehicle, or will you drop it?",
+        "hinglish": "Gaadi hum le jayein ya aap chhodenge?",
+        "options": [
+          "Pick up",
+          "I will drop it"
+        ]
+      }
+    },
+    {
+      "id": "estimate",
+      "label": "Approval before extra work",
+      "weight": 3,
+      "blocks": "risk",
+      "detect": "\\bestimate\\b|\\bquote\\b|\\bcall (?:me )?before\\b|\\bpooch(?:h)?\\s*ke\\b",
+      "question": {
+        "en": "Should I call you before doing any work beyond the estimate?",
+        "hinglish": "Estimate se zyada kaam ho to pehle call karun?",
+        "options": [
+          "Yes, call first",
+          "Up to [amount] is fine"
+        ]
+      }
+    }
+  ],
+  "risky_terms": [
+    {
+      "id": "open_repair",
+      "pattern": "jo bhi kharab|whatever is needed|sab theek kar do|fix everything",
+      "label": "Open-ended repair",
+      "why": "An open approval leads to a bill the customer did not expect.",
+      "reply": "I will check and send an estimate first. Work beyond it only after your OK."
+    }
+  ],
+  "season_pressure": [
+    {
+      "name": "Monsoon",
+      "months": [
+        6,
+        7,
+        8
+      ],
+      "note": "Brake, wiper and electrical jobs pile up in the monsoon."
+    },
+    {
+      "name": "Diwali",
+      "festivals": [
+        "diwali"
+      ],
+      "daysBefore": 21,
+      "note": "Orders pile up in the three weeks before Diwali (Dhanteras falls two days before it)."
+    }
+  ],
+  "example_vague_requests": [
+    "Gaadi ki service karni hai, kuch awaaz bhi aa rahi hai.",
+    "Bike theek kar do jaldi."
+  ],
+  "deliverable_checklist": [
+    "Vehicle and year",
+    "Problem or service",
+    "Parts type",
+    "Estimate approved",
+    "Pickup or drop",
+    "Ready-by time"
+  ],
+  "will_not_do": [
+    "Extra work without approval",
+    "Warranty on local parts unless stated"
+  ],
+  "order_slip": [
+    "Vehicle",
+    "Registration",
+    "Problem / service",
+    "Parts",
+    "Estimate",
+    "Approval limit",
+    "Ready-by time",
+    "Pickup / drop"
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "id": "decorator",
+  "name": "Decorator and event setup",
+  "aliases": [
+    "decoration",
+    "decorator",
+    "decor",
+    "balloon",
+    "balloons",
+    "backdrop",
+    "mandap",
+    "flower decoration",
+    "tent",
+    "sajawat",
+    "सजावट",
+    "डेकोरेशन",
+    "mehendi",
+    "haldi",
+    "sangeet",
+    "rangoli",
+    "toran"
+  ],
+  "units_and_terms": [
+    "ft",
+    "feet",
+    "backdrop",
+    "arch",
+    "marigold",
+    "genda",
+    "toran",
+    "stage",
+    "tent",
+    "fairy lights"
+  ],
+  "must_ask": [
+    {
+      "id": "venue",
+      "label": "Venue and space",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\bvenue\\b|\\blawn\\b|\\bhall\\b|\\bat home\\b|\\bghar\\b|\\bterrace\\b|\\bbanquet\\b|\\bshop\\b|\\b\\d+\\s*(?:ft|feet)\\b",
+      "question": {
+        "en": "Where is it, and how big is the space?",
+        "hinglish": "Jagah kahan hai aur kitni badi?",
+        "options": [
+          "Home",
+          "Hall / lawn (size?)"
+        ]
+      }
+    },
+    {
+      "id": "theme",
+      "label": "Theme and colours",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\btheme\\b|\\bcolou?rs?\\b|\\bmarigold\\b|\\bgenda\\b|\\byellow\\b|\\bpink\\b",
+      "question": {
+        "en": "Which theme or colours? A photo helps.",
+        "hinglish": "Kaunsa theme ya colour? Photo bhej dijiye.",
+        "options": [
+          "Send a photo",
+          "Your choice"
+        ]
+      }
+    },
+    {
+      "id": "items",
+      "label": "What to set up",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\bbackdrop\\b|\\barch\\b|\\bstage\\b|\\btoran\\b|\\bentrance\\b|\\bphoto booth\\b|\\blights\\b|\\brangoli\\b",
+      "question": {
+        "en": "Which items: backdrop, entrance, stage, lights?",
+        "hinglish": "Kya kya lagana hai: backdrop, entrance, stage?",
+        "options": [
+          "Backdrop only",
+          "Backdrop + entrance",
+          "Full setup"
+        ]
+      }
+    },
+    {
+      "id": "ready_time",
+      "label": "Ready-by time",
+      "weight": 3,
+      "blocks": "date",
+      "detect": "\\b\\d+\\s*(?:baje|pm|am)\\b|\\bby\\b|\\btak\\b|\\bmorning\\b|\\bevening\\b|\\bshaam\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b",
+      "question": {
+        "en": "By what time must it be ready?",
+        "hinglish": "Kitne baje tak ready chahiye?",
+        "options": [
+          "Time (tell me)"
+        ]
+      }
+    },
+    {
+      "id": "takedown",
+      "label": "Takedown after the event",
+      "weight": 1,
+      "blocks": "other",
+      "detect": "\\btake ?down\\b|\\bremove\\b|\\bhatana\\b|\\bnikalna\\b",
+      "question": {
+        "en": "Should we take it down after the event, and when?",
+        "hinglish": "Event ke baad hatana bhi hai?",
+        "options": [
+          "Yes, same night",
+          "Next morning"
+        ]
+      }
+    }
+  ],
+  "risky_terms": [
+    {
+      "id": "fresh_flowers_fixed",
+      "pattern": "real flowers?|asli phool|fresh flowers?",
+      "label": "Fresh flowers at a fixed price",
+      "why": "Fresh flower prices jump in wedding and festival weeks.",
+      "reply": "Fresh flower rates change daily in the season. I will confirm the final rate 2 days before."
+    }
+  ],
+  "season_pressure": [
+    {
+      "name": "Wedding season",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        4,
+        5
+      ],
+      "note": "Most bookings cluster in these months; confirm the date early and expect rush pricing."
+    },
+    {
+      "name": "Diwali",
+      "festivals": [
+        "diwali"
+      ],
+      "daysBefore": 21,
+      "note": "Orders pile up in the three weeks before Diwali (Dhanteras falls two days before it)."
+    },
+    {
+      "name": "Ganesh Chaturthi",
+      "festivals": [
+        "ganesh_chaturthi"
+      ],
+      "daysBefore": 14,
+      "note": "Decorators are booked out before Ganesh Chaturthi in many cities."
+    }
+  ],
+  "example_vague_requests": [
+    "Birthday ke liye achhi si decoration chahiye ghar pe.",
+    "Mehendi decor, something pretty, not too costly."
+  ],
+  "deliverable_checklist": [
+    "Venue and space",
+    "Theme and colours",
+    "Items to set up",
+    "Ready-by time",
+    "Takedown",
+    "Advance received"
+  ],
+  "will_not_do": [
+    "Replace items damaged by guests at no cost",
+    "Change the theme on the day"
+  ],
+  "order_slip": [
+    "Event",
+    "Venue",
+    "Date and ready-by time",
+    "Theme",
+    "Items",
+    "Takedown",
+    "Price",
+    "Advance paid"
+  ]
+}

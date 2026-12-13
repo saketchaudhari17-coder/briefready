@@ -1,0 +1,187 @@
+{
+  "id": "printing",
+  "name": "Flex, banner and printing",
+  "aliases": [
+    "flex",
+    "banner",
+    "hoarding",
+    "standee",
+    "visiting card",
+    "visiting cards",
+    "business card",
+    "wedding card",
+    "wedding cards",
+    "pamphlet",
+    "flyer",
+    "brochure",
+    "sticker",
+    "printing",
+    "lamination",
+    "vinyl",
+    "फ्लेक्स",
+    "बैनर",
+    "छपाई",
+    "chhapai",
+    "chapai",
+    "flax"
+  ],
+  "units_and_terms": [
+    "ft",
+    "feet",
+    "sq ft",
+    "gsm",
+    "matte",
+    "glossy",
+    "lamination",
+    "vinyl",
+    "eco solvent",
+    "star flex",
+    "one side",
+    "both sides",
+    "proof"
+  ],
+  "must_ask": [
+    {
+      "id": "size",
+      "label": "Size",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\d+\\s*(?:x|×|by)\\s*\\d+|\\bA[3-6]\\b|\\bsize\\b",
+      "question": {
+        "en": "What size do you need?",
+        "hinglish": "Size kitna chahiye?",
+        "options": [
+          "3x5 ft",
+          "4x6 ft",
+          "Other (tell me)"
+        ]
+      }
+    },
+    {
+      "id": "quantity",
+      "label": "Quantity",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\b\\d+\\s*(?:pcs|pieces?|piece|nos|copies|cards|banners?)\\b|\\b(?:ek|do|teen)\\s+(?:piece|banner)",
+      "question": {
+        "en": "How many pieces?",
+        "hinglish": "Kitne piece chahiye?",
+        "options": [
+          "1",
+          "2-5",
+          "More (tell me)"
+        ]
+      }
+    },
+    {
+      "id": "material",
+      "label": "Material and finish",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\b(?:matte|glossy|vinyl|star flex|eco solvent|gsm|lamination|laminated|sunboard)\\b",
+      "question": {
+        "en": "Which material and finish?",
+        "hinglish": "Material aur finish kaunsa?",
+        "options": [
+          "Normal flex",
+          "Star flex",
+          "Vinyl with lamination"
+        ]
+      }
+    },
+    {
+      "id": "design",
+      "label": "Who makes the design",
+      "weight": 2,
+      "blocks": "date",
+      "detect": "\\bdesign (?:ready|bhej|send|attached)|\\bour design\\b|\\byour design\\b|\\bdesign (?:aap|hum)\\b",
+      "question": {
+        "en": "Is the design ready, or should I make it?",
+        "hinglish": "Design ready hai ya main banaun?",
+        "options": [
+          "Design is ready",
+          "Please make it"
+        ]
+      }
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery date, pickup or delivery",
+      "weight": 3,
+      "blocks": "date",
+      "detect": "\\b(?:by|till|tak|before|pehle)\\b|\\b(?:kal|aaj|tomorrow|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b",
+      "question": {
+        "en": "By when do you need it, and will you pick it up?",
+        "hinglish": "Kab tak chahiye, aur pickup karenge ya delivery?",
+        "options": [
+          "Pickup",
+          "Delivery (address)"
+        ]
+      }
+    }
+  ],
+  "risky_terms": [
+    {
+      "id": "no_proof",
+      "pattern": "seedha print|direct print|no proof|proof (?:ki )?zarurat nahi|without (?:a )?proof|proof dekhne ka time nahi",
+      "label": "Printing without a proof",
+      "why": "A spelling or colour mistake found after printing is usually paid for twice.",
+      "reply": "I will send a quick proof on WhatsApp first. Please reply OK and I will print."
+    }
+  ],
+  "season_pressure": [
+    {
+      "name": "Diwali",
+      "festivals": [
+        "diwali"
+      ],
+      "daysBefore": 21,
+      "note": "Orders pile up in the three weeks before Diwali (Dhanteras falls two days before it)."
+    },
+    {
+      "name": "Festival banners",
+      "festivals": [
+        "ganesh_chaturthi",
+        "dussehra"
+      ],
+      "daysBefore": 14,
+      "note": "Banner orders spike before major festivals."
+    },
+    {
+      "name": "Wedding season",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        4,
+        5
+      ],
+      "note": "Most bookings cluster in these months; confirm the date early and expect rush pricing."
+    }
+  ],
+  "example_vague_requests": [
+    "Ek achha sa banner chahiye shop opening ke liye, jaldi.",
+    "Need some visiting cards, good quality."
+  ],
+  "deliverable_checklist": [
+    "Size and quantity agreed",
+    "Material and finish agreed",
+    "Proof approved in writing",
+    "Pickup or delivery arranged"
+  ],
+  "will_not_do": [
+    "Reprint for errors in an approved proof",
+    "Install at the site unless agreed"
+  ],
+  "order_slip": [
+    "Size",
+    "Quantity",
+    "Material and finish",
+    "Design source",
+    "Proof approved",
+    "Delivery date",
+    "Pickup or delivery",
+    "Advance paid"
+  ]
+}

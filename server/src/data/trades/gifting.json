@@ -1,0 +1,173 @@
+{
+  "id": "gifting",
+  "name": "Gifting and handicraft",
+  "aliases": [
+    "gift",
+    "gifts",
+    "gifting",
+    "hamper",
+    "hampers",
+    "return gift",
+    "return gifts",
+    "handmade",
+    "handicraft",
+    "personalised",
+    "personalized",
+    "corporate gifts",
+    "tohfa",
+    "उपहार",
+    "गिफ्ट"
+  ],
+  "units_and_terms": [
+    "pieces",
+    "pcs",
+    "box",
+    "hamper",
+    "engraving",
+    "packaging",
+    "ribbon",
+    "dozen"
+  ],
+  "must_ask": [
+    {
+      "id": "quantity",
+      "label": "Quantity",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\b\\d+\\s*(?:pieces?|pcs|hampers?|boxes|gifts?|units?|nos|bacchon|kids|clients)\\b",
+      "question": {
+        "en": "How many pieces?",
+        "hinglish": "Kitne piece chahiye?",
+        "options": [
+          "Number (tell me)"
+        ]
+      }
+    },
+    {
+      "id": "budget_each",
+      "label": "Budget per piece",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\bper (?:piece|gift|hamper)\\b|\\beach\\b|₹\\s*\\d+|\\brs\\.?\\s*\\d+",
+      "question": {
+        "en": "What is the budget per piece?",
+        "hinglish": "Ek piece ka budget kitna?",
+        "options": [
+          "Under ₹200",
+          "₹200-500",
+          "More"
+        ]
+      }
+    },
+    {
+      "id": "contents",
+      "label": "What goes inside",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\bchocolates?\\b|\\bdry fruits?\\b|\\bdiyas?\\b|\\bcandles?\\b|\\bmugs?\\b|\\bcontents?\\b",
+      "question": {
+        "en": "What should each gift contain?",
+        "hinglish": "Har gift mein kya hona chahiye?",
+        "options": [
+          "Send options",
+          "I will tell you"
+        ]
+      }
+    },
+    {
+      "id": "personalisation",
+      "label": "Names or logo",
+      "weight": 1,
+      "blocks": "price",
+      "detect": "\\bnames?\\b|\\blogo\\b|\\bengrav|\\bprinted\\b|\\bcustomi[sz]",
+      "question": {
+        "en": "Any names or logo to add?",
+        "hinglish": "Naam ya logo lagana hai?",
+        "options": [
+          "No",
+          "Yes (send it)"
+        ]
+      }
+    },
+    {
+      "id": "delivery",
+      "label": "Delivery date and address",
+      "weight": 3,
+      "blocks": "date",
+      "detect": "\\bby\\b|\\btak\\b|\\bbefore\\b|\\bpehle\\b|\\bdeliver",
+      "question": {
+        "en": "By when, and to one address or many?",
+        "hinglish": "Kab tak, aur ek address ya alag alag?",
+        "options": [
+          "One address",
+          "Many addresses"
+        ]
+      }
+    }
+  ],
+  "risky_terms": [
+    {
+      "id": "bulk_discount_assumed",
+      "pattern": "bulk (?:discount|rate)|wholesale rate|sasta karna",
+      "label": "Bulk discount expected",
+      "why": "Handmade items do not get cheaper per piece the way factory goods do.",
+      "reply": "For [quantity] pieces the rate is [amount] each; I can suggest options that fit a lower budget."
+    }
+  ],
+  "season_pressure": [
+    {
+      "name": "Diwali",
+      "festivals": [
+        "diwali"
+      ],
+      "daysBefore": 21,
+      "note": "Orders pile up in the three weeks before Diwali (Dhanteras falls two days before it)."
+    },
+    {
+      "name": "Raksha Bandhan",
+      "festivals": [
+        "raksha_bandhan"
+      ],
+      "daysBefore": 14,
+      "note": "Rakhi hampers sell out two weeks ahead."
+    },
+    {
+      "name": "Wedding season",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        4,
+        5
+      ],
+      "note": "Most bookings cluster in these months; confirm the date early and expect rush pricing."
+    }
+  ],
+  "example_vague_requests": [
+    "Diwali gifts for our clients, something nice.",
+    "Return gifts chahiye birthday ke liye, 50 bacchon ke."
+  ],
+  "deliverable_checklist": [
+    "Quantity",
+    "Budget per piece",
+    "Contents",
+    "Personalisation",
+    "Delivery date and addresses"
+  ],
+  "will_not_do": [
+    "Individual courier to many addresses unless agreed",
+    "Replace items damaged in transit by the customer’s courier"
+  ],
+  "order_slip": [
+    "Occasion",
+    "Quantity",
+    "Budget each",
+    "Contents",
+    "Personalisation",
+    "Delivery date",
+    "Addresses",
+    "Price",
+    "Advance paid"
+  ]
+}

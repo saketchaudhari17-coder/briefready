@@ -17,14 +17,15 @@ import { computeImpact } from './impact.js';
 export const SCOPE_TAGS = ['added', 'removed', 'moved', 'clarified'];
 
 /**
- * added     = the change adds work (a new item, or a modification that expands scope)
+ * added     = the change adds work (a new item that is not scope-neutral, or a modification that expands scope)
  * removed   = the client explicitly drops work (a removal, or a modification that reduces scope)
  * moved     = an agreed item is changed in place without clearly adding or removing work
  *             (a different date, a swap, a feature moved to a later phase)
- * clarified = the reply answers an open point or repeats something already agreed
+ * clarified = the reply answers an open point, repeats something already agreed, or adds a detail that does not
+ *             change the work (a start date, a name: a new item the model rated scope-neutral)
  */
 export function scopeTagFor({ type, scopeEffect }) {
-  if (type === 'new') return scopeEffect === 'reduces' ? 'removed' : 'added';
+  if (type === 'new') return scopeEffect === 'reduces' ? 'removed' : scopeEffect === 'neutral' ? 'clarified' : 'added';
   if (type === 'removed') return 'removed';
   if (type === 'modified') return scopeEffect === 'expands' ? 'added' : scopeEffect === 'reduces' ? 'removed' : 'moved';
   return 'clarified'; // resolves, already_included
@@ -136,10 +137,12 @@ const NOUNS = {
   guest: /^(?:guests?|log|people|persons?|pax)$/i,
   piece: /^(?:pieces?|pcs|nos?)$/i,
 };
+// Words after a number that do not name a counted deliverable (units, money, time of day, filler).
+const NOT_COUNTED = /^(?:rupees?|lakhs?|lakh|crores?|thousand|hundred|hazaar|percent|hours?|minutes?|seconds?|years?|ghante|baje|times?|inch(?:es)?|feet|foot|metres?|meters?|tons?|gsm|plates?|people|baje|tareekh|january|february|march|april|june|july|august|september|october|november|december)$/i;
 const WORD_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, fifteen: 15, twenty: 20 };
 const COUNT = /(?<![\p{L}\p{N}.,])(\d{1,5}|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)(?:\s*[-–]\s*\d{1,5})?\s+(?:more\s+|extra\s+|additional\s+|different\s+|separate\s+)?([\p{L}]+(?:\s[\p{L}]+)?)/giu;
 // The reply says it is changing something on purpose: that is a modification, not a contradiction.
-const CHANGE_MARKER = /\b(?:instead|change|changed|changing|make it|increase|decrease|reduce|extend|update|updated|revise|revised|actually|rather|now we|switch|swap|replace|more|extra|additional|another|plus|also add|add)\b|\bbadal|\bab\s|\bbadha|\bkam\s?kar/i;
+const CHANGE_MARKER = /\b(?:instead|change|changed|changing|make it|increase|decrease|reduce|extend|update|updated|revise|revised|actually|rather|now we|switch|swap|replace|more|extra|additional|another|plus|also add|add|remove|removed|drop|dropped|cut|skip|fewer|less|so \d+ \p{L}+ now|cancel)\b|\bbadal|\bab\s|\bbadha|\bkam\s?kar/iu;
 const RANGE = /\d\s*[-–]\s*\d|\b(?:around|about|approx|approximately|roughly|lagbhag|takreeban|up to|upto|max|maximum|at least|minimum)\b/i;
 
 function sentenceAround(text, start, end) {
@@ -153,12 +156,14 @@ function countsIn(text) {
   const out = [];
   for (const m of text.matchAll(COUNT)) {
     const words = m[2].split(/\s/);
-    const noun = Object.keys(NOUNS).find((k) => NOUNS[k].test(words[0]) || (words[1] && /^(?:web|landing|product|home)$/i.test(words[0]) && NOUNS[k].test(words[1])));
+    let noun = Object.keys(NOUNS).find((k) => NOUNS[k].test(words[0]) || (words[1] && /^(?:web|landing|product|home)$/i.test(words[0]) && NOUNS[k].test(words[1])));
+    // Any other counted word ("20 kurtas", "5 banners"): matched only against the same word on the other side.
+    if (!noun && /^\p{L}{4,}$/u.test(words[0]) && !NOT_COUNTED.test(words[0])) noun = `w:${words[0].toLowerCase().replace(/(?:es|s)$/, '')}`;
     if (!noun) continue;
     const raw = m[1].toLowerCase();
     const n = WORD_NUM[raw] ?? Number(raw);
     // The quote ends at the counted noun ("5 pages", "4 landing pages"), not at the next word.
-    const nounWords = NOUNS[noun].test(words[0]) ? 1 : 2;
+    const nounWords = !NOUNS[noun] || NOUNS[noun].test(words[0]) ? 1 : 2;
     const end = m.index + m[0].length - (m[2].length - words.slice(0, nounWords).join(' ').length);
     const sentence = sentenceAround(text, m.index, end);
     out.push({ noun, n, start: m.index, end, sentence });

@@ -1,0 +1,182 @@
+{
+  "id": "caterer",
+  "name": "Caterer and tiffin service",
+  "aliases": [
+    "catering",
+    "caterer",
+    "tiffin",
+    "tiffins",
+    "dabba",
+    "khana",
+    "buffet",
+    "thali",
+    "halwai",
+    "satvik",
+    "भोजन",
+    "खाना",
+    "टिफिन",
+    "केटरिंग"
+  ],
+  "units_and_terms": [
+    "plate",
+    "half plate",
+    "full plate",
+    "per head",
+    "per plate",
+    "kg",
+    "buffet",
+    "counter",
+    "veg",
+    "non-veg",
+    "jain",
+    "satvik"
+  ],
+  "must_ask": [
+    {
+      "id": "headcount",
+      "label": "Number of people",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\b\\d+\\s*(?:log|people|guests?|pax|persons?|plates?|tiffins?|lunches|meals)\\b",
+      "question": {
+        "en": "How many people exactly?",
+        "hinglish": "Kitne log honge?",
+        "options": [
+          "Number (tell me)"
+        ]
+      }
+    },
+    {
+      "id": "menu",
+      "label": "Menu",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\bmenu\\b|\\bstarters?\\b|\\bmain (?:course|dishes)\\b|\\bdessert\\b|\\bsweets?\\b|\\bpaneer\\b|\\bdal\\b|\\bsabzi\\b|\\bbiryani\\b|\\bsnacks\\b|\\btea\\b",
+      "question": {
+        "en": "Which dishes? I can send menu options.",
+        "hinglish": "Kaun kaun si dish chahiye? Menu bhej doon?",
+        "options": [
+          "Send options",
+          "I will send the menu"
+        ]
+      }
+    },
+    {
+      "id": "food_type",
+      "label": "Veg, non-veg, Jain",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\bveg\\b|\\bnon[- ]?veg\\b|\\bjain\\b|\\bsatvik\\b|\\bno onion\\b|\\begg",
+      "question": {
+        "en": "Veg only, or non-veg too? Any Jain or no-onion needs?",
+        "hinglish": "Sirf veg ya non-veg bhi? Jain ya bina pyaaz?",
+        "options": [
+          "Veg only",
+          "Veg + non-veg",
+          "Jain / satvik"
+        ]
+      }
+    },
+    {
+      "id": "date_time",
+      "label": "Date and serving time",
+      "weight": 3,
+      "blocks": "date",
+      "detect": "\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*|\\b(?:tareekh|date)\\b|\\b\\d+\\s*(?:baje|pm|am)\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b",
+      "question": {
+        "en": "Which date and what time should food be served?",
+        "hinglish": "Kis tareekh aur kitne baje khana chahiye?",
+        "options": [
+          "Date and time (tell me)"
+        ]
+      }
+    },
+    {
+      "id": "service",
+      "label": "Service and serving staff",
+      "weight": 1,
+      "blocks": "price",
+      "detect": "\\bstaff\\b|\\bwaiters?\\b|\\bserving\\b|\\bcounter\\b|\\bbuffet\\b|\\bdelivery only\\b",
+      "question": {
+        "en": "Delivery only, or with serving staff and counters?",
+        "hinglish": "Sirf delivery ya serving staff bhi?",
+        "options": [
+          "Delivery only",
+          "With staff"
+        ]
+      }
+    }
+  ],
+  "risky_terms": [
+    {
+      "id": "headcount_open",
+      "pattern": "around \\d+|lagbhag \\d+|\\d+\\s*-\\s*\\d+\\s*(?:log|people)|zyada bhi ho sakte",
+      "label": "Headcount not fixed",
+      "why": "Food is cooked by headcount; extra guests on the day are the most common dispute.",
+      "reply": "Please confirm the final count 3 days before. Plates above that are charged at [rate] each."
+    },
+    {
+      "id": "pay_after_event",
+      "pattern": "event ke baad|after the event|baad mein denge|pehle kuch nahi",
+      "label": "Payment only after the event",
+      "why": "Groceries are bought in advance; without an advance the caterer carries the full cost.",
+      "reply": "I take 30% in advance to buy groceries, and the rest after the event."
+    }
+  ],
+  "season_pressure": [
+    {
+      "name": "Wedding season",
+      "months": [
+        11,
+        12,
+        1,
+        2,
+        4,
+        5
+      ],
+      "note": "Most bookings cluster in these months; confirm the date early and expect rush pricing."
+    },
+    {
+      "name": "Diwali",
+      "festivals": [
+        "diwali"
+      ],
+      "daysBefore": 21,
+      "note": "Orders pile up in the three weeks before Diwali (Dhanteras falls two days before it)."
+    },
+    {
+      "name": "Navratri",
+      "festivals": [
+        "dussehra"
+      ],
+      "daysBefore": 10,
+      "note": "Satvik and fasting menus are in high demand during Navratri."
+    }
+  ],
+  "example_vague_requests": [
+    "Shaadi ke liye khana chahiye, achha sa, 200-250 log.",
+    "Office ke liye daily tiffin, reasonable rate."
+  ],
+  "deliverable_checklist": [
+    "Final headcount",
+    "Menu agreed",
+    "Veg / non-veg / Jain",
+    "Date and serving time",
+    "Service staff and counters",
+    "Advance received"
+  ],
+  "will_not_do": [
+    "Serve more plates than agreed at the same rate",
+    "Provide crockery or tables unless agreed"
+  ],
+  "order_slip": [
+    "Event",
+    "Date and time",
+    "Headcount",
+    "Menu",
+    "Veg / non-veg",
+    "Service",
+    "Rate per plate",
+    "Advance paid"
+  ]
+}
