@@ -182,6 +182,7 @@ function loadAnswerLink({ hostname = 'briefready-gamma.vercel.app', fetchImpl } 
     clearInterval,
   };
   win.window = win;
+  vm.runInNewContext(fs.readFileSync(site('answer-quality.js'), 'utf8'), win); // loaded first, as in index.html
   vm.runInNewContext(fs.readFileSync(site('answer-link.js'), 'utf8'), win);
   return { win, store };
 }

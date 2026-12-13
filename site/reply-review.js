@@ -74,7 +74,7 @@
       for (const ch of c.response?.changes || []) {
         const d = c.decisions?.[ch.id] || 'pending';
         if (d === 'pending') { pending++; continue; }
-        if (d !== 'accepted') continue;
+        if (d !== 'accepted' || ch.answerQuality === 'unusable') continue; // a client's non-answer is never applied
         groups[tagOf(ch)].push({ ...ch, reply: i + 1 });
       }
     });

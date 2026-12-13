@@ -50,6 +50,21 @@ const reps = [
   // Share sends a read-only brief link (site/brief-link.js -> /brief/#...); copying the text stays as the fallback.
   ['async function me(){let e=yn(re);if(navigator.share)',
    'async function me(){if(window.__brShareBrief)try{if(await window.__brShareBrief(re,{readiness:o.readiness,projectTitle:o.analysis?.projectTitle}))return}catch{}let e=yn(re);if(navigator.share)'],
+  // Q&A fix: a client's non-answer (answerQuality 'unusable', set by site/answer-link.js) has no Accept
+  // button, its reject button reads "Ask again", it carries its own badge, and the revision never applies
+  // it even if it was accepted before this fix, so it cannot confirm a point or raise readiness.
+  ['n===`pending`?(0,x.jsxs)(`div`,{className:`no-print flex flex-wrap gap-2`,children:[(0,x.jsxs)(`button`,{type:`button`,onClick:()=>r(`accepted`)',
+   'n===`pending`?(0,x.jsxs)(`div`,{className:`no-print flex flex-wrap gap-2`,children:[e.answerQuality!==`unusable`&&(0,x.jsxs)(`button`,{type:`button`,onClick:()=>r(`accepted`)'],
+  ['(0,x.jsx)(j,{className:`h-4 w-4`}),`Reject / keep unresolved`]',
+   '(0,x.jsx)(j,{className:`h-4 w-4`}),e.answerQuality===`unusable`?`Ask again`:`Reject / keep unresolved`]'],
+  ['let i=un[e.type]??{label:e.type,tone:`brass`}',
+   'let i=e.answerQuality===`unusable`?{label:`Doesn’t answer the question`,tone:`rust`}:un[e.type]??{label:e.type,tone:`brass`}'],
+  ['e.status===`needs_review`&&(0,x.jsx)(An,{tone:`slate`,children:`Not verified against the reply`})',
+   'e.status===`needs_review`&&e.answerQuality!==`unusable`&&(0,x.jsx)(An,{tone:`slate`,children:`Not verified against the reply`})'],
+  ['(r===`accepted`||r===`rejected`)&&t.push(', '(r===`accepted`&&n.answerQuality!==`unusable`||r===`rejected`)&&t.push('],
+  // ... and its right-hand box reads "The client wrote" in a neutral colour, not a green "Proposed" value.
+  ['(0,x.jsxs)(`div`,{className:`rounded-lg border border-patina/25 bg-[rgb(30_44_22/0.25)] px-3 py-2`,children:[(0,x.jsx)(`p`,{className:`select-none font-mono text-[10.5px] font-bold uppercase tracking-wider text-patina/80`,children:`Proposed`})',
+   '(0,x.jsxs)(`div`,{className:e.answerQuality===`unusable`?`rounded-lg border border-brass/15 bg-black/30 px-3 py-2`:`rounded-lg border border-patina/25 bg-[rgb(30_44_22/0.25)] px-3 py-2`,children:[(0,x.jsx)(`p`,{className:`select-none font-mono text-[10.5px] font-bold uppercase tracking-wider ${e.answerQuality===`unusable`?`text-faint`:`text-patina/80`}`,children:e.answerQuality===`unusable`?`The client wrote`:`Proposed`})'],
   // Round 3 · Improvement 1 (Client Answer Link): expose active report context to site/answer-link.js, add the
   // "Create answer link" button in Stage 2, and add newly resolved deliverable/feature items to the checklist.
   ['(0,v.useEffect)(()=>{window.scrollTo({top:0})},[e.id]);async function me()',
