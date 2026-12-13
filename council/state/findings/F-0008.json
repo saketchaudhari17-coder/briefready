@@ -1,5 +1,5 @@
 {
-  "status": "accepted",
+  "status": "fix in progress",
   "history": [
     {
       "ts": "2026-12-13T11:12:39.248Z",
@@ -18,6 +18,12 @@
       "actor": "REFEREE",
       "status": "accepted",
       "note": "survived cross-examination"
+    },
+    {
+      "ts": "2026-12-13T11:21:10.402Z",
+      "actor": "LEAD",
+      "status": "fix in progress",
+      "note": "exact PDF text changes written; the owner must apply them"
     }
   ],
   "squad": "S-082",

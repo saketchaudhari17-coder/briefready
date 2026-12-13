@@ -1,0 +1,36 @@
+{
+  "status": "reproduced",
+  "history": [
+    {
+      "ts": "2026-12-13T11:26:12.034Z",
+      "actor": "S-010",
+      "status": "filed",
+      "note": "filed"
+    },
+    {
+      "ts": "2026-12-13T11:26:12.227Z",
+      "actor": "REFEREE",
+      "status": "reproduced",
+      "note": "screenshot and DOM text saved"
+    }
+  ],
+  "squad": "S-010",
+  "rubric": "R4",
+  "severity": "minor",
+  "title": "Damaged file shows a raw library error with a third-party link",
+  "component": "File reader error (bundle gu component)",
+  "location": "site/assets/index-Dt7X07D1.js catch(e){...error:e.message}",
+  "steps": [
+    "Open the landing page",
+    "Add a corrupt .docx (random bytes)"
+  ],
+  "expected": "A plain message saying the file could not be read and what to do",
+  "actual": "Can't find end of central directory : is this a zip file ? If it is, see https://stuk.github.io/jszip/…",
+  "evidence": [
+    "docs/evidence/council/round2/checks/round2.json"
+  ],
+  "rootCause": "The reader passes the library exception text straight to the UI",
+  "fix": "Map reader failures to a plain message; keep API error messages, which are already written for users",
+  "regressionTest": "council-round2 R2.files checks the message has no library text",
+  "id": "F-0011"
+}

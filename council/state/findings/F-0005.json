@@ -1,5 +1,5 @@
 {
-  "status": "accepted",
+  "status": "verified closed",
   "history": [
     {
       "ts": "2026-12-13T11:12:38.703Z",
@@ -18,6 +18,25 @@
       "actor": "REFEREE",
       "status": "accepted",
       "note": "survived cross-examination"
+    },
+    {
+      "ts": "2026-12-13T11:21:08.455Z",
+      "actor": "LEAD",
+      "status": "fixed",
+      "note": "regression check passes",
+      "commit": "67d9b36"
+    },
+    {
+      "ts": "2026-12-13T11:21:09.867Z",
+      "actor": "REFEREE",
+      "status": "cross-examined",
+      "note": "challenge answered with evidence"
+    },
+    {
+      "ts": "2026-12-13T11:21:09.963Z",
+      "actor": "REFEREE",
+      "status": "verified closed",
+      "note": ""
     }
   ],
   "squad": "S-075",
@@ -37,5 +56,6 @@
   "rootCause": "aria-label replaces the visible text with different words",
   "fix": "Steps: visually hidden Step prefix instead of aria-label; History: aria-label History (previous requests)",
   "regressionTest": "council-journeys J1.a and J3.axe",
-  "id": "F-0005"
+  "id": "F-0005",
+  "commit": "67d9b36"
 }

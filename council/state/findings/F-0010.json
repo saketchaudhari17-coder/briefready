@@ -1,0 +1,37 @@
+{
+  "status": "reproduced",
+  "history": [
+    {
+      "ts": "2026-12-13T11:26:11.846Z",
+      "actor": "S-053",
+      "status": "filed",
+      "note": "filed"
+    },
+    {
+      "ts": "2026-12-13T11:26:12.131Z",
+      "actor": "REFEREE",
+      "status": "reproduced",
+      "note": "screenshot and DOM text saved"
+    }
+  ],
+  "squad": "S-053",
+  "rubric": "R1",
+  "severity": "major",
+  "title": "No-key wording says \"built-in sample analysis\" and \"Sample mode\", but the server analyses the user's text with the quick check",
+  "component": "Workspace banner and status chips (bundle)",
+  "location": "site/assets/index-Dt7X07D1.js: no-key banner; Su() status text; header chip",
+  "steps": [
+    "Run the engine without GEMINI_API_KEY (README setup)",
+    "Open the workspace",
+    "Read the banner and the header chip; review a request"
+  ],
+  "expected": "Wording matches behaviour: a labelled quick check of the user's own text",
+  "actual": "Banner: will return its built-in sample analysis instead of analysing your text; chip: Sample mode; landing: Online (sample mode)",
+  "evidence": [
+    "docs/evidence/council/round2/checks/round2.json"
+  ],
+  "rootCause": "The copy predates the rules-only quick check that replaced the sample response",
+  "fix": "Say: no AI key, so every review is a quick check with fixed rules; nothing is marked Confirmed",
+  "regressionTest": "site-scripts bundle-patch test; journeys check the no-key banner wording",
+  "id": "F-0010"
+}

@@ -1,0 +1,150 @@
+{
+  "ranAt": "2026-12-13T11:32:00.266Z",
+  "results": [
+    {
+      "id": "J1.a",
+      "rubric": "R4",
+      "name": "Landing: no serious or critical axe violations (WCAG 2.1 AA rules)",
+      "pass": true,
+      "note": "0 minor/moderate",
+      "violations": []
+    },
+    {
+      "id": "J1.b",
+      "rubric": "R3",
+      "name": "Landing: no console errors",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "J2.empty",
+      "rubric": "R3",
+      "name": "Bad input \"empty\": not sent for review",
+      "pass": true,
+      "note": "button disabled; request sent: false; message: STEP 1 OF 4A vague request arrives“Build a modern website quickly with a login… 20 day deadline, ₹2,00,000 budget.” Emails and chats rarely say everything that matters.STEP 2 OF 4BriefReady reads every wordBriefReady pulls out every feature, date, budget and responsibility, and checks each quote aga"
+    },
+    {
+      "id": "J2.whitespace",
+      "rubric": "R3",
+      "name": "Bad input \"whitespace\": not sent for review",
+      "pass": true,
+      "note": "button disabled; request sent: false; message: STEP 1 OF 4A vague request arrives“Build a modern website quickly with a login… 20 day deadline, ₹2,00,000 budget.” Emails and chats rarely say everything that matters.STEP 2 OF 4BriefReady reads every wordBriefReady pulls out every feature, date, budget and responsibility, and checks each quote aga"
+    },
+    {
+      "id": "J2.19 chars",
+      "rubric": "R3",
+      "name": "Bad input \"19 chars\": not sent for review",
+      "pass": true,
+      "note": "button disabled; request sent: false; message: Add a little more detail: at least 20 characters. | STEP 1 OF 4A vague request arrives“Build a modern website quickly with a login… 20 day deadline, ₹2,00,000 budget.” Emails and chats rarely say everything that matters.STEP 2 OF 4BriefReady reads every wordBriefReady pulls out every feature, date, "
+    },
+    {
+      "id": "J2.emoji only",
+      "rubric": "R3",
+      "name": "Bad input \"emoji only\": not sent for review or handled honestly",
+      "pass": true,
+      "note": "button enabled; request sent: false; message: STEP 1 OF 4A vague request arrives“Build a modern website quickly with a login… 20 day deadline, ₹2,00,000 budget.” Emails and chats rarely say everything that matters.STEP 2 OF 4BriefReady reads every wordBriefReady pulls out every feature, date, budget and responsibility, and checks each quote aga"
+    },
+    {
+      "id": "J2.limit",
+      "rubric": "R3",
+      "name": "Over 20,000 characters: Review is disabled and the counter shows the overrun",
+      "pass": true,
+      "note": "value length 20003; button disabled true; counter \"20,003 / 20,000\""
+    },
+    {
+      "id": "J3.dialog",
+      "rubric": "R3",
+      "name": "Double-click on Review keeps the sign-in choice open (does not open and close it)",
+      "pass": true
+    },
+    {
+      "id": "J3.double",
+      "rubric": "R3",
+      "name": "Double-click on Review sends one analysis",
+      "pass": true,
+      "note": "1 POST /api/analyse"
+    },
+    {
+      "id": "J3.quick",
+      "rubric": "R1",
+      "name": "Without the AI: labelled quick check, nothing confirmed",
+      "pass": true,
+      "note": "label shown: true; confirmed 0 of 3"
+    },
+    {
+      "id": "J3.trade",
+      "rubric": "R1",
+      "name": "Trade checks appear for a catering order",
+      "pass": true,
+      "note": "#brt-panel count 1"
+    },
+    {
+      "id": "J3.tbc",
+      "rubric": "R1",
+      "name": "Final brief marks open fields as to be confirmed",
+      "pass": true
+    },
+    {
+      "id": "J3.axe",
+      "rubric": "R4",
+      "name": "Workspace stages: no serious or critical axe violations",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "J3.console",
+      "rubric": "R3",
+      "name": "Main journey: no console errors",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "J8.drawer",
+      "rubric": "R4",
+      "name": "History drawer: closed is unreachable, opens with focus inside, Escape returns focus to History",
+      "pass": true,
+      "note": "closed reachable false; focus in drawer true; after Escape \"History (previous requests)\""
+    },
+    {
+      "id": "J5.history",
+      "rubric": "R1",
+      "name": "After a reload the project is in History",
+      "pass": true
+    },
+    {
+      "id": "J4.overflow",
+      "rubric": "R4",
+      "name": "320 px: no sideways scroll on landing and workspace",
+      "pass": true,
+      "note": "overflow 0 / 0 px"
+    },
+    {
+      "id": "J4.targets",
+      "rubric": "R4",
+      "name": "320 px workspace: no visible control smaller than 24×24 px (WCAG 2.2 target-size minimum)",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "J6.focus",
+      "rubric": "R4",
+      "name": "Landing: first 20 Tab stops show a visible focus indicator",
+      "pass": true,
+      "note": ""
+    },
+    {
+      "id": "J7.lcp",
+      "rubric": "R4",
+      "name": "Mobile mid-range (4× CPU, 1.6 Mbit/s, local server): LCP under 4 s",
+      "pass": false,
+      "note": "FCP 3236 ms, LCP 7708 ms, CLS 0.000"
+    },
+    {
+      "id": "J7.cls",
+      "rubric": "R4",
+      "name": "Mobile: CLS under 0.1",
+      "pass": true,
+      "note": "CLS 0.000"
+    }
+  ]
+}

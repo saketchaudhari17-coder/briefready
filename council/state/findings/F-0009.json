@@ -1,5 +1,5 @@
 {
-  "status": "accepted",
+  "status": "verified closed",
   "history": [
     {
       "ts": "2026-12-13T11:13:01.026Z",
@@ -18,6 +18,25 @@
       "actor": "REFEREE",
       "status": "accepted",
       "note": "survived cross-examination"
+    },
+    {
+      "ts": "2026-12-13T11:21:08.654Z",
+      "actor": "LEAD",
+      "status": "fixed",
+      "note": "regression check passes",
+      "commit": "67d9b36"
+    },
+    {
+      "ts": "2026-12-13T11:21:10.233Z",
+      "actor": "REFEREE",
+      "status": "cross-examined",
+      "note": "challenge answered with evidence"
+    },
+    {
+      "ts": "2026-12-13T11:21:10.317Z",
+      "actor": "REFEREE",
+      "status": "verified closed",
+      "note": ""
     }
   ],
   "squad": "S-075",
@@ -39,5 +58,6 @@
   "rootCause": "The field style removes the outline and adds nothing on focus",
   "fix": "Theme: .field:focus-visible gets a 2px brass outline",
   "regressionTest": "council-journeys J6.focus",
-  "id": "F-0009"
+  "id": "F-0009",
+  "commit": "67d9b36"
 }

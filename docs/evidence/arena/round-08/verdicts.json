@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "round": 8,
+    "commit": "67d9b36-dirty",
+    "attacks": 300,
+    "failedAttacks": 0,
+    "newFailures": 0,
+    "fixedThisRound": 0,
+    "regressions": 0,
+    "open": 0,
+    "cleanRounds": 7,
+    "slowestMs": 81
+  },
+  "failures": [],
+  "leaderboard": [
+    {
+      "fighter": "S4-06",
+      "points": 1
+    },
+    {
+      "fighter": "S8-03",
+      "points": 1
+    },
+    {
+      "fighter": "S1-01",
+      "points": -1
+    }
+  ]
+}

@@ -95,6 +95,16 @@ const reps = [
   // F-0005 (Council R4): the History button's accessible name contains its visible word (WCAG 2.5.3).
   ["className:`btn-glass px-3 py-1.5 text-[13px]`,\"aria-label\":`Previous requests`,",
    "className:`btn-glass px-3 py-1.5 text-[13px]`,\"aria-label\":`History (previous requests)`,"],
+  // F-0010 (Council R1): without an AI key the engine runs the labelled quick check on the user's own text; say so (it was described as a built-in sample).
+  ["`The server has no AI key configured, so it will return its built-in sample analysis instead of analysing your text. Add `,(0,x.jsx)(`code`,{children:`GEMINI_API_KEY`}),` to the engine to analyse real requests.`",
+   "`The server has no AI key configured, so every review is a quick check of your own text with fixed rules: vague wording and missing decisions are listed, and nothing is marked Confirmed. Add `,(0,x.jsx)(`code`,{children:`GEMINI_API_KEY`}),` to the engine for the full analysis.`"],
+  ["`Online${e.mode===`sample`?` (sample mode)`:``}`",
+   "`Online${e.mode===`sample`?` (quick check only)`:``}`"],
+  ["e.mode===`live`?`Online`:`Sample mode`",
+   "e.mode===`live`?`Online`:`Quick check only`"],
+  // F-0011 (Council R4): a file the browser cannot read gets a plain message instead of the library's exception text; messages from our API (which carry a code) are kept.
+  ["catch(e){t(t=>t.map(t=>t.id===i[r].id?{...t,status:`error`,error:e.message}:t))}",
+   "catch(e){t(t=>t.map(t=>t.id===i[r].id?{...t,status:`error`,error:e?.code||e?.status?e.message:`This file could not be read. It may be damaged, password-protected or not really the type its name says. Open it and paste the text into the box instead.`}:t))}"],
 ];
 
 // A patch whose result is already in the file (and whose source is gone) was applied on an earlier run.
