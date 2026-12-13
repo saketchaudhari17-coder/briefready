@@ -35,7 +35,7 @@ test('unknown API routes return JSON 404', async () => {
   }
 });
 
-test('every variable the server reads is documented in server/.env.example (Council F-0007)', async () => {
+test('every variable the server reads is documented in server/.env.example (Council F-0006)', async () => {
   const fs = await import('node:fs');
   const cfg = fs.readFileSync(new URL('../src/config.js', import.meta.url), 'utf8');
   const example = fs.readFileSync(new URL('../.env.example', import.meta.url), 'utf8');

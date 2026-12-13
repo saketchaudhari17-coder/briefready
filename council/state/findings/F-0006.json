@@ -1,5 +1,5 @@
 {
-  "status": "won't fix",
+  "status": "verified closed",
   "history": [
     {
       "ts": "2026-12-13T11:12:38.899Z",
@@ -24,6 +24,25 @@
       "actor": "LEAD",
       "status": "won't fix",
       "note": "cause measured; the fix (static first paint) is larger than this round; listed as a known limitation and roadmap item"
+    },
+    {
+      "ts": "2026-12-13T11:48:08.499Z",
+      "actor": "LEAD",
+      "status": "fixed",
+      "note": "corrected: server/.env.example documents every variable; server/test/health.test.js checks it",
+      "commit": "67d9b36"
+    },
+    {
+      "ts": "2026-12-13T11:48:08.591Z",
+      "actor": "REFEREE",
+      "status": "cross-examined",
+      "note": "fresh clone: test passes"
+    },
+    {
+      "ts": "2026-12-13T11:48:08.687Z",
+      "actor": "REFEREE",
+      "status": "verified closed",
+      "note": ""
     }
   ],
   "squad": "S-087",
@@ -42,5 +61,6 @@
   "rootCause": "Security work added variables without updating the example",
   "fix": "Document each with its default and what it changes; keep values empty",
   "regressionTest": "server test: every config variable appears in .env.example",
-  "id": "F-0006"
+  "id": "F-0006",
+  "commit": "67d9b36"
 }

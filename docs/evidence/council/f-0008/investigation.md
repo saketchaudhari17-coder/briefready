@@ -1,4 +1,4 @@
-# F-0006 Mobile load: investigation (13 Dec 2026)
+# F-0008 Mobile load: investigation (13 Dec 2026)
 
 Profile: 390x844, 4x CPU slowdown, 1.6 Mbit/s down, 150 ms latency, cache off. Local server (no compression).
 

@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-13T11:30:43.023Z",
+  "ranAt": "2026-12-13T11:53:49.644Z",
   "results": [
     {
       "id": "R2.motion",
@@ -79,7 +79,7 @@
       "rubric": "R1",
       "name": "Share link opens the brief read-only in a browser with no history",
       "pass": true,
-      "note": "link http://127.0.0.1:62330/brief/#b1.nZNNawIxEIb_SphzLK5ClRz9gh6; opened in a fresh browser: brief readable, no edit fields"
+      "note": "link http://127.0.0.1:56841/brief/#b1.nZNNawIxEIb_SphzLF3FUnLUVei; opened in a fresh browser: brief readable, no edit fields"
     },
     {
       "id": "R2.print",
@@ -104,6 +104,14 @@
       "name": "Without an AI key the page says every review is a quick check, not a built-in sample (F-0010)",
       "pass": true,
       "note": "The server has no AI key configured, so every review is a quick check of your own text with fixed rules: vague wording and missing decisions are listed, and nothing is marked Confirmed. Add GEMINI_API"
+    },
+    {
+      "id": "R2.dark",
+      "squad": "S-077",
+      "rubric": "R4",
+      "name": "Dark mode: no serious or critical axe violations on the landing page and the four stages",
+      "pass": true,
+      "note": "theme dark; none"
     },
     {
       "id": "R2.mic",

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 import { startServer } from './serve.mjs';
+const AXE = fs.readFileSync(new URL('./node_modules/axe-core/axe.min.js', import.meta.url), 'utf8');
 
 const out = path.resolve(process.argv[2] ?? 'council-round2-out');
 fs.mkdirSync(out, { recursive: true });
@@ -204,6 +205,27 @@ await safe('R2.nokey', 'S-053', 'R1', 'No-key wording matches behaviour', async 
   await p.waitForTimeout(1500);
   const t = await visibleText(p);
   check('R2.nokey', 'S-053', 'R1', 'Without an AI key the page says every review is a quick check, not a built-in sample (F-0010)', /quick check of your own text/.test(t) && /Quick check only/i.test(t) && !/sample analysis|sample mode/i.test(t), (t.match(/[^\n]*no AI key[^\n]*/i)?.[0] ?? 'banner not found').slice(0, 200));
+  await c.close();
+});
+await safe('R2.dark', 'S-077', 'R4', 'Dark mode axe', async () => {
+  const { c, p } = await ctx({ colorScheme: 'dark' });
+  const axeRun = async () => { await p.evaluate(AXE); return p.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })).violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => `${v.id}×${v.nodes.length}`)); };
+  await p.goto(srv.url + '/');
+  const theme = await p.evaluate(() => document.documentElement.dataset.theme);
+  const found = { landing: await axeRun() };
+  await box(p).fill(REQ);
+  await p.getByRole('button', { name: /Review request/ }).click();
+  const g = p.getByRole('button', { name: 'Continue without signing in' });
+  if (await g.isVisible({ timeout: 2500 }).catch(() => false)) await g.click();
+  await ready(p);
+  for (const [k, re] of [['stage1', /Understood/], ['stage2', /Clarify/], ['stage3', /Scope/], ['stage4', /Final brief/]]) {
+    await p.getByRole('button', { name: re }).first().click({ timeout: 5000 });
+    await p.waitForTimeout(500);
+    found[k] = await axeRun();
+  }
+  const bad = Object.entries(found).filter(([, v]) => v.length);
+  fs.writeFileSync(path.join(out, 'axe-dark.json'), JSON.stringify(found, null, 2));
+  check('R2.dark', 'S-077', 'R4', 'Dark mode: no serious or critical axe violations on the landing page and the four stages', theme === 'dark' && !bad.length, `theme ${theme}; ${bad.length ? bad.map(([k, v]) => `${k}: ${v.join(', ')}`).join('; ') : 'none'}`);
   await c.close();
 });
 await safe('R2.mic', 'S-012', 'R1', 'Dictation without microphone permission', async () => {

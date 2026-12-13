@@ -1,55 +1,62 @@
 {
-  "commit": "5bda303",
+  "commit": "332d6ac",
   "clone": "git clone of the local repository at that commit",
   "steps": [
     {
       "actor": "S-053",
       "label": "Fresh clone: npm install (README step 1)",
       "exit": 0,
-      "log": "docs/evidence/council/logs/2026-12-13113459-fresh-clone-npm-install-readme-step-1.log",
-      "tail": "added 171 packages in 15s"
+      "log": "docs/evidence/council/logs/2026-12-13114129-fresh-clone-npm-install-readme-step-1.log",
+      "tail": "added 171 packages in 16s"
     },
     {
       "actor": "S-053",
       "label": "Fresh clone: npm test (README step 3)",
       "exit": 0,
-      "log": "docs/evidence/council/logs/2026-12-13113515-fresh-clone-npm-test-readme-step-3.log",
-      "tail": "ℹ tests 167 | ℹ pass 167 | ℹ fail 0"
+      "log": "docs/evidence/council/logs/2026-12-13114145-fresh-clone-npm-test-readme-step-3.log",
+      "tail": "ℹ tests 170 | ℹ pass 170 | ℹ fail 0"
     },
     {
       "actor": "S-076",
       "label": "Fresh clone: install browser test tools",
       "exit": 0,
-      "log": "docs/evidence/council/logs/2026-12-13113520-fresh-clone-install-browser-test-tools.log",
+      "log": "docs/evidence/council/logs/2026-12-13114150-fresh-clone-install-browser-test-tools.log",
       "tail": "added 2 packages in 1s"
     },
     {
       "actor": "S-076",
       "label": "Fresh clone: browser privacy and XSS suite",
       "exit": 0,
-      "log": "docs/evidence/council/logs/2026-12-13113522-fresh-clone-browser-privacy-and-xss-suite.log",
+      "log": "docs/evidence/council/logs/2026-12-13114152-fresh-clone-browser-privacy-and-xss-suite.log",
       "tail": "ℹ tests 7 | ℹ pass 7 | ℹ fail 0"
     },
     {
       "actor": "S-076",
       "label": "Fresh clone: journeys and accessibility",
       "exit": 1,
-      "log": "docs/evidence/council/logs/2026-12-13113555-fresh-clone-journeys-and-accessibility.log",
+      "log": "docs/evidence/council/logs/2026-12-13114224-fresh-clone-journeys-and-accessibility.log",
       "tail": "20/21 checks passed"
     },
     {
       "actor": "S-075",
       "label": "Fresh clone: round 2 browser checks",
       "exit": 0,
-      "log": "docs/evidence/council/logs/2026-12-13113634-fresh-clone-round-2-browser-checks.log",
+      "log": "docs/evidence/council/logs/2026-12-13114301-fresh-clone-round-2-browser-checks.log",
       "tail": "15/15 checks passed"
     },
     {
       "actor": "S-075",
+      "label": "Fresh clone: install Firestore test tools (security-check header)",
+      "exit": 0,
+      "log": "docs/evidence/council/logs/2026-12-13114422-fresh-clone-install-firestore-test-tools-security-check-head.log",
+      "tail": "added 723 packages in 30s"
+    },
+    {
+      "actor": "S-075",
       "label": "Fresh clone: secret and safety scan",
-      "exit": 1,
-      "log": "docs/evidence/council/logs/2026-12-13113758-fresh-clone-secret-and-safety-scan.log",
-      "tail": "FAILED: 14/16 checks passed. Report: docs/evidence/security-report.md"
+      "exit": 0,
+      "log": "docs/evidence/council/logs/2026-12-13114453-fresh-clone-secret-and-safety-scan.log",
+      "tail": "OK: 16/16 checks passed. Report: docs/evidence/security-report.md"
     }
   ]
 }

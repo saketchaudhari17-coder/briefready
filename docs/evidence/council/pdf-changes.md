@@ -1,4 +1,4 @@
-# Exact text changes for the How-It-Works PDF (Council finding F-0008)
+# Exact text changes for the How-It-Works PDF (Council finding F-0007)
 
 `docs/reports/BriefReady-How-It-Works.pdf` has no editable source in this repository, so the council cannot change
 it. Below is each place where the PDF disagrees with the code, with the replacement text. Page numbers are the
@@ -34,4 +34,4 @@ Apply all of these, re-export the PDF, and then the "claims" sign-off gate can b
   real engine code every round; a code referee scores them. Two real faults were found and fixed in round 1; the
   following rounds were clean. Every fault found is now a permanent test." (`docs/evidence/arena/`)
 - In 13 (Open gaps): "Mobile load: on a throttled mid-range phone profile the landing page's largest paint is about
-  4.5 s (production, 13 Dec 2026)." (Council F-0006)
+  4.5 s (production, 13 Dec 2026)." (Council F-0008)

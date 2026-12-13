@@ -23,6 +23,7 @@ await step('S-076', 'R4', 'Fresh clone: install browser test tools', 'npm', ['in
 await step('S-076', 'R3', 'Fresh clone: browser privacy and XSS suite', 'npm', ['test'], 'tests/browser');
 await step('S-076', 'R4', 'Fresh clone: journeys and accessibility', 'node', ['council-journeys.mjs', path.join(ROOT, out, 'journeys')], 'tests/browser');
 await step('S-075', 'R4', 'Fresh clone: round 2 browser checks', 'node', ['council-round2.mjs', path.join(ROOT, out, 'round2')], 'tests/browser');
+await step('S-075', 'R5', 'Fresh clone: install Firestore test tools (security-check header)', 'npm', ['install', '--no-audit', '--no-fund'], 'tests/firestore');
 await step('S-075', 'R5', 'Fresh clone: secret and safety scan', 'node', ['scripts/security-check.mjs'], '.');
 fs.writeFileSync(path.join(ROOT, out, 'fresh-clone.json'), JSON.stringify(res, null, 2));
 console.log(JSON.stringify(res, null, 1));

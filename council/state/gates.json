@@ -2,50 +2,77 @@
   {
     "key": "security",
     "label": "No critical security vulnerability or data leak",
-    "status": "open",
-    "note": "not checked yet",
-    "evidence": []
+    "status": "pass",
+    "note": "Security check 16/16 locally and from a fresh clone at 332d6ac. Production 17/17 at 49cf42b; the council fixes are not deployed yet, so production has not been rechecked with them.",
+    "evidence": [
+      "docs/evidence/council/finalists/fresh-clone.json",
+      "docs/evidence/security-report.md"
+    ],
+    "ts": "2026-12-13T11:46:48.423Z"
   },
   {
     "key": "journeys",
     "label": "No broken main journey or dead core button",
-    "status": "open",
-    "note": "not checked yet",
-    "evidence": []
+    "status": "pass",
+    "note": "All main journeys pass in Chrome and Edge from a fresh clone: request to brief, quick check, trades, history, share link, print, files, offline and retry. J7 (mobile load time) fails and is open as F-0006; it is speed, not a broken journey.",
+    "evidence": [
+      "docs/evidence/council/finalists/fresh-clone.json",
+      "docs/evidence/council/finalists/journeys/journeys.json",
+      "docs/evidence/council/finalists/round2/round2.json"
+    ],
+    "ts": "2026-12-13T11:46:48.509Z"
   },
   {
     "key": "confirmations",
     "label": "No false or unsupported confirmation",
-    "status": "open",
-    "note": "not checked yet",
-    "evidence": []
+    "status": "pass",
+    "note": "Corrected wording: Engine Arena found one unsupported item in round 1 (a reply-conflict quote not at its offsets, arena F003), fixed with a permanent test; 7 clean rounds since, 300 attacks each. Quick check: 0 confirmed. Live smoke: every confirmed point located in the request.",
+    "evidence": [
+      "docs/evidence/arena/regressions.json",
+      "docs/evidence/arena/state.json"
+    ],
+    "ts": "2026-12-13T11:54:54.974Z"
   },
   {
     "key": "improvements",
     "label": "Three Round 2 improvements delivered, or clearly labelled",
-    "status": "open",
-    "note": "not checked yet",
-    "evidence": []
+    "status": "pass",
+    "note": "1 answer link: Firestore rules 18/18 and XSS corpus. 2 email import: .eml parsing tests and XSS corpus; the live Gmail import was not run by the council because it needs a real Google sign-in. 3 reply scope: locked test recall 86.7 percent against a 66.7 percent bar.",
+    "evidence": [
+      "docs/IMPROVEMENTS.md",
+      "docs/vendor/EVALUATION.md"
+    ],
+    "ts": "2026-12-13T11:46:48.679Z"
   },
   {
     "key": "tests",
     "label": "All tests pass, production build succeeds, no console errors on main journeys",
-    "status": "open",
-    "note": "not checked yet",
-    "evidence": []
+    "status": "pass",
+    "note": "Server 170/170, browser 7/7, Firestore 18/18, round 2 15/15, no console errors on the main journeys. There is no build step (the site bundle is prebuilt); a Vercel preview build was not run in this council.",
+    "evidence": [
+      "docs/evidence/council/finalists/fresh-clone.json"
+    ],
+    "ts": "2026-12-13T11:46:48.772Z"
   },
   {
     "key": "claims",
     "label": "No unverified or wrong claim in the PDF, README or site",
-    "status": "open",
-    "note": "not checked yet",
-    "evidence": []
+    "status": "blocked",
+    "note": "README and site corrected (no-key wording, limitations). The PDF still has 2 wrong and 10 outdated claims; the exact replacement text is in pdf-changes.md. The PDF has no editable source here, so the owner must apply it and re-export.",
+    "evidence": [
+      "docs/evidence/council/claims.csv",
+      "docs/evidence/council/pdf-changes.md"
+    ],
+    "ts": "2026-12-13T11:46:48.871Z"
   },
   {
     "key": "readme",
     "label": "A stranger can run the project from the README",
-    "status": "open",
-    "note": "not checked yet",
-    "evidence": []
+    "status": "pass",
+    "note": "A fresh clone run with only the README steps installs and passes 170/170 tests with no key.",
+    "evidence": [
+      "docs/evidence/council/finalists/fresh-clone.json"
+    ],
+    "ts": "2026-12-13T11:46:48.970Z"
   }
 ]

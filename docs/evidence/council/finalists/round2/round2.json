@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-13T11:37:58.684Z",
+  "ranAt": "2026-12-13T11:44:22.761Z",
   "results": [
     {
       "id": "R2.motion",
@@ -79,7 +79,7 @@
       "rubric": "R1",
       "name": "Share link opens the brief read-only in a browser with no history",
       "pass": true,
-      "note": "link http://127.0.0.1:62454/brief/#b1.nZPbSgMxEIZfJcx1Kt2tqOTSHsA; opened in a fresh browser: brief readable, no edit fields"
+      "note": "link http://127.0.0.1:64435/brief/#b1.nZNNTwIxEIb_SjPnYlxAYnqUj8S; opened in a fresh browser: brief readable, no edit fields"
     },
     {
       "id": "R2.print",

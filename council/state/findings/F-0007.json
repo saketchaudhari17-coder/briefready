@@ -1,5 +1,5 @@
 {
-  "status": "verified closed",
+  "status": "fix in progress",
   "history": [
     {
       "ts": "2026-12-13T11:12:39.065Z",
@@ -37,6 +37,18 @@
       "actor": "REFEREE",
       "status": "verified closed",
       "note": ""
+    },
+    {
+      "ts": "2026-12-13T11:48:08.776Z",
+      "actor": "LEAD",
+      "status": "fix in progress",
+      "note": "corrected: the PDF is not changed; exact replacement text written for the owner"
+    },
+    {
+      "at": "2026-12-13T11:48:17.306Z",
+      "status": "fix in progress",
+      "actor": "REFEREE",
+      "note": "commit field removed: 67d9b36 was attached by the numbering mix-up; the PDF is not changed in any commit"
     }
   ],
   "squad": "S-092",
@@ -57,6 +69,5 @@
   "rootCause": "The PDF was written before the security work and Improvement 3",
   "fix": "Exact text replacements in docs/evidence/council/pdf-changes.md for the owner to apply (no editable source here)",
   "regressionTest": "claims.csv re-checked at P11",
-  "id": "F-0007",
-  "commit": "67d9b36"
+  "id": "F-0007"
 }

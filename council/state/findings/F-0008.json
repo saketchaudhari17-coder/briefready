@@ -1,5 +1,5 @@
 {
-  "status": "fix in progress",
+  "status": "won't fix",
   "history": [
     {
       "ts": "2026-12-13T11:12:39.248Z",
@@ -24,6 +24,12 @@
       "actor": "LEAD",
       "status": "fix in progress",
       "note": "exact PDF text changes written; the owner must apply them"
+    },
+    {
+      "ts": "2026-12-13T11:48:08.870Z",
+      "actor": "LEAD",
+      "status": "won't fix",
+      "note": "corrected: cause measured, priority hints gave no gain and were reverted; static first paint is on the roadmap"
     }
   ],
   "squad": "S-082",

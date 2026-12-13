@@ -71,7 +71,7 @@ Two model calls. Everything else is deterministic code with tests. **No model is
 
 | Step | Where | What |
 |---|---|---|
-| Mask | `server/src/ai/pii.js` | Emails and phone numbers are replaced with `EMAIL_1` / `PHONE_1` before any AI call, and restored afterwards. |
+| Mask | `server/src/ai/pii.js` | Emails, phone numbers, Aadhaar, PAN, GSTIN, UPI IDs, IFSC codes, bank account and card numbers, and secrets (passwords, tokens, private keys) are replaced with placeholders such as `EMAIL_1` before any AI call, and restored afterwards. |
 | 1. Extraction | Gemini, `server/src/ai/prompts.js` (+ `lenses.js` when a project type is set) | Points labelled confirmed / unclear / missing with verbatim quotes; contradictions; impact factors; instructions hidden in the request. |
 | 2. Validation | `server/src/validate/` | Every quote is located in the original text and given character offsets. A confirmed point with no locatable quote becomes Needs review. Both sides of a contradiction are held open. |
 | 3. Website checks (project type set) | `server/src/analysis/completeness.js` | Add "what counts as done" when missing. Words that are vague in nearly every request become their own Unclear point, even inside a confirmed quote. Two differing budget figures become a conflict. Add a currency question. These checks only add open points; they never confirm anything. |
@@ -133,6 +133,7 @@ Full details: [threat model](docs/threat-model.md), [audit report](docs/security
 - **Engine Arena.** 10 squads of 10 scripted, seeded attack generators hit the real engine code; a code referee (not a model) scores each attack. Every failure becomes a permanent test. Run `node tools/arena/run.mjs` for one round, `node tools/arena/serve.mjs` for the local live view, and `node tools/arena/report.mjs` for the replay at `docs/evidence/arena/arena-report.html`.
 - **Functionality pass.** Every part of the product, item by item, with evidence and open items: [docs/vendor/FUNCTIONALITY-PASS.md](docs/vendor/FUNCTIONALITY-PASS.md).
 - **Review council and judges.** Five review panels raised 56 findings, and ten tester personas ran 100 real requests per round. The process, findings, verdicts and results are in [docs/review-council.md](docs/review-council.md).
+- **Round 3 council.** 100 review squads were defined from the Round 3 rubric; 44 of them ran, using logged commands only, and 56 were not started (their areas were not checked by the council). Results: 12 findings, 10 fixed with a regression check each, 2 open: the PDF text corrections (the replacement text is written; the PDF needs re-exporting) and mobile load time. The finalists repeated every check from a fresh clone. Summary: [docs/evidence/council/summary-one-page.md](docs/evidence/council/summary-one-page.md). The council's squads are roles in a scripted process, not separate AI agents; personas such as "first-time user" are simulated.
 
 ## Disclosures
 
@@ -140,8 +141,10 @@ Full details: [threat model](docs/threat-model.md), [audit report](docs/security
 - **Pre-built website bundle.** See "About `site/`" above.
 - **External services.**
   - Google Gemini API (analysis; reading attached media).
-  - Firebase Authentication (optional Google sign-in).
+  - Firebase Authentication (optional Google sign-in) and Cloud Firestore (client answer links).
+  - Upstash Redis (shared rate-limit counters, when configured).
   - Vercel (hosting).
+- **Test-only tools.** Playwright (browser automation, with the installed Chrome and Edge), axe-core 4.14.1 (MPL-2.0, accessibility rules) and the Firebase emulator. None of them is deployed.
 - **Fonts.** Newsreader and IBM Plex Sans / Mono (SIL Open Font License, from the Fontsource packages; licences in `site/fonts/`).
 - **Libraries.** Express, Zod, @google/genai, React, Vite, Tailwind CSS, Lucide, three.js r187 (MIT, vendored in `site/vendor/three` with its licence), under their licences.
 - **3D section.** The desk models and baked wood and leather textures are made by `blender/desk_scene.py` (Blender 5.3, procedural, no downloaded assets). The page text on the desk is drawn live in the browser, not baked or AI-generated. The fallback video was rendered with Blender from `blender/`.
@@ -177,17 +180,19 @@ To try the website locally, serve `site/` with any static server that proxies `/
 - **Speed.** An analysis takes 7–17 s typically (median and 90th percentile in the judges' runs), and up to 58 s.
 - **Language.** Hinglish is handled by word lists and prompt rules, and was tested by one tester persona. Other languages are untested.
 - **Bundle source.** The website's source is not in this repository, so UI changes are patches and companion scripts.
-- **Accessibility.** No screen-reader pass with NVDA or VoiceOver has been done.
+- **Accessibility.** Automated checks (axe-core, WCAG 2.1 AA rules) find no serious issue on the landing page or any workspace stage, and keyboard focus is checked; no screen-reader pass with NVDA or VoiceOver has been done.
+- **Mobile load.** On a throttled mid-range phone profile (4x CPU, 1.6 Mbit/s) the landing page's largest paint takes about 4.5 s on the live site. It waits for the main script; see [docs/evidence/council/f-0008/investigation.md](docs/evidence/council/f-0008/investigation.md).
 - **Festival dates.** Only 2026 and 2027 are in the holiday data, from the central government (Delhi) lists. Regional dates and moon-sighting festivals (Eid) can differ; the checker says so and always asks rather than deciding. Festivals not on those lists (for example Onam, Pongal by name) are only flagged as "which date?".
 - **Client replies.** Each reply is checked against the first request and up to nine earlier replies (40,000 characters in total); older replies are left out first. Reply conflicts are measured on a small synthetic set whose labels were written with AI help and not yet reviewed by a person.
 - **Trades.** Trade detection uses word lists. A trade described only in unusual words is missed; the user can pick it by hand. Photo slips and chat screenshots go through the general image upload, with no trade-specific reading.
 
 ## Roadmap
 
-1. Run the locked test split and publish the results.
+1. Run the locked test split of the 120-request extraction set and publish the results (the reply-scenario test split was run once, on 13 Dec 2026).
 2. Write the questions in the client's own language, for example Hindi.
 3. Keep the holiday data current each year (the 2028 list is due in mid 2027), and add state lists.
 4. Have a person review the reply-scenario labels, then grow the set beyond 60 scenarios.
 5. Enforce the Content-Security-Policy after a week of clean reports from real sign-in and Gmail use.
 6. Do a full screen-reader pass.
 7. Move to a paid Gemini key before real client data, and harden the in-browser file parsers in the next app rebuild.
+8. Paint the landing page as plain HTML first, so the largest paint on a slow phone does not wait for the main script (finding F-0008).
