@@ -1,0 +1,10 @@
+import { chromium } from 'file:///C:/BriefreadyAI/tests/browser/node_modules/playwright-core/index.mjs';
+import fs from 'node:fs'; import path from 'node:path';
+const dir = path.resolve('out/s2'); const files = fs.readdirSync(dir).filter((f) => f.startsWith('f')).sort();
+const [from = 0, to = files.length] = process.argv.slice(2).map(Number);
+const pick = files.slice(from, to);
+const html = `<body style="margin:0;background:#222;display:grid;grid-template-columns:repeat(3,640px);gap:6px">${pick.map((f) => `<div style="position:relative"><img src="file:///${dir.replace(/\\/g, '/')}/${f}" style="width:640px;display:block"><span style="position:absolute;left:4px;top:4px;background:#000;color:#fff;font:14px monospace;padding:2px 4px">${f}</span></div>`).join('')}</body>`;
+fs.writeFileSync(path.join(dir, 'sheet.html'), html);
+const b = await chromium.launch({ channel: 'chrome', headless: true }); const p = await b.newPage({ viewport: { width: 1932, height: 800 } });
+await p.goto('file:///' + path.join(dir, 'sheet.html').replace(/\\/g, '/')); await p.waitForLoadState('load');
+await p.screenshot({ path: path.join(dir, `sheet-${from}.png`), fullPage: true }); await b.close();

@@ -1,0 +1,14 @@
+[
+ {"id":"hook","text":"Picture this. It's Monday morning, and a message pops up. Hi, need a modern website, asap, for my bakery. Three to four pages. Budget around forty K."},
+ {"id":"stakes","text":"Sounds simple, right? But wait. How many pages, exactly? Who writes the text? And what does asap even mean? Tomorrow? Next month? Guess wrong, and you get disputes, unpaid work, and missed deadlines."},
+ {"id":"solution","text":"Meet BriefReady. Paste the message, or pull it straight from Gmail, a file, or even your voice. Then hit Review."},
+ {"id":"labels","text":"In seconds, every point lands in one of three piles. Green, for what the client actually confirmed, in their exact words. Amber, for what's vague, like modern, or asap. And red, for what nobody mentioned at all, like who writes the content."},
+ {"id":"trust","text":"Here's the part we're proudest of. The AI can suggest, but it can never confirm. Our code checks every single quote against the original message. No quote? No green tick."},
+ {"id":"questions","text":"Next, the gaps become questions, the most important first. Even before Diwali turns into a real date to confirm: Thursday, the twenty eighth of October."},
+ {"id":"improve12","text":"At Round 2, we promised three improvements. Here they are. One: a client answer link, so your client answers right from their phone. Two: email import, straight from Gmail."},
+ {"id":"vendor","text":"And three: Offline Vendor Mode. Because most orders in India don't come from tech companies. They come from bakeries, tailors, and caterers. BriefReady spots the trade, here a bakery, and asks what really sets the price. Weight. Flavour. Eggless, or not. In English, or in Hinglish."},
+ {"id":"replies","text":"Then we went one step further. The client replies: so the six pages. But earlier, they said three to four! BriefReady catches it, shows both quotes side by side, and lets you decide. In our tests, it caught thirteen out of fifteen conflicts like this."},
+ {"id":"brief","text":"Finally, the brief. Only confirmed points go in. Everything else clearly says: to be confirmed. Edit it, export a PDF, or share a link."},
+ {"id":"privacy","text":"And your clients' data stays protected. Phone numbers and UPI IDs are masked before the AI ever sees them, and nothing is stored on our server. A hundred and seventy tests, all passing."},
+ {"id":"close","text":"BriefReady. Don't assume. Understand before you build."}
+]

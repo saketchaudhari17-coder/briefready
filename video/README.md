@@ -12,3 +12,13 @@ To use a human voice instead, record each line as `public/vo/<id>.wav` (ids in `
 
 Remotion is free for individuals and companies of up to three people (see remotion.dev/license). Fonts: Newsreader
 and IBM Plex (SIL Open Font License, `public/fonts/`).
+
+## Edited cut (Pitch2)
+
+`src/Pitch2.jsx`, 2 min 53 s: camera zooms, highlight boxes, drawn arrows and word-by-word captions on the real
+screenshots. Voice: Microsoft neural text-to-speech (en-IN-NeerjaExpressiveNeural) through `edge-tts`, an
+AI-generated voice.
+
+- Script: `tools/script2.json`. Voice and word timings: `python tools/voice2.py`, then `node tools/timing2.mjs`.
+- Stills for checking: `node tools/stills2.mjs [frames...]`, sheets with `node tools/sheet.mjs`.
+- Render: `npx remotion render src/index.jsx Pitch2 out/BriefReady-Pitch-Edited.mp4 --concurrency=8 --browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe"`
