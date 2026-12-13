@@ -12,9 +12,9 @@
 //   date, only a question.
 // - When the message was sent is unknown, so relative dates are worked out from
 //   the day of the review (India time) and say so.
-import { readFileSync } from 'node:fs';
-
-const DATA = JSON.parse(readFileSync(new URL('../data/holidays-in.json', import.meta.url), 'utf8'));
+// A static JSON import, not a file read at runtime: the production bundler includes what is imported, while a
+// file read by path was left out of the Vercel function (13 December 2026 incident, see docs/evidence).
+import DATA from '../data/holidays-in.json' with { type: 'json' };
 
 // ------------------------------------------------------------------ vocabulary
 // Latin and Devanagari spellings seen in English, Hindi and Hinglish requests.

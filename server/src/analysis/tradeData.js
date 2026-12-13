@@ -4,7 +4,6 @@
  * The same schema is written as JSON Schema to server/src/data/trades/trade.schema.json
  * (node tools/build-browser-trades.cjs; a test checks it is current).
  */
-import fs from 'node:fs';
 import { z } from 'zod';
 import holidays from '../data/holidays-in.json' with { type: 'json' };
 
@@ -37,12 +36,26 @@ export const TradeSchema = z.object({
   order_slip: z.array(z.string()).min(4),
 }).strict();
 
-const dir = new URL('../data/trades/', import.meta.url);
+// Static imports (not a folder read at runtime) so the production bundle always contains every trade.
+// A test checks that every file in data/trades/ is listed here.
+import bakery from '../data/trades/bakery.json' with { type: 'json' };
+import carpenter from '../data/trades/carpenter.json' with { type: 'json' };
+import caterer from '../data/trades/caterer.json' with { type: 'json' };
+import decorator from '../data/trades/decorator.json' with { type: 'json' };
+import garage from '../data/trades/garage.json' with { type: 'json' };
+import gifting from '../data/trades/gifting.json' with { type: 'json' };
+import installer from '../data/trades/installer.json' with { type: 'json' };
+import movers from '../data/trades/movers.json' with { type: 'json' };
+import photographer from '../data/trades/photographer.json' with { type: 'json' };
+import printing from '../data/trades/printing.json' with { type: 'json' };
+import salon from '../data/trades/salon.json' with { type: 'json' };
+import tailor from '../data/trades/tailor.json' with { type: 'json' };
+export const TRADE_FILES = { bakery, carpenter, caterer, decorator, garage, gifting, installer, movers, photographer, printing, salon, tailor };
 
 export function loadTrades() {
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'trade.schema.json').sort();
-  const trades = files.map((f) => {
-    const parsed = TradeSchema.safeParse(JSON.parse(fs.readFileSync(new URL(f, dir), 'utf8')));
+  const trades = Object.entries(TRADE_FILES).map(([id, raw]) => {
+    const f = `${id}.json`;
+    const parsed = TradeSchema.safeParse(raw);
     if (!parsed.success) throw new Error(`Trade file ${f} is invalid: ${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ')}`);
     if (`${parsed.data.id}.json` !== f) throw new Error(`Trade file ${f} has id "${parsed.data.id}"`);
     return parsed.data;

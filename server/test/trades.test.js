@@ -106,3 +106,17 @@ test('terms guard: price left for later, free delivery, and one flag per piece o
   assert.equal(tradeTerms('Around 2-3 meter lining', [caterer]).length, 0, 'a cloth length is not a headcount');
   assert.equal(tradeTerms('Around 200 log aayenge', [caterer])[0].quote, 'Around 200 log');
 });
+
+test('every trade file is imported statically, and no engine module reads data files at runtime', async () => {
+  // Production incident 13 Dec 2026: a data file read by path at startup was left out of the Vercel bundle and
+  // the API crashed. Data must come in through static imports, which the bundler always includes.
+  const fs = await import('node:fs');
+  const { TRADE_FILES } = await import('../src/analysis/tradeData.js');
+  const onDisk = fs.readdirSync(new URL('../src/data/trades/', import.meta.url)).filter((f) => f.endsWith('.json') && f !== 'trade.schema.json').map((f) => f.slice(0, -5)).sort();
+  assert.deepEqual(Object.keys(TRADE_FILES).sort(), onDisk);
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(new URL(`${e.name}/`, d)) : e.name.endsWith('.js') ? [new URL(e.name, d)] : []));
+  const offenders = walk(new URL('../src/', import.meta.url))
+    .filter((u) => /\b(?:readFileSync|readdirSync)\s*\(/.test(fs.readFileSync(u, 'utf8')))
+    .map((u) => u.pathname.split('/src/')[1]);
+  assert.deepEqual(offenders, [], 'read data with a static JSON import instead');
+});
