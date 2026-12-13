@@ -6,8 +6,8 @@
 - Repository: https://github.com/saketchaudhari17-coder/briefready
 - Round 3 rubric to evidence: the table at the end of this page.
 
-Note: the Round 3 council's fixes (commits `67d9b36` to the latest) are in the repository. Until they are
-deployed, the live site does not have them (for example the no-key wording and the drawer focus fix).
+The Round 3 council's fixes were deployed to the live site on 13 December 2026 (commit `b8f4a27`, production
+smoke test passed: docs/evidence/council/logs/*production-smoke-after-deploying*).
 
 ## A five-minute demo
 

@@ -48,7 +48,7 @@ logged command, exit code and log file. The work was done with an AI assistant (
 - a miscounted Gemini figure;
 - an overstated squad count in the README.
 
-**Not done.** Deploying the fixes, a screen-reader pass, a real-user test, Firefox and Safari, and the live Gmail
+**Deployed** to the live site on 13 Dec at `b8f4a27`; production smoke test passed. **Not done.** A screen-reader pass, a real-user test, Firefox and Safari, and the live Gmail
 import. Each needs the team or real accounts.
 
 Details: [findings.md](findings.md), [fixes.md](fixes.md), [final-test-report.md](final-test-report.md),

@@ -16,5 +16,7 @@ Fresh-clone verification by the finalists at `332d6ac` (README steps only): serv
 journeys 20 / 21, round 2 15 / 15 (the dark-mode check was added afterwards), security check 16 / 16:
 [finalists/fresh-clone.json](finalists/fresh-clone.json).
 
-The only failing check is the open mobile-load finding F-0008. Production has not been re-tested with the
-council's fixes, because they are not deployed.
+The only failing check is the open mobile-load finding F-0008. After the review, `b8f4a27` was deployed to
+production on 13 December 2026. The production smoke test passed: health, headers and files, and one live
+analysis with 5 confirmed points, all located in the request. The full security check against production
+(`--url`) and the mobile-load measurement were not re-run after this deploy.
