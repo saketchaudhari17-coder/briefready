@@ -92,3 +92,7 @@
 .brt-slip-table th, .brt-slip-table td { border: 1px solid #999; padding: 5pt 8pt; text-align: left; vertical-align: top; font-size: 11pt; }
 .brt-slip-table th { width: 32%; background: #f3f0ea; }
 .brt-tbc { font-weight: 700; letter-spacing: .04em; }
+
+/* Scope tags and conflict count on each reply in the request timeline */
+.brw-tl-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
+.brw-tl-pills .brr-tag { margin-right: 0; }

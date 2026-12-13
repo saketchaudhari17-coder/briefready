@@ -69,6 +69,9 @@ const reps = [
   // Stage 4: show a clear "Client reply" pill badge instead of only a tiny dot on items confirmed from a later client reply.
   ['e.fromReply&&(0,x.jsx)(`span`,{className:`mt-1.5 shrink-0 select-none`,title:`Confirmed from a client reply`,children:(0,x.jsx)(T,{tone:`patina`,size:`sm`})})',
    'e.fromReply&&(0,x.jsxs)(`span`,{className:`mt-0.5 inline-flex shrink-0 select-none items-center gap-1.5 rounded-full border border-patina/40 bg-patina/15 px-2 py-0.5 text-[11px] font-semibold text-patina`,title:`Confirmed from a later client reply`,children:[(0,x.jsx)(T,{tone:`patina`,size:`sm`}),`Client reply`]})'],
+  // Round 3 · Improvement 3: show the scope tag (added / removed / moved / clarified) on every Stage 2 change card (tag from reply-review.js).
+  ['(0,x.jsx)(An,{tone:i.tone,children:i.label}),e.status===`needs_review`',
+   '(0,x.jsx)(An,{tone:i.tone,children:i.label}),(()=>{let q=window.__brReplyReview?.tagOf?.(e)||e.scopeTag;return q?(0,x.jsx)(`span`,{className:`brw-tag brr-tag brr-tag-${q}`,children:`${q} scope`.replace(`clarified scope`,`clarified`)}):null})(),e.status===`needs_review`'],
   ['Ml.compareScope(e.result,t,', 'Ml.compareScope((q=>({...q,analysis:{...q.analysis,requirements:q.analysis.requirements.filter(z=>!q.revision.removedIds.has(z.id))}}))(wd(e.result,e.scopeChecks,e.suggestions)),t,'],
   // Round 3 · Improvement 3 (scope changes across replies): send the client's earlier messages (first request, then
   // earlier replies, oldest first) so a reply contradiction can be quoted on both sides. Masked on the server.

@@ -219,6 +219,24 @@
       const d = [`${dec('accepted')} accepted`, `${dec('rejected')} rejected`];
       if (dec('pending')) d.push(`${dec('pending')} waiting for your decision`);
       li.appendChild(el('p', 'brw-tl-meta', `${bits.join(', ')}${changes.length ? ` · ${d.join(', ')}` : ''}`));
+
+      // Scope tag per change (added / removed / moved / clarified) and the reply's conflicts, as small tags.
+      // tagOf comes from reply-review.js, so the timeline and the change summary always agree.
+      const tagOf = window.__brReplyReview?.tagOf;
+      const tagCounts = { added: 0, removed: 0, moved: 0, clarified: 0 };
+      for (const ch of changes) {
+        const tg = tagOf ? tagOf(ch) : ch.scopeTag;
+        if (tg in tagCounts) tagCounts[tg]++;
+      }
+      const confCount = (c.response?.contradictions || []).length;
+      const tagWords = { added: 'added', removed: 'removed', moved: 'moved', clarified: 'clarified' };
+      if (Object.values(tagCounts).some(Boolean) || confCount) {
+        const pills = el('p', 'brw-tl-pills');
+        for (const [t, n] of Object.entries(tagCounts)) if (n) pills.appendChild(el('span', `brw-tag brr-tag brr-tag-${t}`, `${n} ${tagWords[t]}`));
+        if (confCount) pills.appendChild(el('span', 'brw-tag brr-tag brr-tag-removed', `${confCount} conflict${confCount > 1 ? 's' : ''} with earlier messages`));
+        li.appendChild(pills);
+      }
+
       if (c.response?.summary?.scopeExpansion) li.appendChild(el('p', 'brw-note', 'This reply adds to the agreed scope.'));
       list.appendChild(li);
     });
