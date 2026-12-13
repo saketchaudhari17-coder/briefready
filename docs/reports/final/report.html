@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BriefReady: Final product report (Round 3)</title>
+<style>
+@font-face { font-family: "Newsreader"; font-weight: 200 800; src: url(../../../site/fonts/newsreader-latin-opsz-normal.woff2) format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; src: url(../../../site/fonts/newsreader-latin-opsz-italic.woff2) format("woff2"); }
+@font-face { font-family: "Plex"; font-weight: 400; src: url(../../../site/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plex"; font-style: italic; font-weight: 400; src: url(../../../site/fonts/ibm-plex-sans-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: "Plex"; font-weight: 500; src: url(../../../site/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Plex"; font-weight: 600 700; src: url(../../../site/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Mono"; font-weight: 400; src: url(../../../site/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Mono"; font-weight: 500 700; src: url(../../../site/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); }
+
+@page { size: A4; margin: 0; }
+:root {
+  --bg: #f6f1e7; --band: #ede6d8; --paper: #fdfaf4; --ink: #191612; --muted: #52493d; --faint: #6b6153;
+  --line: #d4c8b4; --brass: #8a5a12; --walnut: #3a2a1d;
+  --ok: #1f702b; --ok-bg: #d4efd0; --vague: #8f5400; --vague-bg: #fbe5bd; --miss: #a3420f; --miss-bg: #f8dcc8;
+  --conf: #a8261b; --rev: #7430a3; --rev-bg: #ecd7f8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--ink); font: 400 9.6pt/1.5 "Plex", system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 17mm 17mm 16mm; position: relative; overflow: hidden; page-break-after: always; break-after: page; background: var(--bg); }
+.page:last-child { page-break-after: auto; break-after: auto; }
+.page::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3.2mm; background: linear-gradient(90deg, #2c1f15, #5a4029 40%, #3a2a1d); }
+.page::after { content: ""; position: absolute; left: 0; right: 0; top: 3.2mm; height: .6mm; background: #b8873a; opacity: .7; }
+.foot { position: absolute; left: 17mm; right: 17mm; bottom: 9mm; display: flex; justify-content: space-between; font: 500 7pt/1 "Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); border-top: .3mm solid var(--line); padding-top: 2.6mm; }
+.kicker { font: 500 7.6pt/1 "Mono", monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--brass); margin-bottom: 3mm; }
+h1 { font: 400 30pt/1.04 "Newsreader", Georgia, serif; letter-spacing: -.01em; }
+h2 { font: 400 22pt/1.1 "Newsreader", Georgia, serif; letter-spacing: -.005em; margin-bottom: 3mm; }
+h3 { font: 500 12.5pt/1.25 "Newsreader", Georgia, serif; margin: 5mm 0 1.8mm; }
+h4 { font: 600 8.4pt/1.3 "Plex", sans-serif; letter-spacing: .02em; margin: 3mm 0 1mm; }
+p { margin-bottom: 2.2mm; }
+.lede { font: 400 11.5pt/1.5 "Newsreader", Georgia, serif; color: var(--muted); margin-bottom: 5mm; max-width: 150mm; }
+.muted { color: var(--muted); } .faint { color: var(--faint); }
+.small { font-size: 8.2pt; line-height: 1.45; }
+ul.list { list-style: none; margin: 0 0 2.5mm; }
+ul.list li { position: relative; padding-left: 4.2mm; margin-bottom: 1.2mm; }
+ul.list li::before { content: ""; position: absolute; left: .4mm; top: 2.1mm; width: 1.5mm; height: 1.5mm; background: var(--brass); transform: rotate(45deg); }
+ol.steps { list-style: none; counter-reset: s; }
+ol.steps li { counter-increment: s; position: relative; padding-left: 9mm; margin-bottom: 2.2mm; }
+ol.steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: .2mm; font: 500 8pt/1.4 "Mono", monospace; color: var(--brass); }
+code, .mono { font: 400 8pt/1.4 "Mono", monospace; }
+code { background: var(--band); padding: 0 1mm; border-radius: 1mm; }
+table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 3.5mm; font-size: 8.4pt; line-height: 1.4; }
+th { text-align: left; font: 500 6.9pt/1.3 "Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); border-bottom: .4mm solid var(--walnut); padding: 1.6mm 2mm 1.4mm 0; }
+td { border-bottom: .25mm solid var(--line); padding: 1.6mm 2.4mm 1.6mm 0; vertical-align: top; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4.5mm; }
+.card { background: var(--paper); border: .3mm solid var(--line); border-radius: 2.4mm; padding: 4mm 4.4mm; box-shadow: 0 .4mm 1.6mm rgb(60 40 15 / .06); }
+.card h4 { margin-top: 0; }
+.tag { display: inline-block; font: 500 6.8pt/1 "Mono", monospace; letter-spacing: .1em; text-transform: uppercase; padding: 1.2mm 2mm; border-radius: 5mm; margin-bottom: 2mm; }
+.t-ok { background: var(--ok-bg); color: var(--ok); } .t-vague { background: var(--vague-bg); color: var(--vague); } .t-miss { background: var(--miss-bg); color: var(--miss); } .t-rev { background: var(--rev-bg); color: var(--rev); }
+.rule { border: 0; border-top: .3mm solid var(--line); margin: 4mm 0; }
+.callout { border-left: .9mm solid var(--brass); background: var(--paper); padding: 3mm 4mm; margin: 3mm 0 4mm; font: 400 10.5pt/1.45 "Newsreader", Georgia, serif; }
+.shot { border: .3mm solid var(--line); border-radius: 2mm; overflow: hidden; background: var(--paper); box-shadow: 0 .6mm 3mm rgb(60 40 15 / .12); }
+.shot img { display: block; width: 100%; }
+.crop { position: relative; overflow: hidden; }
+.crop img { display: block; width: 100%; }
+.cap { font: 400 7.6pt/1.4 "Plex", sans-serif; color: var(--faint); margin-top: 1.6mm; }
+.stat { font: 400 22pt/1 "Newsreader", Georgia, serif; color: var(--ink); }
+.stat small { font: 400 9pt/1 "Plex", sans-serif; color: var(--faint); }
+.statlbl { font: 500 6.8pt/1.3 "Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); margin-top: 1.4mm; }
+.placeholder { color: var(--faint); font-style: italic; }
+
+/* cover */
+.cover { background: #f3ecde; padding: 0; }
+.cover .band { height: 92mm; background: linear-gradient(160deg, #2a1d14 0%, #4a3322 55%, #3a2a1d 100%); position: relative; }
+.cover .band::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1mm; background: #b8873a; }
+.cover .inner { padding: 0 20mm; }
+.cover .mark { position: absolute; top: 18mm; left: 20mm; font: 400 15pt/1 "Newsreader", serif; color: #f3e6cf; letter-spacing: .01em; }
+.cover .round { position: absolute; top: 19mm; right: 20mm; font: 500 7.4pt/1 "Mono", monospace; letter-spacing: .18em; text-transform: uppercase; color: #d9b77a; }
+.cover .bigq { position: absolute; left: 20mm; bottom: 16mm; right: 20mm; font: italic 400 15pt/1.4 "Newsreader", serif; color: #efe2c9; }
+.cover h1 { font-size: 44pt; margin: 16mm 0 5mm; }
+.cover .lede { font-size: 13pt; max-width: 160mm; }
+.cover .meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: 12mm; border-top: .4mm solid var(--walnut); padding-top: 4mm; }
+.cover .meta div b { display: block; font: 500 6.8pt/1.3 "Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); margin-bottom: 1.4mm; }
+.cover .meta div span { font-size: 9pt; line-height: 1.4; word-break: break-word; }
+
+/* architecture diagram */
+.arch { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5mm; margin: 3mm 0 4mm; }
+.lane { border: .3mm solid var(--line); border-radius: 2.4mm; background: var(--paper); padding: 3mm; }
+.lane > b { display: block; font: 500 6.8pt/1.3 "Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); margin-bottom: 2mm; }
+.node { border: .3mm solid #cdbd9f; background: #f8f2e6; border-radius: 1.6mm; padding: 2mm 2.4mm; margin-bottom: 2mm; font-size: 7.9pt; line-height: 1.35; }
+.node strong { display: block; font-weight: 600; font-size: 8.2pt; }
+.node.key { border-color: var(--brass); background: #fbf1dc; }
+.flow { display: flex; align-items: stretch; gap: 1.6mm; margin: 2mm 0 4mm; }
+.flow div { flex: 1; background: var(--paper); border: .3mm solid var(--line); border-radius: 1.6mm; padding: 2.2mm 2mm; font-size: 7.6pt; line-height: 1.35; position: relative; }
+.flow div b { display: block; font: 500 6.6pt/1.2 "Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--brass); margin-bottom: 1mm; }
+.flow div.code { border-color: var(--ok); } .flow div.ai { border-color: var(--rev); }
+.legend { display: flex; gap: 5mm; font-size: 7.4pt; color: var(--faint); margin-top: -2mm; margin-bottom: 3mm; }
+.legend i { display: inline-block; width: 3mm; height: 2mm; border: .4mm solid; border-radius: .6mm; margin-right: 1.2mm; vertical-align: -.2mm; }
+.toc { columns: 2; column-gap: 10mm; margin-top: 4mm; }
+.toc div { display: flex; justify-content: space-between; border-bottom: .25mm dotted var(--line); padding: 1.8mm 0; break-inside: avoid; font-size: 9.4pt; }
+.toc div span:first-child b { font: 500 7.4pt/1 "Mono", monospace; color: var(--brass); margin-right: 2.4mm; }
+.req td:first-child { width: 58mm; }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <div class="band">
+    <div class="mark">BriefReady</div>
+    <div class="round">CodeCrafters India 2026 · Round 3 · The Finish</div>
+    <div class="bigq">“Build a modern website quickly.” How many pages? Who writes the content? What does “quickly” mean?</div>
+  </div>
+  <div class="inner">
+    <h1>Final product report</h1>
+    <p class="lede">BriefReady turns one pasted client request into an editable project brief. It shows what the client confirmed, quoting their exact words, what is vague, and what they have not decided. It never presents a guess as a fact.</p>
+    <div class="meta">
+      <div><b>Live product</b><span>briefready-gamma.vercel.app</span></div>
+      <div><b>Source code</b><span>github.com/saketchaudhari17-coder/briefready</span></div>
+      <div><b>Team</b><span>Team Kaizen<br>13 December 2026</span></div>
+    </div>
+    <div style="margin-top:12mm" class="small muted">
+      This report covers the final product: features, architecture, the three improvements named at Round 2, testing, privacy and responsible design, known limitations, and the roadmap. Every number in it comes from a logged run in the repository (<span class="mono">docs/evidence/</span>). Where something was not done or not measured, the report says so.
+    </div>
+  </div>
+  <div class="foot" style="left:20mm;right:20mm"><span>BriefReady · Final product report</span><span>Team Kaizen</span></div>
+</section>
+
+<!-- 2 CONTENTS + SUBMISSION MAP -->
+<section class="page">
+  <div class="kicker">Contents</div>
+  <h2>What is in this report</h2>
+  <div class="toc">
+    <div><span><b>01</b>The problem and who has it</span><span>3</span></div>
+    <div><span><b>02</b>The product in one page</span><span>4</span></div>
+    <div><span><b>03</b>A walk through the product</span><span>5</span></div>
+    <div><span><b>04</b>Complete list of features</span><span>8</span></div>
+    <div><span><b>05</b>Technical architecture</span><span>9</span></div>
+    <div><span><b>06</b>Implementation summary</span><span>10</span></div>
+    <div><span><b>07</b>The three Round 2 improvements</span><span>11</span></div>
+    <div><span><b>08</b>Other improvements after Round 2</span><span>12</span></div>
+    <div><span><b>09</b>Testing details</span><span>13</span></div>
+    <div><span><b>10</b>Privacy, security, accessibility</span><span>14</span></div>
+    <div><span><b>11</b>Known limitations</span><span>15</span></div>
+    <div><span><b>12</b>Roadmap and development plan</span><span>16</span></div>
+    <div><span><b>13</b>Team and contributions</span><span>17</span></div>
+  </div>
+
+  <h3 style="margin-top:9mm">Where each Round 3 submission item is</h3>
+  <table class="req">
+    <tr><th>Round 3 asks for</th><th>Where to find it</th></tr>
+    <tr><td>The final working project link</td><td>https://briefready-gamma.vercel.app (deployed 13 December 2026, commit <code>b8f4a27</code>)</td></tr>
+    <tr><td>The final source-code repository</td><td>https://github.com/saketchaudhari17-coder/briefready (public; branch <code>main</code>)</td></tr>
+    <tr><td>The final product PDF</td><td>This document</td></tr>
+    <tr><td>The complete list of features</td><td>Section 04, and <code>docs/FEATURES.md</code></td></tr>
+    <tr><td>Technical architecture and implementation summary</td><td>Sections 05 and 06, and <code>docs/ARCHITECTURE.md</code></td></tr>
+    <tr><td>Improvements after Round 2, including the three named</td><td>Sections 07 and 08, and <code>docs/IMPROVEMENTS.md</code></td></tr>
+    <tr><td>Testing details</td><td>Section 09, and <code>docs/TESTING.md</code></td></tr>
+    <tr><td>Product roadmap and future development plan</td><td>Section 12, and <code>docs/ROADMAP.md</code></td></tr>
+    <tr><td>Each person's role and the part they built, in their own words</td><td>Section 13, and <code>docs/TEAM.md</code> (filled in by each team member)</td></tr>
+  </table>
+
+  <h3>How the numbers in this report were checked</h3>
+  <p class="small muted">Before submission, a scripted review checked the finished product against the Round 3 rubric. The review was run with an AI assistant and used logged commands only. It found 12 problems; 10 were fixed, each with a regression test, and 2 are listed in Section 11. Every test was then repeated from a fresh copy of the repository, following only the README. The record is in <code>docs/evidence/council/</code>.</p>
+  <div class="foot"><span>BriefReady · Final product report</span><span>02</span></div>
+</section>
+
+<!-- 3 PROBLEM -->
+<section class="page">
+  <div class="kicker">01 · The problem</div>
+  <h2>Work starts from a message that leaves things out</h2>
+  <p class="lede">Freelancers, studios, creators and small shops get work as short chat messages and emails. The message often leaves out the pages, features, content, deadline or what counts as done. If the builder guesses, the client and the builder end up expecting different things, and both lose time and money.</p>
+
+  <div class="grid3" style="margin-bottom:5mm">
+    <div class="card"><span class="tag t-ok">Confirmed</span><h4>Said in so many words</h4><p class="small">“3-4 pages: home, menu, about, contact.” Every Confirmed point carries the client's exact quote, and code checks that the quote is really in the request.</p></div>
+    <div class="card"><span class="tag t-vague">Unclear</span><h4>Said, but not defined</h4><p class="small">“modern”, “asap”, “jaldi”, “like the Theobroma site”. Quoted and flagged, never filled in with a guess.</p></div>
+    <div class="card"><span class="tag t-miss">Missing</span><h4>Not said at all</h4><p class="small">Decisions the work needs that the request does not settle: payment provider, content owner, what counts as done. Each one becomes a question.</p></div>
+  </div>
+
+  <h3>Who it is for</h3>
+  <table>
+    <tr><th>User</th><th>Their setting</th><th>What they need</th></tr>
+    <tr><td>Freelance developers and designers</td><td>Work arrives on WhatsApp or by email, often in a mix of English and Hindi</td><td>Know what to quote for, and what to ask before starting</td></tr>
+    <tr><td>Small studios and agencies</td><td>Several people read the same request; the brief is handed on</td><td>One written brief the client has agreed, with open points marked</td></tr>
+    <tr><td>Creators and video editors</td><td>Sponsorships and edits with usage rights, formats and deadlines</td><td>The checks that matter for that kind of work</td></tr>
+    <tr><td>Small shops and trades (printing, tailoring, catering and others)</td><td>Orders by chat, in local units, around festival dates</td><td>The questions that block the price or the date, and an order slip</td></tr>
+  </table>
+
+  <h3>What BriefReady promises</h3>
+  <div class="callout">The AI may suggest, but only code decides what is Confirmed, and only Confirmed points reach the brief. Everything else reads TO BE CONFIRMED until the client answers.</div>
+  <p class="small muted">The problem comes from the event brief and from our own experience of client work. We have not run interviews or a test with real users; Section 11 says so and Section 12 plans it.</p>
+  <div class="foot"><span>BriefReady · Final product report</span><span>03</span></div>
+</section>
+
+<!-- 4 PRODUCT IN ONE PAGE -->
+<section class="page">
+  <div class="kicker">02 · The product in one page</div>
+  <h2>One request in, an editable brief out</h2>
+  <div class="shot" style="margin:2mm 0 2mm"><img src="shots/01-landing.png" alt="BriefReady landing page with the request box"></div>
+  <div class="cap">The live landing page. The request can be pasted, typed, dictated, attached as files or imported from an email.</div>
+
+  <h3>The workflow, end to end</h3>
+  <div class="flow">
+    <div><b>1 Paste</b>Message, email, files or voice</div>
+    <div class="code"><b>2 Mask</b>Personal details replaced before any AI call</div>
+    <div class="ai"><b>3 Extract</b>AI lists points with exact quotes</div>
+    <div class="code"><b>4 Verify</b>Code finds each quote in the original</div>
+    <div class="ai"><b>5 Ask</b>Plain-language questions for the client</div>
+    <div class="code"><b>6 Brief</b>Confirmed points only; the rest TO BE CONFIRMED</div>
+  </div>
+  <div class="legend"><span><i style="border-color:var(--ok)"></i>checked by code</span><span><i style="border-color:var(--rev)"></i>AI step</span></div>
+  <div class="grid2">
+    <div>
+      <h4>Then the conversation with the client</h4>
+      <ul class="list small">
+        <li>Copy the questions as an email, a WhatsApp message or a list, or send an answer link.</li>
+        <li>Paste the client's reply: each change is shown for the user to accept or reject.</li>
+        <li>A reply that contradicts an earlier message is flagged with both quotes.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>And the finished brief</h4>
+      <ul class="list small">
+        <li>Edit any field; export the brief as a PDF; share a read-only link.</li>
+        <li>A build prompt for a developer or an AI coding tool, rebuilt after each accepted change.</li>
+        <li>If the AI is unavailable, a labelled quick check still runs, and it never marks anything Confirmed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady · Final product report</span><span>04</span></div>
+</section>
+
+<!-- 5 WALKTHROUGH 1 -->
+<section class="page">
+  <div class="kicker">03 · A walk through the product</div>
+  <h2>A bakery's request, reviewed on the live site</h2>
+  <p class="small muted" style="margin-bottom:3.5mm">The request is made up for this report: <i>“Hi, I run a small bakery in Pune (Sweet Crumbs). Need a modern website asap, 3-4 pages: home, menu, about, contact. Customers should be able to order cakes online. Budget around 40k. My nephew will send the photos. Please make it like the Theobroma site. Launch before Diwali if possible.”</i> Screenshots from https://briefready-gamma.vercel.app on 13 December 2026, analysed with gemini-3.5-flash-lite.</p>
+  <div class="shot crop" style="width:100%;aspect-ratio: 1628 / 1720"><img src="shots/s1.png" style="margin-top: calc(-340 / 1628 * 100%)" alt="Stage 1: what we understood"></div>
+  <div class="cap">Stage 1, Understood: a plain-words summary, then five Confirmed points, each with the client's own words, and eight still to settle.</div>
+  <h3>Stage 1: what the client said</h3>
+  <div class="grid2" style="gap:7mm">
+    <p class="small">Every point is labelled. A Confirmed point is shown only when its quote was found in the request, character by character. “Need a modern website” confirms that a website is wanted, but “modern” itself stays Unclear, as do “asap” and the Theobroma reference.</p>
+    <p class="small">Content, payment provider, hosting and “what counts as done” are Missing: the request never mentions them. The readiness score counts settled decisions: here 5 of 13, so the request is marked “Not ready”.</p>
+  </div>
+  <div class="foot"><span>BriefReady · Final product report</span><span>05</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">03 · A walk through the product (continued)</div>
+  <h2>Stage 2: what to ask the client</h2>
+  <div class="shot crop" style="width:100%;aspect-ratio: 1628 / 920"><img src="shots/s2.png" style="margin-top: calc(-330 / 1628 * 100%)" alt="Stage 2: clarify"></div>
+  <div class="cap">Open points ordered by impact. The payment provider is a key decision: online ordering cannot be built without it. Assumptions the AI would have to make are listed for the client's approval, not used.</div>
+  <div style="height:4mm"></div>
+  <div class="shot crop" style="width:100%;aspect-ratio: 1628 / 620"><img src="shots/s2.png" style="margin-top: calc(-2690 / 1628 * 100%)" alt="Stage 2: dates to confirm"></div>
+  <div class="cap">Dates to confirm: “before Diwali” is worked out from the government holiday list and becomes a suggested date and a question. It is never treated as confirmed.</div>
+  <div class="foot"><span>BriefReady · Final product report</span><span>06</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">03 · A walk through the product (continued)</div>
+  <h2>Stage 4: a brief the client can approve</h2>
+  <div style="display:flex;gap:6mm;align-items:flex-start">
+    <div class="shot crop" style="width:122mm;aspect-ratio: 1628 / 2330"><img src="shots/s4.png" style="margin-top: calc(-449 / 1628 * 100%)" alt="Stage 4: final brief"></div>
+    <div style="flex:1">
+      <p class="small">The brief is built from Confirmed points only. Open fields read TO BE CONFIRMED, and every value can be edited; changes save automatically.</p>
+      <div class="card" style="margin:3mm 0"><h4>Stage 3: scope and ideas</h4><p class="small" style="margin:0">Confirmed deliverables become a checklist. Optional ideas are kept apart from the agreed scope, so a suggestion never becomes a promise.</p></div>
+      <div class="card" style="margin-bottom:3mm"><h4>Client replies</h4><p class="small" style="margin:0">A reply is compared with the brief and with every earlier message. Each change waits for the user's decision; conflicts stay open until settled.</p></div>
+      <div class="card"><h4>Finish</h4><p class="small" style="margin:0">Copy the brief, export it as a PDF, share a read-only link, or copy a build prompt that lists open points as “do not assume”.</p></div>
+    </div>
+  </div>
+  <div class="cap">Stage 4, Final brief, on the live site.</div>
+  <div class="foot"><span>BriefReady · Final product report</span><span>07</span></div>
+</section>
+
+<!-- 7 FEATURES -->
+<section class="page">
+  <div class="kicker">04 · Complete list of features</div>
+  <h2>Everything the product does today</h2>
+  <div class="grid2" style="gap:8mm">
+    <div>
+      <h4>Getting the request in</h4>
+      <ul class="list small">
+        <li>Paste or type 20 to 20,000 characters; a counter shows the limit.</li>
+        <li>Dictate by voice (browser speech recognition).</li>
+        <li>Attach PDF, Word, PowerPoint and text files, read in the browser; images, audio and video read by the AI after a consent step (3 MB each).</li>
+        <li>Import an email from Gmail (read-only, in the browser) or an .eml file; quoted history and signatures removed.</li>
+        <li>Project type: auto-detect, web and app, creator sponsorship, video editing, brand and design.</li>
+        <li>“Review what is sent to the AI” shows the masked text first.</li>
+      </ul>
+      <h4>The review</h4>
+      <ul class="list small">
+        <li>Every point labelled Confirmed, Unclear or Missing, with the client's quote highlighted in the original.</li>
+        <li>Vague words in English and Hinglish (“modern”, “ASAP”, “jaldi”, “like Nike”).</li>
+        <li>Missing decisions, contradictions inside the request (both sides quoted), dependencies.</li>
+        <li>Readiness score with an explanation of how it is calculated.</li>
+        <li>Terms to agree: risky wording (unlimited revisions, payment after launch, “exposure”) with the quote and a polite reply.</li>
+        <li>Dates to confirm: festival and relative dates turned into a suggested date and a question.</li>
+        <li>Trade checks for 12 small-business trades (printing, tailor, caterer, decorator, carpenter, garage, installer, photographer, bakery, gifting, movers, salon), with an order slip.</li>
+        <li>Quick check without the AI, clearly labelled, nothing Confirmed.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Working with the client</h4>
+      <ul class="list small">
+        <li>Questions ordered by impact; copy as an email, a WhatsApp message or a plain list; in Hinglish for trades.</li>
+        <li>Client answer link: the client answers on their phone with no account; answers return as pending changes.</li>
+        <li>Reply comparison: each change marked new, modified, removed or resolving an open point, tagged added, removed, moved or clarified scope.</li>
+        <li>Conflicts with earlier messages, both quotes shown, open until the user decides.</li>
+        <li>One-page change summary for the client to approve (copy or print).</li>
+        <li>Request timeline: the first request and every reply, oldest first.</li>
+      </ul>
+      <h4>The brief</h4>
+      <ul class="list small">
+        <li>Editable brief and checklist from Confirmed points only; open fields read TO BE CONFIRMED.</li>
+        <li>Export PDF prints the brief only; read-only share link, with an optional passcode and expiry.</li>
+        <li>Build prompt for a developer or an AI coding tool, rebuilt after each decision.</li>
+        <li>Listen to the brief (read aloud).</li>
+      </ul>
+      <h4>Around the product</h4>
+      <ul class="list small">
+        <li>History in the browser, encrypted; private mode, passphrase lock, auto-lock, wipe everything.</li>
+        <li>Optional Google sign-in, which raises the usage limit.</li>
+        <li>Light and dark themes; keyboard use throughout; reduced motion respected.</li>
+        <li>A 3D walkthrough on the landing page (three.js), with a video fallback.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady · Final product report</span><span>08</span></div>
+</section>
+
+<!-- 8 ARCHITECTURE -->
+<section class="page">
+  <div class="kicker">05 · Technical architecture</div>
+  <h2>Three parts we run, five services we use</h2>
+  <div class="arch">
+    <div class="lane"><b>In the user's browser</b>
+      <div class="node key"><strong>Website</strong>React app (prebuilt bundle) plus our companion scripts: the four stages, replies, trades, dates, email import</div>
+      <div class="node"><strong>File readers</strong>PDF, Word, PowerPoint and text are read here and never uploaded</div>
+      <div class="node"><strong>Encrypted history</strong>AES-256-GCM in local storage, key kept in IndexedDB and not exportable</div>
+      <div class="node"><strong>Read-only pages</strong>/brief/ (data in the link itself) and /answer/</div>
+    </div>
+    <div class="lane"><b>On Vercel (ours)</b>
+      <div class="node"><strong>Static site</strong>Serves the website files</div>
+      <div class="node key"><strong>API at /api</strong>Node 26, Express 5, Zod. Analyse, compare a reply, suggest ideas, read media, health. Stores nothing.</div>
+      <div class="node"><strong>Inside the API</strong>Masking, quote verification, rule checks, invariants, rate limits, quick-check fallback</div>
+    </div>
+    <div class="lane"><b>External services</b>
+      <div class="node key"><strong>Google Gemini</strong>The language model. Receives masked text; attached media as is</div>
+      <div class="node"><strong>Firebase Authentication</strong>Optional Google sign-in</div>
+      <div class="node"><strong>Cloud Firestore</strong>Client answer links, protected by security rules</div>
+      <div class="node"><strong>Upstash Redis</strong>Shared rate-limit counters</div>
+      <div class="node"><strong>Gmail API</strong>Optional read-only import, called from the browser</div>
+    </div>
+  </div>
+  <h3>The life of one analysis</h3>
+  <ol class="steps small">
+    <li><b>Gate.</b> The API checks the length (20 to 20,000 characters) and the rate limit: 30 analyses per 10 minutes per guest, 60 per signed-in user, and a daily cap on all AI calls.</li>
+    <li><b>Mask.</b> Emails, phone numbers, Aadhaar, PAN, GSTIN, UPI IDs, IFSC codes, bank account and card numbers, and secrets become placeholders such as EMAIL_1. The request is wrapped as data, never as instructions.</li>
+    <li><b>Extract (AI call 1).</b> Gemini returns points labelled confirmed, unclear or missing, each with a verbatim quote, and any contradictions.</li>
+    <li><b>Verify.</b> Real details are put back; every quote is located in the original text with character offsets. A Confirmed point whose quote cannot be found is downgraded.</li>
+    <li><b>Rule checks.</b> Vague words, budget conflicts, “what counts as done”, project-type and trade checks, risky terms, dates. These only ever add open points.</li>
+    <li><b>Communicate (AI call 2).</b> An overview from Confirmed points only, and questions, each tied to an open point.</li>
+    <li><b>Assemble and guard.</b> Brief, checklist and readiness from Confirmed points. A final invariant check refuses to return a brief that breaks the rules above.</li>
+    <li><b>Fallback.</b> If no model answers within 58 seconds, the quick check runs on the user's own text and says so.</li>
+  </ol>
+  <div class="foot"><span>BriefReady · Final product report</span><span>09</span></div>
+</section>
+
+<!-- 9 IMPLEMENTATION -->
+<section class="page">
+  <div class="kicker">06 · Implementation summary</div>
+  <h2>How it is built, and why</h2>
+  <h3 style="margin-top:0">Main technical decisions</h3>
+  <table>
+    <tr><th>Decision</th><th>Why</th><th>Trade-off</th></tr>
+    <tr><td>Code, not the model, decides what is Confirmed</td><td>A confirmation must be traceable to the client's words</td><td>Some true points stay Unclear when the model paraphrases</td></tr>
+    <tr><td>A pretrained model following written instructions; no fine-tuning</td><td>Small team and a small labelled set</td><td>Quality depends on the prompt and the checks around it</td></tr>
+    <tr><td>Mask before every AI call</td><td>Client messages contain phone numbers, IDs and payment details</td><td>Unusual formats can slip through; the user can review what is sent</td></tr>
+    <tr><td>No server storage</td><td>Nothing to leak from the server</td><td>History lives in one browser; no sync between devices</td></tr>
+    <tr><td>Quick check instead of an error when the AI is down</td><td>The user still gets something true</td><td>It finds less, and says so</td></tr>
+    <tr><td>Static JSON imports for server data</td><td>Vercel's bundler dropped data files read at runtime (a production crash on 13 December, fixed the same day)</td><td>Data changes need a deploy</td></tr>
+  </table>
+  <div class="grid2">
+    <div>
+      <h3>API</h3>
+      <table>
+        <tr><th>Endpoint</th><th>Purpose</th></tr>
+        <tr><td><code>POST /api/analyse</code></td><td>Full review of one request (2 AI calls)</td></tr>
+        <tr><td><code>POST /api/compare-scope</code></td><td>Compare a client reply with the brief and earlier messages</td></tr>
+        <tr><td><code>POST /api/suggest</code></td><td>Optional ideas, kept apart from scope</td></tr>
+        <tr><td><code>POST /api/extract</code></td><td>Text from images, audio and video</td></tr>
+        <tr><td><code>GET /api/health</code></td><td>Status, mode, model, limits, Gemini tier</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Stack, models and services</h3>
+      <ul class="list small">
+        <li><b>AI model:</b> Google Gemini, gemini-3.5-flash-lite, falling back to gemini-3.5-flash when overloaded. No model is trained or fine-tuned.</li>
+        <li><b>Server:</b> Node.js, Express 5, Zod, @google/genai.</li>
+        <li><b>Website:</b> React, Vite, Tailwind CSS, Lucide icons, three.js; pdf.js, mammoth and JSZip for files.</li>
+        <li><b>Services:</b> Vercel, Firebase Authentication, Cloud Firestore, Upstash Redis, Gmail API.</li>
+        <li><b>Data:</b> a synthetic 120-request dataset and 60 synthetic reply scenarios, written with AI help; government holiday lists for 2026 and 2027.</li>
+        <li><b>Testing tools (not deployed):</b> Playwright, axe-core, the Firebase emulator.</li>
+        <li><b>3D assets:</b> made with Blender from our own script; no downloaded models.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small muted">The website bundle was produced by a build whose source is not in the repository. Later changes are made through exact-match patches and companion scripts, and a test checks that every patch is in the shipped bundle. This and all AI assistance are disclosed in the README.</p>
+  <div class="foot"><span>BriefReady · Final product report</span><span>10</span></div>
+</section>
+
+<!-- 10 THREE IMPROVEMENTS -->
+<section class="page">
+  <div class="kicker">07 · The three improvements named at Round 2</div>
+  <h2>What we promised, and what was delivered</h2>
+  <p class="small muted" style="margin-bottom:3mm">The Round 2 wording is quoted from our Round 2 submission. The full word-by-word mapping is in <code>docs/IMPROVEMENTS.md</code>.</p>
+
+  <div class="card" style="margin-bottom:3.5mm">
+    <span class="tag t-ok">1 · Delivered</span><h4 style="font:500 12pt/1.2 'Newsreader',serif">Client answer link</h4>
+    <p class="small"><i>Round 2:</i> “One click creates a private link where the client answers the open questions on their phone, with no account. Each answer returns as a pending change on its question; the freelancer approves it and the brief, checklist and readiness score update.”</p>
+    <p class="small"><b>Delivered:</b> the link opens a page where the client answers without signing in. Answers come back as pending changes; once the user approves them, the brief, checklist and readiness score update. A rejected answer gets a follow-up question and a new link. Firestore security rules make each link expire (1 to 30 days), accept one submission, refuse listing, and let the sender turn it off: 18 of 18 rule tests pass.</p>
+    <p class="small"><b>One change of wording:</b> Round 2 called the link “private”. It is a bearer link: anyone who has it can read those questions. The product now says this. The “under 3 minutes” success target was not measured with real clients.</p>
+  </div>
+
+  <div class="card" style="margin-bottom:3.5mm">
+    <span class="tag t-ok">2 · Delivered</span><h4 style="font:500 12pt/1.2 'Newsreader',serif">Email import from Gmail</h4>
+    <p class="small"><i>Round 2:</i> “Pick one email thread and import it in two clicks. Quoted history and signatures are removed, details are masked as usual, read-only access is used once and nothing is stored.”</p>
+    <p class="small"><b>Delivered:</b> a Gmail button (read-only permission, asked for only when pressed; the token stays in the page and is revoked when the dialog closes) and an .eml file option for everyone. The parser removes quoted history, signatures and forwarding headers, and turns later messages into client replies. The text is masked on the server like pasted text. Nothing is stored on our server. Tested by parsing tests and a cross-site-scripting test for imported email. <b>Limitation:</b> while the Google app is in testing, Gmail import works only for accounts on its test-user list; the .eml option works for everyone.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag t-ok">3 · Delivered and measured</span><h4 style="font:500 12pt/1.2 'Newsreader',serif">Scope changes across replies</h4>
+    <p class="small"><i>Round 2:</i> “Check every client reply against everything agreed so far: flag new contradictions, tag each accepted change as added, removed or moved scope, and produce a one-page change summary for the client to approve. Success: measured on a labelled set of reply scenarios in our evaluation suite.”</p>
+    <p class="small"><b>Delivered:</b> each reply is checked against the first request and up to nine earlier replies. A conflict is shown only when both quotes are found in the original messages, and it stays open until the user records which wording holds. Every accepted change gets a tag (added, removed, moved, or clarified), set by code rules, not by the AI. A one-page change summary can be copied or printed with a signature line.</p>
+    <table style="margin-bottom:0">
+      <tr><th>Measured on 60 synthetic reply scenarios</th><th class="num">Round 2 engine</th><th class="num">Final engine</th><th class="num">Target</th></tr>
+      <tr><td>Conflict recall, validation split</td><td class="num">0 %</td><td class="num">87.5 % (7 of 8)</td><td class="num">66.7 %</td></tr>
+      <tr><td>Conflict recall, locked test split (run once)</td><td class="num">0 of 15</td><td class="num">86.7 % (13 of 15)</td><td class="num">66.7 %</td></tr>
+    </table>
+    <p class="small faint" style="margin-top:1.6mm">The target is the first-request contradiction recall from Round 2. The labels were written with AI help and not yet reviewed by a person; the sets are small, so the intervals are wide (locked test 62.1 to 96.3 %).</p>
+  </div>
+  <div class="foot"><span>BriefReady · Final product report</span><span>11</span></div>
+</section>
+
+<!-- 11 OTHER IMPROVEMENTS -->
+<section class="page">
+  <div class="kicker">08 · Other improvements after Round 2</div>
+  <h2>Finishing, hardening and fixing</h2>
+  <div class="grid2" style="gap:8mm">
+    <div>
+      <h3 style="margin-top:0">Added beyond the plan</h3>
+      <ul class="list small">
+        <li><b>Trade checks</b> for 12 small-business trades: trigger words shown, blocking questions in English and Hinglish, local units, order terms, busy seasons, a printable order slip. Not one of the three improvements; an addition.</li>
+        <li><b>Dates to confirm</b> from the 2026 and 2027 central government holiday lists.</li>
+        <li><b>Request timeline</b> and a build prompt that follows every decision.</li>
+        <li><b>Shareable brief links</b> with an optional passcode and expiry.</li>
+      </ul>
+      <h3>Security and privacy hardening</h3>
+      <ul class="list small">
+        <li>Masking widened from emails and phones to Indian IDs, payment details and secrets, on every AI call.</li>
+        <li>History encrypted in the browser; passphrase lock, private mode, wipe everything.</li>
+        <li>Server checks the Google sign-in token; shared rate limits and a daily AI budget.</li>
+        <li>Security headers, a Content-Security-Policy, a 126-case prompt-injection test set, and a one-command security check (16 checks).</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Faults found and fixed in the final review</h3>
+      <table>
+        <tr><th>Problem</th><th>Fix</th></tr>
+        <tr><td>Double-click on Review opened and closed the sign-in choice</td><td>Second click ignored; tested</td></tr>
+        <tr><td>12 copy buttons had no name for screen readers</td><td>Named per section</td></tr>
+        <tr><td>Hidden history panel still reachable by keyboard</td><td>Made inert; focus returns on close</td></tr>
+        <tr><td>Some labels below the AA contrast level</td><td>Same colours at full strength</td></tr>
+        <tr><td>No visible focus on the request box</td><td>Focus ring added</td></tr>
+        <tr><td>Button names did not match the visible text</td><td>Names now contain the visible words</td></tr>
+        <tr><td>Without an AI key, the page described a “sample” that no longer exists</td><td>Wording now matches the quick check</td></tr>
+        <tr><td>A damaged file showed a raw library error</td><td>Plain message: paste the text instead</td></tr>
+        <tr><td>Setup file missed 10 settings</td><td>Documented; a test keeps it complete</td></tr>
+        <tr><td>Security check failed on a fresh setup</td><td>Settings parser fixed; tested</td></tr>
+        <tr><td>Production crash after a deploy (data files missing)</td><td>Previous version restored the same day; data now bundled; tested</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady · Final product report</span><span>12</span></div>
+</section>
+
+<!-- 12 TESTING -->
+<section class="page">
+  <div class="kicker">09 · Testing details</div>
+  <h2>What was tested, and the results</h2>
+  <p class="small muted">Run on 13 December 2026 on the submitted code, then repeated from a fresh copy of the repository using only the README. Logs and results are in <code>docs/evidence/</code>.</p>
+  <div class="grid3" style="grid-template-columns:repeat(4,1fr);margin:3mm 0 4mm">
+    <div class="card"><div class="stat">170<small> / 170</small></div><div class="statlbl">Server tests</div></div>
+    <div class="card"><div class="stat">16<small> / 16</small></div><div class="statlbl">Security checks</div></div>
+    <div class="card"><div class="stat">20<small> / 21</small></div><div class="statlbl">Browser journeys</div></div>
+    <div class="card"><div class="stat">16<small> / 16</small></div><div class="statlbl">Edge-case checks</div></div>
+  </div>
+  <table>
+    <tr><th>Suite</th><th>What it covers</th><th class="num">Result</th></tr>
+    <tr><td>Server tests</td><td>Engine, quote checks, masking, reply conflicts, trades, dates, website patches, settings documentation, Arena regressions</td><td class="num">170 / 170</td></tr>
+    <tr><td>Browser privacy suite</td><td>Encryption at rest, migration, session purge, wipe, unsafe content in every display path (Chrome, CSP enforced)</td><td class="num">7 / 7</td></tr>
+    <tr><td>Firestore rules</td><td>Answer links: expiry, turn-off, answer once, no listing, field limits</td><td class="num">18 / 18</td></tr>
+    <tr><td>Journeys and accessibility</td><td>Landing and four stages with axe-core (WCAG 2.1 AA rules), bad input, length limit, double-click, quick check, trades, history, keyboard focus, 320 px, mobile load</td><td class="num">20 / 21</td></tr>
+    <tr><td>Edge cases</td><td>Reduced motion, 200 % zoom, 4K, offline, API outage and retry, refresh mid-review, two tabs, share link, print, damaged files, no microphone, dark mode, Microsoft Edge</td><td class="num">16 / 16</td></tr>
+    <tr><td>Security check</td><td>Headers, CSP flows, dependency audit, licences, secret scan of history and site, 126 prompt-injection cases, rate limits</td><td class="num">16 / 16</td></tr>
+    <tr><td>Engine Arena</td><td>Scripted, seeded attacks on the real engine with simulated hostile AI answers, 300 per round</td><td class="num">9 rounds; 2 faults in round 1, fixed; 8 clean since</td></tr>
+  </table>
+  <h3>Accuracy of the engine</h3>
+  <table>
+    <tr><th>120-request dataset, validation split (n = 30)</th><th class="num">Baseline</th><th class="num">Final engine</th></tr>
+    <tr><td>Extraction F1</td><td class="num">88.9 %</td><td class="num">94.9 %</td></tr>
+    <tr><td>Unsupported confirmed items</td><td class="num">4.3 %</td><td class="num">0 %</td></tr>
+    <tr><td>Missing-decision F1</td><td class="num">55.0 %</td><td class="num">68.1 %</td></tr>
+    <tr><td>Question relevance</td><td class="num">50 %</td><td class="num">79 %</td></tr>
+  </table>
+  <p class="small"><b>The one failing check:</b> on a throttled mid-range phone profile, the landing page's largest paint takes about 4.5 s on the live site (target under 4 s). <b>Not covered:</b> a screen-reader pass, Firefox and Safari, the live Gmail flow, and real users. The testers in our reviews were simulated personas.</p>
+  <div class="foot"><span>BriefReady · Final product report</span><span>13</span></div>
+</section>
+
+<!-- 13 PRIVACY SECURITY A11Y -->
+<section class="page">
+  <div class="kicker">10 · Privacy, security, accessibility and responsible design</div>
+  <h2>Built so a person stays in charge</h2>
+  <div class="grid2" style="gap:8mm">
+    <div>
+      <h3 style="margin-top:0">Privacy</h3>
+      <ul class="list small">
+        <li><b>What leaves the browser:</b> request and reply text goes to our API and then to Gemini, with personal details and secrets masked first. The user can see exactly what is sent.</li>
+        <li><b>Documents</b> are read in the browser. Images, audio and video go to Gemini only after a consent step, with image location data removed.</li>
+        <li><b>No server storage.</b> Logs hold method, path, status, time and size only.</li>
+        <li><b>History</b> is encrypted in the browser; private mode, auto-lock and wipe everything are one click away.</li>
+        <li><b>The AI tier is shown in the app.</b> On the free tier Google may use prompts to improve its products; we say so, and plan a paid key before real client data.</li>
+      </ul>
+      <h3>Security</h3>
+      <ul class="list small">
+        <li>The request is treated as data, never instructions; a detector flags instructions aimed at an AI.</li>
+        <li>Sign-in tokens verified on the server; rate limits per guest, per user and per day.</li>
+        <li>Answer links protected by Firestore rules; share links are bearer links and say so.</li>
+        <li>Security headers on every page; a Content-Security-Policy, enforced in every test and report-only on the live site while real sign-in is verified.</li>
+        <li>No source maps, no secrets in the repository history (scanned).</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Accessibility</h3>
+      <ul class="list small">
+        <li>No serious or critical issue from axe-core (WCAG 2.1 AA rules) on the landing page and all four stages, in light and dark mode.</li>
+        <li>Every control reachable by keyboard with a visible focus ring; the history panel returns focus when it closes.</li>
+        <li>Works at 320 px wide and at 200 % zoom with no sideways scrolling; controls at least 24 × 24 px.</li>
+        <li>Reduced motion respected; the 3D section has a video fallback.</li>
+        <li>Not yet done: a pass with a real screen reader.</li>
+      </ul>
+      <h3>Responsible design and human oversight</h3>
+      <ul class="list small">
+        <li>Nothing is Confirmed without a quote the user can see in the original text.</li>
+        <li>Assumptions are marked “requires approval”; ideas are kept apart from scope.</li>
+        <li>Contradictions and conflicts are never resolved automatically.</li>
+        <li>Every client reply change waits for the user's decision.</li>
+        <li>Every field is editable; the user, not the tool, sends anything to the client.</li>
+        <li>When the AI fails, the product says so instead of inventing an answer.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>BriefReady · Final product report</span><span>14</span></div>
+</section>
+
+<!-- 14 LIMITATIONS -->
+<section class="page">
+  <div class="kicker">11 · Known limitations</div>
+  <h2>What is not finished, said plainly</h2>
+  <table>
+    <tr><th style="width:34mm">Area</th><th>Limitation</th></tr>
+    <tr><td>Real users</td><td>No test with real users is recorded. The testers in our reviews were simulated personas.</td></tr>
+    <tr><td>Mobile load</td><td>On a throttled mid-range phone profile the landing page's largest paint takes about 4.5 s on the live site. It waits for the 491 KB main script. Reordering downloads gave no gain; the fix is on the roadmap.</td></tr>
+    <tr><td>AI quota and data terms</td><td>The shared free-tier key allows about 15 model calls a minute and 500 a day; beyond that users get the quick check until the quota resets. On the free tier, Google may use prompts to improve its products.</td></tr>
+    <tr><td>Speed</td><td>An analysis usually takes 7 to 17 seconds, and up to 58.</td></tr>
+    <tr><td>Language</td><td>Hinglish is handled by word lists and prompt rules; other languages are untested.</td></tr>
+    <tr><td>Accessibility</td><td>Automated and keyboard checks pass; no pass with NVDA or VoiceOver yet.</td></tr>
+    <tr><td>Evaluation</td><td>The locked test split of the 120-request dataset has not been run. Reply-scenario labels were written with AI help and are not yet reviewed by a person; the sets are small.</td></tr>
+    <tr><td>Gmail import</td><td>Only for accounts on the Google app's test-user list while the app is in testing; .eml import works for everyone.</td></tr>
+    <tr><td>Links</td><td>Brief and answer links are bearer links: anyone who has the link can read it.</td></tr>
+    <tr><td>Browser storage</td><td>Encryption does not protect against a harmful browser extension or someone using the unlocked browser. History does not sync between devices.</td></tr>
+    <tr><td>Content-Security-Policy</td><td>Report-only on the live site; enforced in all tests with no violations.</td></tr>
+    <tr><td>Website source</td><td>The website bundle's source is not in the repository; changes are patches and companion scripts.</td></tr>
+    <tr><td>Trades and dates</td><td>Trade detection uses word lists; holiday data covers 2026 and 2027 central government lists only.</td></tr>
+    <tr><td>Browsers</td><td>Tested in Chrome and Microsoft Edge only.</td></tr>
+  </table>
+  <div class="foot"><span>BriefReady · Final product report</span><span>15</span></div>
+</section>
+
+<!-- 15 ROADMAP -->
+<section class="page">
+  <div class="kicker">12 · Roadmap and future development plan</div>
+  <h2>What comes next, and how we will know it is done</h2>
+  <table>
+    <tr><th style="width:8mm">#</th><th>Item</th><th>Done when</th></tr>
+    <tr><td>1</td><td>A test with five real freelancers and shop owners</td><td>Time from paste to questions sent, and what each person misunderstood, recorded per person</td></tr>
+    <tr><td>2</td><td>Move to a paid Gemini key before real client data</td><td>The app shows the paid tier; privacy page updated</td></tr>
+    <tr><td>3</td><td>Paint the landing page as plain HTML first; load workspace helpers only when needed</td><td>Throttled mobile largest paint under 2.5 s on the live site</td></tr>
+    <tr><td>4</td><td>Enforce the Content-Security-Policy on the live site</td><td>A week of clean reports from real sign-in and Gmail use</td></tr>
+    <tr><td>5</td><td>Screen-reader pass with NVDA and VoiceOver</td><td>Main journey completed with each; issues fixed</td></tr>
+    <tr><td>6</td><td>Run the locked test split of the extraction dataset</td><td>Results published next to the validation results</td></tr>
+    <tr><td>7</td><td>Person-reviewed labels for reply scenarios, then more than 60 scenarios</td><td>Labels signed off; recall and precision re-measured</td></tr>
+    <tr><td>8</td><td>Questions in the client's own language, Hindi first</td><td>A Hindi request gets Hindi questions, evaluated on a labelled set</td></tr>
+    <tr><td>9</td><td>Publish the Gmail import beyond the test-user list</td><td>Google's verification for the read-only scope completed</td></tr>
+    <tr><td>10</td><td>Holiday data every year, plus state lists</td><td>2028 list added when published (mid 2027)</td></tr>
+    <tr><td>11</td><td>Rebuild the website from source and harden the file readers</td><td>Source in the repository; file readers run in a worker with size and time limits</td></tr>
+    <tr><td>12</td><td>Firefox, Safari and real phones in the test suite</td><td>Journeys pass in each</td></tr>
+  </table>
+  <h3>Longer term</h3>
+  <ul class="list small">
+    <li>Sync history between a user's devices, end-to-end encrypted, for those who sign in.</li>
+    <li>Templates per trade and kind of work, so a studio's own checks run on every request.</li>
+    <li>A shared workspace where a small team reviews the same request and the client approves the brief.</li>
+  </ul>
+  <div class="foot"><span>BriefReady · Final product report</span><span>16</span></div>
+</section>
+
+<!-- 16 TEAM -->
+<section class="page">
+  <div class="kicker">13 · Team and contributions</div>
+  <h2>Team Kaizen</h2>
+  <p class="small muted">Each person's role and the part they built, in their own words. These two lines are what the certificate prints, so each team member writes their own.</p>
+  <table style="margin-top:3mm">
+    <tr><th style="width:42mm">Name</th><th style="width:36mm">Role</th><th>The part I built, in my own words</th></tr>
+    <tr><td class="placeholder">[Name]</td><td class="placeholder">[Role]</td><td class="placeholder">[Line 1]<br>[Line 2]</td></tr>
+    <tr><td class="placeholder">[Name]</td><td class="placeholder">[Role]</td><td class="placeholder">[Line 1]<br>[Line 2]</td></tr>
+    <tr><td class="placeholder">[Name]</td><td class="placeholder">[Role]</td><td class="placeholder">[Line 1]<br>[Line 2]</td></tr>
+    <tr><td class="placeholder">[Name]</td><td class="placeholder">[Role]</td><td class="placeholder">[Line 1]<br>[Line 2]</td></tr>
+  </table>
+
+  <h3>Disclosures</h3>
+  <ul class="list small">
+    <li><b>AI assistance.</b> Large parts of the code, prompts, the synthetic datasets, the documentation, this report and the final review were produced with Claude (Anthropic) through Claude Code. At the time of writing, 76 of the 85 commits on <code>main</code> carry a co-author line saying so.</li>
+    <li><b>AI in the product.</b> Google Gemini analyses requests and reads attached media.</li>
+    <li><b>Prebuilt website bundle.</b> Committed as built output; its source is not in the repository.</li>
+    <li><b>Libraries and services</b> are used under their licences: Express, Zod, React, Vite, Tailwind CSS, Lucide, three.js, pdf.js, mammoth, JSZip; fonts Newsreader and IBM Plex (SIL Open Font License); Vercel, Firebase, Upstash, Gmail API.</li>
+    <li><b>Data.</b> All test data and examples are synthetic. Holiday dates are transcribed from Department of Personnel and Training memoranda.</li>
+    <li><b>Development window.</b> First commit 3 December 2026; the full history is public in the repository.</li>
+  </ul>
+  <div class="callout" style="margin-top:6mm">Don't assume. Understand before you build.</div>
+  <div class="foot"><span>BriefReady · Final product report</span><span>17</span></div>
+</section>
+
+</body>
+</html>

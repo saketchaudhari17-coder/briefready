@@ -48,5 +48,5 @@ flowchart LR
 | Mask before every AI call | Client messages contain phone numbers, IDs and payment details | Masking can miss unusual formats; the user can review what is sent |
 | No server storage | Nothing to leak from the server | History lives in one browser; no cross-device sync |
 | Site bundle changed only by exact-string patches | The bundle's source is not in this repository | Each patch must match exactly once; a test checks every patch is present |
-| Static JSON imports for server data | Vercel's bundler drops files read at runtime (a production crash on 12 Dec) | Data changes need a deploy |
+| Static JSON imports for server data | Vercel's bundler drops files read at runtime (a production crash on 13 Dec, fixed the same day) | Data changes need a deploy |
 | Quick check instead of an error when the AI is down | The user still gets something true | It finds less, and says so |
