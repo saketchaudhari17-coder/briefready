@@ -1,0 +1,17 @@
+[
+ {"id":"hook","text":"Every freelancer knows this message. Hi! Need a modern website, ASAP. Three to four pages. Budget around forty thousand. But how many pages, exactly? Who writes the content? And what does ASAP really mean? Guess wrong, and you get disputes, unpaid work, and missed deadlines."},
+ {"id":"intro","text":"Meet Brief Ready. It turns a vague client message into a clear, editable project brief, without ever guessing on your behalf."},
+ {"id":"input","text":"Start however you like. Paste the message. Drop in a PDF, a Word file, a screenshot, or a voice note. Dictate it. Or import an email straight from Gmail."},
+ {"id":"privacy","text":"Before anything reaches the AI, phone numbers, Aadhaar, PAN, U P I IDs and bank details are masked. And you can preview exactly what gets sent."},
+ {"id":"review","text":"Hit review. While it reads, a little desk shows the brief coming together."},
+ {"id":"stage1","text":"Stage one: Understood. Every point lands in one of three groups: Confirmed, with the client's exact words as proof. Unclear, for vague words like modern, or ASAP, in English and Hinglish. And Missing, for decisions nobody made yet, like who writes the content."},
+ {"id":"trust","text":"Here's the rule that makes it trustworthy. The AI can only suggest. Our code checks every quote against the original message, character by character. No quote? No confirmation."},
+ {"id":"extras","text":"It also catches contradictions, scores how ready the request is, flags risky terms like unlimited revisions, with a polite reply, and turns before Diwali into a real date to confirm."},
+ {"id":"stage2","text":"Stage two: Clarify. The gaps become a short list of questions, the most important first. Copy them as an email or a WhatsApp message, or send a client answer link, so your client replies right from their phone. No account needed."},
+ {"id":"vendor","text":"Our third improvement is Offline Vendor Mode. Built for the shops behind most orders in India. Brief Ready recognises twelve trades, from bakers to tailors to caterers. It asks what really sets the price, understands local units, and writes the questions in Hinglish too. It even prints an order slip."},
+ {"id":"replies","text":"When the client replies, Brief Ready compares it with everything they said before. Earlier, three to four pages. Now, six. It shows both quotes side by side, tags the change as added scope, and waits for your decision. On our test set, it caught thirteen out of fifteen conflicts."},
+ {"id":"brief","text":"Then, the final brief. Only confirmed points go in. Everything else reads: to be confirmed. Edit any field, export a clean PDF, share a read-only link with an optional passcode, or copy a ready-made build prompt."},
+ {"id":"safety","text":"Your history is encrypted in the browser. There's a private mode, a one-click wipe, light and dark themes. And if the AI is ever down, a quick check still runs, and says so, honestly."},
+ {"id":"proof","text":"One hundred and seventy automated tests, sixteen security checks, and accessibility checks. All passing."},
+ {"id":"close","text":"Brief Ready. Don't assume. Understand before you build."}
+]

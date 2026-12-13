@@ -22,3 +22,16 @@ AI-generated voice.
 - Script: `tools/script2.json`. Voice and word timings: `python tools/voice2.py`, then `node tools/timing2.mjs`.
 - Stills for checking: `node tools/stills2.mjs [frames...]`, sheets with `node tools/sheet.mjs`.
 - Render: `npx remotion render src/index.jsx Pitch2 out/BriefReady-Pitch-Edited.mp4 --concurrency=8 --browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe"`
+
+## v3 (Pitch3): the full-feature cut
+
+`src/Pitch3.jsx`, 2 min 58 s at 1080p. Real footage of the live site, recorded frame by frame for smooth scrolling,
+with camera moves, spotlights, arrows, kinetic type, sound effects and a music bed that ducks under the voice.
+
+- Script: `tools/script3.json`. Voice: `python tools/voice3.py` (Microsoft neural TTS, en-US-AvaMultilingualNeural,
+  an AI-generated voice), then `node tools/timing3.mjs`.
+- Footage: `node tools/capture.mjs` (synthetic bakery request; runs two Gemini analyses on the live site), then
+  `node tools/encode.mjs` writes `public/clips/*.mp4` and `src/clips.json`.
+- Music and sound effects: `node tools/sfx.mjs` (generated in code; no third-party audio).
+- The "risky terms" panel uses an illustrative client message and reply, labelled as an example.
+- Render: `npx remotion render src/index.jsx Pitch3 out/BriefReady-Pitch-v3.mp4 --concurrency=8 --crf=18 --browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe"`
