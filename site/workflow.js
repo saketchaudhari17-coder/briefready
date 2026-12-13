@@ -263,6 +263,19 @@
       L.push('Statements that may conflict (from the first request; check whether a reply settled them)');
       contradictions.forEach((c, i) => L.push(`${i + 1}. "${clip(c.statementA?.quote, 120)}" and "${clip(c.statementB?.quote, 120)}". ${c.clarificationNeeded || c.reason || ''}`.trim()));
     }
+    const replyConflicts = window.__brReplyReview?.conflicts(session) || [];
+    const openRc = replyConflicts.filter((c) => c.decision === 'open' || c.decision === 'asked');
+    const settledRc = replyConflicts.filter((c) => c.decision === 'earlier' || c.decision === 'new');
+    if (openRc.length) {
+      L.push('');
+      L.push('Conflicts between client messages: do not assume either side');
+      openRc.forEach((c, i) => L.push(`${i + 1}. Earlier: "${clip(c.earlier.quote, 120)}". Later reply: "${clip(c.now.quote, 120)}". Not agreed yet.`));
+    }
+    if (settledRc.length) {
+      L.push('');
+      L.push('Conflicts the team has settled');
+      settledRc.forEach((c, i) => L.push(`${i + 1}. Go with "${clip(c.decision === 'earlier' ? c.earlier.quote : c.now.quote, 120)}" (not "${clip(c.decision === 'earlier' ? c.now.quote : c.earlier.quote, 120)}").`));
+    }
     const hints = (res.dateHints || []).filter((h) => answeredBy(h, rev) == null);
     if (hints.length) {
       L.push('');

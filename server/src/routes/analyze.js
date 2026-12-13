@@ -38,10 +38,17 @@ const ExtractBody = z.object({
 const CompareBody = z.object({
   baseline: z.looseObject({}, { error: 'Field "baseline" must be an object (a previous /analyse result or { requirements: [...] }).' }),
   text: z.string({ error: 'Field "text" (the new client message) is required.' }),
+  // The client's earlier messages, oldest first (first request, then earlier replies). Optional.
+  priorText: z.union([z.string().max(60_000), z.array(z.string().max(60_000)).max(20)]).optional(),
 });
 
 // Strip control characters other than tab/newline; keep everything else exactly as written.
 const sanitize = (s) => s.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+
+/** Earlier client messages: same clean-up as the main text, empty ones dropped. */
+function priorTexts(p) {
+  return (Array.isArray(p) ? p : p ? [p] : []).map((t) => sanitize(t).trim()).filter(Boolean);
+}
 
 function checkedText(raw, label = 'client request') {
   const text = sanitize(raw);
@@ -176,10 +183,10 @@ apiRouter.post('/compare-scope', aiLimiter, async (req, res, next) => {
       throw new AppError('AI_NOT_CONFIGURED', 'Scope comparison needs a configured AI key (GEMINI_API_KEY).', { status: 503 });
     }
     const result = await compareScope(
-      { baseline: body.data.baseline, newText: text },
+      { baseline: body.data.baseline, newText: text, priorText: priorTexts(body.data.priorText) },
       { provider, signal: AbortSignal.any([abortOnClose(res), AbortSignal.timeout(config.analysisDeadlineMs)]) },
     );
-    scrubPromptEcho(result, `${text}\n${JSON.stringify(body.data.baseline)}`);
+    scrubPromptEcho(result, `${text}\n${JSON.stringify(body.data.baseline)}\n${priorTexts(body.data.priorText).join('\n')}`);
     return res.json(result);
   } catch (err) {
     next(err);

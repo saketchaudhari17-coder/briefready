@@ -46,3 +46,33 @@
 .brw-answered { margin: 6px 0 0; padding: 4px 8px; border-radius: 3px; background: var(--t-ok-bg, #d4efd0); color: var(--t-ok, #1f702b); font-size: 13.5px; font-weight: 500; }
 .brw-date.is-answered .brw-q, .brw-date.is-answered .brw-meta, .brw-date.is-answered .brw-note { opacity: .6; }
 .brw-date.is-answered > .brw-btn { display: none; }
+/* reply review (reply-review.js): conflicts with earlier messages and the change summary */
+.brr-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+.brr-side { min-width: 0; }
+.brr-side .brw-quote { margin: 2px 0 0; overflow-wrap: anywhere; }
+.brr-status { display: inline-block; margin-top: 8px; }
+.brr-actions { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.brr-actions .brw-btn { min-height: 36px; }
+.brr-actions .brw-btn[aria-pressed="true"] { border-color: var(--t-accent, #8a5a12); color: var(--t-accent, #8a5a12); font-weight: 600; }
+.brr-conflict.is-settled .brr-pair { opacity: .7; }
+.brr-legend { margin-top: 10px; }
+.brr-group { margin: 18px 0 0; font: 600 14px/1.4 "IBM Plex Sans", system-ui, sans-serif; }
+.brr-items { margin-top: 6px; }
+.brr-item { padding: 6px 0; border-top: 1px solid var(--t-line, #d4c8b4); overflow-wrap: anywhere; }
+.brr-item:first-child { border-top: 0; }
+.brr-tag { margin-right: 8px; }
+.brr-tag-removed { background: var(--t-miss-bg, #f8dcc8); color: var(--t-miss, #a3420f); }
+.brr-tag-clarified { background: var(--t-ok-bg, #d4efd0); color: var(--t-ok, #1f702b); }
+.brr-item-title { font-weight: 500; }
+.brr-item-quote { font-family: "Newsreader Variable", Georgia, serif; font-style: italic; }
+.brr-item-src { color: var(--t-faint, #6b6153); font-size: 13px; }
+.brr-print { display: none; }
+@media (max-width: 560px) { .brr-pair { grid-template-columns: 1fr; } }
+@media print {
+  body.brr-printing > *:not(#brr-print) { display: none !important; }
+  body.brr-printing .brr-print { display: block; color: #000; background: #fff; font: 12pt/1.5 Georgia, serif; }
+  .brr-print h1 { font-size: 18pt; margin: 0 0 4pt; }
+  .brr-print pre { white-space: pre-wrap; font: 11pt/1.5 Georgia, serif; }
+  .brr-print-date { color: #444; margin: 0 0 12pt; }
+  .brr-print-sign { margin-top: 28pt; }
+}

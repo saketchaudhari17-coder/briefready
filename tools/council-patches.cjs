@@ -70,6 +70,12 @@ const reps = [
   ['e.fromReply&&(0,x.jsx)(`span`,{className:`mt-1.5 shrink-0 select-none`,title:`Confirmed from a client reply`,children:(0,x.jsx)(T,{tone:`patina`,size:`sm`})})',
    'e.fromReply&&(0,x.jsxs)(`span`,{className:`mt-0.5 inline-flex shrink-0 select-none items-center gap-1.5 rounded-full border border-patina/40 bg-patina/15 px-2 py-0.5 text-[11px] font-semibold text-patina`,title:`Confirmed from a later client reply`,children:[(0,x.jsx)(T,{tone:`patina`,size:`sm`}),`Client reply`]})'],
   ['Ml.compareScope(e.result,t,', 'Ml.compareScope((q=>({...q,analysis:{...q.analysis,requirements:q.analysis.requirements.filter(z=>!q.revision.removedIds.has(z.id))}}))(wd(e.result,e.scopeChecks,e.suggestions)),t,'],
+  // Round 3 · Improvement 3 (scope changes across replies): send the client's earlier messages (first request, then
+  // earlier replies, oldest first) so a reply contradiction can be quoted on both sides. Masked on the server.
+  ['compareScope:(e,t,{token:n,signal:r}={})=>jl(`/compare-scope`,{method:`POST`,body:{baseline:{requirements:e.analysis.requirements.map(({id:e,title:t,status:n,category:r,detail:i})=>({id:e,title:t,status:n,category:r,detail:i}))},text:t}',
+   'compareScope:(e,t,{token:n,signal:r,priorText:o}={})=>jl(`/compare-scope`,{method:`POST`,body:{baseline:{requirements:e.analysis.requirements.map(({id:e,title:t,status:n,category:r,detail:i})=>({id:e,title:t,status:n,category:r,detail:i}))},text:t,priorText:o}'],
+  ['(wd(e.result,e.scopeChecks,e.suggestions)),t,{token:n,signal:h.current.signal});',
+   '(wd(e.result,e.scopeChecks,e.suggestions)),t,{token:n,signal:h.current.signal,priorText:[e.analysedText??e.requestText,...[...g].reverse().map(c=>c.message)].filter(z=>typeof z===`string`&&z.trim())});'],
 ];
 
 // A patch whose result is already in the file (and whose source is gone) was applied on an earlier run.

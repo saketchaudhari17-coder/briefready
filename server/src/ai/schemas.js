@@ -165,8 +165,16 @@ export const ScopeChangeItemSchema = z.object({
   impact: ImpactFactorsSchema,
 });
 
+export const ReplyContradictionSchema = z.object({
+  earlierQuote: z.string().describe('Exact quote from the EARLIER client messages'),
+  newQuote: z.string().describe('Exact quote from the NEW message that conflicts with it'),
+  reason: z.string().describe('One sentence: why the two cannot both hold'),
+  baselineIds: z.array(z.string()).describe('Baseline IDs the conflict concerns'),
+});
+
 export const ScopeComparisonSchema = z.object({
   changes: z.array(ScopeChangeItemSchema),
+  contradictions: z.array(ReplyContradictionSchema).default([]),
   suspiciousInstructions: z.array(z.string()),
 });
 

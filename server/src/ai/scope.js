@@ -5,6 +5,7 @@ import { generateStructured } from './structured.js';
 import { createEvidenceIndex, locateQuote } from '../validate/evidence.js';
 import { computeImpact, compareImpact } from '../analysis/impact.js';
 import { describeMasked, findPiiIn, maskText, maskDeep, unmaskDeep } from './pii.js';
+import { finishReplyContradictions, joinPrior, numericReplyConflicts, scopeTagFor, verifyReplyContradictions } from '../analysis/replyConflicts.js';
 
 const clean = (s) => String(s ?? '').trim();
 const UNRESOLVED = new Set(['unclear', 'missing', 'needs_review']);
@@ -32,17 +33,19 @@ export function normalizeBaseline(input) {
  * baseline. Every change is evidence-checked against the NEW message and
  * returned with decision "pending": nothing is ever auto-approved.
  */
-export async function compareScope({ baseline, newText }, { provider, signal } = {}) {
+export async function compareScope({ baseline, newText, priorText }, { provider, signal } = {}) {
   const started = Date.now();
   const base = normalizeBaseline(baseline);
   const byId = new Map(base.map((r) => [r.id, r]));
+  // The client's earlier messages (first request, then earlier replies): used only to quote contradictions.
+  const prior = joinPrior(priorText);
 
   // Personal data and secrets never reach the AI provider: masked here, restored before verification
   // (the same rule as the main analysis, ai/pipeline.js).
-  const pii = findPiiIn(newText, base.map((r) => [r.title, r.detail]));
+  const pii = findPiiIn(newText, prior.text, base.map((r) => [r.title, r.detail]));
   const out = await generateStructured(provider, {
     system: SCOPE_SYSTEM,
-    prompt: buildScopePrompt({ baseline: maskDeep(base, pii), newText: maskText(newText, pii) }),
+    prompt: buildScopePrompt({ baseline: maskDeep(base, pii), newText: maskText(newText, pii), priorText: maskText(prior.text, pii) }),
     schema: ScopeComparisonSchema,
     signal,
     stage: 'scope comparison',
@@ -93,6 +96,7 @@ export async function compareScope({ baseline, newText }, { provider, signal } =
       baselineIds,
       affectedIds,
       scopeEffect: raw.scopeEffect,
+      scopeTag: scopeTagFor({ type, scopeEffect: raw.scopeEffect }),
       clarificationNeeded: clean(raw.clarificationNeeded),
       impact: computeImpact(raw.impact),
       flags,
@@ -100,6 +104,11 @@ export async function compareScope({ baseline, newText }, { provider, signal } =
   }
 
   changes.sort((a, b) => compareImpact(a.impact, b.impact));
+
+  // Contradictions with what the client said earlier: quoted on both sides or dropped, plus the number check.
+  const verified = verifyReplyContradictions(out.data.contradictions, { prior, newIndex: index, baseline: base, baselineIds: new Set(byId.keys()) });
+  if (verified.dropped) warnings.push(`${verified.dropped} possible conflict(s) with earlier messages were left out because they could not be quoted exactly on both sides.`);
+  const contradictions = finishReplyContradictions({ verified: verified.contradictions, numeric: numericReplyConflicts(prior, newText), changes });
 
   // Unchanged = baseline items the new message does not touch (computed, not asked of the model).
   const touched = new Set(changes.flatMap((c) => [...c.baselineIds, ...c.affectedIds]));
@@ -131,13 +140,19 @@ export async function compareScope({ baseline, newText }, { provider, signal } =
       resolves: count('resolves'),
       unchanged: unchanged.length,
       scopeExpansion,
-      verdict: scopeExpansion
+      contradictions: contradictions.length,
+      tags: Object.fromEntries(['added', 'removed', 'moved', 'clarified'].map((t) => [t, changes.filter((c) => c.scopeTag === t).length])),
+      verdict: contradictions.length
+        ? 'This message conflicts with something the client said earlier. Agree which one holds before accepting.'
+        : scopeExpansion
         ? 'This message expands the agreed scope. Agree cost and timeline before accepting.'
         : changes.length === 0
           ? 'No requirement-relevant changes found.'
           : 'No scope expansion detected; review the listed changes.',
     },
     changes,
+    contradictions,
+    priorMessages: prior.messages.length,
     unchanged,
     suspiciousInstructions,
     warnings,
