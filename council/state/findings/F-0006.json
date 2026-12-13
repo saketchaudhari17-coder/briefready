@@ -1,5 +1,5 @@
 {
-  "status": "accepted",
+  "status": "won't fix",
   "history": [
     {
       "ts": "2026-12-13T11:12:38.899Z",
@@ -18,6 +18,12 @@
       "actor": "REFEREE",
       "status": "accepted",
       "note": "minor; production LCP 4.5 s; cause to investigate"
+    },
+    {
+      "ts": "2026-12-13T11:34:23.459Z",
+      "actor": "LEAD",
+      "status": "won't fix",
+      "note": "cause measured; the fix (static first paint) is larger than this round; listed as a known limitation and roadmap item"
     }
   ],
   "squad": "S-087",

@@ -1,5 +1,5 @@
 {
-  "status": "reproduced",
+  "status": "verified closed",
   "history": [
     {
       "ts": "2026-12-13T11:26:12.034Z",
@@ -12,6 +12,25 @@
       "actor": "REFEREE",
       "status": "reproduced",
       "note": "screenshot and DOM text saved"
+    },
+    {
+      "ts": "2026-12-13T11:32:17.504Z",
+      "actor": "LEAD",
+      "status": "fixed",
+      "note": "round 2 check passes",
+      "commit": "861e31b"
+    },
+    {
+      "ts": "2026-12-13T11:32:17.607Z",
+      "actor": "REFEREE",
+      "status": "cross-examined",
+      "note": "check rerun by the reporting squad"
+    },
+    {
+      "ts": "2026-12-13T11:32:17.707Z",
+      "actor": "REFEREE",
+      "status": "verified closed",
+      "note": ""
     }
   ],
   "squad": "S-010",
@@ -32,5 +51,6 @@
   "rootCause": "The reader passes the library exception text straight to the UI",
   "fix": "Map reader failures to a plain message; keep API error messages, which are already written for users",
   "regressionTest": "council-round2 R2.files checks the message has no library text",
-  "id": "F-0011"
+  "id": "F-0011",
+  "commit": "861e31b"
 }
