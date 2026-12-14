@@ -302,6 +302,8 @@ test('the Stage 2 answer-link patch is present in the bundle and site/index.html
   const s = fs.readFileSync(site('assets/index-Dt7X07D1.js'), 'utf8');
   assert.ok(s.includes('window.__brCreateAnswerLink'), 'Create answer link button patched');
   assert.ok(s.includes('window.__brAnswerCtx='), 'Answer link context hook patched');
+  assert.ok(s.includes('Save session') && s.includes('End session'), 'Save/End session buttons patched');
+  assert.ok(s.includes('wd(t.result,t.scopeChecks,t.suggestions).readiness?.score'), 'History index computes live revised score');
   assert.match(fs.readFileSync(site('index.html'), 'utf8'), /<script src="\/answer-link\.js"/);
 });
 
