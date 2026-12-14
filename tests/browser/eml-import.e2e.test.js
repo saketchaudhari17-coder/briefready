@@ -28,6 +28,7 @@ async function newPage(viewport = { width: 1280, height: 860 }) {
 test('Gmail "not switched on" leads to the .eml path; the sample fills the request and the review runs', async () => {
   const { ctx, page, errors } = await newPage();
   let clicks = 0;
+  const started = Date.now();
   const click = async (loc) => { clicks++; await loc.click(); };
   await click(page.getByRole('button', { name: 'Gmail' }));
   const dlg = page.getByRole('dialog', { name: 'Import an email' });
@@ -53,6 +54,7 @@ test('Gmail "not switched on" leads to the .eml path; the sample fills the reque
   assert.ok(clicks <= 5, `clicks from Gmail to a reviewed request: ${clicks}`);
   assert.deepEqual(errors, []);
   console.log(`# clicks from "Gmail" to a finished review: ${clicks}`);
+  console.log(`# time from "Gmail" to a finished review (automated, quick check): ${((Date.now() - started) / 1000).toFixed(1)} s`);
   await ctx.close();
 });
 
