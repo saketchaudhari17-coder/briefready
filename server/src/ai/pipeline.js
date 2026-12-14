@@ -22,6 +22,7 @@ import { findMissingTerms, findRiskFlags } from '../analysis/riskFlags.js';
 import { findDateHints, istToday } from '../analysis/dates.js';
 import { analyseVendor } from '../analysis/trades.js';
 import { addVendorPoints } from '../analysis/vendorPoints.js';
+import { buildOrderSlip, vendorQuestions } from '../analysis/orderSlip.js';
 import { FESTIVAL_DATES, TRADES } from '../analysis/tradeData.js';
 import { addBudgetConflict, addCurrencyQuestion, addMissingDecisions, addVagueWordGuard, asQuestions } from '../analysis/completeness.js';
 
@@ -154,7 +155,9 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
   const ctx = { requirements, contradictions, refMap };
   const validatedQuestions = validateQuestions(communication.data.questions, ctx);
   const questionWarnings = validatedQuestions.warnings;
-  const questions = domain ? asQuestions(addCurrencyQuestion(validatedQuestions.questions, requirements, originalText)) : validatedQuestions.questions;
+  let questions = domain ? asQuestions(addCurrencyQuestion(validatedQuestions.questions, requirements, originalText)) : validatedQuestions.questions;
+  // Vendor orders: one short question per open trade point, in the request's language, price and date first.
+  if (vendorOrder) questions = vendorQuestions(questions, requirements, TRADES, vendorPoints.covered);
   const assumptions = validateAssumptions(communication.data.assumptions, { ...ctx, originalText });
   const brief = buildBrief({
     projectTitle: validated.projectTitle,
@@ -164,6 +167,11 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
     assumptions,
   });
   brief.dependencies = validated.dependencies.map((d) => ({ id: d.id, from: d.from, to: d.to, basis: d.basis }));
+  // Vendor orders also get the brief as an order slip (confirmed words only; the rest reads TO BE CONFIRMED).
+  // Other requests keep the brief exactly as before.
+  const riskFlags = findRiskFlags(originalText, { vendorOrder });
+  const termsMissing = findMissingTerms(originalText, { vendorOrder });
+  if (vendorOrder) brief.orderSlip = buildOrderSlip({ text: originalText, requirements, riskFlags, termsMissing, tradeIds: vendorPoints.trades, trades: TRADES });
   const checklist = buildChecklist(requirements);
   const readiness = assessReadiness({ requirements, contradictions });
   const usage = [...extraction.usage, ...communication.usage];
@@ -191,8 +199,8 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
     questions,
     readiness,
     // Vendor orders also get the order-terms rules (Hinglish wording, replies for a customer) and absent terms.
-    riskFlags: findRiskFlags(originalText, { vendorOrder }),
-    termsMissing: findMissingTerms(originalText, { vendorOrder }),
+    riskFlags,
+    termsMissing,
     // Festival and relative dates as questions to confirm (never confirmed dates). Deterministic; prompts unchanged.
     dateHints,
     // Vendor trade checks (deterministic, data-driven): suggestions only, never confirmed items. null when no trade.

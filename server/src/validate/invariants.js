@@ -28,6 +28,16 @@ export function checkInvariants(result) {
     if (!src || src.status !== 'confirmed') errors.push(`${t.id}: checklist item not backed by a confirmed requirement`);
   }
 
+  // Order slip (vendor orders): a confirmed field only from Confirmed points, quoting words that are in the request.
+  for (const f of result.brief.orderSlip?.fields ?? []) {
+    if (f.status !== 'confirmed') {
+      if (f.value !== 'TO BE CONFIRMED') errors.push(`orderSlip.${f.key}: open field has a value`);
+      continue;
+    }
+    if (!f.sourceIds.length || f.sourceIds.some((id) => reqById.get(id)?.status !== 'confirmed')) errors.push(`orderSlip.${f.key}: not backed by a confirmed requirement`);
+    for (const q of f.quotes) for (const sp of q.spans) if (source.slice(sp.start, sp.end) !== q.quote) errors.push(`orderSlip.${f.key}: quote not found in the request`);
+  }
+
   for (const s of result.brief.sections) {
     for (const item of s.items) {
       for (const id of item.sourceIds) {

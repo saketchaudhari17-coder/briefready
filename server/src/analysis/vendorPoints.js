@@ -12,7 +12,7 @@
  */
 import { computeImpact } from './impact.js';
 import { findMissingTerms } from './riskFlags.js';
-import { detectTrades, formatQuestion, requestLanguage, tradeDecisions, undecidedMentions, unitIssues } from './trades.js';
+import { detectTrades, requestLanguage, tradeDecisions, undecidedMentions, unitIssues } from './trades.js';
 
 const SOFTWARE = /(?<![\p{L}])(?:website|web ?site|webpage|web page|landing page|web ?app|mobile app|android app|ios app|app|application|software|e-?commerce|online store|shopify|wordpress|portal|dashboard|saas|crm|erp)(?![\p{L}])/iu;
 const DIGITAL_LENSES = new Set(['web_dev', 'creator', 'video_editor', 'designer']);
@@ -56,7 +56,7 @@ export function vendorPointsApply(text, trades, { domain = null } = {}) {
  */
 export function addVendorPoints(requirements, text, trades, { domain = null } = {}) {
   const gate = vendorPointsApply(text, trades, { domain });
-  if (!gate.apply) return { requirements, added: 0, reason: gate.reason, trades: gate.detection?.trades.map((t) => t.id) ?? [] };
+  if (!gate.apply) return { requirements, added: 0, covered: [], reason: gate.reason, trades: gate.detection?.trades.map((t) => t.id) ?? [] };
   const chosen = gate.detection.trades.map((d) => trades.find((t) => t.id === d.id));
   const lang = requestLanguage(text);
   const out = [...requirements];
@@ -64,8 +64,13 @@ export function addVendorPoints(requirements, text, trades, { domain = null } = 
   // Whether point r already asks decision d. One trade's must-asks are distinct by design, so a point from the
   // same trade covers only the same decision; a point from the AI or another trade covers it when it has the same
   // field (deadline, budget), or the same key word in its title ("Event date" and "Date and serving time").
+  // A point from the AI or the quick check stands in for at most one trade decision (a generic "deadline" is not
+  // also the shoot date AND the delivery date); its question is then asked in the trade's words (see covered).
+  const used = new Map();
+  const covered = [];
   const covers = (r, d, field) => {
     if (r.tradeCheck?.trade === d.trade) return r.tradeCheck.id === d.id;
+    if (!r.tradeCheck && used.has(r.id)) return false;
     if (r.field === field && !['feature_details', 'scope_size', 'responsibilities'].includes(field)) return true;
     if (field === 'deadline' && (r.field === 'deadline' || r.category === 'timeline') && r.status !== 'confirmed') return true;
     return words(d.label).some((w) => words(r.title).includes(w));
@@ -79,7 +84,14 @@ export function addVendorPoints(requirements, text, trades, { domain = null } = 
     const { mentioned, open } = tradeDecisions(text, t);
     for (const d of open) {
       const field = fieldFor(d);
-      if (out.some((r) => covers(r, d, field))) continue;
+      const by = out.find((r) => covers(r, d, field));
+      if (by) {
+        if (!by.tradeCheck && by.status !== 'confirmed') {
+          used.set(by.id, d.id);
+          covered.push({ pointId: by.id, trade: t.id, id: d.id, text: d.question[lang], options: d.question.options ?? [] });
+        } else if (!by.tradeCheck) used.set(by.id, d.id);
+        continue;
+      }
       out.push({
         id: nextId(out),
         category: categoryFor(field),
@@ -88,7 +100,9 @@ export function addVendorPoints(requirements, text, trades, { domain = null } = 
         title: d.label,
         detail: `The request does not say: ${d.label.toLowerCase()}.`,
         evidence: [],
-        clarificationNeeded: formatQuestion(d, lang),
+        clarificationNeeded: d.question[lang],
+        // The usual answers, kept apart so the question stays one short sentence.
+        answerOptions: d.question.options ?? [],
         field,
         whyItMatters: WHY[d.blocks],
         impact: { ...computeImpact(factorsFor(d)), rationale: WHY[d.blocks] },
@@ -107,7 +121,9 @@ export function addVendorPoints(requirements, text, trades, { domain = null } = 
         title: `${d.label}: not decided yet`,
         detail: `The request mentions this but leaves it open: “${m.quote}”.`,
         evidence: [{ found: true, quote: m.quote, spans: m.spans, matchedText: m.quote }],
-        clarificationNeeded: formatQuestion(d, lang),
+        clarificationNeeded: d.question[lang],
+        // The usual answers, kept apart so the question stays one short sentence.
+        answerOptions: d.question.options ?? [],
         field,
         whyItMatters: WHY[d.blocks],
         impact: { ...computeImpact(factorsFor(d)), rationale: WHY[d.blocks] },
@@ -163,5 +179,5 @@ export function addVendorPoints(requirements, text, trades, { domain = null } = 
       flags: ['Added by BriefReady’s order-terms check: no advance or payment term was found in the request.'],
     });
   }
-  return { requirements: out, added: out.length - before, reason: null, trades: chosen.map((t) => t.id) };
+  return { requirements: out, added: out.length - before, covered, reason: null, trades: chosen.map((t) => t.id) };
 }

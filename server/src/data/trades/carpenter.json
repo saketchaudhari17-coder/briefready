@@ -106,8 +106,8 @@
       "blocks": "price",
       "detect": "\\d+\\s*(?:x|×|by)\\s*\\d+|\\b\\d+\\s*(?:ft|feet|foot|inch|mm)\\b",
       "question": {
-        "en": "What are the exact measurements? I can come and measure.",
-        "hinglish": "Exact naap kya hai? Main aake naap sakta hoon.",
+        "en": "What are the exact measurements?",
+        "hinglish": "Exact naap kya hai?",
         "options": [
           "Please come and measure",
           "Sending measurements"
@@ -121,8 +121,8 @@
       "blocks": "price",
       "detect": "\\bply(?:wood)?\\b|\\bmdf\\b|\\bboard\\b|\\bteak\\b|\\bsheesham\\b|\\bmarine\\b",
       "question": {
-        "en": "Which material: plywood (which grade), MDF or solid wood?",
-        "hinglish": "Kaunsa material: ply (kaunsa grade), MDF ya lakdi?",
+        "en": "Which material and grade?",
+        "hinglish": "Kaunsa material aur grade?",
         "options": [
           "Plywood",
           "MDF",
@@ -137,8 +137,8 @@
       "blocks": "price",
       "detect": "\\blaminate\\b|\\bveneer\\b|\\bpaint\\b|\\bpu\\b|\\bpolish\\b|\\bacrylic\\b|\\bgranite\\b|\\bquartz\\b",
       "question": {
-        "en": "Which finish: laminate, veneer or paint?",
-        "hinglish": "Finish kaunsa: laminate, veneer ya paint?",
+        "en": "Which finish do you want?",
+        "hinglish": "Finish kaunsa chahiye?",
         "options": [
           "Laminate",
           "Veneer",
@@ -153,8 +153,8 @@
       "blocks": "price",
       "detect": "\\bhinges?\\b|\\bhinged\\b|\\bsliding\\b|\\bchannels?\\b|\\bhandles?\\b|\\bsoft close\\b",
       "question": {
-        "en": "Any preference for hinges and channels (brand, soft close)?",
-        "hinglish": "Hinges aur channel ka brand?",
+        "en": "Which hinges and channels?",
+        "hinglish": "Hinges aur channel kaunse?",
         "options": [
           "Standard",
           "Soft close (brand?)"
@@ -163,13 +163,13 @@
     },
     {
       "id": "timeline",
-      "label": "Start and finish date",
+      "label": "Finish date",
       "weight": 2,
       "blocks": "date",
       "detect": "\\bbefore\\b|\\bpehle\\b|\\bby\\b|\\btak\\b|\\bweeks?\\b|\\bdays?\\b|\\bdin\\b",
       "question": {
-        "en": "When can work start, and by when must it finish?",
-        "hinglish": "Kaam kab shuru aur kab tak khatam?",
+        "en": "By when should the work be finished?",
+        "hinglish": "Kaam kab tak poora chahiye?",
         "options": [
           "Dates (tell me)"
         ]
@@ -182,8 +182,8 @@
       "blocks": "price",
       "detect": "\\bwardrobes?\\b|\\balmirah\\b|\\bkitchen\\b|\\bbeds?\\b|\\btables?\\b|\\bshel(?:f|ves)\\b|\\bcupboards?\\b|\\btv unit\\b|\\bdoors?\\b|\\bwindows?\\b|\\bsofa\\b|\\bcabinets?\\b|\\bpartition\\b|\\bfalse ceiling\\b|\\bracks?\\b|\\bdrawers?\\b|अलमारी",
       "question": {
-        "en": "What exactly should be made, and how many?",
-        "hinglish": "Kya kya banana hai, aur kitne?",
+        "en": "What exactly should be made?",
+        "hinglish": "Kya kya banana hai?",
         "options": []
       }
     },

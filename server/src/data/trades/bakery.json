@@ -156,8 +156,8 @@
       "blocks": "price",
       "detect": "\\bdesign\\b|\\bphoto cake\\b|\\btheme\\b|\\bname\\b|\\bwritten\\b|\\bmessage\\b",
       "question": {
-        "en": "Any design, theme or name to write?",
-        "hinglish": "Koi design ya naam likhna hai?",
+        "en": "Any design or name to write on it?",
+        "hinglish": "Cake par koi design ya naam likhna hai?",
         "options": [
           "Simple",
           "Theme (send photo)"
@@ -166,13 +166,13 @@
     },
     {
       "id": "pickup",
-      "label": "Pickup or delivery, date and time",
+      "label": "Pickup or delivery",
       "weight": 3,
       "blocks": "date",
-      "detect": "\\bpick ?up\\b|\\bdeliver(?:y)?\\b|\\b\\d+\\s*(?:baje|pm|am)\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|kal)\\b",
+      "detect": "\\bpick ?up\\b|\\bdeliver(?:y|ed)?\\b|\\bhome delivery\\b|\\ble jayenge\\b|\\bcollect\\b",
       "question": {
-        "en": "Pickup or delivery, and at what time?",
-        "hinglish": "Pickup karenge ya delivery, kitne baje?",
+        "en": "Pickup or delivery?",
+        "hinglish": "Pickup karenge ya delivery?",
         "options": [
           "Pickup",
           "Delivery (address)"
@@ -188,6 +188,18 @@
       "question": {
         "en": "Any allergies or diet needs (nuts, sugar-free, Jain)?",
         "hinglish": "Kisi ko allergy hai, ya sugar-free/Jain chahiye?",
+        "options": []
+      }
+    },
+    {
+      "id": "date_time",
+      "label": "Date and time",
+      "weight": 3,
+      "blocks": "date",
+      "detect": "\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*|\\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*\\s+\\d{1,2}\\b|\\b\\d{1,2}(?:st|nd|rd|th)\\b|\\b\\d{1,2}[/-]\\d{1,2}\\b|\\b(?:tareekh|tarikh|date)\\b|\\b(?:kal|parso|tomorrow|today|aaj)\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b|\\b(?:diwali|holi|navratri|dussehra|eid|christmas|rakhi|raksha bandhan|karwa chauth|ganesh chaturthi|new year)\\b|\\b\\d+\\s*(?:baje|pm|am)\\b|\\b(?:morning|evening|shaam|subah)\\b",
+      "question": {
+        "en": "What day and time do you need it?",
+        "hinglish": "Kis din, kitne baje chahiye?",
         "options": []
       }
     }

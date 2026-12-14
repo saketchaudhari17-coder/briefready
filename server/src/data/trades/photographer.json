@@ -99,13 +99,13 @@
     },
     {
       "id": "deliverables",
-      "label": "Edited photos, video and album",
+      "label": "Number of edited photos",
       "weight": 3,
       "blocks": "price",
-      "detect": "\\b\\d+\\s*(?:edited )?(?:photos?|pics?)\\b|\\balbum\\b|\\bhighlight\\b|\\bvideo\\b|\\breels?\\b",
+      "detect": "\\b\\d+\\s*(?:edited\\s+)?(?:photos?|pics?|pictures)\\b|\\ball\\s+(?:edited\\s+)?photos\\b",
       "question": {
-        "en": "What do you need delivered: how many edited photos, which videos, an album?",
-        "hinglish": "Kya chahiye: kitni edited photos, video, album?",
+        "en": "How many edited photos do you need?",
+        "hinglish": "Kitni edited photos chahiye?",
         "options": [
           "Photos only",
           "Photos + video",
@@ -182,6 +182,36 @@
         "en": "What is the shoot date?",
         "hinglish": "Shoot kis tareekh ko hai?",
         "options": []
+      }
+    },
+    {
+      "id": "video",
+      "label": "Video",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\bvideos?\\b|\\bhighlights?\\b|\\bteaser\\b|\\bfilm\\b|\\breels?\\b|\\bvideography\\b|\\bcinematic\\b",
+      "question": {
+        "en": "Do you need a video too?",
+        "hinglish": "Video bhi chahiye?",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    },
+    {
+      "id": "album",
+      "label": "Album",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\balbums?\\b|\\bphoto ?book\\b|\\bsheets?\\b",
+      "question": {
+        "en": "Do you need a printed album?",
+        "hinglish": "Album chahiye?",
+        "options": [
+          "Yes",
+          "No"
+        ]
       }
     }
   ],

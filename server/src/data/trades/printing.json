@@ -142,8 +142,8 @@
       "blocks": "price",
       "detect": "\\b(?:matte|glossy|vinyl|star flex|eco solvent|gsm|lamination|laminated|sunboard)\\b",
       "question": {
-        "en": "Which material and finish?",
-        "hinglish": "Material aur finish kaunsa?",
+        "en": "Which material do you want?",
+        "hinglish": "Kaunsa material chahiye?",
         "options": [
           "Normal flex",
           "Star flex",
@@ -168,13 +168,13 @@
     },
     {
       "id": "delivery",
-      "label": "Delivery date, pickup or delivery",
+      "label": "Delivery date",
       "weight": 3,
       "blocks": "date",
       "detect": "\\b(?:by|till|tak|before|pehle)\\b|\\b(?:kal|aaj|tomorrow|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b",
       "question": {
-        "en": "By when do you need it, and will you pick it up?",
-        "hinglish": "Kab tak chahiye, aur pickup karenge ya delivery?",
+        "en": "By what date do you need it?",
+        "hinglish": "Kis date tak chahiye?",
         "options": [
           "Pickup",
           "Delivery (address)"
@@ -193,6 +193,21 @@
         "options": [
           "Only print",
           "Print and install"
+        ]
+      }
+    },
+    {
+      "id": "handover",
+      "label": "Pickup or delivery",
+      "weight": 1,
+      "blocks": "other",
+      "detect": "\\bpick ?up\\b|\\bdeliver|\\bcourier\\b|\\bbhej (?:do|dena|dijiye)\\b|\\ble jayenge\\b|\\bcollect\\b",
+      "question": {
+        "en": "Will you pick it up, or should I deliver it?",
+        "hinglish": "Pickup karenge ya delivery chahiye?",
+        "options": [
+          "Pickup",
+          "Delivery"
         ]
       }
     }

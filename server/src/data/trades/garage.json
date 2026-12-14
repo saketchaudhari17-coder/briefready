@@ -95,8 +95,8 @@
       "blocks": "price",
       "detect": "\\b(?:swift|alto|i10|i20|city|creta|nexon|activa|splendor|pulsar|bullet|innova|wagon ?r|baleno)\\b|\\b20\\d\\d model\\b",
       "question": {
-        "en": "Which vehicle and which year?",
-        "hinglish": "Kaunsi gaadi aur kaunsa model saal?",
+        "en": "Which vehicle model and year?",
+        "hinglish": "Kaunsi gaadi hai, kaunsa model?",
         "options": [
           "Model and year (tell me)"
         ]
@@ -109,8 +109,8 @@
       "blocks": "price",
       "detect": "\\bservice\\b|\\bnoise\\b|\\bawaaz\\b|\\bbrake|\\bclutch\\b|\\bac check\\b|\\bstart nahi\\b|\\bdent|\\bchain\\b",
       "question": {
-        "en": "What exactly is the problem, or which service?",
-        "hinglish": "Problem kya hai ya kaunsi service?",
+        "en": "What is the problem, or which service?",
+        "hinglish": "Problem kya hai, ya kaunsi service?",
         "options": [
           "General service",
           "A problem (tell me)"

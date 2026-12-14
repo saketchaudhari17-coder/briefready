@@ -16,13 +16,13 @@ const ids = (list, status) => list.filter((r) => r.status === status && r.tradeC
 
 // One request per trade: what it states, and the must-ask decisions it leaves out (checked by hand).
 const CASES = [
-  ['printing', 'Shop ke liye flex banner chahiye 10x4 ft, star flex, design aap bana do. Kal tak.', ['install', 'quantity']],
+  ['printing', 'Shop ke liye flex banner chahiye 10x4 ft, star flex, design aap bana do. Kal tak.', ['handover', 'install', 'quantity']],
   ['tailor', 'Mujhe 2 kurti silai karwani hai, apna kapda dungi, trial chahiye.', ['date', 'measurements', 'style']],
   ['caterer', 'Shaadi mein 200 logon ka khana chahiye, veg, menu mein paneer aur dal, lawn mein serve karna hai.', ['date_time', 'portion', 'service']],
-  ['decorator', 'Birthday decoration at home, pink theme, balloon backdrop, 15 March ko, shaam 6 baje tak ready.', ['takedown']],
+  ['decorator', 'Birthday decoration at home, pink theme, balloon backdrop, 15 March ko, shaam 6 baje tak ready.', ['space', 'takedown']],
   ['carpenter', 'Carpenter chahiye, 2 wardrobe banane hain 7x4 ft, ply 18 mm, laminate finish, soft close hinges.', ['install', 'material_supply', 'timeline']],
   ['garage', 'Swift ki service karni hai, brake mein awaaz, genuine parts lagana.', ['budget', 'estimate', 'pickup', 'ready_date']],
-  ['photographer', 'Need a photographer for engagement on 20 Dec at Hotel Sayaji, 6 hours, 300 edited photos and a highlight video.', ['crew', 'delivery', 'raw']],
+  ['photographer', 'Need a photographer for engagement on 20 Dec at Hotel Sayaji, 6 hours, 300 edited photos and a highlight video.', ['album', 'crew', 'delivery', 'raw']],
   ['bakery', 'Need a 1 kg chocolate cake, eggless, Happy Birthday Riya written, pickup Saturday 5 pm.', []],
 ];
 
@@ -113,7 +113,7 @@ test('questions follow the language of the request', () => {
   const en = points('Need a photographer for engagement on 20 Dec at Hotel Sayaji, 6 hours, 300 edited photos.');
   assert.ok(en.every((r) => /^[\x20-\x7E“”’–]+$/.test(r.clarificationNeeded) && !/\b(?:kitne|chahiye)\b/.test(r.clarificationNeeded)));
   const hi = points('Mujhe 2 kurti silai karwani hai, apna kapda dungi.');
-  assert.ok(hi.some((r) => /kis tareekh/i.test(r.clarificationNeeded)));
+  assert.ok(hi.some((r) => /kis date tak chahiye/i.test(r.clarificationNeeded)));
 });
 
 test('through the pipeline: trade points never confirm anything, invariants hold, and non-vendor results are unchanged', async () => {

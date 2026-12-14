@@ -78,13 +78,13 @@
   "must_ask": [
     {
       "id": "venue",
-      "label": "Venue and space",
+      "label": "Venue",
       "weight": 3,
       "blocks": "price",
-      "detect": "\\bvenue\\b|\\blawn\\b|\\bhall\\b|\\bat home\\b|\\bghar\\b|\\bterrace\\b|\\bbanquet\\b|\\bshop\\b|\\b\\d+\\s*(?:ft|feet)\\b",
+      "detect": "\\bvenue\\b|\\blawn\\b|\\bhall\\b|\\bat home\\b|\\bghar\\b|\\bterrace\\b|\\bbanquet\\b|\\bshop\\b|\\bhotel\\b|\\bsociety\\b|\\bclub\\b",
       "question": {
-        "en": "Where is it, and how big is the space?",
-        "hinglish": "Jagah kahan hai aur kitni badi?",
+        "en": "Where is the event?",
+        "hinglish": "Event kahan hai?",
         "options": [
           "Home",
           "Hall / lawn (size?)"
@@ -98,8 +98,8 @@
       "blocks": "price",
       "detect": "\\btheme\\b|\\bcolou?rs?\\b|\\bmarigold\\b|\\bgenda\\b|\\byellow\\b|\\bpink\\b",
       "question": {
-        "en": "Which theme or colours? A photo helps.",
-        "hinglish": "Kaunsa theme ya colour? Photo bhej dijiye.",
+        "en": "Which theme or colours?",
+        "hinglish": "Kaunsa theme ya colour?",
         "options": [
           "Send a photo",
           "Your choice"
@@ -113,8 +113,8 @@
       "blocks": "price",
       "detect": "\\bbackdrop\\b|\\barch\\b|\\bstage\\b|\\btoran\\b|\\bentrance\\b|\\bphoto booth\\b|\\blights\\b|\\brangoli\\b",
       "question": {
-        "en": "Which items: backdrop, entrance, stage, lights?",
-        "hinglish": "Kya kya lagana hai: backdrop, entrance, stage?",
+        "en": "Which items should be set up?",
+        "hinglish": "Kya kya lagana hai?",
         "options": [
           "Backdrop only",
           "Backdrop + entrance",
@@ -143,7 +143,7 @@
       "blocks": "other",
       "detect": "\\btake ?down\\b|\\bremove\\b|\\bhatana\\b|\\bnikalna\\b",
       "question": {
-        "en": "Should we take it down after the event, and when?",
+        "en": "Should we take it down after the event?",
         "hinglish": "Event ke baad hatana bhi hai?",
         "options": [
           "Yes, same night",
@@ -160,6 +160,18 @@
       "question": {
         "en": "What is the event date?",
         "hinglish": "Event kis tareekh ko hai?",
+        "options": []
+      }
+    },
+    {
+      "id": "space",
+      "label": "Size of the space",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\d+\\s*(?:x|×|by)\\s*\\d+|\\b\\d+\\s*(?:ft|feet|sq ?ft|square feet)\\b",
+      "question": {
+        "en": "How big is the space, in feet?",
+        "hinglish": "Jagah kitni badi hai, feet mein?",
         "options": []
       }
     }

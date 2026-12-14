@@ -135,8 +135,8 @@
       "blocks": "price",
       "detect": "\\bmenu\\b|\\bstarters?\\b|\\bmain (?:course|dishes)\\b|\\bdessert\\b|\\bsweets?\\b|\\bpaneer\\b|\\bdal\\b|\\bsabzi\\b|\\bbiryani\\b|\\bsnacks\\b|\\btea\\b",
       "question": {
-        "en": "Which dishes? I can send menu options.",
-        "hinglish": "Kaun kaun si dish chahiye? Menu bhej doon?",
+        "en": "Which dishes do you want?",
+        "hinglish": "Kaun kaun si dish chahiye?",
         "options": [
           "Send options",
           "I will send the menu"
@@ -150,8 +150,8 @@
       "blocks": "price",
       "detect": "\\bveg\\b|\\bnon[- ]?veg\\b|\\bjain\\b|\\bsatvik\\b|\\bno onion\\b|\\begg",
       "question": {
-        "en": "Veg only, or non-veg too? Any Jain or no-onion needs?",
-        "hinglish": "Sirf veg ya non-veg bhi? Jain ya bina pyaaz?",
+        "en": "Veg only, or non-veg too?",
+        "hinglish": "Sirf veg ya non-veg bhi?",
         "options": [
           "Veg only",
           "Veg + non-veg",
@@ -166,8 +166,8 @@
       "blocks": "date",
       "detect": "\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*|\\b(?:tareekh|date)\\b|\\b\\d+\\s*(?:baje|pm|am)\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b",
       "question": {
-        "en": "Which date and what time should food be served?",
-        "hinglish": "Kis tareekh aur kitne baje khana chahiye?",
+        "en": "What date and time should the food be served?",
+        "hinglish": "Khana kis din, kitne baje chahiye?",
         "options": [
           "Date and time (tell me)"
         ]
@@ -180,7 +180,7 @@
       "blocks": "price",
       "detect": "\\bstaff\\b|\\bwaiters?\\b|\\bserving\\b|\\bcounter\\b|\\bbuffet\\b|\\bdelivery only\\b",
       "question": {
-        "en": "Delivery only, or with serving staff and counters?",
+        "en": "Delivery only, or with serving staff?",
         "hinglish": "Sirf delivery ya serving staff bhi?",
         "options": [
           "Delivery only",
@@ -217,14 +217,30 @@
     },
     {
       "id": "tiffin_plan",
-      "label": "Tiffin frequency and duration",
+      "label": "Tiffin frequency",
       "weight": 3,
       "blocks": "price",
       "when": "\\btiffins?\\b|\\bdabba\\b|टिफिन",
-      "detect": "\\b(?:daily|weekly|monthly|roz|rozana|har din)\\b|\\bmon(?:day)?\\s*(?:to|-|se)\\s*(?:fri|sat)|\\b\\d+\\s*(?:din|days?|weeks?|months?|mahine?|mahina)\\b",
+      "detect": "\\b(?:daily|weekly|roz|rozana|har din|alternate days?)\\b|\\bmon(?:day)?\\s*(?:to|-|se)\\s*(?:fri|sat)|\\b\\d+\\s*(?:din|days?)\\s*(?:a|per|in a|har)\\s*(?:week|hafte)\\b",
       "question": {
-        "en": "How often, and for how long, do you need the tiffin?",
-        "hinglish": "Tiffin roz chahiye? Kitne din ya mahine ke liye?",
+        "en": "How often do you need the tiffin?",
+        "hinglish": "Tiffin roz chahiye ya kuch din?",
+        "options": [
+          "Every day",
+          "Some days a week"
+        ]
+      }
+    },
+    {
+      "id": "tiffin_duration",
+      "label": "Tiffin duration",
+      "weight": 2,
+      "blocks": "price",
+      "when": "\\btiffins?\\b|\\bdabba\\b|टिफिन",
+      "detect": "\\b\\d+\\s*(?:din|days?|weeks?|hafte|months?|mahine?|mahina)\\b|\\b(?:monthly|mahine bhar|one month|ek mahina)\\b",
+      "question": {
+        "en": "For how long do you need it?",
+        "hinglish": "Kitne din ya mahine ke liye chahiye?",
         "options": []
       }
     }
