@@ -178,6 +178,18 @@
           "Delivery (address)"
         ]
       }
+    },
+    {
+      "id": "allergens",
+      "label": "Allergies and diet needs",
+      "weight": 1,
+      "blocks": "risk",
+      "detect": "\\ballerg|\\bnut[- ]?free\\b|\\bno nuts?\\b|\\bsugar[- ]?free\\b|\\bgluten\\b|\\bvegan\\b|\\bdiabetic\\b|\\bjain\\b|\\beggless\\b|\\bbina ande\\b",
+      "question": {
+        "en": "Any allergies or diet needs (nuts, sugar-free, Jain)?",
+        "hinglish": "Kisi ko allergy hai, ya sugar-free/Jain chahiye?",
+        "options": []
+      }
     }
   ],
   "risky_terms": [

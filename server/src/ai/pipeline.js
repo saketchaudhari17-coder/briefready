@@ -21,6 +21,7 @@ import { applyHonesty } from '../analysis/honesty.js';
 import { findRiskFlags } from '../analysis/riskFlags.js';
 import { findDateHints, istToday } from '../analysis/dates.js';
 import { analyseVendor } from '../analysis/trades.js';
+import { addVendorPoints } from '../analysis/vendorPoints.js';
 import { FESTIVAL_DATES, TRADES } from '../analysis/tradeData.js';
 import { addBudgetConflict, addCurrencyQuestion, addMissingDecisions, addVagueWordGuard, asQuestions } from '../analysis/completeness.js';
 
@@ -119,6 +120,10 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
     requirements = addVagueWordGuard(addMissingDecisions(requirements, lens?.id), originalText);
     contradictions = addBudgetConflict(requirements, contradictions, opts.contradictionGuard ? applyContradictionGuard : () => 0);
   }
+  // Vendor orders (a tailor, a caterer, a cake...): the trade's must-ask decisions and unit problems become
+  // Missing or Unclear points. Only adds open points; skipped for software requests, ambiguous trades and a
+  // digital project type the user picked. See analysis/vendorPoints.js.
+  requirements = addVendorPoints(requirements, originalText, TRADES, { domain }).requirements;
   const confirmed = requirements.filter((r) => r.status === 'confirmed');
   const unresolved = requirements.filter((r) => r.status !== 'confirmed').sort((a, b) => compareImpact(a.impact, b.impact));
 

@@ -150,6 +150,18 @@
           "Next morning"
         ]
       }
+    },
+    {
+      "id": "event_date",
+      "label": "Event date",
+      "weight": 3,
+      "blocks": "date",
+      "detect": "\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*|\\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*\\s+\\d{1,2}\\b|\\b\\d{1,2}(?:st|nd|rd|th)\\b|\\b\\d{1,2}[/-]\\d{1,2}\\b|\\b(?:tareekh|tarikh|date)\\b|\\b(?:kal|parso|tomorrow|today|aaj)\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b|\\b(?:diwali|holi|navratri|dussehra|eid|christmas|rakhi|raksha bandhan|karwa chauth|ganesh chaturthi|new year)\\b",
+      "question": {
+        "en": "What is the event date?",
+        "hinglish": "Event kis tareekh ko hai?",
+        "options": []
+      }
     }
   ],
   "risky_terms": [

@@ -28,7 +28,11 @@ export const TradeSchema = z.object({
     label: z.string().min(2),
     weight: z.number().int().min(1).max(3),
     blocks: z.enum(['price', 'date', 'risk', 'other']),
+    // Only asked when the request matches (a tiffin plan only for tiffin orders).
+    when: regex.optional(),
     detect: regex,
+    // When mentioned, the words that settle it (who supplies the fabric). Without them the mention stays Unclear.
+    settled: regex.optional(),
     question: z.object({ en: z.string().min(5), hinglish: z.string().min(5), options: z.array(z.string()).max(4) }),
   }).strict()).min(4),
   risky_terms: z.array(z.object({ id: z.string(), pattern: regex, label: z.string(), why: z.string(), reply: z.string() }).strict()).min(1),

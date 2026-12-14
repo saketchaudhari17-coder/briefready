@@ -180,6 +180,21 @@
           "Delivery (address)"
         ]
       }
+    },
+    {
+      "id": "install",
+      "label": "Installation or print only",
+      "weight": 1,
+      "blocks": "other",
+      "detect": "\\binstall|\\bfitting\\b|\\blaga(?:na|ni|o| do| dena| dijiye)\\b|\\bframe\\b|\\bpasting\\b|\\bchipka|\\bsirf print\\b|\\bonly print",
+      "question": {
+        "en": "Do you need it installed, or only printed?",
+        "hinglish": "Lagana bhi hai ya sirf print chahiye?",
+        "options": [
+          "Only print",
+          "Print and install"
+        ]
+      }
     }
   ],
   "risky_terms": [

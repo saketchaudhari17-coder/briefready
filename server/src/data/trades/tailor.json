@@ -107,6 +107,7 @@
       "weight": 3,
       "blocks": "price",
       "detect": "\\bfabric\\b|\\bkapda\\b|\\bcloth\\b|\\bsilk\\b|\\bcotton\\b|\\bgeorgette\\b|कपड़ा",
+      "settled": "\\b(?:main|mai|hum|I|we)\\s+(?:dungi|dunga|denge|de dungi|de denge|laungi|launga|will (?:give|provide|bring|send))\\b|\\b(?:aap|you)\\s+(?:la|lao|laana|le aana|arrange|buy|kharid|de do|dena)|\\b(?:apna|my own|our own|own)\\s+(?:kapda|fabric|cloth)\\b|\\b(?:customer|client)\\s+(?:will\\s+)?(?:provide|give|de)|\\bfabric (?:provided|included|aapka|hamara)\\b|\\bwith fabric\\b|\\bfabric ke saath\\b",
       "question": {
         "en": "Will you give the fabric, or should I arrange it?",
         "hinglish": "Kapda aap denge ya main laun?",
@@ -122,6 +123,7 @@
       "weight": 3,
       "blocks": "price",
       "detect": "\\bmeasure(?:ment)?s?\\b|\\bnaap\\b|\\bsize\\b|\\b\\d+\\s*(?:inch|in)\\b|\\bsample (?:piece|blouse)\\b|\\b\\d+ years\\b",
+      "settled": "\\d|\\bsample\\b|\\b(?:naap|measurements?)\\s+(?:de|dene|le|lene|attached|bhej|sent|send|denge|dunga|dungi)|\\baake\\b|\\bcome (?:for|and)\\b",
       "question": {
         "en": "Can you come for measurements, or send a well-fitting sample?",
         "hinglish": "Naap dene aayenge ya fitting ka sample bhejenge?",

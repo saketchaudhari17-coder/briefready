@@ -119,7 +119,7 @@
       "label": "Number of people",
       "weight": 3,
       "blocks": "price",
-      "detect": "\\b\\d+\\s*(?:log|people|guests?|pax|persons?|plates?|tiffins?|lunches|meals)\\b",
+      "detect": "\\b\\d+\\s*(?:log|logon|logo|people|guests?|pax|persons?|plates?|tiffins?|lunches|meals)\\b",
       "question": {
         "en": "How many people exactly?",
         "hinglish": "Kitne log honge?",
@@ -186,6 +186,46 @@
           "Delivery only",
           "With staff"
         ]
+      }
+    },
+    {
+      "id": "portion",
+      "label": "Portion size",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\bhalf plate\\b|\\bfull plate\\b|\\bportions?\\b|\\bper (?:head|plate|person)\\b|\\bunlimited\\b|\\b\\d+\\s*(?:rotis?|chapatis?|puris?|pieces?)\\b|\\bquantity\\b",
+      "question": {
+        "en": "What portion size per person?",
+        "hinglish": "Portion kitna: full plate ya half plate?",
+        "options": [
+          "Full plate",
+          "Half plate"
+        ]
+      }
+    },
+    {
+      "id": "location",
+      "label": "Serving or delivery place",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\bvenue\\b|\\bhall\\b|\\blawn\\b|\\bghar\\b|\\bat home\\b|\\boffice\\b|\\baddress\\b|\\bsociety\\b|\\bbanquet\\b|\\bmandir\\b|\\bterrace\\b|\\bfarm ?house\\b|\\bdeliver(?:y)? (?:to|at)\\b",
+      "question": {
+        "en": "Where should the food be served or delivered?",
+        "hinglish": "Khana kahan serve ya deliver karna hai?",
+        "options": []
+      }
+    },
+    {
+      "id": "tiffin_plan",
+      "label": "Tiffin frequency and duration",
+      "weight": 3,
+      "blocks": "price",
+      "when": "\\btiffins?\\b|\\bdabba\\b|टिफिन",
+      "detect": "\\b(?:daily|weekly|monthly|roz|rozana|har din)\\b|\\bmon(?:day)?\\s*(?:to|-|se)\\s*(?:fri|sat)|\\b\\d+\\s*(?:din|days?|weeks?|months?|mahine?|mahina)\\b",
+      "question": {
+        "en": "How often, and for how long, do you need the tiffin?",
+        "hinglish": "Tiffin roz chahiye? Kitne din ya mahine ke liye?",
+        "options": []
       }
     }
   ],

@@ -161,6 +161,30 @@
           "Up to [amount] is fine"
         ]
       }
+    },
+    {
+      "id": "budget",
+      "label": "Budget limit for the repair",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\bbudget\\b|\\bestimate\\b|\\bquote\\b|\\bcharges?\\b|\\blabou?r\\b|\\bkitna (?:lagega|kharcha|hoga)\\b|\\bbill\\b|₹|\\brs\\.?\\s*\\d",
+      "question": {
+        "en": "Is there a budget limit for this repair?",
+        "hinglish": "Repair ka budget kitna tak rakhna hai?",
+        "options": []
+      }
+    },
+    {
+      "id": "ready_date",
+      "label": "When the vehicle is needed back",
+      "weight": 3,
+      "blocks": "date",
+      "detect": "\\b(?:by|till|tak|before|pehle|within)\\b|\\b(?:kal|aaj|tomorrow|today|shaam|evening|morning)\\b|\\b\\d+\\s*(?:din|days?|ghante|hours?)\\b",
+      "question": {
+        "en": "By when do you need the vehicle back?",
+        "hinglish": "Gaadi kab tak wapas chahiye?",
+        "options": []
+      }
     }
   ],
   "risky_terms": [

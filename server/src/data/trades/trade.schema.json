@@ -106,7 +106,15 @@
               "other"
             ]
           },
+          "when": {
+            "type": "string",
+            "minLength": 1
+          },
           "detect": {
+            "type": "string",
+            "minLength": 1
+          },
+          "settled": {
             "type": "string",
             "minLength": 1
           },

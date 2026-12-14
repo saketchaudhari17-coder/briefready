@@ -174,6 +174,48 @@
           "Dates (tell me)"
         ]
       }
+    },
+    {
+      "id": "work",
+      "label": "What to make",
+      "weight": 3,
+      "blocks": "price",
+      "detect": "\\bwardrobes?\\b|\\balmirah\\b|\\bkitchen\\b|\\bbeds?\\b|\\btables?\\b|\\bshel(?:f|ves)\\b|\\bcupboards?\\b|\\btv unit\\b|\\bdoors?\\b|\\bwindows?\\b|\\bsofa\\b|\\bcabinets?\\b|\\bpartition\\b|\\bfalse ceiling\\b|\\bracks?\\b|\\bdrawers?\\b|अलमारी",
+      "question": {
+        "en": "What exactly should be made, and how many?",
+        "hinglish": "Kya kya banana hai, aur kitne?",
+        "options": []
+      }
+    },
+    {
+      "id": "material_supply",
+      "label": "Who supplies the material",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\b(?:material|ply|plywood|laminate|saman|samaan)\\s+(?:aap|hum|main|mai|we|you|i)\\b|\\b(?:aap|hum|main|we|you|i)\\s+(?:will\\s+)?(?:laenge|layenge|launga|dunga|dungi|denge|provide|supply|buy|bring)\\b|\\bwith material\\b|\\blabou?r only\\b|\\bsirf labou?r\\b|\\bmaterial (?:included|ke saath|sahit)\\b",
+      "question": {
+        "en": "Will you supply the material, or should I buy it?",
+        "hinglish": "Material aap denge ya main laun?",
+        "options": [
+          "I will supply it",
+          "You buy it"
+        ]
+      }
+    },
+    {
+      "id": "install",
+      "label": "Delivery and installation",
+      "weight": 2,
+      "blocks": "other",
+      "detect": "\\binstall|\\bfitting\\b|\\bfit (?:kar|karna|karke)\\b|\\blaga(?:na|ni| do| dena)\\b|\\bdelivery\\b|\\bsite (?:par|pe)\\b|\\bon site\\b",
+      "question": {
+        "en": "Is delivery and installation included?",
+        "hinglish": "Delivery aur fitting bhi karni hai?",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
     }
   ],
   "risky_terms": [

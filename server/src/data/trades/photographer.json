@@ -159,6 +159,30 @@
           "No"
         ]
       }
+    },
+    {
+      "id": "location",
+      "label": "Venue of the shoot",
+      "weight": 2,
+      "blocks": "price",
+      "detect": "\\bvenue\\b|\\bhall\\b|\\blawn\\b|\\bhotel\\b|\\bresort\\b|\\bbanquet\\b|\\bstudio\\b|\\bghar\\b|\\bat home\\b|\\blocation\\b|\\bmandir\\b|\\bgurudwara\\b|\\bfarm ?house\\b|\\bclub\\b",
+      "question": {
+        "en": "Where is the shoot (venue or address)?",
+        "hinglish": "Shoot kahan hai, venue kaunsa?",
+        "options": []
+      }
+    },
+    {
+      "id": "shoot_date",
+      "label": "Shoot date",
+      "weight": 3,
+      "blocks": "date",
+      "detect": "\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*|\\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*\\s+\\d{1,2}\\b|\\b\\d{1,2}(?:st|nd|rd|th)\\b|\\b\\d{1,2}[/-]\\d{1,2}\\b|\\b(?:tareekh|tarikh|date)\\b|\\b(?:kal|parso|tomorrow|today|aaj)\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b|\\b(?:diwali|holi|navratri|dussehra|eid|christmas|rakhi|raksha bandhan|karwa chauth|ganesh chaturthi|new year)\\b",
+      "question": {
+        "en": "What is the shoot date?",
+        "hinglish": "Shoot kis tareekh ko hai?",
+        "options": []
+      }
     }
   ],
   "risky_terms": [

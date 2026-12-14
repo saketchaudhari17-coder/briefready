@@ -61,6 +61,124 @@ export function detectTrades(text, trades) {
   return { trades: kept, ambiguous: kept.length > 1 && kept[0].score - kept[1].score <= 1 && kept[0].confidence === 'low' };
 }
 
+/** 'hinglish' for Devanagari or Hindi words written in Latin letters, otherwise 'en'. Picks the question language. */
+const HINGLISH = /(?<![\p{L}])(?:hai|hain|chahiye|karna|karni|karwana|karwani|ke liye|mein|aap|bhi|nahi|kya|kitna|kitne|dena|dijiye|bhaiya|bhai|ji|wala|wali|tak|pehle|baad|aur|kal|abhi|jaldi|accha|achha|sab)(?![\p{L}])/giu;
+export function requestLanguage(text) {
+  if (/[ऀ-ॿ]/.test(text)) return 'hinglish';
+  return (text.match(HINGLISH) ?? []).length >= 2 ? 'hinglish' : 'en';
+}
+
+// Quantities written as digits, Devanagari digits or number words (English, and Hindi in Latin letters).
+const QTY_WORDS = 'ek|do|teen|char|chaar|paanch|panch|chhe|che|saat|aath|nau|das|gyarah|barah|pandrah|bees|pachees|tees|chalis|pachas|pachaas|sau|hazaar|aadha|adha|dedh|dhai|sava|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|hundred|half|a|an';
+const QTY = `(?:\\d+(?:[.,]\\d+)?(?:\\s*\\/\\s*\\d+)?|[०-९]+|(?:${QTY_WORDS})(?![\\p{L}]))`;
+const QTY_APPROX = '(?:around|approx\\.?|approximately|about|lagbhag|takriban|kareeb|karib|roughly|~)';
+const RANGE_RE = new RegExp(`(?:${QTY_APPROX}\\s*${QTY}(?:\\s*(?:-|–|to|se|or|ya)\\s*${QTY})?|${QTY}\\s*(?:-|–|to|se|or|ya)\\s*${QTY})\\s*-?\\s*$`, 'iu');
+// A number right before the unit; "10x4 ft" counts (the 4 follows an x).
+const NUM_BEFORE = new RegExp(`(?:(?<![\\p{L}])|(?<=\\d\\s*[x×]\\s*))${QTY}\\s*-?\\s*$`, 'iu');
+const NUM_AFTER = /^\s*[:=-]?\s*\d/u;
+const RATE_BEFORE = /(?:\bper|\bhar|\/|\brate|\bprati)\s*$/iu;
+// Unit kinds that need a number to mean anything ("gaz mein" alone is not a quantity). Counted items, time and
+// frequency are left to the must-ask checks; half plate and half kg carry their own quantity.
+const NEEDS_NUMBER = new Set(['length', 'area', 'weight', 'volume', 'paper']);
+const COUNT_NEEDS_NUMBER = new Set(['dozen', 'thaan']);
+const SELF_QUANTIFIED = new Set(['half_plate', 'half_kg']);
+const NO_NUMBER_SKIP = new Set(['fit', 'foot']);
+// Trades whose order needs measured quantities: for these a bare number after the item ("Flex 20") is asked about.
+const MEASURED = new Set(['printing', 'tailor', 'caterer', 'decorator', 'carpenter', 'bakery']);
+const COUNT_NOUNS = 'pcs|pieces?|piece|nos|copies|copy|log|logon|people|guests?|persons?|pax|plates?|banners?|cards?|kurt[ai]s?|blouses?|cakes?|cupcakes?|units?|sets?|boxes?|packets?|baje|am|pm|din|days?|tareekh|tarikh|date|saal|years?|rupees?|rs|k|lakh|hazaar|thousand|%';
+const quoteAt = (text, s, e) => ({ quote: text.slice(s, e), spans: [{ start: s, end: e }] });
+const unitRe = (alias, flags) => (isLatin(alias) ? new RegExp(`(?<![\\p{L}])${esc(alias).replace(/\s+/g, '\\s+')}(?![\\p{L}])`, flags) : new RegExp(esc(alias), flags.replace('i', '')));
+
+/**
+ * Unit and quantity problems in a request, from the trades' local units (data files). Three kinds:
+ *  - no_number: a unit with no number ("kapda gaz mein chahiye");
+ *  - no_unit: a number after the item with no unit ("Flex 20"), or a size with no unit ("4x6");
+ *  - range: a range or estimate ("5-6 gaz", "around 2 kg").
+ * A complete quantity ("2 dozen", "5 thaan", "10x4 ft") is not reported. Nothing is converted or assumed.
+ */
+export function unitIssues(text, trades) {
+  const out = [];
+  const taken = [];
+  const free = (s, e) => !taken.some(([a, b]) => s < b && a < e);
+  const units = trades.flatMap((t) => (t.local_units ?? []).flatMap((u) => u.aliases.map((a) => ({ alias: a, unit: u, trade: t.id }))));
+  units.sort((a, b) => b.alias.length - a.alias.length);
+  for (const { alias, unit, trade } of units) {
+    for (const m of text.matchAll(unitRe(alias, 'giu'))) {
+      const s = m.index;
+      const e = s + m[0].length;
+      if (!free(s, e)) continue;
+      taken.push([s, e]);
+      if (!(NEEDS_NUMBER.has(unit.kind) || COUNT_NEEDS_NUMBER.has(unit.id)) || SELF_QUANTIFIED.has(unit.id)) continue;
+      const before = text.slice(Math.max(0, s - 30), s);
+      const range = RANGE_RE.exec(before);
+      if (range) {
+        const lead = range[0].length - range[0].trimStart().length;
+        out.push({ kind: 'range', trade, unit: unit.id, unitName: unit.name, ...quoteAt(text, s - range[0].length + lead, e) });
+        continue;
+      }
+      if (NUM_BEFORE.test(before) || NUM_AFTER.test(text.slice(e, e + 6)) || RATE_BEFORE.test(before)) continue;
+      if (NO_NUMBER_SKIP.has(alias.toLowerCase())) continue;
+      // Quote the unit with a following "mein/ka/wala" when present ("gaz mein"), so the client sees their own words.
+      const after = /^\s+(?:mein|me|main|mai|in|wala|wali|ka|ki|ke)(?![\p{L}])/iu.exec(text.slice(e));
+      out.push({ kind: 'no_number', trade, unit: unit.id, unitName: unit.name, ...quoteAt(text, s, after ? e + after[0].length : e) });
+    }
+  }
+  const allUnits = units.map((u) => esc(u.alias).replace(/\s+/g, '\\s+')).join('|') || 'zzzz';
+  for (const t of trades) {
+    if (!MEASURED.has(t.id)) continue;
+    const anchors = [...t.aliases, ...(t.weak_aliases ?? []), 'size', 'length', 'width', 'height', 'naap', 'measurement', 'lambai', 'chaudai', 'quantity', 'qty']
+      .filter(isLatin).map((a) => esc(a).replace(/\s+/g, '\\s+'));
+    const re = new RegExp(`(?<![\\p{L}])(?:${anchors.join('|')})\\s*[:=-]?\\s*(\\d+(?:\\.\\d+)?)(?![\\d.,]|\\s*[x×*]\\s*\\d|\\s*(?:${allUnits})(?![\\p{L}])|\\s*(?:${COUNT_NOUNS})(?![\\p{L}])|\\s*[/:])`, 'giu');
+    for (const m of text.matchAll(re)) {
+      const s = m.index;
+      const e = s + m[0].length;
+      if (/^(?:19|20)\d\d$/.test(m[1]) || !free(s, e)) continue;
+      taken.push([s, e]);
+      out.push({ kind: 'no_unit', trade: t.id, unit: null, unitName: null, ...quoteAt(text, s, e) });
+    }
+  }
+  const measured = trades.find((t) => MEASURED.has(t.id));
+  if (measured) {
+    const re = new RegExp(`(?<![\\p{L}\\p{N}])\\d+(?:\\.\\d+)?\\s*[x×]\\s*\\d+(?:\\.\\d+)?(?![\\d.])(?!\\s*(?:${allUnits})(?![\\p{L}]))`, 'giu');
+    for (const m of text.matchAll(re)) {
+      const s = m.index;
+      const e = s + m[0].length;
+      if (!free(s, e)) continue;
+      taken.push([s, e]);
+      out.push({ kind: 'no_unit', trade: measured.id, unit: null, unitName: null, ...quoteAt(text, s, e) });
+    }
+  }
+  return out.sort((a, b) => a.spans[0].start - b.spans[0].start);
+}
+
+// Wording that leaves a mentioned detail open ("design baad mein bhejenge", "maybe silk").
+const UNDECIDED = /(?<![\p{L}])(?:baad (?:mein|me|main)|later|decide|dekh(?:te|enge| lenge| lena)|pata nahi|pakka nahi|not sure|maybe|shayad|ya (?:phir|fir)|or maybe|tbd|confirm (?:karenge|karunga|karungi|later)|bata(?:yenge|denge|unga|ungi)|abhi (?:nahi|decide)|socha nahi|final nahi)(?![\p{L}])/iu;
+/** The clause (between punctuation or line breaks) around a span, trimmed. */
+export function clauseAround(text, start, end) {
+  let s = start;
+  let e = end;
+  while (s > 0 && !/[.!?\n,;|]/.test(text[s - 1])) s--;
+  while (e < text.length && !/[.!?\n,;|]/.test(text[e])) e++;
+  while (s < e && /\s/.test(text[s])) s++;
+  while (e > s && /\s/.test(text[e - 1])) e--;
+  return { start: s, end: e };
+}
+/**
+ * Mentioned must-ask decisions that are still open, with their clause quoted: the clause says so ("design baad
+ * mein bhejungi"), or the decision has a "settled" pattern that the clause does not meet ("kapda" is mentioned,
+ * but not who supplies it).
+ */
+export function undecidedMentions(text, mentioned, trade = null) {
+  const out = [];
+  for (const m of mentioned) {
+    const c = clauseAround(text, m.spans[0].start, m.spans[0].end);
+    const clause = text.slice(c.start, c.end);
+    const settled = trade?.must_ask.find((d) => d.id === m.id)?.settled;
+    if (UNDECIDED.test(clause) || (settled && !new RegExp(settled, 'iu').test(clause))) out.push({ ...m, quote: clause, spans: [c] });
+  }
+  return out;
+}
+
 const BLOCK_ORDER = { price: 0, date: 1, risk: 2, other: 3 };
 
 /**
@@ -72,6 +190,7 @@ export function tradeDecisions(text, trade) {
   const mentioned = [];
   const open = [];
   for (const d of trade.must_ask) {
+    if (d.when && !new RegExp(d.when, 'iu').test(text)) continue;
     const hit = firstMatch(new RegExp(d.detect, 'iu'), text);
     if (hit) mentioned.push({ trade: trade.id, id: d.id, label: d.label, ...hit });
     else open.push({ trade: trade.id, id: d.id, label: d.label, weight: d.weight, blocks: d.blocks, question: d.question });
