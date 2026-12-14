@@ -178,3 +178,38 @@ test('hard-wrapped plain text is re-joined; lists and short lines are left alone
   const chat = 'Hi\nNeed 2 kurtas\nBy Friday';
   assert.equal(E.clean(chat).text, chat);
 });
+
+// ---- .eml import as the main way in (what was removed, and plain-words problems)
+const fs = require('node:fs');
+
+test('the built-in sample email: three messages oldest first, quoted history and signature reported as removed', () => {
+  const raw = fs.readFileSync(path.join(root, 'site', 'samples', 'sample-thread.eml'), 'latin1');
+  const m = E.parseEml(raw);
+  assert.equal(m.problem, null);
+  assert.deepEqual(m.removed, { quoted: true, signature: true, forward: false });
+  const t = E.thread([m]);
+  assert.equal(t.length, 3);
+  assert.match(t[0].text, /^Hello,\n\nI run a small home kitchen in Pune\./);
+  assert.equal(t[1].text, 'Also, can customers book a table online? Nothing fancy.');
+  assert.match(t[2].text, /prices in rupees/);
+  assert.ok(t.every((x) => !/Sent from my iPhone|^--/m.test(x.text)), 'no signature left in any message');
+  assert.ok(/example\.com/.test(m.from), 'the sample uses example.com addresses only');
+});
+
+test('removed flags: a forwarded message reports the forwarding header; a plain one reports nothing', () => {
+  const fwd = E.parseEml('From: a@example.com\r\nSubject: Fwd: order\r\n\r\nSee below.\r\n\r\n---------- Forwarded message ---------\r\nFrom: Client <c@example.com>\r\nDate: Mon, 7 Dec 2026\r\nSubject: order\r\n\r\nNeed 200 visiting cards.\r\n');
+  assert.equal(fwd.removed.forward, true);
+  assert.match(fwd.text, /Need 200 visiting cards\./);
+  const plain = E.parseEml('From: a@example.com\r\nSubject: Hi\r\n\r\nNeed a logo.\r\n');
+  assert.deepEqual(plain.removed, { quoted: false, signature: false, forward: false });
+  assert.equal(plain.problem, null);
+});
+
+test('problems: text without mail headers or a multipart without its parts is "damaged"; image-only mail is "no-text"', () => {
+  assert.equal(E.parseEml('just some words\n\nand more words').problem, 'damaged');
+  assert.equal(E.parseEml('From: a@example.com\r\nContent-Type: multipart/mixed; boundary=MISSING\r\n\r\nno parts here\r\n').problem, 'damaged');
+  const img = E.parseEml('From: a@example.com\r\nSubject: Photo\r\nContent-Type: multipart/mixed; boundary=X\r\n\r\n--X\r\nContent-Type: image/jpeg\r\nContent-Transfer-Encoding: base64\r\n\r\n/9j/4AAQ\r\n--X--\r\n');
+  assert.equal(img.problem, 'no-text');
+  assert.equal(img.otherParts, 1);
+  assert.equal(E.parseEml('From: a@example.com\r\nSubject: Empty\r\n\r\n').problem, 'no-text');
+});

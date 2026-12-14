@@ -63,21 +63,22 @@
   }
 
   // Walk a MIME entity and collect its text/plain and text/html parts (attachments are skipped).
-  function collectParts(raw, out) {
+  // `info` counts what was seen, so a caller can tell an image-only or damaged email from an empty one.
+  function collectParts(raw, out, info) {
+    info = info || { other: 0, brokenMultipart: 0 };
     const { head, body } = splitHeadersBody(raw);
     const h = parseHeaders(head);
     const type = (h['content-type'] || 'text/plain').split(';')[0].trim().toLowerCase();
     const disposition = (h['content-disposition'] || '').toLowerCase();
     if (type.startsWith('multipart/')) {
       const boundary = param(h['content-type'], 'boundary');
-      if (!boundary) return;
+      if (!boundary || !body.includes(`--${boundary}`)) { info.brokenMultipart++; return; }
       const pieces = body.split(new RegExp(`\\r?\\n?--${boundary.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:--)?[ \\t]*\\r?\\n?`));
-      pieces.slice(1).forEach((p) => { if (p.trim()) collectParts(p, out); });
+      pieces.slice(1).forEach((p) => { if (p.trim()) collectParts(p, out, info); });
       return;
     }
-    if (type === 'message/rfc822') { collectParts(body, out); return; }
-    if (disposition.startsWith('attachment')) return;
-    if (type !== 'text/plain' && type !== 'text/html') return;
+    if (type === 'message/rfc822') { collectParts(body, out, info); return; }
+    if (disposition.startsWith('attachment') || (type !== 'text/plain' && type !== 'text/html')) { info.other++; return; }
     const cte = (h['content-transfer-encoding'] || '').toLowerCase();
     const bin = cte === 'base64' ? base64ToBinary(body) : cte === 'quoted-printable' ? qpToBinary(body) : body;
     out.push({ type, text: decodeBytes(bytesOf(bin), param(h['content-type'], 'charset')) });
@@ -129,11 +130,13 @@
     return out;
   }
 
-  /** Returns { text, quoted: { attribution, text } | null }. */
+  /** Returns { text, quoted: { attribution, text } | null, removed: { quoted, signature, forward } }. */
   function clean(input) {
     let lines = String(input || '').replace(/\r\n?/g, '\n').replace(/ /g, ' ').split('\n');
+    const removed = { quoted: false, signature: false, forward: false };
     // Forwarded messages: the forwarded content is the request, so keep it and drop the header block.
     const fwd = lines.findIndex((l) => FORWARD.test(l));
+    if (fwd !== -1) removed.forward = true;
     if (fwd !== -1) {
       let i = fwd + 1;
       while (i < lines.length && (/^\s*(from|date|sent|subject|to|cc):/i.test(lines[i]) || !lines[i].trim())) i++;
@@ -170,10 +173,14 @@
     }
     // Signature: everything after a "-- " line; device sign-offs on their own line.
     const sig = lines.findIndex((l) => l === '-- ' || l === '--');
-    if (sig !== -1) lines = lines.slice(0, sig);
-    lines = lines.filter((l) => !SIGNOFF_DEVICE.test(l));
+    if (sig !== -1) { lines = lines.slice(0, sig); removed.signature = true; }
+    const kept = lines.filter((l) => !SIGNOFF_DEVICE.test(l));
+    if (kept.length !== lines.length) removed.signature = true;
+    lines = kept;
     const text = unwrap(lines.map((l) => l.replace(/[ \t]+$/, ''))).join('\n').replace(/\n{3,}/g, '\n\n').trim();
-    return { text, quoted: quoted && quoted.text.trim() ? quoted : null };
+    const q = quoted && quoted.text.trim() ? quoted : null;
+    removed.quoted = !!q;
+    return { text, quoted: q, removed };
   }
 
   // Quoted history becomes earlier messages (newest quoted first in the email, so reverse later).
@@ -192,17 +199,26 @@
     const dateMs = Date.parse(h.date || '') || null;
     return {
       from: decodeWords(h.from || ''), to: decodeWords(h.to || ''), subject: decodeWords(h.subject || ''),
-      date: h.date || '', dateMs, text: c.text, earlier: earlierFrom(c.quoted, 0),
+      date: h.date || '', dateMs, text: c.text, earlier: earlierFrom(c.quoted, 0), removed: c.removed,
     };
   }
 
-  /** One .eml file, read as a binary string (FileReader.readAsBinaryString or latin1). */
+  /** One .eml file, read as a binary string (FileReader.readAsBinaryString or latin1).
+   *  Adds `problem`: null, 'damaged' (no mail headers, or a multipart without its parts) or
+   *  'no-text' (only images or attachments, or an empty body). */
   function parseEml(binary) {
     const raw = String(binary || '').replace(/^﻿/, '');
     const { head } = splitHeadersBody(raw);
+    const h = parseHeaders(head);
     const parts = [];
-    collectParts(raw, parts);
-    return message(parseHeaders(head), bestText(parts));
+    const info = { other: 0, brokenMultipart: 0 };
+    collectParts(raw, parts, info);
+    const out = message(h, bestText(parts));
+    const looksLikeMail = ['from', 'to', 'subject', 'date', 'message-id', 'mime-version', 'content-type'].some((k) => k in h);
+    out.problem = !looksLikeMail || (info.brokenMultipart && !parts.length) ? 'damaged'
+      : !out.text && !out.earlier.length ? 'no-text' : null;
+    out.otherParts = info.other;
+    return out;
   }
 
   /** One Gmail API message with format=full. */

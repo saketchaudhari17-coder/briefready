@@ -117,6 +117,7 @@
 
   // ---------------------------------------------------------------- dialog
   let dlg, body, status, opener;
+  function setBody(...kids) { body.replaceChildren(...kids.flat().filter((k) => k != null && k !== false)); }
   function say(msg, tone) {
     status.textContent = msg || '';
     status.className = `bri-status${tone ? ' is-' + tone : ''}`;
@@ -129,8 +130,9 @@
     dlg = el('dialog', { class: 'bri-dlg', 'aria-labelledby': 'bri-title' },
       el('div', 'bri-head', el('h2', { id: 'bri-title' }, 'Import an email'), close),
       body, status);
-    dlg.addEventListener('close', () => { revoke(); body.replaceChildren(); say(''); opener?.focus?.(); });
+    dlg.addEventListener('close', () => { revoke(); setBody(); say(''); opener?.focus?.(); });
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // click on the backdrop
+    wireDrop(dlg, dlg); // a file dropped anywhere on the open dialog is imported (or explained)
     document.body.append(dlg);
   }
   function open(fromButton) {
@@ -139,16 +141,66 @@
     if (!dlg.open) dlg.showModal();
   }
 
-  // Gmail search view
-  function showGmail(fromButton) {
+  // ---------------------------------------------------------------- start view (.eml first)
+  const MAX_BYTES = 3 * 1024 * 1024;
+  const SAMPLE_URL = '/samples/sample-thread.eml';
+  const phone = () => matchMedia('(pointer: coarse)').matches && innerWidth < 640;
+
+  // How to get an .eml file, with the menu names the mail apps actually use.
+  function steps() {
+    return el('ol', { class: 'bri-steps', 'aria-label': 'How to get an email file' },
+      el('li', null, el('strong', null, 'Gmail on a computer: '), 'open the email, click the three dots (More) next to Reply, and choose ', el('strong', null, 'Download message'), '.'),
+      el('li', null, el('strong', null, 'Outlook or Apple Mail: '), 'in new Outlook, open the email and choose ', el('strong', null, 'More actions > Save as'), ', or drag it to your desktop. In Apple Mail, choose ', el('strong', null, 'File > Save As'), ' with the format ', el('strong', null, 'Raw Message Source'), '. (Classic Outlook saves .msg files, which BriefReady cannot read: copy the text instead.)'),
+      el('li', null, el('strong', null, 'On a phone: '), 'if you cannot download the email, forward or copy its text and paste it into the request box.'));
+  }
+  function sampleButton(cls) {
+    return el('button', { type: 'button', class: cls, onclick: loadSample }, 'Try a sample email');
+  }
+  async function loadSample(e) {
+    if (e?.currentTarget && !dlg?.open) opener = e.currentTarget;
+    open(opener);
+    say('Loading the sample email…');
+    try {
+      const res = await fetch(SAMPLE_URL, { cache: 'force-cache' });
+      if (!res.ok) throw new Error(String(res.status));
+      const raw = new TextDecoder('latin1').decode(await res.arrayBuffer()); // same binary string as FileReader gives
+      handleParsed([{ name: 'sample-thread.eml', raw }], 'sample');
+    } catch { say('The sample email could not be loaded. Check your connection and try again.', 'error'); }
+  }
+  // A drop area that also works without dragging: it holds the file button.
+  function dropArea() {
+    const area = el('div', { class: 'bri-drop', role: 'group', 'aria-label': 'Email file' },
+      el('p', 'bri-drop-title', phone() ? 'Pick an email file saved on this phone' : 'Drop an email file (.eml) here'),
+      el('p', 'bri-drop-note', 'or'),
+      fileButton('bri-btn is-primary'));
+    wireDrop(area, area);
+    return area;
+  }
+  function showStart(fromButton, lead) {
     open(fromButton);
+    setBody(
+      lead ? el('p', 'bri-lead', lead) : el('p', 'bri-lead', 'Import an email as a file. It works for everyone, and the file is read here in your browser.'),
+      dropArea(),
+      el('p', 'bri-sample', 'No email at hand? ', sampleButton('bri-link'), ' ', el('a', { class: 'bri-link', href: SAMPLE_URL, download: 'sample-thread.eml' }, 'Download the sample file')),
+      el('h3', 'bri-h3', 'How to get an .eml file'),
+      steps(),
+      phone() ? el('p', 'bri-note', 'On phones, mail apps rarely let you save an email as a file. Pasting the text works just as well.') : null,
+      clientId() ? el('p', 'bri-alt', 'Gmail account approved for testing? ', el('button', { type: 'button', class: 'bri-link', onclick: (e) => showGmailSearch(e.currentTarget) }, 'Search Gmail instead')) : null);
+    say('');
+    dlg.querySelector('.bri-drop .bri-btn')?.focus();
+  }
+
+  // Gmail: only for accounts on the Google app's test-user list. Without a client ID the button
+  // leads straight to the file import.
+  function showGmail(fromButton) {
     if (!clientId()) {
-      body.replaceChildren(
-        el('p', 'bri-lead', 'Gmail import is not switched on for this copy of BriefReady yet.'),
-        el('p', 'bri-note', 'You can still import any email: in Gmail open the message, choose More (⋮) > Download message, then use "Email file (.eml)".'),
-        el('div', 'bri-actions', fileButton('bri-btn is-primary')));
+      showStart(fromButton, 'Gmail import is not switched on here: it only works for accounts Google has approved for testing. Import the email as a file instead. It works for everyone and takes about a minute.');
       return;
     }
+    showGmailSearch(fromButton);
+  }
+  function showGmailSearch(fromButton) {
+    open(fromButton);
     const input = el('input', { id: 'bri-q', type: 'search', class: 'bri-input', placeholder: 'e.g. website, from:client@example.com', autocomplete: 'off' });
     const list = el('ul', { class: 'bri-threads', 'aria-label': 'Email threads' });
     const form = el('form', { class: 'bri-search', role: 'search' },
@@ -174,10 +226,10 @@
       } catch (err) { say(err.message, 'error'); }
       finally { btn.disabled = false; }
     });
-    body.replaceChildren(
-      el('p', 'bri-note', 'Read-only. BriefReady reads only the thread you pick, here in your browser. Nothing is stored on our server, and access ends when you close this window.'),
+    setBody(
+      el('p', 'bri-note', 'Read-only, and only for accounts approved for testing. BriefReady reads only the thread you pick, here in your browser. Nothing is stored on our server, and access ends when you close this window.'),
       form, list,
-      el('p', 'bri-alt', 'No Gmail access? ', fileButton('bri-link')));
+      el('p', 'bri-alt', 'No Gmail access? ', el('button', { type: 'button', class: 'bri-link', onclick: (e) => showStart(e.currentTarget) }, 'Import an email file (.eml) instead')));
     loadGis().catch(() => {}); // warm up so the Google window opens on the first press
     input.focus();
   }
@@ -188,8 +240,8 @@
 
   // .eml files
   let fileInput;
-  function fileButton(cls) {
-    return el('button', { type: 'button', class: cls, onclick: (e) => pickFiles(e.currentTarget) }, 'Choose email file (.eml)');
+  function fileButton(cls, label) {
+    return el('button', { type: 'button', class: cls, onclick: (e) => pickFiles(e.currentTarget) }, label || 'Choose email file (.eml)');
   }
   function pickFiles(fromButton) {
     if (!fileInput) {
@@ -197,7 +249,7 @@
       fileInput.addEventListener('change', () => { readFiles([...fileInput.files]); fileInput.value = ''; });
       document.body.append(fileInput);
     }
-    opener = fromButton;
+    if (!dlg?.open) opener = fromButton; // focus goes back to the page button, not to one inside the dialog
     fileInput.click();
   }
   function readBinary(file) {
@@ -207,25 +259,95 @@
       r.readAsBinaryString(file);
     });
   }
+  const isEml = (f) => /\.eml$/i.test(f.name || '') || f.type === 'message/rfc822';
+  // Plain-words errors; each one says what to do next.
+  const ERRORS = {
+    'not-eml': ['That is not an email file.', 'Choose a file whose name ends in .eml. A .msg file from classic Outlook will not work: copy the email text and paste it into the request box instead.'],
+    empty: ['That file is empty.', 'Download the email again and choose the new file, or copy the email text and paste it into the request box.'],
+    'too-large': ['That email is larger than 3 MB.', 'This is usually because of attachments. Forward just the text to yourself and download that message, or copy the text and paste it into the request box.'],
+    damaged: ['That email file looks damaged.', 'It does not have the parts an email file should have. Download the email again, or copy its text and paste it into the request box.'],
+    'no-text': ['That email has no text BriefReady can read.', 'It seems to contain only pictures or attachments. Paste the order details as text, or attach the picture with "Add files" so the AI can read it.'],
+  };
+  function showError(code, fileName) {
+    const [lead, next] = ERRORS[code];
+    setBody(
+      el('p', { class: 'bri-lead bri-err', role: 'alert' }, lead),
+      fileName ? el('p', 'bri-msg-meta', `File: ${fileName}`) : null,
+      el('p', 'bri-note', next),
+      el('div', 'bri-actions bri-actions-start', fileButton('bri-btn is-primary', 'Choose another file'), sampleButton('bri-btn')),
+      code === 'not-eml' || code === 'damaged' ? [el('h3', 'bri-h3', 'How to get an .eml file'), steps()] : null);
+    say('');
+    body.querySelector('.bri-btn')?.focus();
+  }
+  function checkFile(f) {
+    if (!isEml(f)) return 'not-eml';
+    if (!f.size) return 'empty';
+    if (f.size > MAX_BYTES) return 'too-large';
+    return null;
+  }
   async function readFiles(files) {
     if (!files.length) return;
-    const keep = opener;
-    open(keep);
-    const bad = files.filter((f) => !/\.eml$/i.test(f.name) && f.type !== 'message/rfc822');
-    if (bad.length === files.length) {
-      body.replaceChildren(el('p', 'bri-lead', 'That is not an email file.'), el('p', 'bri-note', 'Choose a file ending in .eml. In Gmail: open the message, More (⋮) > Download message. In Outlook: drag the message to your desktop, or File > Save as.'), el('div', 'bri-actions', fileButton('bri-btn is-primary')));
-      return;
+    open(opener);
+    const checked = files.map((f) => ({ f, problem: checkFile(f) }));
+    const ok = checked.filter((x) => !x.problem);
+    if (!ok.length) { showError(checked[0].problem, checked[0].f.name); return; }
+    let raws;
+    try { raws = await Promise.all(ok.map(async (x) => ({ name: x.f.name, raw: await readBinary(x.f) }))); }
+    catch { showError('damaged', ok[0].f.name); return; }
+    handleParsed(raws, 'file', checked.filter((x) => x.problem).map((x) => `${x.f.name}: ${ERRORS[x.problem][0]}`));
+  }
+  // raws: [{ name, raw }] -> parsed messages, then the preview. Skipped files are listed, never dropped silently.
+  function handleParsed(raws, source, skipped = []) {
+    const parsed = [];
+    const failed = [];
+    for (const r of raws) {
+      let m;
+      try { m = E.parseEml(r.raw); } catch { m = { problem: 'damaged' }; }
+      if (m.problem) failed.push({ name: r.name, problem: m.problem }); else parsed.push({ m, name: r.name });
     }
-    if (files.some((f) => f.size > 15 * 1024 * 1024)) { body.replaceChildren(el('p', 'bri-lead', 'That email is larger than 15 MB, usually because of attachments. Forward just the text to yourself and download that message instead.')); return; }
-    try {
-      const msgs = (await Promise.all(files.filter((f) => !bad.includes(f)).map(readBinary))).map(E.parseEml);
-      showReview(E.thread(msgs), 'file');
-    } catch { body.replaceChildren(el('p', 'bri-lead', 'This email could not be read. Try downloading it again, or copy and paste its text.')); }
+    if (!parsed.length) { showError(failed[0].problem, failed[0].name); return; }
+    failed.forEach((x) => skipped.push(`${x.name}: ${ERRORS[x.problem][0]}`));
+    const msgs = parsed.map((p) => p.m);
+    const latest = msgs.slice().sort((a, b) => (b.dateMs || 0) - (a.dateMs || 0))[0];
+    const removed = { quoted: false, signature: false, forward: false };
+    const walk = (m) => { for (const k in removed) if (m.removed?.[k]) removed[k] = true; };
+    msgs.forEach(walk);
+    const thread = E.thread(msgs);
+    showReview(thread, source, { from: shortFrom(latest.from), subject: latest.subject, date: fmtDate(latest), count: thread.length, removed, skipped, files: parsed.length });
+  }
+  // Drag and drop of .eml files onto an element (the dialog's drop area, or the request area).
+  function emlFromDrop(e) { return [...(e.dataTransfer?.files || [])]; }
+  function wireDrop(target, highlight) {
+    target.addEventListener('dragover', (e) => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); highlight.classList.add('is-over'); } });
+    target.addEventListener('dragleave', (e) => { if (!highlight.contains(e.relatedTarget)) highlight.classList.remove('is-over'); });
+    target.addEventListener('drop', (e) => {
+      const files = emlFromDrop(e);
+      if (!files.length) return;
+      e.preventDefault(); e.stopPropagation();
+      highlight.classList.remove('is-over');
+      readFiles(files);
+    });
   }
 
   // Review view: every message, oldest first, editable; the first included one is the request.
-  function showReview(thread, source) {
-    if (!thread.length) { body.replaceChildren(el('p', 'bri-lead', 'This email has no readable text. Copy and paste it instead.')); say(''); return; }
+  // What was found in the file: from (name only), subject, date, messages, what was removed.
+  function previewCard(s) {
+    const removed = [s.removed.quoted && 'quoted history', s.removed.signature && 'signature', s.removed.forward && 'forwarding header'].filter(Boolean);
+    const row = (k, v) => v ? [el('dt', null, k), el('dd', null, v)] : null;
+    return el('section', { class: 'bri-preview', 'aria-label': 'What was found in the email' },
+      el('dl', null,
+        row('From', s.from),
+        row('Subject', s.subject || '(no subject)'),
+        row('Date', s.date),
+        row('Messages found', `${s.count}${s.files > 1 ? ` (from ${s.files} files)` : ''}`),
+        row('Removed', removed.length ? removed.join(', ') : 'nothing needed removing')),
+      s.skipped.length ? el('div', { class: 'bri-skipped', role: 'note' },
+        el('p', null, `${s.skipped.length} file${s.skipped.length === 1 ? ' was' : 's were'} not imported:`),
+        el('ul', null, s.skipped.map((t) => el('li', null, t)))) : null);
+  }
+
+  function showReview(thread, source, summary) {
+    if (!thread.length) { showError('no-text'); return; }
     const rows = thread.map((m, i) => {
       const box = el('input', { type: 'checkbox', id: `bri-inc-${i}`, checked: true });
       const ta = el('textarea', { class: 'bri-text', id: `bri-text-${i}`, rows: Math.min(9, Math.max(3, m.text.split('\n').length + Math.ceil(m.text.length / (innerWidth < 640 ? 34 : 70)))), 'aria-label': `Text of message ${i + 1}` });
@@ -251,7 +373,7 @@
         r.role.className = `bri-role${k === 0 ? ' is-request' : ''}`;
       });
       submit.disabled = !inc.length;
-      submit.textContent = inc.length > 1 ? `Use as request + ${inc.length - 1} repl${inc.length === 2 ? 'y' : 'ies'}` : 'Use as request';
+      submit.textContent = inc.length > 1 ? `Use this text (request + ${inc.length - 1} repl${inc.length === 2 ? 'y' : 'ies'})` : 'Use this text';
     }
     rows.forEach((r) => r.box.addEventListener('change', refresh));
     submit.addEventListener('click', () => {
@@ -262,6 +384,7 @@
       const replies = inc.slice(1).map((r) => ({ from: shortFrom(r.m.from), when: fmtDate(r.m), text: r.ta.value.trim(), used: false }));
       saveReplies(replies.length ? { at: Date.now(), source, items: replies } : null);
       setReactValue(req, inc[0].ta.value.trim());
+      opener = req; // the close handler returns focus here, to the filled request box
       dlg.close();
       req.focus();
       req.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -270,11 +393,15 @@
         : 'Request imported. Check it, then review it.');
     });
     refresh();
-    body.replaceChildren(
+    setBody(
+      summary ? previewCard(summary) : null,
       el('p', 'bri-lead', thread.length > 1 ? 'Oldest first. The first message you include becomes the request; later ones wait as client replies. You can edit any text.' : 'Check the text, edit it if you need to, then use it as the request.'),
       el('ol', { class: 'bri-msgs' }, rows.map((r) => r.card)),
       el('div', 'bri-actions', el('button', { type: 'button', class: 'bri-btn', onclick: () => dlg.close() }, 'Cancel'), submit));
-    say(source === 'Gmail' ? 'Quoted history and signatures were removed. Emails and phone numbers are masked before the AI sees the text.' : 'Quoted history and signatures were removed.');
+    say(source === 'Gmail'
+      ? 'Read from Gmail in your browser. Personal details are masked before the AI sees the text.'
+      : source === 'sample' ? 'This is a made-up sample email, read here in your browser.'
+        : 'The file was read here in your browser and was not uploaded. Personal details are masked before the AI sees the text.');
     rows[0].ta.focus();
   }
 
@@ -296,11 +423,32 @@
     const dropBox = drop && drop.closest('label, [role=button], div[class*="border-dashed"]');
     const row = el('div', { class: 'bri-row no-print', role: 'group', 'aria-label': 'Import an email' },
       el('span', 'bri-row-label', 'Import an email'),
+      iconButton(ICON_FILE, 'Email file (.eml)', 'bri-chip is-primary', (e) => pickFiles(e.currentTarget)),
       iconButton(ICON_MAIL, 'Gmail', 'bri-chip', (e) => showGmail(e.currentTarget)),
-      iconButton(ICON_FILE, 'Email file (.eml)', 'bri-chip', (e) => pickFiles(e.currentTarget)));
+      el('button', { type: 'button', class: 'bri-link', onclick: (e) => { opener = e.currentTarget; loadSample(); } }, 'Try a sample email'),
+      el('button', { type: 'button', class: 'bri-link', onclick: (e) => showStart(e.currentTarget) }, 'How to get an .eml file'));
     if (dropBox && dropBox.parentElement) dropBox.parentElement.insertBefore(row, dropBox);
     else req.closest('div')?.after(row);
+    wireRequestDrop(req);
     if (clientId()) (window.requestIdleCallback || setTimeout)(() => loadGis().catch(() => {}));
+  }
+
+  // Dropping a file on the request box: an .eml opens the import; anything else gets a pointer to
+  // "Add files" (without this the browser would open the dropped file and leave the page).
+  function wireRequestDrop(req) {
+    if (req.dataset.briDrop) return;
+    req.dataset.briDrop = '1';
+    req.addEventListener('dragover', (e) => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); req.classList.add('bri-req-over'); } });
+    req.addEventListener('dragleave', () => req.classList.remove('bri-req-over'));
+    req.addEventListener('drop', (e) => {
+      const files = emlFromDrop(e);
+      req.classList.remove('bri-req-over');
+      if (!files.length) return; // dropped text: leave it to the browser
+      e.preventDefault(); e.stopPropagation();
+      const eml = files.filter(isEml);
+      if (eml.length) { opener = req; readFiles(eml); }
+      if (eml.length < files.length) notice('Only email files (.eml) can be dropped on the request box. To attach other files, use "Add files".');
+    });
   }
 
   // Waiting replies, shown in the "Client's reply" step.
@@ -335,5 +483,5 @@
     .observe(document.body, { childList: true, subtree: true });
   tick();
 
-  window.BREmailImport = { readFiles, showReview }; // used by tests
+  window.BREmailImport = { readFiles, showReview, loadSample, showStart }; // used by tests
 })();

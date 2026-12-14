@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test --test-concurrency=1 privacy.e2e.test.js",
+    "test": "node --test --test-concurrency=1 privacy.e2e.test.js eml-import.e2e.test.js",
     "journeys": "node council-journeys.mjs ../../docs/evidence/council/latest/journeys",
     "mobile-load": "node mobile-load.mjs"
   },
