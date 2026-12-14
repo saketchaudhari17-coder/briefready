@@ -20,5 +20,5 @@ window.BRIEFREADY_FIRESTORE = {
 // Google Cloud project (public: it only names the app). Empty = the Gmail button explains that Gmail
 // import is not switched on and offers the .eml file import instead. Setup: docs/email-import.md.
 window.BRIEFREADY_GMAIL = {
-  clientId: '',
+  clientId: '56051360284-67mggpi13l0f3lpple09b2th7cuvmrs0.apps.googleusercontent.com',
 };
