@@ -1,0 +1,20 @@
+PASS  1. Server unit and integration tests  254/254 passed
+PASS  2. Firestore rules + answer-link client (emulator)  18/18 passed
+PASS  3. CSP report check (policy enforced, scripted flows, 0 violations)  landing, 3D story, workspace, analysis, PDF upload, share, locked brief
+PASS  7. XSS corpus (results, share links, answer links, .eml, file names)  10 payloads x 6 render paths
+PASS  10. Browser storage encryption, migration, session purge, wipe  7/7 browser tests passed
+(node:34748) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS  4. Security headers (local copy with vercel.json)  all present
+PASS  5a. npm audit (production dependencies)  critical 0, high 0, moderate 0, low 0
+PASS  5b. npm audit (tests/firestore, dev-only test tools, informational)  critical 0, high 1, moderate 13
+PASS  5b. npm audit (tests/browser, dev-only test tools, informational)  critical 0, high 0, moderate 0
+FAIL  5c. SBOM (CycloneDX, server production dependencies)  0 components -> docs/evidence/sbom-server.cdx.json
+FAIL  5d. Licence check (no GPL/AGPL/SSPL/unknown in production deps)  0 packages: MIT/Apache-2.0/ISC/BSD-style
+PASS  6a. Secret scan (full git history + deployed site files)  0 findings in 118 commits and 92 site files; Gemini key absent (2 public Firebase web keys and 2 synthetic Arena placeholders allow-listed)
+PASS  6b. No source maps published  0 source maps / sourceMappingURL comments in site/
+PASS  6c. No .env files tracked  none
+PASS  8. Prompt-injection corpus (structural guarantees)  126 cases, 0 structural failures, flagged 126/126; clean requests not flagged
+PASS  9. Rate-limit flood, spoofed headers, daily budget, store fallback  4/4 passed
+
+FAILED: 14/16 checks passed. Report: docs/evidence/security-report.md

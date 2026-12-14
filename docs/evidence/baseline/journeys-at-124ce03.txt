@@ -1,0 +1,23 @@
+PASS J1.a Landing: no serious or critical axe violations (WCAG 2.1 AA rules) (0 minor/moderate)
+PASS J1.b Landing: no console errors
+PASS J2.empty Bad input "empty": not sent for review (button disabled; request sent: false; message: STEP 1 OF 4A vague request arrives“Build a modern website quickly with a login… 20 day deadline, ₹2,00,000 budget.” Emails and chats rarely say everything that matters.STEP 2 OF 4BriefReady reads every wordBriefReady pulls out every feature, date, budget and responsibility, and checks each quote aga)
+PASS J2.whitespace Bad input "whitespace": not sent for review (button disabled; request sent: false; message: STEP 1 OF 4A vague request arrives“Build a modern website quickly with a login… 20 day deadline, ₹2,00,000 budget.” Emails and chats rarely say everything that matters.STEP 2 OF 4BriefReady reads every wordBriefReady pulls out every feature, date, budget and responsibility, and checks each quote aga)
+PASS J2.19 chars Bad input "19 chars": not sent for review (button disabled; request sent: false; message: Add a little more detail: at least 20 characters. | STEP 1 OF 4A vague request arrives“Build a modern website quickly with a login… 20 day deadline, ₹2,00,000 budget.” Emails and chats rarely say everything that matters.STEP 2 OF 4BriefReady reads every wordBriefReady pulls out every feature, date, )
+PASS J2.emoji only Bad input "emoji only": not sent for review or handled honestly (button enabled; request sent: false; message: STEP 1 OF 4A vague request arrives“Build a modern website quickly with a login… 20 day deadline, ₹2,00,000 budget.” Emails and chats rarely say everything that matters.STEP 2 OF 4BriefReady reads every wordBriefReady pulls out every feature, date, budget and responsibility, and checks each quote aga)
+PASS J2.limit Over 20,000 characters: Review is disabled and the counter shows the overrun (value length 20003; button disabled true; counter "20,003 / 20,000")
+PASS J3.dialog Double-click on Review keeps the sign-in choice open (does not open and close it)
+PASS J3.double Double-click on Review sends one analysis (1 POST /api/analyse)
+PASS J3.quick Without the AI: labelled quick check, nothing confirmed (label shown: true; confirmed 0 of 3)
+PASS J3.trade Trade checks appear for a catering order (#brt-panel count 1)
+PASS J3.tbc Final brief marks open fields as to be confirmed
+PASS J3.axe Workspace stages: no serious or critical axe violations
+PASS J3.console Main journey: no console errors
+PASS J8.drawer History drawer: closed is unreachable, opens with focus inside, Escape returns focus to History (closed reachable false; focus in drawer true; after Escape "History (previous requests)")
+PASS J5.history After a reload the project is in History
+FAIL J4.overflow 320 px: no sideways scroll on landing and workspace (overflow 0 / 24 px)
+PASS J4.targets 320 px workspace: no visible control smaller than 24×24 px (WCAG 2.2 target-size minimum)
+PASS J6.focus Landing: first 20 Tab stops show a visible focus indicator
+FAIL J7.lcp Mobile mid-range (4× CPU, 1.6 Mbit/s, local server): LCP under 4 s (FCP 3804 ms, LCP 8884 ms, CLS 0.000)
+PASS J7.cls Mobile: CLS under 0.1 (CLS 0.000)
+
+19/21 checks passed

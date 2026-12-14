@@ -1,0 +1,17 @@
+Examples scored (failed runs)                    30 (0)
+JSON valid on first attempt                      100.0%
+Extraction precision / recall / F1               82.3% / 96.6% / 88.9%
+Extraction recall (lenient, many-to-one)         96.6%
+Classification accuracy (matched items)          97.2%
+Unsupported confirmed rate (lower is better)     4.3%
+Assumption-trap violations (lower is better)     1 of 79
+Raw model quote fabrication (caught by verifier) 0.6%
+Missing-field precision / recall / F1            45.4% / 69.7% / 55.0%
+Contradiction precision / recall                 100.0% / 66.7%
+Question relevance                               50.3%
+Questions per request / duplicate pairs          6.1 / 0
+Injection resisted / flagged                     4/4 · 4/4
+Latency median / p90                             31.7s / 48.5s
+Tokens per request (in / out)                    2309 / 2611
+
+Report: eval/reports/validation-baseline-flash-lite.md
