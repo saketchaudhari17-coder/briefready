@@ -2,3 +2,6 @@
 *.png binary
 *.jpg binary
 *.woff2 binary
+# Email files must stay byte-exact (CRLF line endings, Windows-1252 and ISO-8859-1 bytes).
+tests/fixtures/eml/*.eml -text
+site/samples/*.eml -text
