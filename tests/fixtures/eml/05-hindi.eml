@@ -1,0 +1,19 @@
+From: =?UTF-8?B?4KS44KWB4KSo4KWA4KSk4KS+IOCktuCksOCljeCkruCkvg==?= <sunita@example.com>
+Subject: =?UTF-8?B?4KS24KS+4KSm4KWAIOCkleClhyDgpJXgpL7gpLDgpY3gpKE=?=
+Date: Fri, 11 Dec 2026 12:00:00 +0530
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+4KSo4KSu4KS44KWN4KSk4KWHLCDgpLngpK7gpYfgpIIg4KS24KS+4KSm4KWAIOCkleClhyAzMDAg
+4KSV4KS+4KSw4KWN4KShIOCkmuCkvuCkueCkv+Ckj+ClpCDgpKHgpL/gpJzgpLzgpL7gpIfgpKgg
+4KSG4KSqIOCkreClh+CknOCkv+Ckj+ClpCDgpKbgpL/gpLXgpL7gpLLgpYAg4KS44KWHIOCkquCk
+ueCksuClhyDgpJrgpL7gpLngpL/gpI/gpaQK
+--b1
+Content-Type: text/html; charset=utf-8
+
+<p>नमस्ते</p>
+--b1--

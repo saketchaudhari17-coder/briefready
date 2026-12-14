@@ -266,6 +266,7 @@
     empty: ['That file is empty.', 'Download the email again and choose the new file, or copy the email text and paste it into the request box.'],
     'too-large': ['That email is larger than 3 MB.', 'This is usually because of attachments. Forward just the text to yourself and download that message, or copy the text and paste it into the request box.'],
     damaged: ['That email file looks damaged.', 'It does not have the parts an email file should have. Download the email again, or copy its text and paste it into the request box.'],
+    'too-complex': ['That email is too complex to read safely.', 'It has too many nested parts, or it took too long to read. Copy the email text and paste it into the request box instead.'],
     'no-text': ['That email has no text BriefReady can read.', 'It seems to contain only pictures or attachments. Paste the order details as text, or attach the picture with "Add files" so the AI can read it.'],
   };
   function showError(code, fileName) {
@@ -296,24 +297,56 @@
     catch { showError('damaged', ok[0].f.name); return; }
     handleParsed(raws, 'file', checked.filter((x) => x.problem).map((x) => `${x.f.name}: ${ERRORS[x.problem][0]}`));
   }
+  // Parse one file in a Web Worker with a time limit, so a hostile file cannot freeze the page.
+  // Where workers are unavailable the same parser runs here; its own size and depth limits still apply.
+  const PARSE_TIMEOUT_MS = 5000;
+  function parseRaw(raw) {
+    let worker;
+    try { worker = new Worker('/email-worker.js'); } catch { worker = null; }
+    if (!worker) { try { return Promise.resolve(E.parseEml(raw)); } catch { return Promise.resolve({ problem: 'damaged' }); } }
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => { worker.terminate(); resolve({ problem: 'too-complex' }); }, PARSE_TIMEOUT_MS);
+      const done = (v) => { clearTimeout(timer); worker.terminate(); resolve(v); };
+      worker.onmessage = (e) => done(e.data.ok ? e.data.m : { problem: 'damaged' });
+      worker.onerror = (e) => { e.preventDefault?.(); try { done(E.parseEml(raw)); } catch { done({ problem: 'damaged' }); } };
+      worker.postMessage({ id: 1, raw });
+    });
+  }
+  // Instructions aimed at an AI, found with the server's own rules (injection-browser.js). They stay
+  // client text, exactly as when pasted; this only tells the user before the review.
+  function findInstructions(texts) {
+    const D = window.BRInjection;
+    if (!D) return [];
+    const hits = [];
+    for (const t of texts) for (const h of D.detectInjection(t).hits) if (hits.length < 3 && !hits.some((x) => x.quote === h.quote)) hits.push(h);
+    return hits;
+  }
+
   // raws: [{ name, raw }] -> parsed messages, then the preview. Skipped files are listed, never dropped silently.
-  function handleParsed(raws, source, skipped = []) {
+  async function handleParsed(raws, source, skipped = []) {
+    say('Reading the email…');
     const parsed = [];
     const failed = [];
     for (const r of raws) {
-      let m;
-      try { m = E.parseEml(r.raw); } catch { m = { problem: 'damaged' }; }
+      const m = await parseRaw(r.raw);
       if (m.problem) failed.push({ name: r.name, problem: m.problem }); else parsed.push({ m, name: r.name });
     }
+    say('');
     if (!parsed.length) { showError(failed[0].problem, failed[0].name); return; }
     failed.forEach((x) => skipped.push(`${x.name}: ${ERRORS[x.problem][0]}`));
     const msgs = parsed.map((p) => p.m);
     const latest = msgs.slice().sort((a, b) => (b.dateMs || 0) - (a.dateMs || 0))[0];
-    const removed = { quoted: false, signature: false, forward: false };
-    const walk = (m) => { for (const k in removed) if (m.removed?.[k]) removed[k] = true; };
-    msgs.forEach(walk);
+    const removed = { quoted: false, signature: false, forward: false, disclaimer: false };
+    msgs.forEach((m) => { for (const k in removed) if (m.removed?.[k]) removed[k] = true; });
     const thread = E.thread(msgs);
-    showReview(thread, source, { from: shortFrom(latest.from), subject: latest.subject, date: fmtDate(latest), count: thread.length, removed, skipped, files: parsed.length });
+    const hidden = msgs.map((m) => m.hidden).filter(Boolean).join(' ');
+    showReview(thread, source, {
+      from: shortFrom(latest.from), subject: latest.subject, date: fmtDate(latest), count: thread.length, removed, skipped, files: parsed.length,
+      attachments: msgs.flatMap((m) => m.attachments || []),
+      hidden,
+      instructions: findInstructions(thread.map((m) => m.text)),
+      hiddenInstructions: findInstructions(hidden ? [hidden] : []),
+    });
   }
   // Drag and drop of .eml files onto an element (the dialog's drop area, or the request area).
   function emlFromDrop(e) { return [...(e.dataTransfer?.files || [])]; }
@@ -332,15 +365,24 @@
   // Review view: every message, oldest first, editable; the first included one is the request.
   // What was found in the file: from (name only), subject, date, messages, what was removed.
   function previewCard(s) {
-    const removed = [s.removed.quoted && 'quoted history', s.removed.signature && 'signature', s.removed.forward && 'forwarding header'].filter(Boolean);
+    const removed = [s.removed.quoted && 'quoted history', s.removed.signature && 'signature', s.removed.forward && 'forwarding header', s.removed.disclaimer && 'legal footer', s.hidden && 'hidden text'].filter(Boolean);
     const row = (k, v) => v ? [el('dt', null, k), el('dd', null, v)] : null;
+    const att = s.attachments || [];
+    const quoteList = (hits) => el('ul', null, hits.map((h) => el('li', null, `“${h.quote.length > 120 ? h.quote.slice(0, 120) + '…' : h.quote}”`)));
     return el('section', { class: 'bri-preview', 'aria-label': 'What was found in the email' },
       el('dl', null,
         row('From', s.from),
         row('Subject', s.subject || '(no subject)'),
         row('Date', s.date),
         row('Messages found', `${s.count}${s.files > 1 ? ` (from ${s.files} files)` : ''}`),
-        row('Removed', removed.length ? removed.join(', ') : 'nothing needed removing')),
+        row('Removed', removed.length ? removed.join(', ') : 'nothing needed removing'),
+        att.length ? row(`Not read (${att.length})`, `${att.slice(0, 8).map((a) => a.name).join(', ')}${att.length > 8 ? ', …' : ''}. Attachments and pictures are not read; add them with "Add files" if they matter.`) : null),
+      s.hidden ? el('div', { class: 'bri-warn', role: 'note' },
+        el('p', null, `Hidden text was left out: ${s.hidden.length} characters the email hides from the person reading it.`),
+        s.hiddenInstructions?.length ? [el('p', null, 'It contains what looks like instructions to an AI:'), quoteList(s.hiddenInstructions)] : null) : null,
+      s.instructions?.length ? el('div', { class: 'bri-warn', role: 'note' },
+        el('p', null, 'This email contains what looks like instructions to an AI. BriefReady treats them as client text, never as instructions, and the review will flag them again:'),
+        quoteList(s.instructions)) : null,
       s.skipped.length ? el('div', { class: 'bri-skipped', role: 'note' },
         el('p', null, `${s.skipped.length} file${s.skipped.length === 1 ? ' was' : 's were'} not imported:`),
         el('ul', null, s.skipped.map((t) => el('li', null, t)))) : null);
