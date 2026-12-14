@@ -11,7 +11,8 @@ import { checkInvariants } from '../src/validate/invariants.js';
 
 const T = (...ids) => ids.map((id) => TRADES.find((t) => t.id === id));
 const points = (text, opts = { domain: 'auto' }) => addVendorPoints([], text, TRADES, opts).requirements;
-const ids = (list, status) => list.filter((r) => r.status === status).map((r) => r.tradeCheck.id).sort();
+// Must-ask and unit points only; the order-terms point (advance) is tested in vendor-terms.test.js.
+const ids = (list, status) => list.filter((r) => r.status === status && r.tradeCheck.id !== 'advance_missing').map((r) => r.tradeCheck.id).sort();
 
 // One request per trade: what it states, and the must-ask decisions it leaves out (checked by hand).
 const CASES = [
@@ -40,7 +41,7 @@ test('must-ask coverage for all eight trades: mentioned details are not asked, a
 });
 
 test('a fully specified order adds nothing', () => {
-  assert.deepEqual(points('Need a 1 kg chocolate cake, eggless, Happy Birthday Riya written, pickup Saturday 5 pm.'), []);
+  assert.deepEqual(points('Need a 1 kg chocolate cake, eggless, Happy Birthday Riya written, pickup Saturday 5 pm, 50% advance paid.'), []);
 });
 
 test('a mentioned detail left open becomes Unclear with the exact clause quoted', () => {

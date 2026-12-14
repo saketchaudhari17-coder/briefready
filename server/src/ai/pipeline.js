@@ -18,7 +18,7 @@ import { assessReadiness } from '../analysis/readiness.js';
 import { LENS_IDS, describeLens, detectDomainByKeywords, lensPromptBlock } from './lenses.js';
 import { describeMasked, findPii, maskText, unmaskDeep } from './pii.js';
 import { applyHonesty } from '../analysis/honesty.js';
-import { findRiskFlags } from '../analysis/riskFlags.js';
+import { findMissingTerms, findRiskFlags } from '../analysis/riskFlags.js';
 import { findDateHints, istToday } from '../analysis/dates.js';
 import { analyseVendor } from '../analysis/trades.js';
 import { addVendorPoints } from '../analysis/vendorPoints.js';
@@ -123,7 +123,9 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
   // Vendor orders (a tailor, a caterer, a cake...): the trade's must-ask decisions and unit problems become
   // Missing or Unclear points. Only adds open points; skipped for software requests, ambiguous trades and a
   // digital project type the user picked. See analysis/vendorPoints.js.
-  requirements = addVendorPoints(requirements, originalText, TRADES, { domain }).requirements;
+  const vendorPoints = addVendorPoints(requirements, originalText, TRADES, { domain });
+  requirements = vendorPoints.requirements;
+  const vendorOrder = vendorPoints.reason === null;
   const confirmed = requirements.filter((r) => r.status === 'confirmed');
   const unresolved = requirements.filter((r) => r.status !== 'confirmed').sort((a, b) => compareImpact(a.impact, b.impact));
 
@@ -188,7 +190,9 @@ async function runPipeline(originalText, { provider, mode, signal, fewShotExampl
     checklist,
     questions,
     readiness,
-    riskFlags: findRiskFlags(originalText),
+    // Vendor orders also get the order-terms rules (Hinglish wording, replies for a customer) and absent terms.
+    riskFlags: findRiskFlags(originalText, { vendorOrder }),
+    termsMissing: findMissingTerms(originalText, { vendorOrder }),
     // Festival and relative dates as questions to confirm (never confirmed dates). Deterministic; prompts unchanged.
     dateHints,
     // Vendor trade checks (deterministic, data-driven): suggestions only, never confirmed items. null when no trade.

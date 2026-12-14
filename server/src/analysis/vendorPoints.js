@@ -11,6 +11,7 @@
  * type. Otherwise the trade checks stay as suggestions in the vendor panel, as before.
  */
 import { computeImpact } from './impact.js';
+import { findMissingTerms } from './riskFlags.js';
 import { detectTrades, formatQuestion, requestLanguage, tradeDecisions, undecidedMentions, unitIssues } from './trades.js';
 
 const SOFTWARE = /(?<![\p{L}])(?:website|web ?site|webpage|web page|landing page|web ?app|mobile app|android app|ios app|app|application|software|e-?commerce|online store|shopify|wordpress|portal|dashboard|saas|crm|erp)(?![\p{L}])/iu;
@@ -140,6 +141,26 @@ export function addVendorPoints(requirements, text, trades, { domain = null } = 
       rejectedEvidence: [],
       tradeCheck: { trade: u.trade, id: `unit_${u.kind}` },
       flags: [`Added by BriefReady’s ${t.name.toLowerCase()} unit check.`],
+    });
+  }
+  // Order terms the request leaves out (the advance): a Missing point with no quote, asked once.
+  for (const m of findMissingTerms(text, { vendorOrder: true })) {
+    if (out.some((r) => r.tradeCheck?.id === m.id || /advance|payment terms/i.test(r.title))) continue;
+    out.push({
+      id: nextId(out),
+      category: 'budget',
+      status: 'missing',
+      claimedStatus: 'missing',
+      title: 'Advance and payment terms',
+      detail: m.found,
+      evidence: [],
+      clarificationNeeded: m.suggestedReply,
+      field: 'other',
+      whyItMatters: m.why,
+      impact: { ...computeImpact({ functional: 1, dependency: 1, rework: 1, deliveryRisk: 2 }), rationale: m.why },
+      rejectedEvidence: [],
+      tradeCheck: { trade: chosen[0].id, id: m.id },
+      flags: ['Added by BriefReady’s order-terms check: no advance or payment term was found in the request.'],
     });
   }
   return { requirements: out, added: out.length - before, reason: null, trades: chosen.map((t) => t.id) };
