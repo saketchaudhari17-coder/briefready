@@ -56,6 +56,27 @@
     return [head, '', ...list.map((d, i) => `${i + 1}. ${lang === 'hinglish' ? d.textHinglish : d.text}`), '', lang === 'hinglish' ? 'Har sawaal ka jawab A, B ya C mein bhej dijiye.' : 'You can just reply with A, B or C for each.'].join('\n');
   }
 
+  function hinglishConfirmation(session, v) {
+    const serverSlip = session.result?.brief?.orderSlip;
+    if (v?.chosenBy !== 'user' && serverSlip?.hinglishConfirmation) return serverSlip.hinglishConfirmation;
+    const rows = slipRows(session, v);
+    const confirmed = rows.filter((r) => r.value !== 'TO BE CONFIRMED');
+    const pending = rows.filter((r) => r.value === 'TO BE CONFIRMED');
+    const lines = [`Namaste! Aapke ${v.trades.map((t) => t.name).join(' + ')} order ka short confirmation:`];
+    lines.push('', 'Confirm hui details (aapke words ke hisaab se):');
+    if (confirmed.length) {
+      for (const r of confirmed) lines.push(`- ${r.field}: ${r.value}`);
+    } else {
+      lines.push('- Abhi koi detail confirm nahi hui hai.');
+    }
+    if (pending.length) {
+      lines.push('', 'Confirm karna baaki (TO BE CONFIRMED):');
+      lines.push(`- ${pending.slice(0, 6).map((r) => r.field).join(', ')}${pending.length > 6 ? ` (+${pending.length - 6} aur)` : ''}`);
+    }
+    lines.push('', 'Sab theek ho aur baaki points clear karke "OK / Confirm" reply kar dijiye. Bina aapke confirmation ke kuch final nahi hai.');
+    return lines.join('\n');
+  }
+
   // ---------- panel ----------
   function chip(session, v) {
     const wrap = el('div', 'brt-chip-row');
@@ -147,6 +168,13 @@
         button('Copy in Hinglish', (b) => copy(questionsText(v, 'hinglish', 5), b, 'Copy in Hinglish')),
       );
     }
+    const confirmMsg = hinglishConfirmation(session, v);
+    foot.append(button('Copy Hinglish confirmation', (b) => copy(confirmMsg, b, 'Copy Hinglish confirmation')));
+    const waLink = el('a', 'brw-btn', 'WhatsApp confirmation');
+    waLink.href = `https://wa.me/?text=${encodeURIComponent(confirmMsg)}`;
+    waLink.target = '_blank';
+    waLink.rel = 'noopener noreferrer';
+    foot.append(waLink);
     foot.append(button('Print order slip', () => printSlip(session, v)));
     sec.append(foot);
     return sec;
@@ -213,5 +241,5 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 
-  window.__brTradesUI = { vendorFor, questionsText, slipRows };
+  window.__brTradesUI = { vendorFor, questionsText, hinglishConfirmation, slipRows };
 })();

@@ -19,6 +19,7 @@
 .brw-meta { margin: 4px 0 0; color: var(--t-muted, #52493d); font-size: 13.5px; }
 .brw-note { margin: 4px 0 0; padding-left: 10px; border-left: 2px solid var(--t-vague, #8f5400); color: var(--t-muted, #52493d); font-size: 13.5px; }
 .brw-btn {
+  display: inline-flex; align-items: center; text-decoration: none;
   margin-top: 10px; padding: 5px 12px; border: 1px solid var(--t-line, #d4c8b4); border-radius: 4px; background: transparent;
   color: var(--t-ink, #191612); font: 500 13px/1.3 "IBM Plex Sans", system-ui, sans-serif; cursor: pointer;
 }

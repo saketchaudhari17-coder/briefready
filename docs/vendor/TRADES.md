@@ -22,8 +22,7 @@ The panel is in Stage 2 (Clarify), under the dates. It works without the AI, so 
   - Local units: "gaz", "dozen", "tola" and sizes without a unit, such as "6x4".
   - Order terms: "rate baad mein", "free delivery", "unlimited changes".
   - Busy seasons: wedding season and festivals, using the holiday file.
-- **Order slip.** It fills only from Confirmed requirements. Every other field reads "TO BE CONFIRMED". The slip
-  also lists what the trade does not include.
+- **Order slip & Hinglish WhatsApp confirmation.** It fills only from Confirmed requirements. Every other field reads "TO BE CONFIRMED". The panel offers both a printable order slip (including what the trade does not include) and a short Hinglish confirmation message (`Copy Hinglish confirmation` / `WhatsApp confirmation`) the customer can approve directly on WhatsApp. Nothing is confirmed without the customer's own words.
 
 Nothing in this panel marks anything as Confirmed. The panel says so: "Nothing here is confirmed by the client."
 
