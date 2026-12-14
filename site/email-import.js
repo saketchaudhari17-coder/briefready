@@ -132,6 +132,17 @@
       body, status);
     dlg.addEventListener('close', () => { revoke(); setBody(); say(''); opener?.focus?.(); });
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); // click on the backdrop
+    // Focus trap: Tab from the last control wraps to the first (and Shift+Tab the other way), instead of
+    // leaving for the browser's address bar, which a native modal dialog allows.
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const f = [...dlg.querySelectorAll('button, a[href], input, textarea, select, [tabindex]:not([tabindex="-1"])')]
+        .filter((n) => !n.disabled && n.getClientRects().length && getComputedStyle(n).visibility !== 'hidden');
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1], a = document.activeElement;
+      if (e.shiftKey && (a === first || !dlg.contains(a))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (a === last || !dlg.contains(a))) { e.preventDefault(); first.focus(); }
+    });
     wireDrop(dlg, dlg); // a file dropped anywhere on the open dialog is imported (or explained)
     document.body.append(dlg);
   }

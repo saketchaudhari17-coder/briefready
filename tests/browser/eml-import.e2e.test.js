@@ -217,3 +217,55 @@ test('privacy: the raw file never leaves the browser; the API gets only the clea
   assert.deepEqual(errors, []);
   await ctx.close();
 });
+
+test('accessibility: keyboard-only import, Tab stays in the dialog, every control labelled (axe), phone guidance at 320 px', async () => {
+  const { createRequire } = await import('node:module');
+  const fs = await import('node:fs');
+  const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+  // A phone: 320 px wide, touch. bypassCSP only so the axe script can be injected for the audit.
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 640 }, isMobile: true, hasTouch: true, bypassCSP: true });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(srv.url + '/');
+  await page.getByRole('group', { name: 'Import an email' }).waitFor();
+  const audit = async (label) => {
+    await page.addScriptTag({ content: AXE });
+    const v = await page.evaluate(async () => (await window.axe.run('.bri-dlg', { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } })).violations.map((x) => `${x.id}: ${x.nodes.length}`));
+    assert.deepEqual(v, [], `axe (${label})`);
+  };
+  const active = () => page.evaluate(() => ({ inDialog: !!document.activeElement?.closest('dialog'), text: (document.activeElement?.textContent || document.activeElement?.getAttribute('aria-label') || '').trim() }));
+  const noSideways = async (label) => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0, `no sideways scroll at 320 px (${label})`);
+
+  await page.getByRole('button', { name: 'Gmail' }).focus();
+  await page.keyboard.press('Enter');
+  const dlg = page.getByRole('dialog', { name: 'Import an email' });
+  await dlg.waitFor();
+  // Phone guidance and a non-drag way to pick a file.
+  await dlg.getByText('On phones, mail apps rarely let you save an email as a file.', { exact: false }).waitFor();
+  await dlg.getByText('Pick an email file saved on this phone').waitFor();
+  assert.ok(await dlg.getByRole('button', { name: /file/i }).count(), 'a file button, not only a drop area');
+  await noSideways('start');
+  await audit('start');
+  // Focus trap: 30 Tabs and 30 Shift+Tabs never leave the dialog.
+  for (const key of ['Tab', 'Shift+Tab']) for (let i = 0; i < 30; i++) {
+    await page.keyboard.press(key);
+    assert.equal((await active()).inDialog, true, `${key} ${i + 1} stays in the dialog`);
+  }
+  // Keyboard only: Tab to "Try a sample email", Enter, then Tab to "Use this text", Enter.
+  const tabTo = async (re) => { for (let i = 0; i < 40; i++) { if (re.test((await active()).text)) return; await page.keyboard.press('Tab'); } assert.fail(`reached ${re}`); };
+  await tabTo(/^Try a sample email$/);
+  await page.keyboard.press('Enter');
+  await dlg.getByRole('region', { name: 'What was found in the email' }).waitFor();
+  assert.equal((await active()).inDialog, true, 'focus stays in the dialog after the preview loads');
+  await noSideways('preview');
+  await audit('preview');
+  await tabTo(/^Use this text/);
+  await page.keyboard.press('Enter');
+  await dlg.waitFor({ state: 'hidden' });
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'request', 'focus lands in the filled request box');
+  assert.match(await page.locator('#request').inputValue(), /home kitchen in Pune/);
+  await noSideways('after import');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
