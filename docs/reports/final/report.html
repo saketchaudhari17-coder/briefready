@@ -280,7 +280,7 @@ td.num, th.num { text-align: right; white-space: nowrap; }
         <li>Paste or type 20 to 20,000 characters; a counter shows the limit.</li>
         <li>Dictate by voice (browser speech recognition).</li>
         <li>Attach PDF, Word, PowerPoint and text files, read in the browser; images, audio and video read by the AI after a consent step (3 MB each).</li>
-        <li>Import an email from Gmail (read-only, in the browser) or an .eml file; quoted history and signatures removed.</li>
+        <li>Import an email: .eml import works for everyone; Gmail button works for approved test accounts. Quoted history and signatures removed; the file is read in the browser and never uploaded.</li>
         <li>Project type: auto-detect, web and app, creator sponsorship, video editing, brand and design.</li>
         <li>“Review what is sent to the AI” shows the masked text first.</li>
       </ul>
@@ -422,7 +422,7 @@ td.num, th.num { text-align: right; white-space: nowrap; }
   <div class="card" style="margin-bottom:2.2mm;padding-top:2.6mm;padding-bottom:2.6mm">
     <span class="tag t-ok">2 · Delivered</span><h4 style="font:500 12pt/1.2 'Newsreader',serif">Email import from Gmail</h4>
     <p class="small"><i>Round 2:</i> “Pick one email thread and import it in two clicks. Quoted history and signatures are removed, details are masked as usual, read-only access is used once and nothing is stored.”</p>
-    <p class="small"><b>Delivered:</b> a Gmail button (read-only permission, asked for only when pressed; the token stays in the page and is revoked when the dialog closes) and an .eml file option for everyone. The parser removes quoted history, signatures and forwarding headers, and turns later messages into client replies. The text is masked on the server like pasted text. Nothing is stored on our server. Tested by parsing tests and a cross-site-scripting test for imported email. <b>Limitation:</b> while the Google app is in testing, Gmail import works only for accounts on its test-user list; the .eml option works for everyone.</p>
+    <p class="small"><b>Delivered:</b> a Gmail button (read-only permission, asked for only when pressed; the token stays in the page and is revoked when the dialog closes) and an .eml file option for everyone. The parser removes quoted history, signatures and forwarding headers, and turns later messages into client replies. The text is masked on the server like pasted text. Nothing is stored on our server. Tested by parsing tests and a cross-site-scripting test for imported email. <b>Limitation:</b> .eml import works for everyone; Gmail button works for approved test accounts. The .eml path is the main way in: from the Gmail button to a finished review takes 5 clicks in our automated test.</p>
   </div>
 
   <div class="card" style="margin-bottom:2.2mm;padding-top:2.6mm;padding-bottom:2.6mm">

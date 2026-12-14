@@ -21,7 +21,7 @@ Live site: https://briefready-gamma.vercel.app
 Mapped word by word to the Round 2 wording in [IMPROVEMENTS.md](IMPROVEMENTS.md).
 
 1. **Client answer link.** The client answers the questions on a page of their own; the answers come back into the brief. Bearer link: anyone with it can read those questions. Expires, can be turned off, answered once (Firestore rules, 18 tests).
-2. **Email import.** From Gmail (read-only, in the browser) or an .eml file; quoted history removed, later messages kept as client replies.
+2. **Email import.** .eml import works for everyone; Gmail button works for approved test accounts. The .eml file is read in the browser and never uploaded; quoted history, signatures, legal footers and hidden text are removed, attachments are listed but not read, and later messages are kept as client replies. A sample email is built in. Measured path: Gmail "not switched on" to a finished review in 5 clicks (automated; [evidence](evidence/eml-import.md)). Tests: `server/test/email-parse.test.js`, `server/test/eml-equivalence.test.js`, `tests/browser/eml-import.e2e.test.js`.
 3. **Scope changes across replies.** Each client reply is checked against the first request and up to nine earlier replies. Changes are tagged added, removed, moved or clarified; conflicts with earlier messages are shown with both quotes and stay open until the user decides. Locked-test recall 86.7 % (13 of 15).
 
 ## Also in the product

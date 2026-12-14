@@ -6,8 +6,8 @@ Every number below comes from a logged run on 13 December 2026, repeated from a 
 ## How to run
 
 ```bash
-npm install && npm test                                  # server: 170 tests, no AI key needed
-cd tests/browser && npm install && npm test              # browser: privacy and XSS, Chrome, CSP enforced
+npm install && npm test                                  # server: 274 tests (14 Dec), no AI key needed
+cd tests/browser && npm install && npm test              # browser: privacy, XSS and .eml import, Chrome, CSP enforced
 node tests/browser/council-journeys.mjs <out-dir>        # journeys, accessibility, mobile load (21 checks)
 node tests/browser/council-round2.mjs <out-dir>          # edge cases, Edge browser, dark mode (16 checks)
 node scripts/security-check.mjs                          # 16 checks (Java and npm install in tests/firestore needed)
@@ -18,8 +18,8 @@ node tools/arena/run.mjs                                 # one Engine Arena roun
 
 | Suite | What it covers | Result |
 |---|---|---|
-| Server (`server/test`) | Engine, quote validation, masking, scope and reply conflicts, trades, dates, site patches, env docs, arena regressions | 170 / 170 |
-| Browser (`tests/browser/privacy.e2e.test.js`) | Encryption at rest, migration, session purge, wipe, XSS render paths | 7 / 7 |
+| Server (`server/test`) | Engine, quote validation, masking, scope and reply conflicts, trades, dates, site patches, env docs, arena regressions, .eml parser (10 fixtures, hostile files) and import-equals-paste | 274 / 274 (14 Dec) |
+| Browser (`tests/browser/privacy.e2e.test.js`, `eml-import.e2e.test.js`) | Encryption at rest, migration, session purge, wipe, XSS render paths; .eml import: judge path (5 clicks), errors, drop, hostile email in a Worker, all 10 fixtures, raw file never sent or stored, keyboard and focus trap, axe and 320 px | 15 / 15 (14 Dec) |
 | Firestore rules (emulator) | Answer links: expiry, turn-off, answer once, field limits | 18 / 18 |
 | Journeys (`council-journeys.mjs`) | Landing and workspace with axe-core (WCAG 2.1 AA rules), bad inputs, length limit, double-click, quick check, trades, history, drawer focus, 320 px, keyboard focus, mobile load | 20 / 21 (J7 mobile load fails: known limitation) |
 | Round 2 checks (`council-round2.mjs`) | Reduced motion, 200 % zoom, 4K, offline, API 503 and retry, refresh mid-review, two tabs, empty history, share link in a fresh browser, print scope, damaged files, no microphone, no-key wording, dark mode, Microsoft Edge | 16 / 16 |
@@ -37,7 +37,8 @@ and listed in [KNOWN-LIMITATIONS.md](KNOWN-LIMITATIONS.md).
 ## What the tests do not cover
 
 - A screen-reader pass with NVDA or VoiceOver.
-- The live Gmail import (needs a real Google sign-in).
+- The live Gmail import (needs a real Google sign-in; .eml import works for everyone; Gmail button works for approved test accounts.)
+- Real people timing the .eml import; the 5-click path in [evidence/eml-import.md](evidence/eml-import.md) is automated.
 - Firefox and Safari (only Chrome and Edge were run).
 - Real users. No test with real users is recorded in this repository. The testers and "users" in both review
   councils ([review-council.md](review-council.md) and the Round 3 council) are simulated personas. A five-person
