@@ -7,24 +7,28 @@
     "bike service",
     "bike repair",
     "car repair",
-    "servicing",
     "mechanic",
     "denting",
     "brake pads",
-    "clutch",
-    "tyre",
     "puncture",
+    "मैकेनिक",
+    "गैराज",
+    "पंक्चर"
+  ],
+  "weak_aliases": [
     "swift",
     "activa",
     "splendor",
-    "गाड़ी",
-    "मैकेनिक",
+    "bike",
+    "scooty",
+    "scooter",
     "gaadi",
     "gaddi",
     "gadi",
-    "bike",
-    "scooty",
-    "scooter"
+    "गाड़ी",
+    "tyre",
+    "clutch",
+    "servicing"
   ],
   "units_and_terms": [
     "km",
@@ -35,7 +39,53 @@
     "alignment",
     "balancing",
     "genuine parts",
-    "local parts"
+    "local parts",
+    "theek",
+    "repair",
+    "kharab",
+    "awaaz",
+    "noise",
+    "start nahi"
+  ],
+  "local_units": [
+    {
+      "id": "km",
+      "name": "kilometres",
+      "aliases": [
+        "km",
+        "kms",
+        "kilometre",
+        "kilometres",
+        "kilometer"
+      ],
+      "kind": "distance"
+    },
+    {
+      "id": "pieces",
+      "name": "pieces",
+      "aliases": [
+        "pieces",
+        "piece",
+        "pcs",
+        "pc",
+        "nos"
+      ],
+      "kind": "count"
+    },
+    {
+      "id": "hours",
+      "name": "hours",
+      "aliases": [
+        "hours",
+        "hour",
+        "hrs",
+        "hr",
+        "ghante",
+        "ghanta",
+        "घंटे"
+      ],
+      "kind": "time"
+    }
   ],
   "must_ask": [
     {

@@ -7,15 +7,19 @@
     "tiffin",
     "tiffins",
     "dabba",
-    "khana",
     "buffet",
-    "thali",
     "halwai",
-    "satvik",
-    "भोजन",
-    "खाना",
     "टिफिन",
-    "केटरिंग"
+    "केटरिंग",
+    "कैटरर",
+    "हलवाई"
+  ],
+  "weak_aliases": [
+    "khana",
+    "खाना",
+    "भोजन",
+    "thali",
+    "satvik"
   ],
   "units_and_terms": [
     "plate",
@@ -29,7 +33,85 @@
     "veg",
     "non-veg",
     "jain",
-    "satvik"
+    "satvik",
+    "log",
+    "logon",
+    "guests",
+    "mehmaan",
+    "people"
+  ],
+  "local_units": [
+    {
+      "id": "plate",
+      "name": "plates",
+      "aliases": [
+        "plate",
+        "plates",
+        "प्लेट"
+      ],
+      "kind": "count"
+    },
+    {
+      "id": "half_plate",
+      "name": "half plate",
+      "aliases": [
+        "half plate",
+        "half plates",
+        "हाफ प्लेट"
+      ],
+      "kind": "count"
+    },
+    {
+      "id": "dozen",
+      "name": "dozen",
+      "aliases": [
+        "dozen",
+        "darjan",
+        "दर्जन"
+      ],
+      "kind": "count"
+    },
+    {
+      "id": "kg",
+      "name": "kilograms",
+      "aliases": [
+        "kg",
+        "kgs",
+        "kilo",
+        "kilos",
+        "किलो"
+      ],
+      "kind": "weight"
+    },
+    {
+      "id": "litre",
+      "name": "litres",
+      "aliases": [
+        "litre",
+        "litres",
+        "liter",
+        "liters",
+        "ltr",
+        "लीटर"
+      ],
+      "kind": "volume"
+    },
+    {
+      "id": "frequency",
+      "name": "how often (tiffin)",
+      "aliases": [
+        "daily",
+        "weekly",
+        "per day",
+        "per month",
+        "monthly",
+        "roz",
+        "rozana",
+        "mahina",
+        "mahine"
+      ],
+      "kind": "frequency"
+    }
   ],
   "must_ask": [
     {

@@ -8,11 +8,16 @@
     "photo shoot",
     "videographer",
     "videography",
-    "album",
     "pre-wedding",
-    "candid",
     "drone shot",
     "फोटोग्राफर",
+    "फोटोग्राफी",
+    "वीडियोग्राफर",
+    "फोटोशूट"
+  ],
+  "weak_aliases": [
+    "album",
+    "candid",
     "शूट"
   ],
   "units_and_terms": [
@@ -26,6 +31,54 @@
     "teaser",
     "drone",
     "4k"
+  ],
+  "local_units": [
+    {
+      "id": "hours",
+      "name": "hours",
+      "aliases": [
+        "hours",
+        "hour",
+        "hrs",
+        "hr",
+        "ghante",
+        "ghanta",
+        "घंटे"
+      ],
+      "kind": "time"
+    },
+    {
+      "id": "days",
+      "name": "days",
+      "aliases": [
+        "days",
+        "day",
+        "din",
+        "दिन"
+      ],
+      "kind": "time"
+    },
+    {
+      "id": "photos",
+      "name": "edited photos",
+      "aliases": [
+        "photos",
+        "pics",
+        "pictures",
+        "edited photos"
+      ],
+      "kind": "count"
+    },
+    {
+      "id": "pages",
+      "name": "album pages",
+      "aliases": [
+        "album pages",
+        "pages",
+        "sheets"
+      ],
+      "kind": "count"
+    }
   ],
   "must_ask": [
     {

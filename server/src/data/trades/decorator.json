@@ -4,22 +4,26 @@
   "aliases": [
     "decoration",
     "decorator",
-    "decor",
-    "balloon",
-    "balloons",
-    "backdrop",
     "mandap",
     "flower decoration",
-    "tent",
     "sajawat",
     "सजावट",
     "डेकोरेशन",
-    "rangoli",
     "toran",
     "mehendi decor",
     "haldi decor",
     "sangeet decor",
-    "stage decoration"
+    "stage decoration",
+    "डेकोरेटर",
+    "मंडप"
+  ],
+  "weak_aliases": [
+    "tent",
+    "backdrop",
+    "balloon",
+    "balloons",
+    "rangoli",
+    "decor"
   ],
   "units_and_terms": [
     "ft",
@@ -32,6 +36,44 @@
     "stage",
     "tent",
     "fairy lights"
+  ],
+  "local_units": [
+    {
+      "id": "ft",
+      "name": "feet",
+      "aliases": [
+        "feet",
+        "foot",
+        "ft",
+        "fit",
+        "फीट"
+      ],
+      "kind": "length"
+    },
+    {
+      "id": "sqft",
+      "name": "square feet",
+      "aliases": [
+        "sq ft",
+        "sq. ft",
+        "sqft",
+        "square feet",
+        "sq feet"
+      ],
+      "kind": "area"
+    },
+    {
+      "id": "pieces",
+      "name": "pieces",
+      "aliases": [
+        "pieces",
+        "piece",
+        "pcs",
+        "pc",
+        "nos"
+      ],
+      "kind": "count"
+    }
   ],
   "must_ask": [
     {

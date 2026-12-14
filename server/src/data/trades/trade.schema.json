@@ -18,12 +18,64 @@
         "minLength": 2
       }
     },
+    "weak_aliases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 2
+      }
+    },
     "units_and_terms": {
       "minItems": 3,
       "type": "array",
       "items": {
         "type": "string",
         "minLength": 1
+      }
+    },
+    "local_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z_]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "aliases": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "length",
+              "area",
+              "weight",
+              "volume",
+              "count",
+              "paper",
+              "time",
+              "distance",
+              "frequency"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "aliases",
+          "kind"
+        ],
+        "additionalProperties": false
       }
     },
     "must_ask": {

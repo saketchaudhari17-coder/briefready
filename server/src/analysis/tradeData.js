@@ -13,7 +13,16 @@ export const TradeSchema = z.object({
   id: z.string().regex(/^[a-z_]+$/),
   name: z.string().min(3),
   aliases: z.array(z.string().min(2)).min(5),
+  // Generic words that point to the trade only next to a trade-specific alias, or two together ("khana", "bike").
+  weak_aliases: z.array(z.string().min(2)).optional(),
   units_and_terms: z.array(z.string().min(1)).min(3),
+  // Units and quantity words this trade uses in India. Used to spot a unit without a number; never converted.
+  local_units: z.array(z.object({
+    id: z.string().regex(/^[a-z_]+$/),
+    name: z.string().min(2),
+    aliases: z.array(z.string().min(1)).min(1),
+    kind: z.enum(['length', 'area', 'weight', 'volume', 'count', 'paper', 'time', 'distance', 'frequency']),
+  }).strict()).optional(),
   must_ask: z.array(z.object({
     id: z.string().regex(/^[a-z_]+$/),
     label: z.string().min(2),

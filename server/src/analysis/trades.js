@@ -26,32 +26,32 @@ const firstMatch = (re, text) => {
 
 /**
  * Which trade(s) the request points to, with the words that triggered each.
- * score = 2 per distinct alias found + 1 per distinct trade term found (terms only count with an alias).
- * confidence: high when the score is at least 4 or two aliases match; otherwise low.
- * ambiguous: the top two trades are within one point of each other.
+ * Strong aliases name the trade ("tailor", "flex", "केक"); weak aliases are generic words that also mean other
+ * things ("khana", "bike", "kapda"). A trade is considered only with one strong alias, two different weak ones,
+ * or one weak alias next to one of the trade's own terms ("bike" + "theek", "khana" + "200 log").
+ * score = 2 per strong alias + 1 per weak alias + 1 per trade term (terms only count once the trade is considered).
+ * confidence: high when the score is at least 4 or two strong aliases match; otherwise low.
+ * ambiguous: two or more trades kept and the top two are within one point while the top one is low confidence;
+ * the caller must not pick one for the user in that case.
  */
 export function detectTrades(text, trades) {
   const found = [];
   for (const t of trades) {
     const triggers = [];
-    let aliases = 0;
-    for (const a of t.aliases) {
-      const hit = firstMatch(aliasRe(a), text);
-      if (hit && !triggers.some((x) => x.spans[0].start < hit.spans[0].end && hit.spans[0].start < x.spans[0].end)) {
-        triggers.push({ ...hit, kind: 'alias' });
-        aliases++;
+    const free = (hit) => !triggers.some((x) => x.spans[0].start < hit.spans[0].end && hit.spans[0].start < x.spans[0].end);
+    const take = (list, kind) => {
+      let n = 0;
+      for (const a of list ?? []) {
+        const hit = firstMatch(aliasRe(a), text);
+        if (hit && free(hit)) { triggers.push({ ...hit, kind }); n++; }
       }
-    }
-    if (!aliases) continue;
-    let terms = 0;
-    for (const u of t.units_and_terms) {
-      const hit = firstMatch(aliasRe(u), text);
-      if (hit && !triggers.some((x) => x.spans[0].start < hit.spans[0].end && hit.spans[0].start < x.spans[0].end)) {
-        triggers.push({ ...hit, kind: 'term' });
-        terms++;
-      }
-    }
-    const score = aliases * 2 + terms;
+      return n;
+    };
+    const aliases = take(t.aliases, 'alias');
+    const weak = take(t.weak_aliases, 'weak');
+    const terms = take(t.units_and_terms, 'term');
+    if (!aliases && weak < 2 && !(weak && terms)) continue;
+    const score = aliases * 2 + weak + terms;
     found.push({ id: t.id, name: t.name, score, confidence: score >= 4 || aliases >= 2 ? 'high' : 'low', triggers: triggers.sort((a, b) => a.spans[0].start - b.spans[0].start).slice(0, 6) });
   }
   found.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));

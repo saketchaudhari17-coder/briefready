@@ -8,18 +8,22 @@
     "modular kitchen",
     "furniture",
     "cupboard",
-    "shelf",
-    "shelves",
-    "interior",
     "false ceiling",
     "tv unit",
-    "mistri",
     "badhai",
     "बढ़ई",
     "अलमारी",
     "फर्नीचर",
+    "kitchen modular",
+    "कारपेंटर",
+    "वार्डरोब"
+  ],
+  "weak_aliases": [
+    "interior",
     "modular",
-    "kitchen modular"
+    "shelf",
+    "shelves",
+    "mistri"
   ],
   "units_and_terms": [
     "ft",
@@ -36,6 +40,63 @@
     "sliding",
     "granite",
     "quartz"
+  ],
+  "local_units": [
+    {
+      "id": "ft",
+      "name": "feet",
+      "aliases": [
+        "feet",
+        "foot",
+        "ft",
+        "fit",
+        "फीट"
+      ],
+      "kind": "length"
+    },
+    {
+      "id": "inch",
+      "name": "inches",
+      "aliases": [
+        "inch",
+        "inches",
+        "इंच"
+      ],
+      "kind": "length"
+    },
+    {
+      "id": "mm",
+      "name": "millimetres",
+      "aliases": [
+        "mm",
+        "millimetre",
+        "millimetres"
+      ],
+      "kind": "length"
+    },
+    {
+      "id": "sqft",
+      "name": "square feet",
+      "aliases": [
+        "sq ft",
+        "sq. ft",
+        "sqft",
+        "square feet",
+        "sq feet"
+      ],
+      "kind": "area"
+    },
+    {
+      "id": "rft",
+      "name": "running feet",
+      "aliases": [
+        "running feet",
+        "running ft",
+        "rft",
+        "r ft"
+      ],
+      "kind": "length"
+    }
   ],
   "must_ask": [
     {

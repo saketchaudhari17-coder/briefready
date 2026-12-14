@@ -14,15 +14,21 @@
     "pamphlet",
     "flyer",
     "brochure",
-    "sticker",
     "printing",
     "lamination",
-    "vinyl",
     "फ्लेक्स",
-    "बैनर",
     "छपाई",
     "chhapai",
     "chapai",
+    "पैम्फलेट",
+    "विज़िटिंग कार्ड",
+    "होर्डिंग",
+    "प्रिंटिंग",
+    "बैनर"
+  ],
+  "weak_aliases": [
+    "sticker",
+    "vinyl",
     "flax"
   ],
   "units_and_terms": [
@@ -39,6 +45,62 @@
     "one side",
     "both sides",
     "proof"
+  ],
+  "local_units": [
+    {
+      "id": "ft",
+      "name": "feet",
+      "aliases": [
+        "feet",
+        "foot",
+        "ft",
+        "fit",
+        "फीट"
+      ],
+      "kind": "length"
+    },
+    {
+      "id": "sqft",
+      "name": "square feet",
+      "aliases": [
+        "sq ft",
+        "sq. ft",
+        "sqft",
+        "square feet",
+        "sq feet"
+      ],
+      "kind": "area"
+    },
+    {
+      "id": "inch",
+      "name": "inches",
+      "aliases": [
+        "inch",
+        "inches",
+        "इंच"
+      ],
+      "kind": "length"
+    },
+    {
+      "id": "gsm",
+      "name": "GSM (paper weight)",
+      "aliases": [
+        "gsm"
+      ],
+      "kind": "paper"
+    },
+    {
+      "id": "copies",
+      "name": "copies",
+      "aliases": [
+        "copies",
+        "copy",
+        "prints",
+        "pcs",
+        "nos"
+      ],
+      "kind": "count"
+    }
   ],
   "must_ask": [
     {

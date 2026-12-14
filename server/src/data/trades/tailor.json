@@ -19,6 +19,12 @@
     "सिलाई",
     "दर्जी",
     "ब्लाउज",
+    "टेलर",
+    "बुटीक",
+    "कुर्ता",
+    "लहंगा"
+  ],
+  "weak_aliases": [
     "kapda",
     "curtain",
     "curtains",
@@ -38,6 +44,61 @@
     "trial",
     "fitting",
     "measurement"
+  ],
+  "local_units": [
+    {
+      "id": "inch",
+      "name": "inches",
+      "aliases": [
+        "inch",
+        "inches",
+        "इंच"
+      ],
+      "kind": "length"
+    },
+    {
+      "id": "cm",
+      "name": "centimetres",
+      "aliases": [
+        "cm",
+        "centimetre",
+        "centimetres",
+        "centimeter",
+        "centimeters"
+      ],
+      "kind": "length"
+    },
+    {
+      "id": "gaz",
+      "name": "gaz",
+      "aliases": [
+        "gaz",
+        "गज"
+      ],
+      "kind": "length"
+    },
+    {
+      "id": "meter",
+      "name": "metres",
+      "aliases": [
+        "meter",
+        "meters",
+        "metre",
+        "metres",
+        "mtr",
+        "मीटर"
+      ],
+      "kind": "length"
+    },
+    {
+      "id": "thaan",
+      "name": "thaan (bolt of cloth)",
+      "aliases": [
+        "thaan",
+        "थान"
+      ],
+      "kind": "count"
+    }
   ],
   "must_ask": [
     {

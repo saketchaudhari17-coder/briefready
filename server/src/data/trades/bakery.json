@@ -8,14 +8,17 @@
     "baker",
     "cupcake",
     "cupcakes",
-    "cookies",
-    "brownies",
-    "pastry",
-    "pastries",
     "eggless",
     "fondant",
     "केक",
-    "बेकरी"
+    "बेकरी",
+    "कपकेक"
+  ],
+  "weak_aliases": [
+    "cookies",
+    "brownies",
+    "pastry",
+    "pastries"
   ],
   "units_and_terms": [
     "kg",
@@ -28,6 +31,75 @@
     "dozen",
     "darjan",
     "pieces"
+  ],
+  "local_units": [
+    {
+      "id": "kg",
+      "name": "kilograms",
+      "aliases": [
+        "kg",
+        "kgs",
+        "kilo",
+        "kilos",
+        "किलो"
+      ],
+      "kind": "weight"
+    },
+    {
+      "id": "half_kg",
+      "name": "half kilogram",
+      "aliases": [
+        "half kg",
+        "aadha kilo",
+        "adha kilo",
+        "आधा किलो"
+      ],
+      "kind": "weight"
+    },
+    {
+      "id": "gram",
+      "name": "grams",
+      "aliases": [
+        "gram",
+        "grams",
+        "gm",
+        "gms"
+      ],
+      "kind": "weight"
+    },
+    {
+      "id": "pound",
+      "name": "pounds",
+      "aliases": [
+        "pound",
+        "pounds",
+        "lb",
+        "lbs"
+      ],
+      "kind": "weight"
+    },
+    {
+      "id": "dozen",
+      "name": "dozen",
+      "aliases": [
+        "dozen",
+        "darjan",
+        "दर्जन"
+      ],
+      "kind": "count"
+    },
+    {
+      "id": "pieces",
+      "name": "pieces",
+      "aliases": [
+        "pieces",
+        "piece",
+        "pcs",
+        "pc",
+        "nos"
+      ],
+      "kind": "count"
+    }
   ],
   "must_ask": [
     {
