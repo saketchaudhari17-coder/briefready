@@ -194,7 +194,7 @@
       "label": "When the vehicle is needed back",
       "weight": 3,
       "blocks": "date",
-      "detect": "\\b(?:by|till|tak|before|pehle|within)\\b|\\b(?:kal|aaj|tomorrow|today|shaam|evening|morning)\\b|\\b\\d+\\s*(?:din|days?|ghante|hours?)\\b",
+      "detect": "\\b(?:by|till|within)\\s+(?:\\d|tomorrow|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday|tonight|evening|morning|next|this|weekend|end)\\b|\\b(?:kal|aaj|parso|tomorrow|today|shaam|evening|morning|weekend|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b|\\b\\d+\\s*(?:din|days?|ghante|hours?|baje|pm|am)\\b|\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*",
       "question": {
         "en": "By when do you need the vehicle back?",
         "hinglish": "Gaadi kab tak wapas chahiye?",

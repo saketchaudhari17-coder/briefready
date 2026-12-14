@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T13:49:48.669Z",
+  "generatedAt": "2026-12-14T15:29:16.683Z",
   "dataset": {
     "requests": 40,
     "perTrade": {
@@ -321,36 +321,36 @@
     "rows": []
   },
   "openDecisions": {
-    "tp": 99,
-    "fp": 15,
-    "fn": 13,
-    "precision": 0.868421052631579,
-    "recall": 0.8839285714285714,
-    "f1": 0.8761061946902655,
+    "tp": 107,
+    "fp": 3,
+    "fn": 5,
+    "precision": 0.9727272727272728,
+    "recall": 0.9553571428571429,
+    "f1": 0.963963963963964,
     "perTrade": {
       "printing": {
-        "tp": 12,
-        "fp": 2,
-        "fn": 1,
-        "precision": 0.8571428571428571,
-        "recall": 0.9230769230769231,
-        "f1": 0.888888888888889
+        "tp": 13,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9285714285714286,
+        "recall": 1,
+        "f1": 0.962962962962963
       },
       "tailor": {
-        "tp": 8,
-        "fp": 2,
-        "fn": 2,
-        "precision": 0.8,
-        "recall": 0.8,
-        "f1": 0.8000000000000002
+        "tp": 9,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.9,
+        "f1": 0.9473684210526316
       },
       "caterer": {
-        "tp": 12,
+        "tp": 14,
         "fp": 0,
-        "fn": 3,
+        "fn": 1,
         "precision": 1,
-        "recall": 0.8,
-        "f1": 0.888888888888889
+        "recall": 0.9333333333333333,
+        "f1": 0.9655172413793104
       },
       "decorator": {
         "tp": 9,
@@ -361,28 +361,28 @@
         "f1": 0.9
       },
       "carpenter": {
-        "tp": 16,
+        "tp": 17,
         "fp": 0,
-        "fn": 3,
+        "fn": 2,
         "precision": 1,
-        "recall": 0.8421052631578947,
-        "f1": 0.9142857142857143
+        "recall": 0.8947368421052632,
+        "f1": 0.9444444444444444
       },
       "garage": {
-        "tp": 15,
+        "tp": 16,
         "fp": 0,
-        "fn": 1,
+        "fn": 0,
         "precision": 1,
-        "recall": 0.9375,
-        "f1": 0.967741935483871
+        "recall": 1,
+        "f1": 1
       },
       "photographer": {
-        "tp": 14,
-        "fp": 9,
-        "fn": 2,
-        "precision": 0.6086956521739131,
-        "recall": 0.875,
-        "f1": 0.717948717948718
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
       },
       "bakery": {
         "tp": 13,
@@ -395,27 +395,11 @@
     },
     "disagreements": [
       {
-        "id": "V02",
-        "extra": [
-          "size"
-        ],
-        "missed": []
-      },
-      {
         "id": "V03",
         "extra": [
           "handover"
         ],
-        "missed": [
-          "delivery"
-        ]
-      },
-      {
-        "id": "V07",
-        "extra": [],
-        "missed": [
-          "measurements"
-        ]
+        "missed": []
       },
       {
         "id": "V08",
@@ -425,26 +409,10 @@
         ]
       },
       {
-        "id": "V09",
-        "extra": [
-          "style",
-          "trial"
-        ],
-        "missed": []
-      },
-      {
         "id": "V13",
         "extra": [],
         "missed": [
           "food_type"
-        ]
-      },
-      {
-        "id": "V14",
-        "extra": [],
-        "missed": [
-          "menu",
-          "date_time"
         ]
       },
       {
@@ -464,60 +432,10 @@
         ]
       },
       {
-        "id": "V22",
-        "extra": [],
-        "missed": [
-          "finish"
-        ]
-      },
-      {
         "id": "V24",
         "extra": [],
         "missed": [
           "dimensions"
-        ]
-      },
-      {
-        "id": "V27",
-        "extra": [],
-        "missed": [
-          "ready_date"
-        ]
-      },
-      {
-        "id": "V32",
-        "extra": [
-          "crew",
-          "video",
-          "album"
-        ],
-        "missed": []
-      },
-      {
-        "id": "V33",
-        "extra": [
-          "crew",
-          "video",
-          "album",
-          "raw"
-        ],
-        "missed": []
-      },
-      {
-        "id": "V34",
-        "extra": [],
-        "missed": [
-          "video"
-        ]
-      },
-      {
-        "id": "V35",
-        "extra": [
-          "deliverables",
-          "album"
-        ],
-        "missed": [
-          "video"
         ]
       },
       {

@@ -13,12 +13,12 @@ Bring a client's request in from an email instead of copying and pasting it. Two
 1. **Parse** (`site/email-parse.js`). The parser reads MIME parts (base64, quoted-printable), any character set, and encoded headers. It prefers the plain-text part and otherwise converts HTML to text. Attachments are skipped.
 2. **Clean.** It removes:
    - quoted history ("On … wrote:", `>` lines, Outlook's "From: … Sent: …" block);
-   - signatures (`-- `) and device sign-offs ("Sent from my iPhone");
+   - signatures (`-- `, device sign-offs like "Sent from my iPhone", and trailing business sign-off blocks like "Best regards, …");
    - the header block of a forwarded message (the forwarded text itself is kept).
 
    Hard-wrapped lines are re-joined only when the email is clearly wrapped at a fixed width, and list items are never joined.
 3. **Thread.** Quoted history becomes earlier messages, so a single downloaded reply still yields the original request. Messages are ordered oldest first, and a quoted copy of a message already in the thread is not repeated.
-4. **Review** (`site/email-import.js`). The user sees every message. Each one can be edited and has its own include checkbox. The first included message is labelled Request; later ones are labelled Reply 1, Reply 2, and so on.
+4. **Two-click import or Review** (`site/email-import.js`). Clicking **Gmail** connects immediately and lists threads; pressing **Import** on a thread imports the full thread in two clicks total, or clicking a thread opens the editable review view where each message can be edited or excluded. The first included message is labelled Request; later ones are labelled Reply 1, Reply 2, and so on.
 5. **Use.** "Use as request" fills the request box. Nothing is analysed until the user presses Review request. Replies wait in the session (`sessionStorage`, key `br-email-replies`). In the "Client's reply" step, each reply has a "Put in the reply box" button, and the user then runs the site's own comparison. Every change still needs the user to accept it.
 
 The analysis runs on that text exactly as it would on pasted text. Emails and phone numbers are masked on the server before any AI call, and every Confirmed point must quote the text.
@@ -26,7 +26,7 @@ The analysis runs on that text exactly as it would on pasted text. Emails and ph
 ## Privacy
 
 - Permission: `https://www.googleapis.com/auth/gmail.readonly` only, asked for when the user presses the Gmail button, not at sign-in.
-- The browser calls the Gmail API directly. The access token is held in the page's memory, is never sent to BriefReady's server, and is revoked (`google.accounts.oauth2.revoke`) when the dialog closes.
+- The browser calls the Gmail API directly. The access token is held in the page's memory, is never sent to BriefReady's server or written to web storage, and is revoked (`google.accounts.oauth2.revoke`) right after the chosen thread is read, when the dialog closes, and on `pagehide`.
 - Only the thread the user opens is downloaded in full. The search list fetches only the subject, sender, date and Gmail's short snippet.
 - `.eml` files are read in the browser. Nothing is uploaded except the final text the user chooses to review.
 
@@ -64,7 +64,9 @@ Opening Gmail import to everyone needs Google's app verification and, for this r
   - Gmail API messages;
   - thread ordering and de-duplication;
   - hard-wrap joining;
-  - cases that must not be cut (a request containing "from:" or "--").
+  - trailing business sign-off and contact signature blocks (without cutting mid-body text);
+  - end-to-end paste parity: Gmail API and `.eml` imports produce the exact same PII masking and quote-check results as pasting the text;
+  - two-click Gmail flow, read-only scope (`gmail.readonly`), zero storage writes, and token revocation on import, dialog close, and `pagehide`.
 - A browser run (Playwright with Chrome; the Gmail API and Google's token client mocked) checked these steps:
   1. An `.eml` file with a quoted original fills the request box with exactly the original text.
   2. After a live review, the reply appears in the Client's reply step and fills the reply box.

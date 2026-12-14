@@ -149,7 +149,7 @@
       "label": "Menu",
       "weight": 3,
       "blocks": "price",
-      "detect": "\\bmenu\\b|\\bstarters?\\b|\\bmain (?:course|dishes)\\b|\\bdessert\\b|\\bsweets?\\b|\\bpaneer\\b|\\bdal\\b|\\bsabzi\\b|\\bbiryani\\b|\\bsnacks\\b|\\btea\\b",
+      "detect": "\\bmenu\\b|\\bstarters?\\b|\\bmain (?:course|dishes)\\b|\\bdessert\\b|\\bsweets?\\b|\\bpaneer\\b|\\bdal\\b|\\bsabzi\\b|\\bbiryani\\b|\\bpuri\\b|\\broti\\b|\\bchawal\\b|\\bhalwa\\b|\\btea\\b",
       "question": {
         "en": "Which dishes do you want?",
         "hinglish": "Kaun kaun si dish chahiye?",
@@ -180,7 +180,7 @@
       "label": "Date and serving time",
       "weight": 3,
       "blocks": "date",
-      "detect": "\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*|\\b(?:tareekh|date)\\b|\\b\\d+\\s*(?:baje|pm|am)\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b",
+      "detect": "(?=[\\s\\S]*(?:\\b\\d+\\s*(?:baje|pm|am)\\b|\\b(?:morning|subah|dopahar|afternoon|evening|shaam|night|raat)\\b))(?:\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*|\\b(?:tareekh|date)\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b|\\b\\d+\\s*(?:baje|pm|am)\\b)",
       "question": {
         "en": "What date and time should the food be served?",
         "hinglish": "Khana kis din, kitne baje chahiye?",

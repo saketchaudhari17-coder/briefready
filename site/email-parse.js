@@ -111,6 +111,22 @@
   const OUTLOOK_SEP = /^\s*(-{2,}\s*original message\s*-{2,}|_{8,})\s*$/i;
   const FORWARD = /^\s*-{3,}\s*forwarded message\s*-{3,}\s*$/i;
   const SIGNOFF_DEVICE = /^\s*(sent from my \w[\w ]{0,30}|get outlook for \w+|sent from (outlook|mail|yahoo mail)( for \w+)?)\s*\.?\s*$/i;
+  const SIGNOFF_CLOSE = /^\s*(?:best regards|warm regards|kind regards|thanks\s*(?:&|and)\s*regards|with regards|regards|sincerely|yours sincerely|yours truly|many thanks|thanks again|cheers)\s*[,!.]?\s*$/i;
+  const REQ_HINT = /\b(?:budget|rupees?|rs\.?|lakh|pages?|website|deadline|deliver|diwali|friday|monday|features?|design|need|want|chahiye)\b/i;
+
+  function stripTrailingSignature(lines) {
+    let end = lines.length;
+    while (end > 0 && !lines[end - 1].trim()) end--;
+    const start = Math.max(1, end - 7);
+    for (let i = end - 1; i >= start; i--) {
+      if (!SIGNOFF_CLOSE.test(lines[i])) continue;
+      const tail = lines.slice(i + 1, end).filter((l) => l.trim());
+      if (tail.length >= 1 && tail.length <= 5 && tail.every((l) => l.trim().length <= 80 && !REQ_HINT.test(l))) {
+        return lines.slice(0, i);
+      }
+    }
+    return lines;
+  }
 
   function unquote(lines) { return lines.map((l) => l.replace(/^> ?/, '')); }
 
@@ -168,10 +184,11 @@
       if (!quoted) quoted = { attribution: '', text: unquote(lines.slice(end)).join('\n') };
       lines = lines.slice(0, end);
     }
-    // Signature: everything after a "-- " line; device sign-offs on their own line.
+    // Signature: everything after a "-- " line; device sign-offs on their own line; trailing business sign-off blocks.
     const sig = lines.findIndex((l) => l === '-- ' || l === '--');
     if (sig !== -1) lines = lines.slice(0, sig);
     lines = lines.filter((l) => !SIGNOFF_DEVICE.test(l));
+    lines = stripTrailingSignature(lines);
     const text = unwrap(lines.map((l) => l.replace(/[ \t]+$/, ''))).join('\n').replace(/\n{3,}/g, '\n\n').trim();
     return { text, quoted: quoted && quoted.text.trim() ? quoted : null };
   }

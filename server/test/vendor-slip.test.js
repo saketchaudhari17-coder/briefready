@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TRADES } from '../src/analysis/tradeData.js';
-import { vendorQuestions, buildOrderSlip } from '../src/analysis/orderSlip.js';
+import { vendorQuestions, buildOrderSlip, orderConfirmationHinglish } from '../src/analysis/orderSlip.js';
 import { analyzeRequest } from '../src/ai/pipeline.js';
 import { createRulesProvider } from '../src/ai/providers/rules.js';
 import { checkInvariants } from '../src/validate/invariants.js';
@@ -159,4 +159,39 @@ test('a slip is never built from a Missing or Unclear point', () => {
   const slip = buildOrderSlip({ text: 'blouse', requirements, tradeIds: ['tailor'], trades: TRADES });
   assert.ok(slip.fields.every((f) => f.status === 'to_be_confirmed' && f.value === 'TO BE CONFIRMED'));
   assert.deepEqual(slip.status.confirmed, []);
+});
+
+test('orderConfirmationHinglish: short WhatsApp Hinglish confirmation uses only Confirmed quotes and marks open points clearly', async () => {
+  const text = 'Mujhe 2 blouse silai karwani hai, boat neck design, fabric main dungi, delivery 15 Oct tak.';
+  const extraction = JSON.stringify({
+    projectTitle: 'Blouse order',
+    summary: 'Two blouses.',
+    requirements: [
+      req('r1', 'deliverable', 'confirmed', 'Two blouses', ['2 blouse silai']),
+      req('r2', 'design', 'confirmed', 'Boat neck', ['boat neck design']),
+      req('r3', 'client_responsibility', 'confirmed', 'Customer gives fabric', ['fabric main dungi']),
+      req('r4', 'timeline', 'confirmed', 'Delivery by 15 Oct', ['delivery 15 Oct tak']),
+    ],
+    contradictions: [],
+    dependencies: [],
+    suspiciousInstructions: [],
+  });
+  const comm = JSON.stringify({ overview: 'Two blouses.', questions: [], assumptions: [] });
+  const r = await analyzeRequest(text, { provider: scriptedProvider([extraction, comm]) });
+  const msg = r.brief.orderSlip.hinglishConfirmation;
+  assert.equal(typeof msg, 'string');
+  assert.equal(msg, orderConfirmationHinglish(r.brief.orderSlip));
+  assert.match(msg, /Namaste/i);
+  assert.match(msg, /2 blouse silai/);
+  assert.match(msg, /boat neck design/);
+  assert.match(msg, /Confirm karna baaki/i);
+  assert.match(msg, /Measurements/);
+  assert.match(msg, /OK|Confirm/i);
+  assert.ok(msg.length <= 1200, `short for WhatsApp (${msg.length} chars)`);
+
+  // When nothing is confirmed (rules-only quick check), nothing may appear as confirmed.
+  const q = await quick('Shaadi ke liye khana chahiye, around 200 log, rate baad mein batana.');
+  const quickMsg = q.brief.orderSlip.hinglishConfirmation;
+  assert.match(quickMsg, /Abhi koi detail confirm nahi hui hai/i);
+  assert.match(quickMsg, /Confirm karna baaki/i);
 });

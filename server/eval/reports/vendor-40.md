@@ -1,6 +1,6 @@
 # Vendor trades: 40 labelled requests
 
-Generated 2026-12-14T13:49:48.669Z by `eval/vendor-eval.js` (live engine: gemini-3.5-flash-lite).
+Generated 2026-12-14T15:29:16.683Z by `eval/vendor-eval.js` (live engine: gemini-3.5-flash-lite).
 
 All 40 requests are synthetic and were labelled by hand with AI assistance (Claude); no second person has reviewed the labels. Matching rule: character-span overlap of at least 50% of the shorter span (as in `eval/README.md`).
 
@@ -72,39 +72,29 @@ Requests that are not vendor orders (6): 0 activated trade checks.
 
 ## 3. Open decisions (must-ask points, rules only)
 
-TP 99, FP 15, FN 13: precision 86.8%, recall 88.4%, F1 87.6%.
+TP 107, FP 3, FN 5: precision 97.3%, recall 95.5%, F1 96.4%.
 
 | Trade | TP | FP | FN | F1 |
 |---|---|---|---|---|
-| printing | 12 | 2 | 1 | 88.9% |
-| tailor | 8 | 2 | 2 | 80.0% |
-| caterer | 12 | 0 | 3 | 88.9% |
+| printing | 13 | 1 | 0 | 96.3% |
+| tailor | 9 | 0 | 1 | 94.7% |
+| caterer | 14 | 0 | 1 | 96.6% |
 | decorator | 9 | 1 | 1 | 90.0% |
-| carpenter | 16 | 0 | 3 | 91.4% |
-| garage | 15 | 0 | 1 | 96.8% |
-| photographer | 14 | 9 | 2 | 71.8% |
+| carpenter | 17 | 0 | 2 | 94.4% |
+| garage | 16 | 0 | 0 | 100.0% |
+| photographer | 16 | 0 | 0 | 100.0% |
 | bakery | 13 | 1 | 0 | 96.3% |
 
 Where the engine and the labels disagree:
 
 | ID | Engine asks, label does not | Label open, engine does not |
 |---|---|---|
-| V02 | size | - |
-| V03 | handover | delivery |
-| V07 | - | measurements |
+| V03 | handover | - |
 | V08 | - | date |
-| V09 | style, trial | - |
 | V13 | - | food_type |
-| V14 | - | menu, date_time |
 | V19 | ready_time | event_date |
 | V21 | - | dimensions |
-| V22 | - | finish |
 | V24 | - | dimensions |
-| V27 | - | ready_date |
-| V32 | crew, video, album | - |
-| V33 | crew, video, album, raw | - |
-| V34 | - | video |
-| V35 | deliverables, album | video |
 | V39 | design | - |
 
 ## 4. Quick check (rules only) through the full pipeline

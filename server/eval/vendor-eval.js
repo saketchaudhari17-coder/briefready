@@ -21,6 +21,7 @@ import { detectionResult, extractionResult, openResult, pct, prf, sum, termsResu
 const { values: args } = parseArgs({
   options: {
     live: { type: 'boolean', default: false },
+    cached: { type: 'boolean', default: false },
     force: { type: 'boolean', default: false },
     model: { type: 'string', default: 'gemini-3.5-flash-lite' },
     concurrency: { type: 'string', default: '2' },
@@ -67,17 +68,20 @@ for (const text of NON_VENDOR_REQUESTS) {
   quickNonVendor.push({ text, tradePoints: result.analysis.requirements.filter((x) => x.tradeCheck).length, slip: !!result.brief.orderSlip, tradeQuestions: result.questions.filter((q) => q.source === 'trade_check').length });
 }
 
-// ---------------------------------------------------------------- Live engine (optional)
+// ---------------------------------------------------------------- Live engine (optional, or --cached to rescore saved runs)
 let live = null;
-if (args.live) {
-  if (!process.env.GEMINI_API_KEY) {
-    console.error('GEMINI_API_KEY is required for --live (run with --env-file=.env).');
-    process.exit(1);
-  }
-  const { createGeminiProvider } = await import('../src/ai/providers/gemini.js');
-  const provider = createGeminiProvider({ apiKey: process.env.GEMINI_API_KEY, model: args.model, fallbackModels: [] });
+if (args.live || args.cached) {
   const dir = new URL(`./runs/vendor-${args.model}/`, import.meta.url);
-  await mkdir(dir, { recursive: true });
+  let provider = null;
+  if (args.live) {
+    if (!process.env.GEMINI_API_KEY) {
+      console.error('GEMINI_API_KEY is required for --live (run with --env-file=.env).');
+      process.exit(1);
+    }
+    const { createGeminiProvider } = await import('../src/ai/providers/gemini.js');
+    provider = createGeminiProvider({ apiKey: process.env.GEMINI_API_KEY, model: args.model, fallbackModels: [] });
+    await mkdir(dir, { recursive: true });
+  }
   const queue = [...R];
   const rows = [];
   async function worker() {
@@ -89,7 +93,7 @@ if (args.live) {
         const prev = JSON.parse(await readFile(file, 'utf8'));
         if (!prev.error) out = prev;
       }
-      if (!out) {
+      if (!out && provider) {
         const t = Date.now();
         try {
           out = { id: r.id, model: args.model, at: new Date().toISOString(), result: await analyzeRequest(r.request, { provider, mode: 'eval', domain: 'auto' }) };
@@ -101,7 +105,7 @@ if (args.live) {
         // Pause between model calls (free-tier rate limits).
         if (Number(args['delay-ms']) && queue.length) await new Promise((res) => setTimeout(res, Number(args['delay-ms'])));
       }
-      rows.push(out);
+      if (out) rows.push(out);
     }
   }
   await Promise.all(Array.from({ length: Number(args.concurrency) }, worker));
