@@ -24,7 +24,14 @@
     "विज़िटिंग कार्ड",
     "होर्डिंग",
     "प्रिंटिंग",
-    "बैनर"
+    "बैनर",
+    "shaadi ke cards",
+    "shaadi card",
+    "shaadi cards",
+    "shadi card",
+    "invitation card",
+    "invitation cards",
+    "kankotri"
   ],
   "weak_aliases": [
     "sticker",
@@ -124,7 +131,7 @@
       "label": "Quantity",
       "weight": 3,
       "blocks": "price",
-      "detect": "\\b\\d+\\s*(?:pcs|pieces?|piece|nos|copies|cards|banners?)\\b|\\b(?:ek|do|teen)\\s+(?:piece|banner)",
+      "detect": "\\b\\d+\\s+(?:[\\p{L}]+\\s+)?(?:pcs|pieces?|nos|copies|cards?|banners?|standees?|pamphlets?|flyers?|brochures?|stickers?|posters?|flex|hoardings?|boards?)\\b|\\b(?:ek|do|teen|char|paanch)\\s+(?:piece|banner|flex|standee)s?\\b|\\b(?:cards?|pamphlets?|flyers?|stickers?)\\s+(?:chahiye\\s+)?\\d+\\b",
       "question": {
         "en": "How many pieces?",
         "hinglish": "Kitne piece chahiye?",
@@ -140,7 +147,7 @@
       "label": "Material and finish",
       "weight": 2,
       "blocks": "price",
-      "detect": "\\b(?:matte|glossy|vinyl|star flex|eco solvent|gsm|lamination|laminated|sunboard)\\b",
+      "detect": "\\b(?:matte|glossy|vinyl|star flex|eco solvent|gsm|lamination|laminated|sunboard)\\b|\\bart (?:paper|card)\\b|\\bmaplitho\\b|\\bbond paper\\b|\\bpaper\\b|\\bacrylic\\b|\\bcanvas\\b|\\bbacklit\\b|\\bnon[- ]?tearable\\b",
       "question": {
         "en": "Which material do you want?",
         "hinglish": "Kaunsa material chahiye?",
@@ -156,7 +163,7 @@
       "label": "Who makes the design",
       "weight": 2,
       "blocks": "date",
-      "detect": "\\bdesign (?:ready|bhej|send|attached)|\\bour design\\b|\\byour design\\b|\\bdesign (?:aap|hum)\\b",
+      "detect": "\\bdesign (?:ready|bhej|send|attached)|\\bour design\\b|\\byour design\\b|\\bdesign (?:aap|hum)\\w*|\\bdesign (?:no|number|#)\\.?\\s*\\d+|\\bsample (?:wala|jaisa)\\b|\\bsame design\\b",
       "question": {
         "en": "Is the design ready, or should I make it?",
         "hinglish": "Design ready hai ya main banaun?",
@@ -186,7 +193,7 @@
       "label": "Installation or print only",
       "weight": 1,
       "blocks": "other",
-      "detect": "\\binstall|\\bfitting\\b|\\blaga(?:na|ni|o| do| dena| dijiye)\\b|\\bframe\\b|\\bpasting\\b|\\bchipka|\\bsirf print\\b|\\bonly print",
+      "detect": "\\binstall|\\bfitting\\b|\\blaga(?:na|ni|o| do| dena| dijiye)\\b|\\bframe\\b|\\bpasting\\b|\\bchipka|\\bsirf print\\b|\\bonly print|\\blagwa(?:na|ni|o| do| dena| dijiye)?\\b",
       "question": {
         "en": "Do you need it installed, or only printed?",
         "hinglish": "Lagana bhi hai ya sirf print chahiye?",
@@ -194,7 +201,8 @@
           "Only print",
           "Print and install"
         ]
-      }
+      },
+      "when": "\\bflex\\b|\\bbanners?\\b|\\bhoardings?\\b|\\bboards?\\b|\\bsign\\w*|\\bvinyl\\b|\\bstickers?\\b|\\bwallpaper\\b|\\bbacklit\\b|फ्लेक्स|बैनर|होर्डिंग"
     },
     {
       "id": "handover",

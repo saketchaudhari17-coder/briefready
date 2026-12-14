@@ -1,0 +1,1162 @@
+{
+  "generatedAt": "2026-12-14T13:49:48.669Z",
+  "dataset": {
+    "requests": 40,
+    "perTrade": {
+      "printing": 5,
+      "tailor": 5,
+      "caterer": 5,
+      "decorator": 5,
+      "carpenter": 5,
+      "garage": 5,
+      "photographer": 5,
+      "bakery": 5
+    },
+    "labelledFacts": 189,
+    "labelledOpen": 112,
+    "nonVendorControls": 6
+  },
+  "detection": {
+    "rows": [
+      {
+        "id": "V01",
+        "expected": "printing",
+        "actual": "printing",
+        "pass": true
+      },
+      {
+        "id": "V02",
+        "expected": "printing",
+        "actual": "printing",
+        "pass": true
+      },
+      {
+        "id": "V03",
+        "expected": "printing",
+        "actual": "printing",
+        "pass": true
+      },
+      {
+        "id": "V04",
+        "expected": "printing",
+        "actual": "printing",
+        "pass": true
+      },
+      {
+        "id": "V05",
+        "expected": "printing",
+        "actual": "printing",
+        "pass": true
+      },
+      {
+        "id": "V06",
+        "expected": "tailor",
+        "actual": "tailor",
+        "pass": true
+      },
+      {
+        "id": "V07",
+        "expected": "tailor",
+        "actual": "tailor",
+        "pass": true
+      },
+      {
+        "id": "V08",
+        "expected": "tailor",
+        "actual": "tailor",
+        "pass": true
+      },
+      {
+        "id": "V09",
+        "expected": "tailor",
+        "actual": "tailor",
+        "pass": true
+      },
+      {
+        "id": "V10",
+        "expected": "tailor",
+        "actual": "tailor",
+        "pass": true
+      },
+      {
+        "id": "V11",
+        "expected": "caterer",
+        "actual": "caterer",
+        "pass": true
+      },
+      {
+        "id": "V12",
+        "expected": "caterer",
+        "actual": "caterer",
+        "pass": true
+      },
+      {
+        "id": "V13",
+        "expected": "caterer",
+        "actual": "caterer",
+        "pass": true
+      },
+      {
+        "id": "V14",
+        "expected": "caterer",
+        "actual": "caterer",
+        "pass": true
+      },
+      {
+        "id": "V15",
+        "expected": "caterer",
+        "actual": "caterer",
+        "pass": true
+      },
+      {
+        "id": "V16",
+        "expected": "decorator",
+        "actual": "decorator",
+        "pass": true
+      },
+      {
+        "id": "V17",
+        "expected": "decorator",
+        "actual": "decorator",
+        "pass": true
+      },
+      {
+        "id": "V18",
+        "expected": "decorator",
+        "actual": "decorator",
+        "pass": true
+      },
+      {
+        "id": "V19",
+        "expected": "decorator",
+        "actual": "decorator",
+        "pass": true
+      },
+      {
+        "id": "V20",
+        "expected": "decorator",
+        "actual": "decorator",
+        "pass": true
+      },
+      {
+        "id": "V21",
+        "expected": "carpenter",
+        "actual": "carpenter",
+        "pass": true
+      },
+      {
+        "id": "V22",
+        "expected": "carpenter",
+        "actual": "carpenter",
+        "pass": true
+      },
+      {
+        "id": "V23",
+        "expected": "carpenter",
+        "actual": "carpenter",
+        "pass": true
+      },
+      {
+        "id": "V24",
+        "expected": "carpenter",
+        "actual": "carpenter",
+        "pass": true
+      },
+      {
+        "id": "V25",
+        "expected": "carpenter",
+        "actual": "carpenter",
+        "pass": true
+      },
+      {
+        "id": "V26",
+        "expected": "garage",
+        "actual": "garage",
+        "pass": true
+      },
+      {
+        "id": "V27",
+        "expected": "garage",
+        "actual": "garage",
+        "pass": true
+      },
+      {
+        "id": "V28",
+        "expected": "garage",
+        "actual": "garage",
+        "pass": true
+      },
+      {
+        "id": "V29",
+        "expected": "garage",
+        "actual": "garage",
+        "pass": true
+      },
+      {
+        "id": "V30",
+        "expected": "garage",
+        "actual": "garage",
+        "pass": true
+      },
+      {
+        "id": "V31",
+        "expected": "photographer",
+        "actual": "photographer",
+        "pass": true
+      },
+      {
+        "id": "V32",
+        "expected": "photographer",
+        "actual": "photographer",
+        "pass": true
+      },
+      {
+        "id": "V33",
+        "expected": "photographer",
+        "actual": "photographer",
+        "pass": true
+      },
+      {
+        "id": "V34",
+        "expected": "photographer",
+        "actual": "photographer",
+        "pass": true
+      },
+      {
+        "id": "V35",
+        "expected": "photographer",
+        "actual": "photographer",
+        "pass": true
+      },
+      {
+        "id": "V36",
+        "expected": "bakery",
+        "actual": "bakery",
+        "pass": true
+      },
+      {
+        "id": "V37",
+        "expected": "bakery",
+        "actual": "bakery",
+        "pass": true
+      },
+      {
+        "id": "V38",
+        "expected": "bakery",
+        "actual": "bakery",
+        "pass": true
+      },
+      {
+        "id": "V39",
+        "expected": "bakery",
+        "actual": "bakery",
+        "pass": true
+      },
+      {
+        "id": "V40",
+        "expected": "bakery",
+        "actual": "bakery",
+        "pass": true
+      }
+    ],
+    "overall": {
+      "pass": 40,
+      "total": 40
+    },
+    "perTrade": {
+      "printing": {
+        "pass": 5,
+        "total": 5
+      },
+      "tailor": {
+        "pass": 5,
+        "total": 5
+      },
+      "caterer": {
+        "pass": 5,
+        "total": 5
+      },
+      "decorator": {
+        "pass": 5,
+        "total": 5
+      },
+      "carpenter": {
+        "pass": 5,
+        "total": 5
+      },
+      "garage": {
+        "pass": 5,
+        "total": 5
+      },
+      "photographer": {
+        "pass": 5,
+        "total": 5
+      },
+      "bakery": {
+        "pass": 5,
+        "total": 5
+      }
+    }
+  },
+  "units": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "rows": []
+  },
+  "terms": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "advance": {
+      "pass": 40,
+      "total": 40
+    },
+    "rows": []
+  },
+  "openDecisions": {
+    "tp": 99,
+    "fp": 15,
+    "fn": 13,
+    "precision": 0.868421052631579,
+    "recall": 0.8839285714285714,
+    "f1": 0.8761061946902655,
+    "perTrade": {
+      "printing": {
+        "tp": 12,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.8571428571428571,
+        "recall": 0.9230769230769231,
+        "f1": 0.888888888888889
+      },
+      "tailor": {
+        "tp": 8,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8000000000000002
+      },
+      "caterer": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1,
+        "recall": 0.8,
+        "f1": 0.888888888888889
+      },
+      "decorator": {
+        "tp": 9,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9
+      },
+      "carpenter": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1,
+        "recall": 0.8421052631578947,
+        "f1": 0.9142857142857143
+      },
+      "garage": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.9375,
+        "f1": 0.967741935483871
+      },
+      "photographer": {
+        "tp": 14,
+        "fp": 9,
+        "fn": 2,
+        "precision": 0.6086956521739131,
+        "recall": 0.875,
+        "f1": 0.717948717948718
+      },
+      "bakery": {
+        "tp": 13,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9285714285714286,
+        "recall": 1,
+        "f1": 0.962962962962963
+      }
+    },
+    "disagreements": [
+      {
+        "id": "V02",
+        "extra": [
+          "size"
+        ],
+        "missed": []
+      },
+      {
+        "id": "V03",
+        "extra": [
+          "handover"
+        ],
+        "missed": [
+          "delivery"
+        ]
+      },
+      {
+        "id": "V07",
+        "extra": [],
+        "missed": [
+          "measurements"
+        ]
+      },
+      {
+        "id": "V08",
+        "extra": [],
+        "missed": [
+          "date"
+        ]
+      },
+      {
+        "id": "V09",
+        "extra": [
+          "style",
+          "trial"
+        ],
+        "missed": []
+      },
+      {
+        "id": "V13",
+        "extra": [],
+        "missed": [
+          "food_type"
+        ]
+      },
+      {
+        "id": "V14",
+        "extra": [],
+        "missed": [
+          "menu",
+          "date_time"
+        ]
+      },
+      {
+        "id": "V19",
+        "extra": [
+          "ready_time"
+        ],
+        "missed": [
+          "event_date"
+        ]
+      },
+      {
+        "id": "V21",
+        "extra": [],
+        "missed": [
+          "dimensions"
+        ]
+      },
+      {
+        "id": "V22",
+        "extra": [],
+        "missed": [
+          "finish"
+        ]
+      },
+      {
+        "id": "V24",
+        "extra": [],
+        "missed": [
+          "dimensions"
+        ]
+      },
+      {
+        "id": "V27",
+        "extra": [],
+        "missed": [
+          "ready_date"
+        ]
+      },
+      {
+        "id": "V32",
+        "extra": [
+          "crew",
+          "video",
+          "album"
+        ],
+        "missed": []
+      },
+      {
+        "id": "V33",
+        "extra": [
+          "crew",
+          "video",
+          "album",
+          "raw"
+        ],
+        "missed": []
+      },
+      {
+        "id": "V34",
+        "extra": [],
+        "missed": [
+          "video"
+        ]
+      },
+      {
+        "id": "V35",
+        "extra": [
+          "deliverables",
+          "album"
+        ],
+        "missed": [
+          "video"
+        ]
+      },
+      {
+        "id": "V39",
+        "extra": [
+          "design"
+        ],
+        "missed": []
+      }
+    ]
+  },
+  "nonVendor": [
+    {
+      "text": "Build a modern website quickly.",
+      "activated": false,
+      "reason": "no_trade"
+    },
+    {
+      "text": "Hi! We are a small bakery and we need a new website: a menu page, an online order form and a gallery of our cakes.",
+      "activated": false,
+      "reason": "software_request"
+    },
+    {
+      "text": "Need a 60-second Instagram reel for our brand launch, usage rights for 3 months.",
+      "activated": false,
+      "reason": "no_trade"
+    },
+    {
+      "text": "Logo and brand guidelines for a fintech startup, 3 concepts, by next Friday.",
+      "activated": false,
+      "reason": "no_trade"
+    },
+    {
+      "text": "Edit my YouTube video, 12 minutes, add subtitles and a thumbnail.",
+      "activated": false,
+      "reason": "no_trade"
+    },
+    {
+      "text": "Kal office mein meeting hai, presentation ready karni hai 10 slides ki.",
+      "activated": false,
+      "reason": "no_trade"
+    }
+  ],
+  "quickCheck": {
+    "totals": {
+      "invariantErrors": 0,
+      "confirmed": 0,
+      "tradePointsConfirmed": 0,
+      "missingWithEvidence": 0,
+      "quotesNotInRequest": 0,
+      "duplicateQuestions": 0,
+      "duplicateTradePoints": 0,
+      "contradictionsResolved": 0,
+      "slipConfirmedWithoutSource": 0
+    },
+    "slips": 40,
+    "nonVendor": [
+      {
+        "text": "Build a modern website quickly.",
+        "tradePoints": 0,
+        "slip": false,
+        "tradeQuestions": 0
+      },
+      {
+        "text": "Hi! We are a small bakery and we need a new website: a menu page, an online order form and a gallery of our cakes.",
+        "tradePoints": 0,
+        "slip": false,
+        "tradeQuestions": 0
+      },
+      {
+        "text": "Need a 60-second Instagram reel for our brand launch, usage rights for 3 months.",
+        "tradePoints": 0,
+        "slip": false,
+        "tradeQuestions": 0
+      },
+      {
+        "text": "Logo and brand guidelines for a fintech startup, 3 concepts, by next Friday.",
+        "tradePoints": 0,
+        "slip": false,
+        "tradeQuestions": 0
+      },
+      {
+        "text": "Edit my YouTube video, 12 minutes, add subtitles and a thumbnail.",
+        "tradePoints": 0,
+        "slip": false,
+        "tradeQuestions": 0
+      },
+      {
+        "text": "Kal office mein meeting hai, presentation ready karni hai 10 slides ki.",
+        "tradePoints": 0,
+        "slip": false,
+        "tradeQuestions": 0
+      }
+    ]
+  },
+  "live": {
+    "model": "gemini-3.5-flash-lite",
+    "runs": 40,
+    "errors": [],
+    "extraction": {
+      "tp": 158,
+      "fp": 37,
+      "fn": 31,
+      "precision": 0.8102564102564103,
+      "recall": 0.8359788359788359,
+      "f1": 0.8229166666666666,
+      "perTrade": {
+        "printing": {
+          "tp": 17,
+          "fp": 7,
+          "fn": 4,
+          "precision": 0.7083333333333334,
+          "recall": 0.8095238095238095,
+          "f1": 0.7555555555555556,
+          "requests": 5
+        },
+        "tailor": {
+          "tp": 18,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9473684210526315,
+          "recall": 0.9,
+          "f1": 0.9230769230769231,
+          "requests": 5
+        },
+        "caterer": {
+          "tp": 22,
+          "fp": 6,
+          "fn": 5,
+          "precision": 0.7857142857142857,
+          "recall": 0.8148148148148148,
+          "f1": 0.7999999999999999,
+          "requests": 5
+        },
+        "decorator": {
+          "tp": 21,
+          "fp": 4,
+          "fn": 6,
+          "precision": 0.84,
+          "recall": 0.7777777777777778,
+          "f1": 0.8076923076923077,
+          "requests": 5
+        },
+        "carpenter": {
+          "tp": 20,
+          "fp": 6,
+          "fn": 4,
+          "precision": 0.7692307692307693,
+          "recall": 0.8333333333333334,
+          "f1": 0.8,
+          "requests": 5
+        },
+        "garage": {
+          "tp": 17,
+          "fp": 4,
+          "fn": 7,
+          "precision": 0.8095238095238095,
+          "recall": 0.7083333333333334,
+          "f1": 0.7555555555555556,
+          "requests": 5
+        },
+        "photographer": {
+          "tp": 22,
+          "fp": 6,
+          "fn": 1,
+          "precision": 0.7857142857142857,
+          "recall": 0.9565217391304348,
+          "f1": 0.8627450980392156,
+          "requests": 5
+        },
+        "bakery": {
+          "tp": 21,
+          "fp": 3,
+          "fn": 2,
+          "precision": 0.875,
+          "recall": 0.9130434782608695,
+          "f1": 0.8936170212765957,
+          "requests": 5
+        }
+      }
+    },
+    "confirmedTotal": 195,
+    "unsupportedConfirmed": 0,
+    "fieldAttribution": {
+      "checked": 148,
+      "inExpectedField": 140
+    },
+    "regressionTotals": {
+      "invariantErrors": 0,
+      "confirmed": 195,
+      "tradePointsConfirmed": 0,
+      "missingWithEvidence": 0,
+      "quotesNotInRequest": 0,
+      "duplicateQuestions": 0,
+      "duplicateTradePoints": 0,
+      "contradictionsResolved": 0,
+      "slipConfirmedWithoutSource": 0
+    },
+    "perRequest": [
+      {
+        "id": "V01",
+        "trade": "printing",
+        "confirmed": 6,
+        "tp": 3,
+        "fp": 3,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 3,
+        "fieldHits": 3
+      },
+      {
+        "id": "V02",
+        "trade": "printing",
+        "confirmed": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 2,
+        "unsupported": 0,
+        "fieldChecked": 3,
+        "fieldHits": 3
+      },
+      {
+        "id": "V03",
+        "trade": "printing",
+        "confirmed": 4,
+        "tp": 1,
+        "fp": 3,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 1,
+        "fieldHits": 1
+      },
+      {
+        "id": "V04",
+        "trade": "printing",
+        "confirmed": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "unsupported": 0,
+        "fieldChecked": 3,
+        "fieldHits": 3
+      },
+      {
+        "id": "V05",
+        "trade": "printing",
+        "confirmed": 7,
+        "tp": 6,
+        "fp": 1,
+        "fn": 1,
+        "unsupported": 0,
+        "fieldChecked": 6,
+        "fieldHits": 5
+      },
+      {
+        "id": "V06",
+        "trade": "tailor",
+        "confirmed": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 5,
+        "fieldHits": 5
+      },
+      {
+        "id": "V07",
+        "trade": "tailor",
+        "confirmed": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 2,
+        "fieldHits": 2
+      },
+      {
+        "id": "V08",
+        "trade": "tailor",
+        "confirmed": 4,
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "unsupported": 0,
+        "fieldChecked": 2,
+        "fieldHits": 2
+      },
+      {
+        "id": "V09",
+        "trade": "tailor",
+        "confirmed": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 1,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 4
+      },
+      {
+        "id": "V10",
+        "trade": "tailor",
+        "confirmed": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 3
+      },
+      {
+        "id": "V11",
+        "trade": "caterer",
+        "confirmed": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 1,
+        "unsupported": 0,
+        "fieldChecked": 5,
+        "fieldHits": 5
+      },
+      {
+        "id": "V12",
+        "trade": "caterer",
+        "confirmed": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 5,
+        "fieldHits": 5
+      },
+      {
+        "id": "V13",
+        "trade": "caterer",
+        "confirmed": 5,
+        "tp": 4,
+        "fp": 1,
+        "fn": 1,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 4
+      },
+      {
+        "id": "V14",
+        "trade": "caterer",
+        "confirmed": 7,
+        "tp": 3,
+        "fp": 4,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 3,
+        "fieldHits": 3
+      },
+      {
+        "id": "V15",
+        "trade": "caterer",
+        "confirmed": 5,
+        "tp": 4,
+        "fp": 1,
+        "fn": 3,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 3
+      },
+      {
+        "id": "V16",
+        "trade": "decorator",
+        "confirmed": 5,
+        "tp": 4,
+        "fp": 1,
+        "fn": 2,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 4
+      },
+      {
+        "id": "V17",
+        "trade": "decorator",
+        "confirmed": 5,
+        "tp": 4,
+        "fp": 1,
+        "fn": 2,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 4
+      },
+      {
+        "id": "V18",
+        "trade": "decorator",
+        "confirmed": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 6,
+        "fieldHits": 6
+      },
+      {
+        "id": "V19",
+        "trade": "decorator",
+        "confirmed": 3,
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 2,
+        "fieldHits": 2
+      },
+      {
+        "id": "V20",
+        "trade": "decorator",
+        "confirmed": 6,
+        "tp": 5,
+        "fp": 1,
+        "fn": 2,
+        "unsupported": 0,
+        "fieldChecked": 5,
+        "fieldHits": 5
+      },
+      {
+        "id": "V21",
+        "trade": "carpenter",
+        "confirmed": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 2,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 4
+      },
+      {
+        "id": "V22",
+        "trade": "carpenter",
+        "confirmed": 5,
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 3,
+        "fieldHits": 2
+      },
+      {
+        "id": "V23",
+        "trade": "carpenter",
+        "confirmed": 7,
+        "tp": 4,
+        "fp": 3,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 4
+      },
+      {
+        "id": "V24",
+        "trade": "carpenter",
+        "confirmed": 6,
+        "tp": 6,
+        "fp": 0,
+        "fn": 1,
+        "unsupported": 0,
+        "fieldChecked": 5,
+        "fieldHits": 5
+      },
+      {
+        "id": "V25",
+        "trade": "carpenter",
+        "confirmed": 4,
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "unsupported": 0,
+        "fieldChecked": 2,
+        "fieldHits": 2
+      },
+      {
+        "id": "V26",
+        "trade": "garage",
+        "confirmed": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 2,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 4
+      },
+      {
+        "id": "V27",
+        "trade": "garage",
+        "confirmed": 4,
+        "tp": 3,
+        "fp": 1,
+        "fn": 1,
+        "unsupported": 0,
+        "fieldChecked": 3,
+        "fieldHits": 2
+      },
+      {
+        "id": "V28",
+        "trade": "garage",
+        "confirmed": 4,
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 1,
+        "fieldHits": 1
+      },
+      {
+        "id": "V29",
+        "trade": "garage",
+        "confirmed": 4,
+        "tp": 4,
+        "fp": 0,
+        "fn": 2,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 3
+      },
+      {
+        "id": "V30",
+        "trade": "garage",
+        "confirmed": 5,
+        "tp": 4,
+        "fp": 1,
+        "fn": 2,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 3
+      },
+      {
+        "id": "V31",
+        "trade": "photographer",
+        "confirmed": 8,
+        "tp": 7,
+        "fp": 1,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 6,
+        "fieldHits": 6
+      },
+      {
+        "id": "V32",
+        "trade": "photographer",
+        "confirmed": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "unsupported": 0,
+        "fieldChecked": 3,
+        "fieldHits": 3
+      },
+      {
+        "id": "V33",
+        "trade": "photographer",
+        "confirmed": 5,
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 2,
+        "fieldHits": 2
+      },
+      {
+        "id": "V34",
+        "trade": "photographer",
+        "confirmed": 5,
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 4
+      },
+      {
+        "id": "V35",
+        "trade": "photographer",
+        "confirmed": 7,
+        "tp": 4,
+        "fp": 3,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 4
+      },
+      {
+        "id": "V36",
+        "trade": "bakery",
+        "confirmed": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 1,
+        "unsupported": 0,
+        "fieldChecked": 5,
+        "fieldHits": 5
+      },
+      {
+        "id": "V37",
+        "trade": "bakery",
+        "confirmed": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "unsupported": 0,
+        "fieldChecked": 3,
+        "fieldHits": 3
+      },
+      {
+        "id": "V38",
+        "trade": "bakery",
+        "confirmed": 5,
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 3,
+        "fieldHits": 3
+      },
+      {
+        "id": "V39",
+        "trade": "bakery",
+        "confirmed": 6,
+        "tp": 5,
+        "fp": 1,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 5,
+        "fieldHits": 4
+      },
+      {
+        "id": "V40",
+        "trade": "bakery",
+        "confirmed": 5,
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "unsupported": 0,
+        "fieldChecked": 4,
+        "fieldHits": 4
+      }
+    ]
+  }
+}

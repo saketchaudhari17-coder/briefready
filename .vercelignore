@@ -13,3 +13,8 @@ tools
 # Council Arena (local dev tooling, never deployed)
 council
 video
+
+# Personal files in the project root, never uploaded
+MobileRechargeValidator.java
+briefready-site.zip
+briefready.html

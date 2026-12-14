@@ -119,7 +119,7 @@
       "label": "Material grade",
       "weight": 3,
       "blocks": "price",
-      "detect": "\\bply(?:wood)?\\b|\\bmdf\\b|\\bboard\\b|\\bteak\\b|\\bsheesham\\b|\\bmarine\\b",
+      "detect": "\\bply(?:wood)?\\b|\\bmdf\\b|\\bboard\\b|\\bteak\\b|\\bsheesham\\b|\\bmarine\\b|\\bgypsum\\b|\\bpop\\b|\\bwpc\\b|\\bupvc\\b|\\baluminium\\b|\\bglass\\b|\\bhdhmr\\b|\\bparticle ?board\\b",
       "question": {
         "en": "Which material and grade?",
         "hinglish": "Kaunsa material aur grade?",
@@ -159,14 +159,15 @@
           "Standard",
           "Soft close (brand?)"
         ]
-      }
+      },
+      "when": "\\bwardrobes?\\b|\\bcupboards?\\b|\\bkitchen\\b|\\bdrawers?\\b|\\bcabinets?\\b|\\bbeds?\\b|\\btables?\\b|\\btv unit\\b|\\balmirah\\b|\\bdoors?\\b|\\bshutters?\\b|\\bshel(?:f|ves)\\b|\\bbookshel\\w*|\\bracks?\\b|अलमारी"
     },
     {
       "id": "timeline",
       "label": "Finish date",
       "weight": 2,
       "blocks": "date",
-      "detect": "\\bbefore\\b|\\bpehle\\b|\\bby\\b|\\btak\\b|\\bweeks?\\b|\\bdays?\\b|\\bdin\\b",
+      "detect": "\\bbefore\\b|\\bpehle\\b|\\bby\\b|\\btak\\b|\\bweeks?\\b|\\bdays?\\b|\\bdin\\b|\\bweekend\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b|\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*",
       "question": {
         "en": "By when should the work be finished?",
         "hinglish": "Kaam kab tak poora chahiye?",
@@ -192,7 +193,7 @@
       "label": "Who supplies the material",
       "weight": 2,
       "blocks": "price",
-      "detect": "\\b(?:material|ply|plywood|laminate|saman|samaan)\\s+(?:aap|hum|main|mai|we|you|i)\\b|\\b(?:aap|hum|main|we|you|i)\\s+(?:will\\s+)?(?:laenge|layenge|launga|dunga|dungi|denge|provide|supply|buy|bring)\\b|\\bwith material\\b|\\blabou?r only\\b|\\bsirf labou?r\\b|\\bmaterial (?:included|ke saath|sahit)\\b",
+      "detect": "\\b(?:material|ply|plywood|laminate|saman|samaan)\\s+(?:aap|hum|main|mai|we|you|i)\\b|\\b(?:aap|hum|main|we|you|i)\\s+(?:will\\s+)?(?:laenge|layenge|launga|dunga|dungi|denge|provide|supply|buy|bring)\\b|\\bwith material\\b|\\blabou?r only\\b|\\bsirf labou?r\\b|\\bmaterial (?:included|ke saath|sahit)\\b|\\b(?:aap|hum|main|we|you|i)\\s+(?:hi\\s+)?(?:lana|laana|la dena|le aana)\\b|\\bmaterial\\b[^.,]{0,20}\\baapka\\b|\\blabou?r\\s*(?:\\+|and|aur)\\s*material\\b",
       "question": {
         "en": "Will you supply the material, or should I buy it?",
         "hinglish": "Material aap denge ya main laun?",

@@ -459,3 +459,6 @@ html[data-theme="light"] .text-ochre\/90, html[data-theme="light"] .text-ochre\/
 /* The !important utility lives in Tailwind's "utilities" layer; for !important declarations an EARLIER layer wins,
    so this override sits in the first layer ("theme") rather than relying on selector weight. */
 @layer theme { html[data-theme="light"] .\!text-ochre\/90 { color: var(--t-vague) !important; } }
+/* The open-question count on the Clarify tab (ochre text on ochre at 20 %) measured 4.27:1 in light mode
+   (axe, council journey J3). The solid vague background from the same palette gives about 5:1. */
+html[data-theme="light"] .bg-ochre\/20.text-ochre { background-color: var(--t-vague-bg); }

@@ -28,7 +28,18 @@
     "गाड़ी",
     "tyre",
     "clutch",
-    "servicing"
+    "servicing",
+    "bullet",
+    "pulsar",
+    "alto",
+    "i10",
+    "i20",
+    "creta",
+    "nexon",
+    "innova",
+    "baleno",
+    "dzire",
+    "scorpio"
   ],
   "units_and_terms": [
     "km",
@@ -45,7 +56,11 @@
     "kharab",
     "awaaz",
     "noise",
-    "start nahi"
+    "start nahi",
+    "sprocket",
+    "badalna",
+    "replace",
+    "replacing"
   ],
   "local_units": [
     {
@@ -137,7 +152,7 @@
       "label": "Pickup and drop",
       "weight": 1,
       "blocks": "other",
-      "detect": "\\bpick ?up\\b|\\bdrop\\b|\\bghar se\\b|\\bcollect\\b",
+      "detect": "\\bpick ?up\\b|\\bdrop\\b|\\bghar se\\b|\\bcollect\\b|\\bchhod(?:\\s+(?:dunga|dungi|denge|jaunga|jaungi|ke))?\\b|\\bdrop kar",
       "question": {
         "en": "Should we pick up the vehicle, or will you drop it?",
         "hinglish": "Gaadi hum le jayein ya aap chhodenge?",
@@ -167,7 +182,7 @@
       "label": "Budget limit for the repair",
       "weight": 3,
       "blocks": "price",
-      "detect": "\\bbudget\\b|\\bestimate\\b|\\bquote\\b|\\bcharges?\\b|\\blabou?r\\b|\\bkitna (?:lagega|kharcha|hoga)\\b|\\bbill\\b|₹|\\brs\\.?\\s*\\d",
+      "detect": "\\bbudget\\b|\\bcharges?\\b|\\blabou?r\\b|\\bkitna (?:lagega|kharcha|hoga)\\b|\\bbill\\b|₹|\\brs\\.?\\s*\\d",
       "question": {
         "en": "Is there a budget limit for this repair?",
         "hinglish": "Repair ka budget kitna tak rakhna hai?",

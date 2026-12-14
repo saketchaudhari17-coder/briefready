@@ -108,7 +108,9 @@ export function unitIssues(text, trades) {
       const e = s + m[0].length;
       if (!free(s, e)) continue;
       taken.push([s, e]);
-      if (!(NEEDS_NUMBER.has(unit.kind) || COUNT_NEEDS_NUMBER.has(unit.id)) || SELF_QUANTIFIED.has(unit.id)) continue;
+      const needsNumber = (NEEDS_NUMBER.has(unit.kind) || COUNT_NEEDS_NUMBER.has(unit.id)) && !SELF_QUANTIFIED.has(unit.id);
+      // Counted things (guests, pieces, photos) need no number to be read, but a range ("200-250 guests") is still unclear.
+      if (!needsNumber && unit.kind !== 'count') continue;
       const before = text.slice(Math.max(0, s - 30), s);
       const range = RANGE_RE.exec(before);
       if (range) {
@@ -116,7 +118,7 @@ export function unitIssues(text, trades) {
         out.push({ kind: 'range', trade, unit: unit.id, unitName: unit.name, ...quoteAt(text, s - range[0].length + lead, e) });
         continue;
       }
-      if (NUM_BEFORE.test(before) || NUM_AFTER.test(text.slice(e, e + 6)) || RATE_BEFORE.test(before)) continue;
+      if (!needsNumber || NUM_BEFORE.test(before) || NUM_AFTER.test(text.slice(e, e + 6)) || RATE_BEFORE.test(before)) continue;
       if (NO_NUMBER_SKIP.has(alias.toLowerCase())) continue;
       // Quote the unit with a following "mein/ka/wala" when present ("gaz mein"), so the client sees their own words.
       const after = /^\s+(?:mein|me|main|mai|in|wala|wali|ka|ki|ke)(?![\p{L}])/iu.exec(text.slice(e));
@@ -152,13 +154,15 @@ export function unitIssues(text, trades) {
 }
 
 // Wording that leaves a mentioned detail open ("design baad mein bhejenge", "maybe silk").
-const UNDECIDED = /(?<![\p{L}])(?:baad (?:mein|me|main)|later|decide|dekh(?:te|enge| lenge| lena)|pata nahi|pakka nahi|not sure|maybe|shayad|ya (?:phir|fir)|or maybe|tbd|confirm (?:karenge|karunga|karungi|later)|bata(?:yenge|denge|unga|ungi)|abhi (?:nahi|decide)|socha nahi|final nahi)(?![\p{L}])/iu;
+const UNDECIDED = /(?<![\p{L}])(?:baad (?:mein|me|main)|later|decide|dekh(?:te|enge| lenge| lena)|pata nahi|pakka nahi|not sure|maybe|shayad|ya (?:phir|fir)|or maybe|tbd|confirm (?:karenge|karunga|karungi|later)|bata(?:yenge|denge|unga|ungi)|abhi (?:nahi|decide)|socha nahi|final nahi|koi bhi|kuch bhi|either|agar|if possible|if cheaper|to(?:h)? best|ho sake to(?:h)?|try kar(?:na|ke|enge)|koshish|thod[ai]\s+(?:kam|zyada|tight|loose|lamba|lambi|chhota|chhoti|bada|badi))(?![\p{L}])/iu;
 /** The clause (between punctuation or line breaks) around a span, trimmed. */
 export function clauseAround(text, start, end) {
   let s = start;
   let e = end;
-  while (s > 0 && !/[.!?\n,;|]/.test(text[s - 1])) s--;
-  while (e < text.length && !/[.!?\n,;|]/.test(text[e])) e++;
+  // A full stop between digits ("2.5 meter") is a decimal point, not the end of a clause.
+  const stop = (i) => /[.!?\n,;|]/.test(text[i]) && !(text[i] === '.' && /\d/.test(text[i - 1] ?? '') && /\d/.test(text[i + 1] ?? ''));
+  while (s > 0 && !stop(s - 1)) s--;
+  while (e < text.length && !stop(e)) e++;
   while (s < e && /\s/.test(text[s])) s++;
   while (e > s && /\s/.test(text[e - 1])) e--;
   return { start: s, end: e };
@@ -174,7 +178,9 @@ export function undecidedMentions(text, mentioned, trade = null) {
     const c = clauseAround(text, m.spans[0].start, m.spans[0].end);
     const clause = text.slice(c.start, c.end);
     const settled = trade?.must_ask.find((d) => d.id === m.id)?.settled;
-    if (UNDECIDED.test(clause) || (settled && !new RegExp(settled, 'iu').test(clause))) out.push({ ...m, quote: clause, spans: [c] });
+    // A detail mentioned only in a question ("can you do pickup?") is asked, not settled.
+    const asked = /^\s*\?/.test(text.slice(c.end));
+    if (UNDECIDED.test(clause) || asked || (settled && !new RegExp(settled, 'iu').test(clause))) out.push({ ...m, quote: clause, spans: [c] });
   }
   return out;
 }

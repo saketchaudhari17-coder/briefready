@@ -12,7 +12,8 @@
  */
 import { computeImpact } from './impact.js';
 import { findMissingTerms } from './riskFlags.js';
-import { detectTrades, requestLanguage, tradeDecisions, undecidedMentions, unitIssues } from './trades.js';
+import { findVagueTerms } from './vague.js';
+import { clauseAround, detectTrades, requestLanguage, tradeDecisions, undecidedMentions, unitIssues } from './trades.js';
 
 const SOFTWARE = /(?<![\p{L}])(?:website|web ?site|webpage|web page|landing page|web ?app|mobile app|android app|ios app|app|application|software|e-?commerce|online store|shopify|wordpress|portal|dashboard|saas|crm|erp)(?![\p{L}])/iu;
 const DIGITAL_LENSES = new Set(['web_dev', 'creator', 'video_editor', 'designer']);
@@ -109,7 +110,15 @@ export function addVendorPoints(requirements, text, trades, { domain = null } = 
         ...base(d, t),
       });
     }
-    for (const m of undecidedMentions(text, mentioned, t)) {
+    // Mentioned but still open: undecided wording, only asked, not settled, or an always-vague word in its clause
+    // ("simple design", "kuch acha sa").
+    const undecided = undecidedMentions(text, mentioned, t);
+    for (const m of mentioned) {
+      if (undecided.some((u) => u.id === m.id)) continue;
+      const c = clauseAround(text, m.spans[0].start, m.spans[0].end);
+      if (findVagueTerms(text.slice(c.start, c.end)).some((h) => h.guard)) undecided.push({ ...m, quote: text.slice(c.start, c.end), spans: [c] });
+    }
+    for (const m of undecided) {
       const d = t.must_ask.find((x) => x.id === m.id);
       if (overlaps(m.spans, 'decision') || out.some((r) => r.tradeCheck?.id === d.id && r.tradeCheck?.trade === t.id)) continue;
       const field = fieldFor(d);

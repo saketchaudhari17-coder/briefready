@@ -154,7 +154,8 @@
       "label": "Design and message",
       "weight": 1,
       "blocks": "price",
-      "detect": "\\bdesign\\b|\\bphoto cake\\b|\\btheme\\b|\\bname\\b|\\bwritten\\b|\\bmessage\\b",
+      "when": "\\bcakes?\\b|\\bcupcakes?\\b|केक|\\btiers?\\b|\\bfondant\\b",
+      "detect": "\\bdesign\\b|\\bphoto cake\\b|\\btheme\\b|\\bname\\b|\\bwritten\\b|\\bmessage\\b|\\blikh(?:na|ni|o|e|ke|wa)?\\b|\\bfondant\\b|\\btopper\\b|\\bhappy birthday\\b|\\bnaam\\b|\\bphoto\\b",
       "question": {
         "en": "Any design or name to write on it?",
         "hinglish": "Cake par koi design ya naam likhna hai?",
@@ -196,7 +197,7 @@
       "label": "Date and time",
       "weight": 3,
       "blocks": "date",
-      "detect": "\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*|\\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*\\s+\\d{1,2}\\b|\\b\\d{1,2}(?:st|nd|rd|th)\\b|\\b\\d{1,2}[/-]\\d{1,2}\\b|\\b(?:tareekh|tarikh|date)\\b|\\b(?:kal|parso|tomorrow|today|aaj)\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b|\\b(?:diwali|holi|navratri|dussehra|eid|christmas|rakhi|raksha bandhan|karwa chauth|ganesh chaturthi|new year)\\b|\\b\\d+\\s*(?:baje|pm|am)\\b|\\b(?:morning|evening|shaam|subah)\\b",
+      "detect": "\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*|\\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*\\s+\\d{1,2}\\b|\\b\\d{1,2}(?:st|nd|rd|th)\\b|\\b\\d{1,2}/\\d{1,2}(?:/\\d{2,4})?\\b|\\b\\d{1,2}-\\d{1,2}-\\d{2,4}\\b|\\b(?:tareekh|tarikh|date)\\b|\\b(?:kal|parso|tomorrow|today|aaj)\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b|\\b(?:diwali|holi|navratri|dussehra|eid|christmas|rakhi|raksha bandhan|karwa chauth|ganesh chaturthi|new year)\\b|\\b\\d+\\s*(?:baje|pm|am)\\b|\\b(?:morning|evening|shaam|subah)\\b",
       "question": {
         "en": "What day and time do you need it?",
         "hinglish": "Kis din, kitne baje chahiye?",

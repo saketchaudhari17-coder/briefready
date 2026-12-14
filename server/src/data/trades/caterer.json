@@ -111,6 +111,22 @@
         "mahine"
       ],
       "kind": "frequency"
+    },
+    {
+      "id": "guests",
+      "name": "guests",
+      "aliases": [
+        "guests",
+        "log",
+        "logon",
+        "people",
+        "pax",
+        "persons",
+        "bachche",
+        "adults",
+        "members"
+      ],
+      "kind": "count"
     }
   ],
   "must_ask": [
@@ -119,7 +135,7 @@
       "label": "Number of people",
       "weight": 3,
       "blocks": "price",
-      "detect": "\\b\\d+\\s*(?:log|logon|logo|people|guests?|pax|persons?|plates?|tiffins?|lunches|meals)\\b",
+      "detect": "\\b\\d+\\s*(?:log|logon|logo|bachche|bacche|bachon|kids|children|adults|members|ladies|gents|people|guests?|pax|persons?|plates?|tiffins?|lunches|meals)\\b",
       "question": {
         "en": "How many people exactly?",
         "hinglish": "Kitne log honge?",
@@ -178,7 +194,7 @@
       "label": "Service and serving staff",
       "weight": 1,
       "blocks": "price",
-      "detect": "\\bstaff\\b|\\bwaiters?\\b|\\bserving\\b|\\bcounter\\b|\\bbuffet\\b|\\bdelivery only\\b",
+      "detect": "\\bstaff\\b|\\bwaiters?\\b|\\bserving\\b|\\bcounter\\b|\\bbuffet\\b|\\bdelivery only\\b|\\bteam\\b|\\bhalwai\\b|\\bcooks?\\b|\\bbartan\\b",
       "question": {
         "en": "Delivery only, or with serving staff?",
         "hinglish": "Sirf delivery ya serving staff bhi?",
@@ -186,14 +202,15 @@
           "Delivery only",
           "With staff"
         ]
-      }
+      },
+      "when": "^(?![\\s\\S]*\\b(?:tiffins?|dabba)\\b)"
     },
     {
       "id": "portion",
       "label": "Portion size",
       "weight": 2,
       "blocks": "price",
-      "detect": "\\bhalf plate\\b|\\bfull plate\\b|\\bportions?\\b|\\bper (?:head|plate|person)\\b|\\bunlimited\\b|\\b\\d+\\s*(?:rotis?|chapatis?|puris?|pieces?)\\b|\\bquantity\\b",
+      "detect": "\\bhalf plate\\b|\\bfull plate\\b|\\bportions?\\b|\\bunlimited\\b|\\b\\d+\\s*(?:rotis?|chapatis?|puris?|pieces?)\\b|\\bquantity\\b",
       "question": {
         "en": "What portion size per person?",
         "hinglish": "Portion kitna: full plate ya half plate?",

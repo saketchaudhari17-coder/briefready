@@ -81,7 +81,7 @@
       "label": "Venue",
       "weight": 3,
       "blocks": "price",
-      "detect": "\\bvenue\\b|\\blawn\\b|\\bhall\\b|\\bat home\\b|\\bghar\\b|\\bterrace\\b|\\bbanquet\\b|\\bshop\\b|\\bhotel\\b|\\bsociety\\b|\\bclub\\b",
+      "detect": "\\bvenue\\b|\\blawn\\b|\\bhall\\b|\\bat home\\b|\\bghar\\b|\\bterrace\\b|\\bbanquet\\b|\\bshop\\b|\\bhotel\\b|\\bsociety\\b|\\bclub\\b|\\boffice\\b|\\bauditorium\\b|\\bschool\\b|\\bcollege\\b|\\bmandir\\b|\\btemple\\b|\\bfarm ?house\\b|\\bresort\\b",
       "question": {
         "en": "Where is the event?",
         "hinglish": "Event kahan hai?",
@@ -111,7 +111,7 @@
       "label": "What to set up",
       "weight": 3,
       "blocks": "price",
-      "detect": "\\bbackdrop\\b|\\barch\\b|\\bstage\\b|\\btoran\\b|\\bentrance\\b|\\bphoto booth\\b|\\blights\\b|\\brangoli\\b",
+      "detect": "\\bbackdrop\\b|\\barch\\b|\\bstage\\b|\\btoran\\b|\\bentrance\\b|\\bphoto booth\\b|\\blights\\b|\\brangoli\\b|\\bmandap\\b|\\bsetup\\b|\\bballoons?\\b|\\bflowers?\\b|\\bphool\\b|\\bribbon\\b|\\bcanopy\\b",
       "question": {
         "en": "Which items should be set up?",
         "hinglish": "Kya kya lagana hai?",
@@ -156,7 +156,7 @@
       "label": "Event date",
       "weight": 3,
       "blocks": "date",
-      "detect": "\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*|\\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*\\s+\\d{1,2}\\b|\\b\\d{1,2}(?:st|nd|rd|th)\\b|\\b\\d{1,2}[/-]\\d{1,2}\\b|\\b(?:tareekh|tarikh|date)\\b|\\b(?:kal|parso|tomorrow|today|aaj)\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b|\\b(?:diwali|holi|navratri|dussehra|eid|christmas|rakhi|raksha bandhan|karwa chauth|ganesh chaturthi|new year)\\b",
+      "detect": "\\b\\d{1,2}\\s*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*|\\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\\w*\\s+\\d{1,2}\\b|\\b\\d{1,2}(?:st|nd|rd|th)\\b|\\b\\d{1,2}/\\d{1,2}(?:/\\d{2,4})?\\b|\\b\\d{1,2}-\\d{1,2}-\\d{2,4}\\b|\\b(?:tareekh|tarikh|date)\\b|\\b(?:kal|parso|tomorrow|today|aaj)\\b|\\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b|\\b(?:diwali|holi|navratri|dussehra|eid|christmas|rakhi|raksha bandhan|karwa chauth|ganesh chaturthi|new year)\\b",
       "question": {
         "en": "What is the event date?",
         "hinglish": "Event kis tareekh ko hai?",
