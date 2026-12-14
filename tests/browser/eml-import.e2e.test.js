@@ -163,3 +163,57 @@ test('the ten fixture files import through the file picker with the expected pre
   }
   await ctx.close();
 });
+
+test('privacy: the raw file never leaves the browser; the API gets only the cleaned request text; nothing raw is stored', async () => {
+  const { ctx, page, errors } = await newPage();
+  const posts = [];
+  page.on('request', (r) => { if (r.method() !== 'GET') posts.push({ url: r.url(), body: r.postData() ?? '' }); });
+  // Markers that exist only in the raw file (headers, MIME structure, attachment bytes, a reply-only line).
+  const RAW = ['RAWONLY-boundary-7731', 'raw-only-msgid@example.com', 'to-raw-only@example.com', 'UkFXT05MWUFUVEFDSA', 'X-Raw-Only-Header'];
+  const eml = [
+    'From: "<img src=x onerror=window.__xss=1>" <client@example.com>',
+    'To: to-raw-only@example.com',
+    'Subject: <script>window.__xss=1</script> Flex banner',
+    'Message-ID: <raw-only-msgid@example.com>',
+    'X-Raw-Only-Header: yes',
+    'Content-Type: multipart/mixed; boundary=RAWONLY-boundary-7731',
+    '', '--RAWONLY-boundary-7731', 'Content-Type: text/plain; charset=utf-8', '',
+    'We need a 6x3 ft flex banner for our shop opening. <img src=x onerror=window.__xss=1> Call me on 9876543210.',
+    '--RAWONLY-boundary-7731', 'Content-Type: application/octet-stream; name="<svg onload=window.__xss=1>.bin"',
+    'Content-Transfer-Encoding: base64', '', 'UkFXT05MWUFUVEFDSA==', '--RAWONLY-boundary-7731--', '',
+  ].join('\r\n');
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByRole('button', { name: /Email file/ }).click();
+  await (await chooser).setFiles({ name: '<img src=x onerror=window.__xss=1>.eml', mimeType: 'message/rfc822', buffer: Buffer.from(eml) });
+  const dlg = page.getByRole('dialog', { name: 'Import an email' });
+  await dlg.getByRole('region', { name: 'What was found in the email' }).waitFor();
+  assert.equal(posts.length, 0, 'reading the file sends nothing');
+  await dlg.getByRole('button', { name: /^Use this text/ }).click();
+  const sent = await page.locator('#request').inputValue();
+  assert.match(sent, /^We need a 6x3 ft flex banner/);
+  await page.getByRole('button', { name: /Review request/ }).click();
+  const guest = page.getByRole('button', { name: 'Continue without signing in' });
+  if (await guest.isVisible({ timeout: 2000 }).catch(() => false)) await guest.click();
+  await page.getByText(/Readiness/).first().waitFor({ timeout: 45000 });
+  const api = posts.filter((p) => new URL(p.url).pathname.startsWith('/api/'));
+  assert.ok(api.length > 0, 'the review called the API');
+  for (const p of posts) {
+    assert.equal(new URL(p.url).origin, srv.url.replace(/\/$/, ''), `no request to another site: ${p.url}`);
+    for (const m of RAW) assert.ok(!p.body.includes(m), `${m} was not sent`);
+    // The body's own text (even markup typed as text) is client text; headers, MIME and the subject are not sent.
+    assert.ok(!/multipart|Content-Type:|<script|\.bin/i.test(p.body), 'no raw MIME, subject or attachment name was sent');
+  }
+  // The analyze call carries the request text the person saw and could edit, nothing else from the file.
+  console.log('# API calls:', api.map((p) => new URL(p.url).pathname).join(', '));
+  const analyze = api.find((p) => p.body.includes('"text"'));
+  assert.equal(JSON.parse(analyze.body).text, sent);
+  const stored = await page.evaluate(async () => {
+    const out = [JSON.stringify({ ...localStorage }), JSON.stringify({ ...sessionStorage })];
+    for (const db of (await indexedDB.databases?.()) ?? []) out.push(db.name ?? '');
+    return out.join('\n');
+  });
+  for (const m of RAW) assert.ok(!stored.includes(m), `${m} is not stored in the browser`);
+  assert.equal(await page.evaluate(() => window.__xss), undefined, 'no payload ran');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
