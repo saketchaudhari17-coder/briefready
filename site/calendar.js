@@ -107,7 +107,13 @@
   }
   function desktopNotify(ev) {
     if (!data.settings.desktop || !('Notification' in w) || w.Notification.permission !== 'granted') return;
-    try { new w.Notification('BriefReady', { body: ev.text, tag: `${ev.taskId}|${ev.key || ''}|${ev.type}` }); } catch { /* not allowed here */ }
+    try {
+      const n = new w.Notification('BriefReady', { body: ev.text, tag: `${ev.taskId}|${ev.key || ''}|${ev.type}` });
+      // A phone keeps a system notification in its shade until the page closes it or the user swipes it away.
+      const drop = () => { clearTimeout(timer); try { n.close(); } catch { /* already gone */ } };
+      const timer = setTimeout(drop, 8000);
+      n.onclick = () => { try { w.focus(); } catch { /* not allowed */ } drop(); open(); if (ui.root) { ui.panel = 'bell'; render(); } };
+    } catch { /* not allowed here */ }
   }
   /** Record update notifications (status changes, reschedules, reminders), show them, and save. */
   function emit(events, { desktop = false } = {}) {

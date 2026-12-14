@@ -109,6 +109,7 @@
       "label": "Number of edited photos",
       "weight": 3,
       "blocks": "price",
+      "when": "^(?![\\s\\S]*\\bvideograph\\w*(?![\\s\\S]*\\b(?:photos?|pics?|pictures?|photographer|photography|photoshoot|candid|album)\\b))",
       "detect": "\\b\\d+\\s*(?:edited\\s+)?(?:photos?|pics?|pictures)\\b|\\ball\\s+(?:edited\\s+)?photos\\b",
       "question": {
         "en": "How many edited photos do you need?",
@@ -125,6 +126,7 @@
       "label": "Number of photographers",
       "weight": 2,
       "blocks": "price",
+      "when": "\\b(?:shaadi|shadi|wedding|engagement|sangeet|reception|ceremony|function|event|party|anniversary|team|cameras?|photographers?|videographers?)\\b",
       "detect": "\\b\\d+\\s*(?:photographers?|cameras?|camera ?men)\\b|\\bteam\\b",
       "question": {
         "en": "How many photographers or cameras?",
@@ -157,6 +159,7 @@
       "label": "Raw files and usage",
       "weight": 1,
       "blocks": "risk",
+      "when": "^(?![\\s\\S]*\\bproduct\\s+(?:photo|shoot)\\w*\\b(?![\\s\\S]*\\braw\\b))",
       "detect": "\\braw\\b|\\ball photos\\b|\\bunedited\\b|\\busage\\b",
       "question": {
         "en": "Do you need the raw files too?",
@@ -196,7 +199,9 @@
       "label": "Video",
       "weight": 2,
       "blocks": "price",
+      "when": "\\b(?:shaadi|shadi|wedding|engagement|sangeet|reception|ceremony|function|event|party|videos?|videograph\\w*|highlights?|teaser|films?|reels?|cinematic)\\b",
       "detect": "\\bvideos?\\b|\\bhighlights?\\b|\\bteaser\\b|\\bfilm\\b|\\breels?\\b|\\bvideography\\b|\\bcinematic\\b",
+      "settled": "^(?!.*\\b\\d+\\s*[-–]\\s*\\d+\\b)",
       "question": {
         "en": "Do you need a video too?",
         "hinglish": "Video bhi chahiye?",
@@ -211,6 +216,7 @@
       "label": "Album",
       "weight": 2,
       "blocks": "price",
+      "when": "\\b(?:shaadi|shadi|wedding|engagement|sangeet|reception|ceremony|function|albums?|photo ?books?|sheets?)\\b",
       "detect": "\\balbums?\\b|\\bphoto ?book\\b|\\bsheets?\\b",
       "question": {
         "en": "Do you need a printed album?",

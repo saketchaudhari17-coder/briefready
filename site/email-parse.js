@@ -221,6 +221,22 @@
   const OUTLOOK_SEP = /^\s*(-{2,}\s*original message\s*-{2,}|_{8,})\s*$/i;
   const FORWARD = /^\s*-{3,}\s*forwarded message\s*-{3,}\s*$/i;
   const SIGNOFF_DEVICE = /^\s*(sent from my \w[\w ]{0,30}|get outlook for \w+|sent from (outlook|mail|yahoo mail)( for \w+)?)\s*\.?\s*$/i;
+  const SIGNOFF_CLOSE = /^\s*(?:best regards|warm regards|kind regards|thanks\s*(?:&|and)\s*regards|with regards|regards|sincerely|yours sincerely|yours truly|many thanks|thanks again|cheers)\s*[,!.]?\s*$/i;
+  const REQ_HINT = /\b(?:budget|rupees?|rs\.?|lakh|pages?|website|deadline|deliver|diwali|friday|monday|features?|design|need|want|chahiye)\b/i;
+
+  function stripTrailingSignature(lines) {
+    let end = lines.length;
+    while (end > 0 && !lines[end - 1].trim()) end--;
+    const start = Math.max(1, end - 7);
+    for (let i = end - 1; i >= start; i--) {
+      if (!SIGNOFF_CLOSE.test(lines[i])) continue;
+      const tail = lines.slice(i + 1, end).filter((l) => l.trim());
+      if (tail.length >= 1 && tail.length <= 5 && tail.every((l) => l.trim().length <= 80 && !REQ_HINT.test(l))) {
+        return lines.slice(0, i);
+      }
+    }
+    return lines;
+  }
 
   // Legal and confidentiality footers. Cut only after some real text, never from the first line.
   const DISCLAIMER = /^\s*(?:disclaimer\b|confidentiality notice|privileged (?:and|&) confidential|this (?:e-?mail|message|communication)(?: and any (?:files|attachments)(?: transmitted with it)?)? (?:is|are|may be|contains?) (?:confidential|intended|privileged)|the information (?:contained )?in this (?:e-?mail|message|communication)|if you (?:are not the intended recipient|have received this (?:e-?mail|message) (?:in|by) error)|please consider the environment before printing)/i;
@@ -286,7 +302,7 @@
       if (!quoted) quoted = { attribution: '', text: unquote(lines.slice(end)).join('\n') };
       lines = lines.slice(0, end);
     }
-    // Signature: everything after a "-- " line; device sign-offs on their own line.
+    // Signature: everything after a "-- " line; device sign-offs on their own line; trailing business sign-off blocks.
     const sig = lines.findIndex((l) => l === '-- ' || l === '--');
     if (sig !== -1) { lines = lines.slice(0, sig); removed.signature = true; }
     const disc = lines.findIndex((l, k) => k > 0 && DISCLAIMER.test(l) && lines.slice(0, k).some((x) => x.trim()));
@@ -294,6 +310,9 @@
     const kept = lines.filter((l) => !SIGNOFF_DEVICE.test(l));
     if (kept.length !== lines.length) removed.signature = true;
     lines = kept;
+    const unsigned = stripTrailingSignature(lines);
+    if (unsigned.length !== lines.length) removed.signature = true;
+    lines = unsigned;
     const text = unwrap(lines.map((l) => l.replace(/[ \t]+$/, ''))).join('\n').replace(/\n{3,}/g, '\n\n').trim();
     const q = quoted && quoted.text.trim() ? quoted : null;
     removed.quoted = !!q;

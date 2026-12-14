@@ -115,6 +115,7 @@
       "label": "Size",
       "weight": 3,
       "blocks": "price",
+      "when": "^(?![\\s\\S]*\\b(?:visiting|business)\\s+cards?\\b(?![\\s\\S]*\\b(?:flex|banner|standee|pamphlet|flyer|poster|hoarding)\\b))",
       "detect": "\\d+\\s*(?:x|×|by)\\s*\\d+|\\bA[3-6]\\b|\\bsize\\b",
       "question": {
         "en": "What size do you need?",
@@ -178,7 +179,7 @@
       "label": "Delivery date",
       "weight": 3,
       "blocks": "date",
-      "detect": "\\b(?:by|till|tak|before|pehle)\\b|\\b(?:kal|aaj|tomorrow|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b",
+      "detect": "\\b(?:by|till|tak|before|pehle)\\b|\\b(?:aaj|tomorrow|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b|\\bkal\\b(?!\\s+(?:bhej|send|dunga|dungi|denge))",
       "question": {
         "en": "By what date do you need it?",
         "hinglish": "Kis date tak chahiye?",

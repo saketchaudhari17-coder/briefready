@@ -147,6 +147,7 @@ export function buildOrderSlip({ text = '', requirements, riskFlags = [], termsM
     note: 'Only details the customer confirmed in their own words are filled in. Everything else reads TO BE CONFIRMED.',
   };
   slip.text = orderSlipText(slip);
+  slip.hinglishConfirmation = orderConfirmationHinglish(slip);
   return slip;
 }
 
@@ -160,5 +161,25 @@ export function orderSlipText(slip) {
   lines.push(...(slip.status.open.length ? slip.status.open.map((o) => `- ${o.title}${o.quote ? ` (“${o.quote}”)` : ''}`) : ['- None']));
   lines.push('Missing information:');
   lines.push(...(slip.status.missing.length ? slip.status.missing.map((m) => `- ${m.title}`) : ['- None']));
+  return lines.join('\n');
+}
+
+/** Short Hinglish confirmation message the customer can approve directly on WhatsApp. Never confirms unverified items. */
+export function orderConfirmationHinglish(slip) {
+  const tradeNames = slip.trades.map((t) => t.name).join(' + ');
+  const confirmed = slip.fields.filter((f) => f.status === 'confirmed' && f.quotes.length);
+  const pending = slip.fields.filter((f) => f.status !== 'confirmed');
+  const lines = [`Namaste! Aapke ${tradeNames} order ka short confirmation:`];
+  lines.push('', 'Confirm hui details (aapke words ke hisaab se):');
+  if (confirmed.length) {
+    for (const f of confirmed) lines.push(`- ${f.label}: ${f.quotes.map((q) => `“${q.quote}”`).join('; ')}`);
+  } else {
+    lines.push('- Abhi koi detail confirm nahi hui hai.');
+  }
+  if (pending.length) {
+    lines.push('', 'Confirm karna baaki (TO BE CONFIRMED):');
+    lines.push(`- ${pending.slice(0, 6).map((f) => f.label).join(', ')}${pending.length > 6 ? ` (+${pending.length - 6} aur)` : ''}`);
+  }
+  lines.push('', 'Sab theek ho aur baaki points clear karke "OK / Confirm" reply kar dijiye. Bina aapke confirmation ke kuch final nahi hai.');
   return lines.join('\n');
 }

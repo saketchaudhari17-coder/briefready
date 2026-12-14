@@ -135,7 +135,7 @@
       "label": "Finish",
       "weight": 2,
       "blocks": "price",
-      "detect": "\\blaminate\\b|\\bveneer\\b|\\bpaint\\b|\\bpu\\b|\\bpolish\\b|\\bacrylic\\b|\\bgranite\\b|\\bquartz\\b",
+      "detect": "\\blaminate\\b|\\bveneer\\b|\\bpaint\\b|\\bpu\\b|\\bpolish\\b|\\bacrylic\\b",
       "question": {
         "en": "Which finish do you want?",
         "hinglish": "Finish kaunsa chahiye?",

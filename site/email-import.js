@@ -92,6 +92,7 @@
     if (token && window.google?.accounts?.oauth2) { try { google.accounts.oauth2.revoke(token, () => {}); } catch { /* ignore */ } }
     token = null;
   }
+  window.addEventListener('pagehide', revoke);
   async function gmail(path) {
     const res = await fetch(`${API}${path}`, { headers: { Authorization: `Bearer ${token}` } });
     if (res.status === 401) { token = null; throw new Error('Gmail access has expired. Press Search to sign in again.'); }
@@ -112,7 +113,26 @@
   }
   async function loadThread(id) {
     const t = await gmail(`/threads/${id}?format=full`);
+    revoke(); // single-use read-only access: drop token as soon as the picked thread is read
     return E.thread((t.messages || []).map(E.fromGmail));
+  }
+
+  function applyImported(items, source) {
+    const clean = items.filter((r) => r.text && r.text.trim());
+    if (!clean.length) return false;
+    const req = document.getElementById('request');
+    if (!req) { say('Open the request box first (Open workspace or New request), then import again.', 'error'); return false; }
+    const replies = clean.slice(1).map((r) => ({ from: r.from || '', when: r.when || '', text: r.text.trim(), used: false }));
+    saveReplies(replies.length ? { at: Date.now(), source, items: replies } : null);
+    setReactValue(req, clean[0].text.trim());
+    opener = req; // the close handler returns focus here, to the filled request box
+    dlg.close();
+    req.focus();
+    req.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    notice(replies.length
+      ? `Request imported. After the review, ${replies.length === 1 ? 'the reply waits' : `the ${replies.length} replies wait`} in the "Client's reply" step.`
+      : 'Request imported. Check it, then review it.');
+    return true;
   }
 
   // ---------------------------------------------------------------- dialog
@@ -214,39 +234,62 @@
     open(fromButton);
     const input = el('input', { id: 'bri-q', type: 'search', class: 'bri-input', placeholder: 'e.g. website, from:client@example.com', autocomplete: 'off' });
     const list = el('ul', { class: 'bri-threads', 'aria-label': 'Email threads' });
+    const btnSubmit = el('button', { type: 'submit', class: 'bri-btn is-primary' }, token ? 'Search' : 'Connect and search');
     const form = el('form', { class: 'bri-search', role: 'search' },
       el('label', { for: 'bri-q', class: 'bri-label' }, 'Search your Gmail'),
-      el('div', 'bri-searchrow', input, el('button', { type: 'submit', class: 'bri-btn is-primary' }, token ? 'Search' : 'Connect and search')));
+      el('div', 'bri-searchrow', input, btnSubmit));
+    async function runSearch(query) {
+      btnSubmit.disabled = true; say('Searching…');
+      try {
+        const threads = await searchThreads(query);
+        list.replaceChildren(...threads.map((t) => el('li', 'bri-thread-row',
+          el('button', { type: 'button', class: 'bri-thread', onclick: () => pickThread(t) },
+            el('span', 'bri-thread-subj', t.subject),
+            el('span', 'bri-thread-meta', `${shortFrom(t.from)} · ${t.count} message${t.count === 1 ? '' : 's'}${t.dateMs ? ' · ' + new Date(t.dateMs).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : ''}`),
+            t.snippet ? el('span', 'bri-thread-snip', t.snippet) : null),
+          el('button', { type: 'button', class: 'bri-btn is-primary bri-thread-import', 'aria-label': `Import ${t.subject}`, onclick: () => quickImportThread(t) }, 'Import'))));
+        say(threads.length ? `${threads.length} thread${threads.length === 1 ? '' : 's'} found. Press Import for 2-click import, or click a thread to review first.` : 'No threads found. Try other words, or the client\'s email address.');
+      } catch (err) { say(err.message, 'error'); }
+      finally { btnSubmit.disabled = false; }
+    }
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const btn = form.querySelector('button[type=submit]');
       try {
         if (!token) {
           if (!window.google?.accounts?.oauth2) { say('Loading Google sign-in…'); await loadGis(); say('Google sign-in is ready. Press the button again to connect.'); return; }
           say('Waiting for the Google window…');
           await requestToken();
-          btn.textContent = 'Search';
+          btnSubmit.textContent = 'Search';
         }
-        btn.disabled = true; say('Searching…');
-        const threads = await searchThreads(input.value.trim());
-        list.replaceChildren(...threads.map((t) => el('li', null, el('button', { type: 'button', class: 'bri-thread', onclick: () => pickThread(t) },
-          el('span', 'bri-thread-subj', t.subject),
-          el('span', 'bri-thread-meta', `${shortFrom(t.from)} · ${t.count} message${t.count === 1 ? '' : 's'}${t.dateMs ? ' · ' + new Date(t.dateMs).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : ''}`),
-          t.snippet ? el('span', 'bri-thread-snip', t.snippet) : null))));
-        say(threads.length ? `${threads.length} thread${threads.length === 1 ? '' : 's'} found. Pick the one with the client's request.` : 'No threads found. Try other words, or the client\'s email address.');
+        await runSearch(input.value.trim());
       } catch (err) { say(err.message, 'error'); }
-      finally { btn.disabled = false; }
     });
     setBody(
-      el('p', 'bri-note', 'Read-only, and only for accounts approved for testing. BriefReady reads only the thread you pick, here in your browser. Nothing is stored on our server, and access ends when you close this window.'),
+      el('p', 'bri-note', 'Read-only, used once, and only for accounts approved for testing. BriefReady reads only the thread you pick, here in your browser. The token stays in memory, nothing is stored, and access is revoked right after import.'),
       form, list,
-      el('p', 'bri-alt', 'No Gmail access? ', el('button', { type: 'button', class: 'bri-link', onclick: (e) => showStart(e.currentTarget) }, 'Import an email file (.eml) instead')));
-    loadGis().catch(() => {}); // warm up so the Google window opens on the first press
+      el('p', 'bri-alt', 'No Gmail access? ', fileButton('bri-link')));
+    if (token) {
+      runSearch('');
+    } else if (window.google?.accounts?.oauth2) {
+      // Two-click flow: connect immediately inside the Gmail button click gesture and list inbox threads.
+      say('Waiting for the Google window…');
+      requestToken().then(() => { btnSubmit.textContent = 'Search'; return runSearch(''); }).catch((err) => say(err.message, 'error'));
+    } else {
+      loadGis().catch(() => {}); // warm up so the Google window opens on the next press
+    }
     input.focus();
   }
   async function pickThread(t) {
     try { say('Opening the thread…'); showReview(await loadThread(t.id), 'Gmail'); }
     catch (err) { say(err.message, 'error'); }
+  }
+  async function quickImportThread(t) {
+    try {
+      say('Importing the thread…');
+      const thread = await loadThread(t.id);
+      if (!thread.length) { say('This email has no readable text. Copy and paste it instead.', 'error'); return; }
+      applyImported(thread.map((m) => ({ from: shortFrom(m.from), when: fmtDate(m), text: m.text })), 'Gmail');
+    } catch (err) { say(err.message, 'error'); }
   }
 
   // .eml files
@@ -432,18 +475,7 @@
     submit.addEventListener('click', () => {
       const inc = rows.filter((r) => r.box.checked && r.ta.value.trim());
       if (!inc.length) return;
-      const req = document.getElementById('request');
-      if (!req) { say('Open the request box first (Open workspace or New request), then import again.', 'error'); return; }
-      const replies = inc.slice(1).map((r) => ({ from: shortFrom(r.m.from), when: fmtDate(r.m), text: r.ta.value.trim(), used: false }));
-      saveReplies(replies.length ? { at: Date.now(), source, items: replies } : null);
-      setReactValue(req, inc[0].ta.value.trim());
-      opener = req; // the close handler returns focus here, to the filled request box
-      dlg.close();
-      req.focus();
-      req.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      notice(replies.length
-        ? `Request imported. After the review, ${replies.length === 1 ? 'the reply waits' : `the ${replies.length} replies wait`} in the "Client's reply" step.`
-        : 'Request imported. Check it, then review it.');
+      applyImported(inc.map((r) => ({ from: shortFrom(r.m.from), when: fmtDate(r.m), text: r.ta.value.trim() })), source);
     });
     refresh();
     setBody(
