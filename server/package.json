@@ -14,7 +14,7 @@
     "models": "node --env-file-if-exists=.env scripts/list-models.js"
   },
   "dependencies": {
-    "@google/genai": "^3.9.0",
+    "@google/genai": "^3.11.1",
     "cors": "^2.8.6",
     "express": "^5.3.0",
     "jose": "^6.3.1",
